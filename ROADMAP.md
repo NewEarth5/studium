@@ -62,12 +62,12 @@ Unchanged from the former TODO.txt except where marked.
   - [x] Make hyperref options actually affect the document
   - [x] `\mypackagesetup{...}` to set the same keys after loading
 
-- [ ] Improve robustness
-  - [ ] Self-sustaining package (no exterior includes), unused imports removed
-  - [ ] Error and warning messages
-  - [ ] Every command key validated, with an error or warning
+- [x] Improve robustness
+  - [x] Self-sustaining package (no exterior includes), unused imports removed (bbm, enumitem, mhchem, multirow, upgreek kept until the 0.8.0 module split, decided 2026-12-06)
+  - [x] Error and warning messages
+  - [x] Every command key validated, with an error or warning
   - [x] Error message when mypseudocode is used without clrscode3e
-  - [ ] `\NeedsTeXFormat` set to the oldest LaTeX actually tested (e-type expl3 functions need a 2023 kernel), with an l3build config that tests it
+  - [x] `\NeedsTeXFormat` set to the oldest LaTeX actually tested (e-type expl3 functions need a 2023 kernel), with an l3build config that tests it (CI job "Oldest LaTeX": the demos typeset with TeX Live 2023)
 
 - [ ] Improve unit and value typesetting
   - [ ] An equivalent of siunitx (or an addition to it) for imperial units
@@ -96,10 +96,10 @@ Unchanged from the former TODO.txt except where marked.
   - [ ] One-sided or two-sided
   - [ ] Print or screen mode
 
-- [ ] Improve robustness
-  - [ ] Self-sustaining class
-  - [ ] Error and warning messages
-  - [ ] Every command key validated
+- [x] Improve robustness
+  - [x] Self-sustaining class
+  - [x] Error and warning messages
+  - [x] Every command key validated
 
 - [ ] Hooks for overrides
 

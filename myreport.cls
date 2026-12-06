@@ -4,7 +4,7 @@
 \NeedsTeXFormat{%                                  % TeX format need                %
   LaTeX2e%                                         % - Name                         %
 }[%                                                %                                %
-  2022-06-01%                                      % - Minimum version              %
+  2023-11-01%                                      % - Oldest tested (TeX Live 2023)%
 ]                                                  %                                %
 \ProvidesClass{%                                   % Class information              %
   myreport%                                        % - Name                         %
@@ -54,9 +54,9 @@
 % size=<base> or size={...}                        % sizes, see mypackage.sty       %
 % <package>={<options>}                            % options of a package loaded by %
 %                                                  % mypackage, see mypackage.sty   %
-%                                                  % or by the class (amsmath,      %
-%                                                  % amsfonts, amssymb, the font    %
-%                                                  % packages)                      %
+%                                                  % or by the class (amsmath (for  %
+%                                                  % mypackage), amsfonts, amssymb, %
+%                                                  % the font packages)             %
 % sectioning=<break|nobreak>                       % page break for every level     %
 % sectioning={                                     % per level; defaults:           %
 %   part=<break|nobreak>,                          % - break                        %
@@ -97,7 +97,9 @@
   sectioning.code:n = { \__myreport_sectioning_set:o {#1} },
 }
 \keys_define:nn { myreport / text } {
-  fontsize.tl_set:N = \l__myreport_text_fontsize_tl,
+  fontsize.choices:nn = { 10pt , 11pt , 12pt } {
+    \tl_set_eq:NN \l__myreport_text_fontsize_tl \l_keys_choice_tl
+  },
   fontsize.initial:n = 10pt,
   fontfamily.tl_set:N = \l__myreport_text_fontfamily_tl,
   fontfamily.initial:n = cmr,
@@ -105,28 +107,50 @@
   lang.initial:n = british,
 }
 \keys_define:nn { myreport / sectioning } {
-  part.tl_set:N = \l__myreport_sectioning_part_tl,
+  part.choices:nn = { break , nobreak } {
+    \tl_set_eq:NN \l__myreport_sectioning_part_tl \l_keys_choice_tl
+  },
   part.initial:n = break,
-  chapter.tl_set:N = \l__myreport_sectioning_chapter_tl,
+  chapter.choices:nn = { break , nobreak } {
+    \tl_set_eq:NN \l__myreport_sectioning_chapter_tl \l_keys_choice_tl
+  },
   chapter.initial:n = break,
-  section.tl_set:N = \l__myreport_sectioning_section_tl,
+  section.choices:nn = { break , nobreak } {
+    \tl_set_eq:NN \l__myreport_sectioning_section_tl \l_keys_choice_tl
+  },
   section.initial:n = nobreak,
-  subsection.tl_set:N = \l__myreport_sectioning_subsection_tl,
+  subsection.choices:nn = { break , nobreak } {
+    \tl_set_eq:NN \l__myreport_sectioning_subsection_tl \l_keys_choice_tl
+  },
   subsection.initial:n = nobreak,
-  subsubsection.tl_set:N = \l__myreport_sectioning_subsubsection_tl,
+  subsubsection.choices:nn = { break , nobreak } {
+    \tl_set_eq:NN \l__myreport_sectioning_subsubsection_tl \l_keys_choice_tl
+  },
   subsubsection.initial:n = nobreak,
-  annex.tl_set:N = \l__myreport_sectioning_annex_tl,
+  annex.choices:nn = { break , nobreak } {
+    \tl_set_eq:NN \l__myreport_sectioning_annex_tl \l_keys_choice_tl
+  },
   annex.initial:n = break,
-  bib.tl_set:N = \l__myreport_sectioning_bib_tl,
+  bib.choices:nn = { break , nobreak } {
+    \tl_set_eq:NN \l__myreport_sectioning_bib_tl \l_keys_choice_tl
+  },
   bib.initial:n = break,
+}
+\msg_new:nnn { myreport } { sectioning-invalid } {
+  Invalid~value~'#1'~for~sectioning:~use~break~or~nobreak~(or~
+  sectioning={<level>=<break|nobreak>,~...}).~The~values~are~unchanged.
 }
 \cs_new_protected:Npn \__myreport_sectioning_set:n #1 {
   \tl_if_blank:nF {#1} {
     \tl_if_in:nnTF {#1} { = } {
       \keys_set:nn { myreport / sectioning } {#1}
     } {
-      \clist_map_inline:Nn \c__myreport_sectioning_clist {
-        \tl_set:cn { l__myreport_sectioning_ ##1 _tl } {#1}
+      \str_case:nnTF {#1} { { break } { } { nobreak } { } } {
+        \clist_map_inline:Nn \c__myreport_sectioning_clist {
+          \tl_set:cn { l__myreport_sectioning_ ##1 _tl } {#1}
+        }
+      } {
+        \msg_error:nnn { myreport } { sectioning-invalid } {#1}
       }
     }
   }
@@ -135,9 +159,9 @@
 % The keys <package>={<options>} of mypackage are passed on to it.
 \tl_new:N \l__myreport_packages_tl
 \clist_map_inline:nn {
-  fontenc, adjustbox, babel, bbm, biblatex, caption, enumitem, geometry,
-  graphicx, hyperref, mhchem, minted, multirow, subcaption, svg, tabularx,
-  tcolorbox, upgreek, xurl, xcolor
+  fontenc, adjustbox, babel, bbm, biblatex, bookmark, caption, csquotes,
+  enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
+  subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
 } {
   \keys_define:nn { myreport } {
     #1 .code:n = {
@@ -181,7 +205,6 @@
   ] { mypackage }                                  %                                %
 }                                                  %                                %
 \ExplSyntaxOff                                     %                                %
-\RequirePackage{amsmath}                           % Advanced math formulas         %
 \RequirePackage{amsfonts}                          % Extra math fonts and symbols   %
 \RequirePackage{amssymb}                           % More math symbols and fonts    %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -220,6 +243,21 @@
   newtx = { newtxtext , newtxmath },
 }
 \clist_const:Nn \c__myreport_font_nofamily_clist { cmr , newtx }
+\msg_new:nnn { myreport } { font-unknown } {
+  Unknown~font~family~'#1'~(text={fontfamily=...}):~the~default~cmr~is~
+  used.~Known~families:~#2.
+}
+\cs_generate_variant:Nn \msg_error:nnnn { nnee }
+\prop_if_in:NVF \c__myreport_font_packages_prop \l__myreport_text_fontfamily_tl {
+  \seq_clear_new:N \l__myreport_font_seq
+  \prop_map_inline:Nn \c__myreport_font_packages_prop {
+    \seq_put_right:Nn \l__myreport_font_seq {#1}
+  }
+  \msg_error:nnee { myreport } { font-unknown }
+    { \tl_use:N \l__myreport_text_fontfamily_tl }
+    { \seq_use:Nn \l__myreport_font_seq { ,~ } }
+  \tl_set:Nn \l__myreport_text_fontfamily_tl { cmr }
+}
 \tl_new:N \l__myreport_font_package_tl
 \exp_args:NNV \prop_get:NnNT \c__myreport_font_packages_prop \l__myreport_text_fontfamily_tl \l__myreport_font_package_tl {
   \tl_if_empty:NF \l__myreport_font_package_tl {

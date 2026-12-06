@@ -10,6 +10,7 @@ citecolor (default): black
 left margin (key): 28.45274pt
 biblatex style (key): alphabetic
 enumitem inline (key): itemize* defined
+amsmath fleqn (key): true
 After \mypackagesetup
 citecolor: red
 left margin: 56.9055pt
@@ -47,9 +48,6 @@ If that doesn't work, type X <return> to quit.
 ============================================================
 (pkg-options-packages.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-options-packages.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-options-packages
 (biblatex)                and rerun LaTeX afterwards.

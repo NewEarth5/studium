@@ -13,9 +13,6 @@ VAR l__myreport_sectioning_bib_tl=[nobreak]
 ============================================================
 (cls-options-sectioning-keys.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `cls-options-sectioning-keys.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                cls-options-sectioning-keys
 (biblatex)                and rerun LaTeX afterwards.

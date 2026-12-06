@@ -12,9 +12,6 @@ VAR l__mypackage_size_program_tl=[]
 ============================================================
 (pkg-options-size.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-options-size.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-options-size
 (biblatex)                and rerun LaTeX afterwards.

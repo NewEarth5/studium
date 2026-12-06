@@ -34,9 +34,6 @@ If that doesn't work, type X <return> to quit.
 ============================================================
 (pkg-program-size.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-program-size.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-program-size
 (biblatex)                and rerun LaTeX afterwards.

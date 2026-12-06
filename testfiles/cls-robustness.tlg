@@ -1,0 +1,48 @@
+PREAMBLE ERROR | ! Package myreport Error: Unknown font family 'xyz' (text={fontfamily=...}): the default cmr is used. Known families: cmr, lmr, lmdh, qtm, qpl, qbk, qcs, ptm, put, ppl, pbk, bch, cmss, lmss, qag, qhv, phv, cmtt, lmtt, qcr, pcr, newtx.
+PREAMBLE ERROR | 
+PREAMBLE ERROR | Type <return> to continue.
+PREAMBLE ERROR |  ...                                              
+PREAMBLE ERROR |                                                   
+PREAMBLE ERROR | l.260 }
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Unknown font family
+============================================================
+VAR l__myreport_text_fontfamily_tl=[cmr]
+familydefault: cmr
+============================================================
+============================================================
+TEST 2: Sectioning values
+============================================================
+! LaTeX Error: Key 'myreport/sectioning/chapter' accepts only a fixed set of choices.
+For immediate help type H <return>.
+ ...                                              
+l. ...
+The key 'myreport/sectioning/chapter' only accepts predefined values, and 'maybe' is not one of these.
+! Package myreport Error: Invalid value 'never' for sectioning: use break or nobreak (or sectioning={<level>=<break|nobreak>, ...}). The values are unchanged.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+VAR l__myreport_sectioning_part_tl=[break]
+VAR l__myreport_sectioning_chapter_tl=[break]
+VAR l__myreport_sectioning_section_tl=[nobreak]
+============================================================
+============================================================
+TEST 3: Font size
+============================================================
+! LaTeX Error: Key 'myreport/text/fontsize' accepts only a fixed set of choices.
+For immediate help type H <return>.
+ ...                                              
+l. ...
+The key 'myreport/text/fontsize' only accepts predefined values, and '13pt' is not one of these.
+VAR l__myreport_text_fontsize_tl=[10pt]
+============================================================
+(cls-robustness.aux)
+LaTeX Warning: There were undefined references.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                cls-robustness
+(biblatex)                and rerun LaTeX afterwards.

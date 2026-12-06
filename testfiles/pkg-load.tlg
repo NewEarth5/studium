@@ -24,11 +24,14 @@ part=0, chapter=1, section=2, subsection=3, subsubsection=4
 TEST 3: Required packages are loaded
 ============================================================
 adjustbox: loaded
+amsmath: loaded
 babel: loaded
 bbm: loaded
 biblatex: loaded
+bookmark: loaded
 caption: loaded
 clrscode3e: loaded
+csquotes: loaded
 enumitem: loaded
 geometry: loaded
 graphicx: loaded
@@ -108,9 +111,6 @@ encoding=T1, paper=597.50787pt x 845.04684pt, textwidth=455.24411pt, textheight=
 ============================================================
 (pkg-load.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-load.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-load
 (biblatex)                and rerun LaTeX afterwards.

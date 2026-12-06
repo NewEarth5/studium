@@ -19,9 +19,6 @@ NAMES-4: professor=[Professeur|Professeure|Professeurs|Professeures] assistant=[
 ============================================================
 (cls-options-text.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `cls-options-text.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                cls-options-text
 (biblatex)                and rerun LaTeX afterwards.

@@ -46,3 +46,31 @@ jobs:
             build/test*/*.diff
             build/test*/*.log
           if-no-files-found: ignore
+
+  # The oldest LaTeX the package says it needs (\NeedsTeXFormat{LaTeX2e}
+  # [2023-11-01]): every demo document is typeset with TeX Live 2023.  The
+  # .tlg files are made with the latest TeX Live (the logs of older
+  # versions differ), so this job only checks that the demos compile
+  # without errors ("l3build doc" stops at the first error).
+  oldest:
+    name: Oldest LaTeX (TeX Live 2023)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Typeset the demos with TeX Live 2023
+        uses: xu-cheng/texlive-action@v2
+        with:
+          scheme: full
+          texlive_version: 2023
+          run: |
+            apk add --no-cache diffutils inkscape python3 py3-pygments ttf-dejavu
+            l3build doc
+
+      - name: Upload the logs if a demo failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-texlive-2023
+          path: build/doc/*.log
+          if-no-files-found: ignore

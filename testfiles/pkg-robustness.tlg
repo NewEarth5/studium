@@ -1,0 +1,108 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Packages the package needs
+============================================================
+amsmath: loaded
+csquotes: loaded
+bookmark: loaded
+============================================================
+============================================================
+TEST 2: Invalid placement keys keep the previous value
+============================================================
+! Package mypackage Error: Invalid float placement 'x' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'h' is kept.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: Invalid float placement 'hq' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'h' is kept.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: Invalid float placement 'hq' (position={table=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'tb!' is kept.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: Invalid float placement 'hq' (position={program=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'h' is kept.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: Invalid float placement 'hq' (position={pseudocode=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'h' is kept.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+VAR l__mypackage_position_figure_tl=[h]
+VAR l__mypackage_position_table_tl=[tb!]
+VAR l__mypackage_position_program_tl=[h]
+VAR l__mypackage_position_pseudocode_tl=[h]
+============================================================
+============================================================
+TEST 3: Invalid trailing placement
+============================================================
+! Package mypackage Error: Invalid float placement 'z' (trailing [<placement>] argument): a placement is made of the letters h, t, b, p, H and !. LaTeX's default placement is used.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+<images/wide.png, id=6, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+! Package mypackage Error: Invalid float placement 'top' (trailing [<placement>] argument): a placement is made of the letters h, t, b, p, H and !. LaTeX's default placement is used.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 4: Sub-objects outside their group
+============================================================
+! Package mypackage Error: \mysubfigure can only be used inside a mysubfig environment or a float (figure, table): it is left out.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: mysubtable can only be used inside a mysubtab environment or a float (figure, table): it is left out.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+============================================================
+============================================================
+TEST 5: Missing bibliography file
+============================================================
+Package mypackage Warning: The bibliography file 'missing.bib' was not found (set it with paths={sources=<file>}): the bibliography is empty.
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+============================================================
+[1
+ <./images/wide.png (PNG copy)>]
+(pkg-robustness.aux)
+LaTeX Warning: There were undefined references.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                pkg-robustness
+(biblatex)                and rerun LaTeX afterwards.

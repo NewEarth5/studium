@@ -10,9 +10,6 @@ VAR l__mypackage_position_pseudocode_tl=[tbp]
 ============================================================
 (pkg-options-position.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-options-position.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-options-position
 (biblatex)                and rerun LaTeX afterwards.

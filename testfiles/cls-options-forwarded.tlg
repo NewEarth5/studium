@@ -18,9 +18,6 @@ VAR l__mypackage_size_figure_tl=[base=mm,width=50]
 ============================================================
 (cls-options-forwarded.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `cls-options-forwarded.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                cls-options-forwarded
 (biblatex)                and rerun LaTeX afterwards.

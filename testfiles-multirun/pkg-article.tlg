@@ -1,11 +1,11 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
-<images/wide.png, id=10, 301.125pt x 100.375pt>
+<images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-<images/tall.png, id=11, 100.375pt x 401.5pt>
+<images/tall.png, id=7, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
 LaTeX Warning: Float too large for page by 48.71591pt on input line ....

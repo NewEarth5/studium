@@ -12,6 +12,7 @@
   geometry={margin=1cm},
   biblatex={style=alphabetic},
   enumitem={inline},
+  amsmath={fleqn},
 ]{mypackage}
 \input{mytest-helpers}
 \makeatletter
@@ -24,6 +25,7 @@
   \noexpand\TYPE{biblatex style (key): \blx@bbxfile}%
   \noexpand\TYPE{enumitem inline (key): \ifcsname itemize*\endcsname
     itemize* defined\else itemize* undefined\fi}%
+  \noexpand\TYPE{amsmath fleqn (key): \if@fleqn true\else false\fi}%
 }
 \mypackagesetup{hyperref={citecolor=red}, geometry={left=2cm}, position=t}
 \ExplSyntaxOn

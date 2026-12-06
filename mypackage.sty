@@ -4,7 +4,7 @@
 \NeedsTeXFormat{%                                  % TeX format need                %
   LaTeX2e%                                         % - Name                         %
 }[%                                                %                                %
-  2022-06-01%                                      % - Minimum version              %
+  2023-11-01%                                      % - Oldest tested (TeX Live 2023)%
 ]                                                  %                                %
 \ProvidesPackage{%                                 % Package information            %
   mypackage%                                       % - Name                         %
@@ -79,8 +79,9 @@
 %   program={<size options>}                       % - (width of the line)          %
 % }                                                %                                %
 % <package>={<options>}                            % options of a loaded package:   %
-%                                                  % adjustbox, babel, bbm,         %
-%                                                  % biblatex, caption, enumitem,   %
+%                                                  % adjustbox, amsmath, babel,     %
+%                                                  % bbm, biblatex, bookmark,       %
+%                                                  % caption, csquotes, enumitem,   %
 %                                                  % fontenc, geometry, graphicx,   %
 %                                                  % hyperref, mhchem, minted,      %
 %                                                  % multirow, subcaption, svg,     %
@@ -251,14 +252,32 @@
   sources.tl_set:N = \l__mypackage_path_sources_tl,
   sources.initial:n = sources/sources.bib,
 }
+% A placement is made of the letters h, t, b, p, H (float package, loaded by
+% minted) and !, like the optional argument of \begin{figure}; any other value
+% is an error and the previous value is kept.
+\regex_const:Nn \c__mypackage_position_regex { \A [htbpH!]* \Z }
+\msg_new:nnn { mypackage } { position-invalid } {
+  Invalid~float~placement~'#1'~(#2):~a~placement~is~made~of~the~letters~
+  h,~t,~b,~p,~H~and~!.~#3
+}
+\cs_generate_variant:Nn \msg_error:nnnnn { nnnne }
+\cs_new_protected:Npn \__mypackage_position_store:nn #1#2 {
+  \regex_match:NnTF \c__mypackage_position_regex {#2} {
+    \tl_set:cn { l__mypackage_position_ #1 _tl } {#2}
+  } {
+    \msg_error:nnnne { mypackage } { position-invalid } {#2}
+      { position = { #1 = ... } }
+      { The~previous~value~'\tl_use:c { l__mypackage_position_ #1 _tl }'~is~kept. }
+  }
+}
 \keys_define:nn { mypackage / position } {
-  figure.tl_set:N = \l__mypackage_position_figure_tl,
+  figure.code:n = \__mypackage_position_store:nn { figure } {#1},
   figure.initial:n = h,
-  table.tl_set:N = \l__mypackage_position_table_tl,
+  table.code:n = \__mypackage_position_store:nn { table } {#1},
   table.initial:n = h,
-  program.tl_set:N = \l__mypackage_position_program_tl,
+  program.code:n = \__mypackage_position_store:nn { program } {#1},
   program.initial:n = h,
-  pseudocode.tl_set:N = \l__mypackage_position_pseudocode_tl,
+  pseudocode.code:n = \__mypackage_position_store:nn { pseudocode } {#1},
   pseudocode.initial:n = h,
 }
 \keys_define:nn { mypackage / toc } {
@@ -277,7 +296,7 @@
       \clist_map_inline:nn {
         figure , table , program , pseudocode
       } {
-        \tl_set:cn { l__mypackage_position_ ##1 _tl } {#1}
+        \__mypackage_position_store:nn {##1} {#1}
       }
     }
   }
@@ -289,13 +308,15 @@
 % command of the package (\hypersetup, ...), or give an error if it has none.
 \clist_new:N \l__mypackage_package_load_clist
 \clist_set:Nn \l__mypackage_package_load_clist {
-  fontenc, adjustbox, babel, bbm, biblatex, caption, enumitem, geometry,
-  graphicx, hyperref, mhchem, multirow, subcaption, svg, tabularx,
-  tcolorbox, upgreek, xurl, xcolor
+  fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
+  geometry, graphicx, hyperref, bookmark, mhchem, multirow, subcaption, svg,
+  tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
 }
 \prop_const_from_keyval:Nn \c__mypackage_package_setup_prop {
   biblatex = \ExecuteBibliographyOptions ,
+  bookmark = \bookmarksetup ,
   caption = \captionsetup ,
+  csquotes = \ExecuteQuoteOptions ,
   enumitem = \setlist ,
   geometry = \geometry ,
   graphicx = \setkeys { Gin } ,
@@ -328,9 +349,9 @@
   }
 }
 \clist_map_inline:nn {
-  fontenc, adjustbox, babel, bbm, biblatex, caption, enumitem, geometry,
-  graphicx, hyperref, mhchem, minted, multirow, subcaption, svg, tabularx,
-  tcolorbox, upgreek, xurl, xcolor
+  fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
+  csquotes, enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
+  subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
 } {
   \tl_new:c { l__mypackage_package_ #1 _tl }
   \keys_define:nn { mypackage } {
@@ -435,6 +456,7 @@
   }                                                %                                %
 }                                                  %                                %
 \__mypackage_package_prepare:nn { adjustbox } { }  % Custom boxes                   %
+\__mypackage_package_prepare:nn { amsmath } { }    % Math environments (aligned)    %
 \__mypackage_package_prepare:ne { babel } {        % Multilingual text support      %
   \l__mypackage_lang_tl                            % - the lang option              %
 }                                                  %                                %
@@ -443,11 +465,13 @@
   backend = biber ,                                % - Backend                      %
   style = numeric ,                                % - Citation style               %
 }                                                  %                                %
+\__mypackage_package_prepare:nn { bookmark } { }   % PDF bookmarks (after hyperref) %
 \__mypackage_package_prepare:nn { caption } {      % Figure captions                %
   format = plain ,                                 % - Caption text formatting      %
   labelfont = bf ,                                 % - Font style for label         %
   justification = justified ,                      % - Caption text alignment       %
 }                                                  %                                %
+\__mypackage_package_prepare:nn { csquotes } { }   % Quotes (biblatex; after minted)%
 \__mypackage_package_prepare:nn { enumitem } { }   % Lists                          %
 \__mypackage_package_prepare:nn { geometry } {     % Page layout and margins        %
   a4paper ,                                        % - Paper size                   %
@@ -504,11 +528,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn                                      % Bold only for keywords: after  %
 \cs_if_exist:NT \minted@defstyle {                 % minted (2 or 3) defines the    %
-  \tl_gput_right:Nn \minted@defstyle {             % style, the class/type names    %
+  \AddToHook { cmd/minted@defstyle/after } {      % style, the class/type names    %
     \cs_set_eq:cN { PYG@tok@nc } \prg_do_nothing:  % (nc) and the names of the      %
     \cs_set_eq:cN { PYG@tok@nn } \prg_do_nothing:  % imported packages (nn) are set %
-  }                                                % in the regular weight.         %
-}                                                  %                                %
+  }                                                % in the regular weight (command %
+}                                                  % hook: minted 2 takes 1 arg).   %
 \ExplSyntaxOff                                     %                                %
 \AddToHook{begindocument/before}{%                 % Pseudocode (codebox):          %
   \IfPackageLoadedTF{algpseudocode}{}{%            % clrscode3e, unless a package   %
@@ -924,6 +948,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
 \exp_args:NV \addbibresource \l__mypackage_path_sources_tl
+% The first \printbibliography (also \mybibliography of the class) warns when
+% the file of paths={sources=...} cannot be found.
+\msg_new:nnn { mypackage } { bib-not-found } {
+  The~bibliography~file~'#1'~was~not~found~(set~it~with~
+  paths={sources=<file>}):~the~bibliography~is~empty.
+}
+\bool_new:N \g__mypackage_bib_checked_bool
+\AddToHook { cmd/printbibliography/before } {
+  \bool_if:NF \g__mypackage_bib_checked_bool {
+    \bool_gset_true:N \g__mypackage_bib_checked_bool
+    \file_if_exist:VF \l__mypackage_path_sources_tl {
+      \msg_warning:nnV { mypackage } { bib-not-found } \l__mypackage_path_sources_tl
+    }
+  }
+}
 \seq_new:N \g_mypackage_bib_categories_seq
 \cs_new_protected:Npn \mypackage@bibcategory #1#2#3 {
   \seq_gput_right:Nn \g_mypackage_bib_categories_seq {#1}
@@ -1711,9 +1750,29 @@
 \tl_new:N \l__mypackage_sub_type_tl
 \tl_set:Nn \l__mypackage_sub_type_tl { figure }
 \tl_new:N \l__mypackage_sub_prefix_tl
+% fig inside mysubfig, tab inside mysubtab, empty outside: \mysubfigure and
+% mysubtable outside their group and outside any float (\@captype is only
+% defined in a float) are an error (and are left out); alone in a figure or
+% table they keep working (a fraction of the text width).
+\tl_new:N \l__mypackage_sub_group_tl
+\cs_generate_variant:Nn \msg_error:nnnn { nnen }
+\msg_new:nnn { mypackage } { sub-outside } {
+  #1~can~only~be~used~inside~a~#2~environment~or~a~float~(figure,~
+  table):~it~is~left~out.
+}
 \tl_set:Nn \l__mypackage_sub_prefix_tl { fig }
+\tl_new:N \l__mypackage_float_position_tl
+\cs_generate_variant:Nn \msg_error:nnnnn { nnV }
 \NewDocumentEnvironment { __mypackage_float } { m m } {
-  \use:e { \exp_not:N \begin {#1} [#2] }
+  \tl_set:Ne \l__mypackage_float_position_tl {#2}
+  \regex_match:NVTF \c__mypackage_position_regex \l__mypackage_float_position_tl {
+    \use:e { \exp_not:N \begin {#1} [ \l__mypackage_float_position_tl ] }
+  } {
+    \msg_error:nnVnn { mypackage } { position-invalid } \l__mypackage_float_position_tl
+      { trailing~[<placement>]~argument }
+      { LaTeX's~default~placement~is~used. }
+    \begin {#1}
+  }
 } {
   \end {#1}
 }
@@ -1882,6 +1941,7 @@
 %   {<caption>} {<placement>}: keys label= and short=; the sub-objects are
 %   labelled <prefix>:<label>:<letter> only when the group has a label.
 \NewDocumentEnvironment { __mypackage_sub } { m m m m m m } {
+  \tl_set:Nn \l__mypackage_sub_group_tl {#2}
   \tl_set:Nn \l__mypackage_sub_type_tl {#1}
   \tl_set:Nn \l__mypackage_sub_prefix_tl {#2}
   \__mypackage_object_keys:n {#3}
@@ -2087,10 +2147,20 @@
   \end { subfigure }
 }
 \NewDocumentCommand \mysubfigure { O{} m +o m !O{t} } {
-  \bool_if:NTF \l__mypackage_sub_scan_bool {
-    \__mypackage_sub_record:nn {#1} {#4}
+  \bool_lazy_or:nnTF
+    { \str_if_eq_p:Vn \l__mypackage_sub_group_tl { fig } }
+    { \cs_if_exist_p:c { @captype } }
+  {
+    \bool_if:NTF \l__mypackage_sub_scan_bool {
+      \__mypackage_sub_record:nn {#1} {#4}
+    } {
+      \__mypackage_subfigure:nnnnn {#1} {#2} {#3} {#4} {#5}
+    }
   } {
-    \__mypackage_subfigure:nnnnn {#1} {#2} {#3} {#4} {#5}
+    \bool_if:NF \l__mypackage_sub_scan_bool {
+      \msg_error:nnen { mypackage } { sub-outside }
+        { \c_backslash_str mysubfigure } { mysubfig }
+    }
   }
 }
 % \__mypackage_subtable:nnnnnn {<options>} {<columns>} {<caption>} {<width>}
@@ -2121,10 +2191,19 @@
   \end { subtable }
 }
 \NewDocumentEnvironment { mysubtable } { O{} m +o m !O{t} +b } {
-  \bool_if:NTF \l__mypackage_sub_scan_bool {
-    \__mypackage_sub_record:nn {#1} {#4}
+  \bool_lazy_or:nnTF
+    { \str_if_eq_p:Vn \l__mypackage_sub_group_tl { tab } }
+    { \cs_if_exist_p:c { @captype } }
+  {
+    \bool_if:NTF \l__mypackage_sub_scan_bool {
+      \__mypackage_sub_record:nn {#1} {#4}
+    } {
+      \__mypackage_subtable:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+    }
   } {
-    \__mypackage_subtable:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+    \bool_if:NF \l__mypackage_sub_scan_bool {
+      \msg_error:nnnn { mypackage } { sub-outside } { mysubtable } { mysubtab }
+    }
   }
 } { }
 \ExplSyntaxOff

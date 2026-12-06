@@ -72,9 +72,6 @@ File: ./svg-inkscape/plot_svg-tex.pdf Graphic file (type pdf)
 ============================================================
 (pkg-include.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-include.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-include
 (biblatex)                and rerun LaTeX afterwards.

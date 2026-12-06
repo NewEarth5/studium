@@ -20,16 +20,16 @@ working name studium, rename and module split planned for 0.8.0; the
 #### Added
 - **Options of the loaded packages** (roadmap 0.7.5, "Package options"):
   one key per package loaded by mypackage, `<package>={<options>}`
-  (adjustbox, babel, bbm, biblatex, caption, enumitem, fontenc, geometry,
-  graphicx, hyperref, mhchem, minted, multirow, subcaption, svg, tabularx,
-  tcolorbox, upgreek, xurl, xcolor). Weakest first: the defaults of
+  (adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,
+  enumitem, fontenc, geometry, graphicx, hyperref, mhchem, minted,
+  multirow, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor). Weakest first: the defaults of
   mypackage, the options passed with `\PassOptionsToPackage`, the key. The
   defaults are unchanged.
 - `\mypackagesetup{<keys>}`: the options of mypackage after loading
   (`paths`, `position`, `toc`, `size` and the package keys, which go
   through `\hypersetup`, `\geometry`, `\captionsetup`, `\setminted`,
   `\ExecuteBibliographyOptions`, `\tcbset`, `\setlist`, `\setkeys{Gin}`,
-  `\svgsetup`, `\mhchemoptions`). `lang` and the packages without a setup
+  `\svgsetup`, `\mhchemoptions`, `\ExecuteQuoteOptions`, `\bookmarksetup`). `lang` and the packages without a setup
   command give the error "can only be given when mypackage is loaded".
 - **Sub-tables** (from the project variants): environments `mysubtab` /
   `mysubtab*` (a table made of sub-tables, label `tab:<label>`) and
@@ -76,6 +76,27 @@ working name studium, rename and module split planned for 0.8.0; the
   are <length> wider than the line".
 - Programmer interface: `\mypackage_size_resolve:Nnnn <tl> {<base>}
   {<size>} {<w|h>}` and `\l_mypackage_size_fraction_bool`.
+
+- **Robustness** (roadmap 0.7.5, "Improve robustness"):
+  - the package loads what it uses: `amsmath` (`myequation` is built on
+    `aligned`; it was only loaded by the class), `csquotes` (biblatex
+    asked for it), `bookmark` (hyperref asked for it);
+  - placements are checked: `position=...` and the trailing
+    `[<placement>]` of the floats accept only the letters `h t b p H !`
+    (error `position-invalid`; a key keeps its previous value, a float
+    gets LaTeX's default placement);
+  - `\mysubfigure` and `mysubtable` outside any float (`mysubfig`,
+    `mysubtab`, `figure`, `table`, ...) are an error (`sub-outside`) and
+    are left out (they used to make a stray sub-object in the text); alone
+    in a `figure` or `table` they still work;
+  - the first `\printbibliography` warns when the file of
+    `paths={sources=...}` does not exist (`bib-not-found`);
+  - `\NeedsTeXFormat{LaTeX2e}[2023-11-01]` (was 2022-06-01, which the
+    package did not work with: it uses e-type expl3 functions): the oldest
+    LaTeX tested, TeX Live 2023;
+  - bbm, enumitem, mhchem, multirow and upgreek, which the package itself
+    does not use, stay loaded until 0.8.0 (they become opt-in with the
+    module split, see the roadmap).
 
 #### Changed
 - **Consistent commands** (roadmap 0.7.5, "Make commands consistent").
@@ -159,6 +180,11 @@ working name studium, rename and module split planned for 0.8.0; the
   sub-figures and sub-tables ("The subtables of row <n> of table ...").
 
 #### Fixed
+- minted 2 (TeX Live 2023 and older): the "keywords only in bold" setting
+  broke every style (`\minted@defstyle` takes an argument there); it now
+  uses the command hook `cmd/minted@defstyle/after`, which works with
+  minted 2 and 3.
+- csquotes is loaded after minted (fvextra warned when it came first).
 - Options given to hyperref, geometry or minted before mypackage
   (`\PassOptionsToPackage{colorlinks=false}{hyperref}`, or loading the
   package first) were overridden by the `\hypersetup`, `\geometry` and
@@ -204,6 +230,15 @@ working name studium, rename and module split planned for 0.8.0; the
 - `text={fontfamily=newtx}`: loads `newtxtext` and `newtxmath`
   (Times-like text and maths); the default stays `cmr`.
 
+- **Robustness**: `sectioning` accepts only `break` or `nobreak` (one
+  error `sectioning-invalid` for `sectioning=<value>`, the l3keys error
+  for `sectioning={<level>=<value>}`; the values are unchanged);
+  `text={fontsize=...}` only `10pt`, `11pt`, `12pt`; an unknown
+  `text={fontfamily=...}` is an error (`font-unknown`, listing the known
+  families) and falls back to `cmr` (it used to set `\familydefault` to
+  an unknown family). `amsmath` is now loaded by mypackage (the class key
+  `amsmath=` still works).
+
 #### Changed
 - **Consistent commands** (see mypackage):
   - `\mypart` ... `\mysubsubsection`: `{<title>}[<keys>]` becomes
@@ -232,6 +267,11 @@ working name studium, rename and module split planned for 0.8.0; the
   subsubsections moved into mypackage (see above).
 
 ### Tests
+- Robustness: new `pkg-robustness`, `cls-robustness`; `pkg-load` lists
+  amsmath, bookmark, csquotes; `pkg-options-packages` also checks
+  `amsmath={fleqn}`.
+- CI: new job "Oldest LaTeX (TeX Live 2023)" in `tests.yml` (typesets
+  every demo with TeX Live 2023).
 - Package options: new `pkg-options-packages`, `pkg-options-preloaded`,
   `cls-options-packages`, `cls-pdfinfo`, `cls-pdfinfo-user`.
 - Consistent commands: new `pkg-labels-keys` (multirun) and

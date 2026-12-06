@@ -25,9 +25,9 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Every package loaded by mypackage has a package (and class) option with its   %
-%     name: adjustbox, babel, bbm, biblatex, caption, enumitem, fontenc, geometry,  %
-%     graphicx, hyperref, mhchem, minted, multirow, subcaption, svg, tabularx,      %
-%     tcolorbox, upgreek, xurl, xcolor.                                             %
+%     name: adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,  %
+%     enumitem, fontenc, geometry, graphicx, hyperref, mhchem, minted, multirow,    %
+%     subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor.                  %
 %       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{mypackage}   %
 %       \documentclass[geometry={margin=2cm}]{myreport}                             %
 %     The options of a package, from the weakest to the strongest:                  %
@@ -56,8 +56,25 @@
 %     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
 %     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
 %     minted (\setminted), tcolorbox (\tcbset), enumitem (\setlist), graphicx       %
-%     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions).                    %
+%     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
+%     (\ExecuteQuoteOptions), bookmark (\bookmarksetup).                           %
 %     lang and the other packages can only be set when loading (error).             %
+%                                                                                   %
+% Checks (errors and warnings)                                                      %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     - A placement (position=..., the trailing [<placement>] of a float) is made   %
+%       of the letters h, t, b, p, H and !; any other value is an error (a key      %
+%       keeps its previous value, a float uses LaTeX's default placement).          %
+%     - \mysubfigure and mysubtable outside a float (mysubfig, mysubtab, figure,    %
+%       table, ...) are an error and are left out.                                  %
+%     - The first \printbibliography (or \mybibliography) warns when the file of   %
+%       paths={sources=...} does not exist.                                         %
+%     - myreport: sectioning accepts break or nobreak, text={fontsize=...} 10pt,    %
+%       11pt or 12pt, text={fontfamily=...} a known family (otherwise an error and  %
+%       cmr).                                                                       %
+%     - Unknown keys of every command are errors (since 0.7.5).                     %
+%     - The oldest LaTeX tested is 2023-11-01 (TeX Live 2023).                      %
 %                                                                                   %
 % \myabstract                                                                       %
 % \myabstract*                                                                      %
