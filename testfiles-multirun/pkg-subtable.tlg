@@ -11,8 +11,6 @@ Don't change this file in any respect.
 ]
 SUBTABLE: table=1, subtable=2
 SUBTABLE: table=2, subtable=3
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
 SUBTABLE: table=4, subtable=0
 REF tab:two: number=[1.1] page=[1] anchor=[mytable.1.1]
 REF tab:two:a: number=[1.1.a] page=[1] anchor=[mysubtable.1.1.a]

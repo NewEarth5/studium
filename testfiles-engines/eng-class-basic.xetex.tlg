@@ -72,7 +72,6 @@ TEST 1: Typeset text
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 ============================================================
-LaTeX Warning: `h' float specifier changed to `ht'.
 [1
 ]
 [2]

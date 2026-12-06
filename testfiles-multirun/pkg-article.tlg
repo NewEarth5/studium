@@ -62,7 +62,6 @@ l. ...
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 ============================================================
-LaTeX Warning: `h' float specifier changed to `ht'.
 [1
  <./images/wide.png (PNG copy)>] [2 <./images/tall.png (PNG copy)>]
 (pkg-article.aux)

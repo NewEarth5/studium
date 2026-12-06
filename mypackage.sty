@@ -60,10 +60,10 @@
 % }                                                %                                %
 % position=<placement>                             % placement for every float type %
 % position={                                       % per float type; defaults:      %
-%   figure=<placement>,                            % - h                            %
-%   table=<placement>,                             % - h                            %
-%   program=<placement>,                           % - h                            %
-%   pseudocode=<placement>                         % - h                            %
+%   figure=<placement>,                            % - htbp                         %
+%   table=<placement>,                             % - htbp                         %
+%   program=<placement>,                           % - htbp                         %
+%   pseudocode=<placement>                         % - htbp                         %
 % }                                                %                                %
 % toc={                                            % defaults:                      %
 %   depth=<n>,                                     % - 2                            %
@@ -272,13 +272,13 @@
 }
 \keys_define:nn { mypackage / position } {
   figure.code:n = \__mypackage_position_store:nn { figure } {#1},
-  figure.initial:n = h,
+  figure.initial:n = htbp,
   table.code:n = \__mypackage_position_store:nn { table } {#1},
-  table.initial:n = h,
+  table.initial:n = htbp,
   program.code:n = \__mypackage_position_store:nn { program } {#1},
-  program.initial:n = h,
+  program.initial:n = htbp,
   pseudocode.code:n = \__mypackage_position_store:nn { pseudocode } {#1},
-  pseudocode.initial:n = h,
+  pseudocode.initial:n = htbp,
 }
 \keys_define:nn { mypackage / toc } {
   depth.int_set:N = \l__mypackage_toc_depth_int,

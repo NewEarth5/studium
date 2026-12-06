@@ -5,8 +5,8 @@ TEST 1: Keyed position values
 ============================================================
 VAR l__mypackage_position_figure_tl=[H]
 VAR l__mypackage_position_table_tl=[t]
-VAR l__mypackage_position_program_tl=[h]
-VAR l__mypackage_position_pseudocode_tl=[h]
+VAR l__mypackage_position_program_tl=[htbp]
+VAR l__mypackage_position_pseudocode_tl=[htbp]
 ============================================================
 (pkg-options-position-keys.aux)
 LaTeX Warning: There were undefined references.

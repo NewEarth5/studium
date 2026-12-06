@@ -32,7 +32,6 @@ For immediate help type H <return>.
 l. ...
 The module 'mypackage/pseudocode' does not have a key called 'mypackage/pseudocode/foo'.
 Check that you have spelled the key name correctly.
-LaTeX Warning: `h' float specifier changed to `ht'.
 ! LaTeX Error: The key 'mypackage/equation/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
@@ -93,9 +92,6 @@ File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
 no float option error above
 ============================================================
 ============================================================

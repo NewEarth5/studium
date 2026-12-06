@@ -10,14 +10,14 @@ bookmark: loaded
 ============================================================
 TEST 2: Invalid placement keys keep the previous value
 ============================================================
-! Package mypackage Error: Invalid float placement 'x' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'h' is kept.
+! Package mypackage Error: Invalid float placement 'x' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid float placement 'hq' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'h' is kept.
+! Package mypackage Error: Invalid float placement 'hq' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -31,24 +31,24 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid float placement 'hq' (position={program=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'h' is kept.
+! Package mypackage Error: Invalid float placement 'hq' (position={program=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid float placement 'hq' (position={pseudocode=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'h' is kept.
+! Package mypackage Error: Invalid float placement 'hq' (position={pseudocode=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-VAR l__mypackage_position_figure_tl=[h]
+VAR l__mypackage_position_figure_tl=[htbp]
 VAR l__mypackage_position_table_tl=[tb!]
-VAR l__mypackage_position_program_tl=[h]
-VAR l__mypackage_position_pseudocode_tl=[h]
+VAR l__mypackage_position_program_tl=[htbp]
+VAR l__mypackage_position_pseudocode_tl=[htbp]
 ============================================================
 ============================================================
 TEST 3: Invalid trailing placement

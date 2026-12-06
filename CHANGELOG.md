@@ -94,6 +94,9 @@ working name studium, rename and module split planned for 0.8.0; the
   - `\NeedsTeXFormat{LaTeX2e}[2023-11-01]` (was 2022-06-01, which the
     package did not work with: it uses e-type expl3 functions): the oldest
     LaTeX tested, TeX Live 2023;
+  - the default placement of every float type is `htbp` (was `h`, which
+    LaTeX turned into `ht` with a warning for every float): floats may now
+    also go to the bottom of a page or to a page of floats;
   - bbm, enumitem, mhchem, multirow and upgreek, which the package itself
     does not use, stay loaded until 0.8.0 (they become opt-in with the
     module split, see the roadmap).

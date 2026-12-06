@@ -25,11 +25,9 @@ File: images/tall.png Graphic file (type png)
 <use images/tall.png>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-LaTeX Warning: `h' float specifier changed to `ht'.
 <images/sig.jpg, id=23, 301.125pt x 100.375pt>
 File: images/sig.jpg Graphic file (type jpg)
 <use images/sig.jpg>
-LaTeX Warning: `h' float specifier changed to `ht'.
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=4, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 REF fig:two: number=[1.1] page=[1] anchor=[myfigure.1.1]
 REF fig:two:a: number=[1.1.a] page=[1] anchor=[mysubfigure.1.1.a]

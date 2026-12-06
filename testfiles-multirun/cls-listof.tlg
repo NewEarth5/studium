@@ -48,11 +48,6 @@ File: images/wide.png Graphic file (type png)
 <images/square.jpg, id=54, 200.75pt x 200.75pt>
 File: images/square.jpg Graphic file (type jpg)
 <use images/square.jpg>
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
 REF toc: number=[Contents] page=[I] anchor=[mycontents]
 REF lof: number=[List of Figures] page=[II] anchor=[mylistfigure]
 REF lot: number=[List of Tables] page=[III] anchor=[mylisttable]

@@ -248,7 +248,7 @@
 %     - <caption>: the caption of the figure, shown underneath it.                  %
 %     - <position> (optional): the position of the figure.                          %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%                              By default, 'htbp' is used.                          %
 %                                                                                   %
 % \begin{mysubfig}[<keys>]{<caption>}[<position>]                                   %
 % \end{mysubfig}                                                                    %
@@ -268,7 +268,7 @@
 %     - <caption>: the caption of the figure, shown underneath it.                  %
 %     - <position> (optional): the position of the figure.                          %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%                              By default, 'htbp' is used.                          %
 %                                                                                   %
 % \mysubfigure[<options>]{<file>}[<caption>]{<width>}[<alignment>]                  %
 %   Description:                                                                    %
@@ -356,7 +356,7 @@
 %     - <caption>: the caption of the program, shown underneath it.                 %
 %     - <position> (optional): the position of the figure.                          %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%                              By default, 'htbp' is used.                          %
 %                                                                                   %
 % \myincludeprogram[<options>]{<file>}{<lang>}                                      %
 %   Description:                                                                    %
@@ -430,7 +430,7 @@
 %     - <caption>: the caption of the table, shown underneath it.                   %
 %     - <position> (optional): the position of the table.                           %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%                              By default, 'htbp' is used.                          %
 %                                                                                   %
 % \myref[prefix=<text>]{<label>}                                                    %
 % \myseeref[prefix=<text>]{<label>}                                                 %

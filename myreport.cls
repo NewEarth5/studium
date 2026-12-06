@@ -41,10 +41,10 @@
 % }                                                %                                %
 % position=<placement>                             % placement for every float type %
 % position={                                       % per float type; defaults:      %
-%   figure=<placement>,                            % - h                            %
-%   table=<placement>,                             % - h                            %
-%   program=<placement>,                           % - h                            %
-%   pseudocode=<placement>                         % - h                            %
+%   figure=<placement>,                            % - htbp                         %
+%   table=<placement>,                             % - htbp                         %
+%   program=<placement>,                           % - htbp                         %
+%   pseudocode=<placement>                         % - htbp                         %
 % }                                                %                                %
 % toc={                                            % defaults:                      %
 %   depth=<n>,                                     % - 2                            %
