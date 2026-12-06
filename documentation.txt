@@ -401,10 +401,13 @@
 %                more than 1, a warning is given (they are not scaled down).        %
 %                The spaces between two \mysubfigure are replaced by the gap;       %
 %                '\hfill' is kept (it fills what the widths leave).                 %
-%     - <position> (optional): the position of the subfigure.                       %
-%                              Can be 'c', 't', 'T', 'b', 'B' or a                  %
-%                              combination of them.                                 %
-%                              By default, 'T' is used.                             %
+%     - <position> (optional): how the subfigures of a row are aligned:             %
+%                              't': the bottoms of the images line up, so the       %
+%                              captions start on the same line;                     %
+%                              'T': the tops of the images line up;                 %
+%                              'b': the last lines of the captions line up;         %
+%                              'c': the subfigures are centred.                     %
+%                              By default, 't' is used.                             %
 %                                                                                   %
 % \begin{mysubtab}{<label>}[<short>]{<caption>}[<position>]                         %
 % \end{mysubtab}                                                                    %
@@ -436,7 +439,8 @@
 %     - <caption> (optional): the subcaption, shown underneath it.                  %
 %     - <width>: the width of the sub-table, with the same rules as the             %
 %                <width> of \mysubfigure (rows, gaps, warnings).                    %
-%     - <position> (optional): the vertical alignment, as for \mysubfigure.         %
+%     - <position> (optional): the vertical alignment, as for \mysubfigure          %
+%                              ('t': the bottom rows line up, the default).         %
 %                                                                                   %
 % \myprogram[<options>]{<label>}{<file>}{<lang>}[<short>]{<caption>}[<position>]    %
 %   Description:                                                                    %

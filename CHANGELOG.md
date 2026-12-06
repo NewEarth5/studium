@@ -71,6 +71,10 @@ yet, with the version that should address them).
   replaced by the gap; `\hfill` is kept. Existing documents with widths
   such as `0.48` + `\hfill` + `0.48` keep their layout, with slightly
   narrower subfigures (the gap is taken out).
+- `\mysubfigure` and `mysubtable`: the default `<position>` is `t`, and
+  `t` now really lines up the bottoms of the images (of the tables), so the
+  captions of a row start on the same line (before, the label anchor made
+  `t` align the tops, like `T`). `T` aligns the tops.
 - `\mysubfigure`: the sub-caption is at least 3/4 of the width of the
   subfigure, as the caption of `\myfigure` (before: as wide as the image,
   a narrow image had a sub-caption of one word per line).

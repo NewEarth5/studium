@@ -1839,8 +1839,9 @@
     \sbox \l__mypackage_content_box {
       \__mypackage_include:Nnn \l__mypackage_size_subfigure_tl {#1} {#2}
     }
-    \begin { minipage } { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
+    \begin { minipage } [t] { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
       \centering
+      \mode_leave_vertical:
       \__mypackage_object_start:nn { mysubfigure } {
         fig: \l__mypackage_sub_label_tl : \alph { mysubfigure }
       }
@@ -1851,7 +1852,7 @@
     \end { minipage }
   \end { subfigure }
 }
-\NewDocumentCommand \mysubfigure { O{} m +o m O{T} } {
+\NewDocumentCommand \mysubfigure { O{} m +o m O{t} } {
   \bool_if:NTF \l__mypackage_sub_scan_bool {
     \__mypackage_sub_record:nn {#1} {#4}
   } {
@@ -1866,10 +1867,11 @@
     \centering
     \sbox \l__mypackage_content_box {
       \cs_set:Npn \arraystretch { 1.2 }
-      \begin { tabular } {#2} #6 \end { tabular }
+      \begin { tabular } [b] {#2} #6 \end { tabular }
     }
-    \begin { minipage } { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
+    \begin { minipage } [t] { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
       \centering
+      \mode_leave_vertical:
       \__mypackage_object_start:nn { mysubtable } {
         tab: \l__mypackage_sub_label_tl : \alph { mysubtable }
       }
@@ -1880,7 +1882,7 @@
     \end { minipage }
   \end { subtable }
 }
-\NewDocumentEnvironment { mysubtable } { O{} m +o m O{T} +b } {
+\NewDocumentEnvironment { mysubtable } { O{} m +o m O{t} +b } {
   \bool_if:NTF \l__mypackage_sub_scan_bool {
     \__mypackage_sub_record:nn {#1} {#4}
   } {

@@ -25,15 +25,17 @@ sub-figures, each with an optional sub-caption (a), (b), ...}
     width. \texttt{<options>} (\texttt{width=}, \texttt{height=},
     \texttt{base=}, \texttt{natural}) are relative to the sub-figure
     (default \texttt{width=1}).
-  \item \texttt{<alignment>}: vertical alignment of the sub-figure
-    (\texttt{T} by default, or \texttt{t}, \texttt{c}, \texttt{b},
-    \texttt{B}).
+  \item \texttt{<alignment>}: vertical alignment of the sub-figures of a
+    row: \texttt{t} (default) lines up the bottoms of the images, so the
+    sub-captions start on the same line; \texttt{T} lines up their tops;
+    \texttt{b} lines up the last lines of the sub-captions; \texttt{c}
+    centres them.
 \end{itemize}
 
 \mysection*{Examples}
 \begin{demo}
 \begin{mysubfig}{pair}{Two sub-figures side by side: 0.5 + 0.5 fill the
-row.}[H]
+row. By default, the bottoms of the images line up.}[H]
   \mysubfigure{wide.png}[A wide image]{0.5}
   \mysubfigure[height=0.1]{tall.png}[A tall image]{0.5}
 \end{mysubfig}
@@ -42,10 +44,10 @@ See \myref{fig:pair} and \myref{fig:pair:b}.
 
 \begin{demo}
 \begin{mysubfig}{three}[Three images]{Three sub-figures, the last one
-without sub-caption, bottom-aligned.}[H]
-  \mysubfigure{wide.png}[A]{0.3}[b]\hfill
-  \mysubfigure{square.jpg}[B]{0.3}[b]\hfill
-  \mysubfigure[width=0.5]{tall.png}{0.3}[b]
+without sub-caption, top-aligned with \texttt{T}.}[H]
+  \mysubfigure{wide.png}[A]{0.3}[T]\hfill
+  \mysubfigure{square.jpg}[B]{0.3}[T]\hfill
+  \mysubfigure[width=0.5]{tall.png}{0.3}[T]
 \end{mysubfig}
 \end{demo}
 
