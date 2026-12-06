@@ -8,7 +8,7 @@ bibliography by category).
 
 Current version: **0.7.0** (in development on the `v0.7.0` branch; last
 release 0.6.5). See [CHANGELOG.md](CHANGELOG.md) and the roadmap in
-[TODO.txt](TODO.txt).
+[ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 

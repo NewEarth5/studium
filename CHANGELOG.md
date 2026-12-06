@@ -2,7 +2,7 @@
 
 All notable changes to `mypackage.sty` and `myreport.cls` are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-versions follow the roadmap in `TODO.txt`. Both files always carry the same
+versions follow the roadmap in `ROADMAP.md`. Both files always carry the same
 version number.
 
 Sections: **Added** (new features), **Changed** (different behaviour on
@@ -10,6 +10,10 @@ purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
 ## [0.7.5] - unreleased (branch `v0.7.5`)
+
+The roadmap moved from `TODO.txt` to `ROADMAP.md` (adopted 2026-12-06:
+working name studium, rename and module split planned for 0.8.0; the
+0.7.5 items are unchanged).
 
 ### mypackage.sty
 

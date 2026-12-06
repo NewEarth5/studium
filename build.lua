@@ -27,7 +27,7 @@ dofile("l3build-normalise.lua")
 sourcefiles  = {"mypackage.sty", "myreport.cls"}
 installfiles = {"mypackage.sty", "myreport.cls"}
 unpackfiles  = {}
-textfiles    = {"README.md", "CHANGELOG.md", "DEVELOPMENT.md", "TODO.txt",
+textfiles    = {"README.md", "CHANGELOG.md", "DEVELOPMENT.md", "ROADMAP.md",
                 "documentation.txt"}
 
 -- --------------------------------------------------------------- checking
