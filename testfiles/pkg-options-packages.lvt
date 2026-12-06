@@ -1,0 +1,49 @@
+% pkg-options-packages: the keys <package>={...} (0.7.5, "Package options").
+% Precedence, weakest first: the defaults of mypackage, the options passed
+% with \PassOptionsToPackage, the key.  \mypackagesetup sets the same keys
+% after loading (through \hypersetup, \geometry, ...); load-only options
+% give an error.  The values of the preamble are recorded in \RESULTS and
+% shown after \START.
+\input{regression-test}
+\documentclass{article}
+\PassOptionsToPackage{linkcolor=green, urlcolor=green}{hyperref}
+\usepackage[
+  hyperref={linkcolor=blue},
+  geometry={margin=1cm},
+  biblatex={style=alphabetic},
+  enumitem={inline},
+]{mypackage}
+\input{mytest-helpers}
+\makeatletter
+\edef\RESULTS{%
+  \noexpand\TYPE{colorlinks (default): \ifHy@colorlinks true\else false\fi}%
+  \noexpand\TYPE{linkcolor (key): \@linkcolor}%
+  \noexpand\TYPE{urlcolor (\string\PassOptionsToPackage): \@urlcolor}%
+  \noexpand\TYPE{citecolor (default): \@citecolor}%
+  \noexpand\TYPE{left margin (key): \Gm@lmargin}%
+  \noexpand\TYPE{biblatex style (key): \blx@bbxfile}%
+  \noexpand\TYPE{enumitem inline (key): \ifcsname itemize*\endcsname
+    itemize* defined\else itemize* undefined\fi}%
+}
+\mypackagesetup{hyperref={citecolor=red}, geometry={left=2cm}, position=t}
+\ExplSyntaxOn
+\edef\RESULTS{\unexpanded\expandafter{\RESULTS}%
+  \noexpand\TYPE{After~\string\mypackagesetup}%
+  \noexpand\TYPE{citecolor:~\@citecolor}%
+  \noexpand\TYPE{left~margin:~\Gm@lmargin}%
+  \noexpand\TYPE{position:~\l__mypackage_position_figure_tl}%
+}
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{Preamble}{\RESULTS}
+\TEST{\string\mypackagesetup\space in the document}{%
+  \mypackagesetup{hyperref={linkcolor=red}}%
+  \TYPE{linkcolor: \@linkcolor}%
+}
+\TEST{Load-only options}{%
+  \mypackagesetup{xcolor={hyperref}}%
+  \mypackagesetup{lang=french}%
+  \mypackagesetup{babel={french}}%
+}
+\end{document}

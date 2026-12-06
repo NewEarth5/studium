@@ -1,0 +1,13 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+linkcolor: blue
+left margin: 56.9055pt
+biblatex style: authoryear
+(cls-options-packages.aux)
+LaTeX Warning: There were undefined references.
+Package rerunfilecheck Warning: File `cls-options-packages.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                cls-options-packages
+(biblatex)                and rerun LaTeX afterwards.

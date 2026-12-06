@@ -1,0 +1,13 @@
+% cls-options-packages: the keys <package>={...} given to myreport are passed
+% on to mypackage.
+\input{regression-test}
+\documentclass[hyperref={linkcolor=blue}, geometry={margin=2cm},
+  biblatex={style=authoryear}]{myreport}
+\input{mytest-helpers}
+\makeatletter
+\begin{document}
+\START
+\TYPE{linkcolor: \@linkcolor}
+\TYPE{left margin: \Gm@lmargin}
+\TYPE{biblatex style: \blx@bbxfile}
+\end{document}

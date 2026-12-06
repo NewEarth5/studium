@@ -57,10 +57,10 @@ Unchanged from the former TODO.txt except where marked.
   - [x] Trailing optional argument (position) only read when it touches the closing brace (a `[` starting the next line is text)
   - [x] `*` for no toc/lof/lot/lol on all relevant commands
 
-- [ ] Package options
-  - [ ] Change every package's default options with `<package>={<options>}`
-  - [ ] Make hyperref options actually affect the document
-  - [ ] `\mypackagesetup{...}` to set the same keys after loading
+- [x] Package options
+  - [x] Change every package's default options with `<package>={<options>}`
+  - [x] Make hyperref options actually affect the document
+  - [x] `\mypackagesetup{...}` to set the same keys after loading
 
 - [ ] Improve robustness
   - [ ] Self-sustaining package (no exterior includes), unused imports removed

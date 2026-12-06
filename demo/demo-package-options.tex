@@ -6,8 +6,10 @@
   position={figure=H, table=H, program=h, pseudocode=h},
   toc={depth=2, annexdepth=0, bibdepth=1},
   size={base=text, gap=1em, figure={height=0.2}, subfigure={width=1}},
+  hyperref={linkcolor=blue},
 ]{mypackage}
 \usepackage{mydemo}
+\mypackagesetup{position=h}
 % The values are private variables of the package (they may be renamed at
 % any version): shown here for the demonstration only.
 \ExplSyntaxOn
@@ -29,8 +31,22 @@ the myreport class, give the same options to \string\documentclass.}
   toc={depth=<n>, annexdepth=<n>, bibdepth=<n>},
   size=<base>  or  size={base=<text|none|unit>, gap=<size>,
                          figure={...}, subfigure={...}, program={...}},
+  <package>={<options of that package>},          % hyperref, geometry, biblatex, ...
 ]{mypackage}
+\mypackagesetup{<the same keys>}                  % after loading
 \end{democode}
+\demonote{Every package that mypackage loads has a key with its name
+(\texttt{hyperref=\{colorlinks=false\}}, \texttt{biblatex=\{style=apa\}},
+\dots). Its options are stronger than those passed with
+\texttt{\string\PassOptionsToPackage}, which are stronger than the
+defaults of mypackage. \texttt{\string\mypackagesetup} takes the same keys
+after loading; a package key there goes through the setup command of the
+package (\texttt{\string\hypersetup}, \texttt{\string\geometry},
+\texttt{\string\captionsetup}, \texttt{\string\setminted}, \dots).
+\texttt{lang}, \texttt{babel}, \texttt{xcolor} and the other packages
+without a setup command can only be set when loading. A value containing a
+command (\texttt{fontsize=\string\small}) cannot be a class option: use
+\texttt{\string\mypackagesetup}.}
 
 \section*{Values in this document}
 \begin{mytable*}[label=values, firstrow=2]{ll}{Values seen by the package.}
@@ -67,7 +83,10 @@ any unit) gives that unit to the numbers. A default keeps the base given
 with it.
 The TOC depths count from the highest level used in the document (0).
 
-\demonote{The package loads, among others, babel, biblatex (biber),
-hyperref, geometry (A4, 2.5\,cm margins), xcolor, tcolorbox and minted:
-compile with \texttt{-shell-escape}.}
+\demonote{The package loads adjustbox, babel, bbm, biblatex (biber, numeric),
+caption, enumitem, fontenc (pdf\TeX), geometry (A4, 2.5\,cm margins),
+graphicx, hyperref (black coloured links), mhchem, minted (black and white),
+multirow, subcaption, svg, tabularx, tcolorbox, upgreek, xurl and xcolor
+(table, dvipsnames): compile with \texttt{-shell-escape}. Here the links
+are blue (\texttt{hyperref=\{linkcolor=blue\}}): \myref{tab:values}.}
 \end{document}

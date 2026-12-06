@@ -1,0 +1,55 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Preamble
+============================================================
+colorlinks (default): true
+linkcolor (key): blue
+urlcolor (\PassOptionsToPackage): green
+citecolor (default): black
+left margin (key): 28.45274pt
+biblatex style (key): alphabetic
+enumitem inline (key): itemize* defined
+After \mypackagesetup
+citecolor: red
+left margin: 56.9055pt
+position: t
+============================================================
+============================================================
+TEST 2: \string \mypackagesetup \space in the document
+============================================================
+linkcolor: red
+============================================================
+============================================================
+TEST 3: Load-only options
+============================================================
+! Package mypackage Error: The options of the package 'xcolor' can only be given when mypackage is loaded (\usepackage[xcolor={...}]{mypackage} or the class options): 'hyperref' is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: The option 'lang' can only be given when mypackage is loaded: 'french' is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: The options of the package 'babel' can only be given when mypackage is loaded (\usepackage[babel={...}]{mypackage} or the class options): 'french' is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+(pkg-options-packages.aux)
+LaTeX Warning: There were undefined references.
+Package rerunfilecheck Warning: File `pkg-options-packages.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                pkg-options-packages
+(biblatex)                and rerun LaTeX afterwards.

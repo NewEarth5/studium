@@ -78,6 +78,19 @@
 %   subfigure={<size options>},                    % - width=1                      %
 %   program={<size options>}                       % - (width of the line)          %
 % }                                                %                                %
+% <package>={<options>}                            % options of a loaded package:   %
+%                                                  % adjustbox, babel, bbm,         %
+%                                                  % biblatex, caption, enumitem,   %
+%                                                  % fontenc, geometry, graphicx,   %
+%                                                  % hyperref, mhchem, minted,      %
+%                                                  % multirow, subcaption, svg,     %
+%                                                  % tabularx, tcolorbox, upgreek,  %
+%                                                  % xurl, xcolor                   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \mypackagesetup{<keys>} sets the same keys after loading.  A package key there    %
+% goes through the setup command of the package (\hypersetup, \geometry, ...);      %
+% lang and the packages without one give an error.  Options of a package,           %
+% weakest first: the defaults of mypackage, \PassOptionsToPackage, the key.         %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Sizes (see the section SIZES below).  The base says how a size without a unit     %
 % is read: text = a fraction (0 to 1) of \textwidth (widths) or \textheight         %
@@ -197,6 +210,7 @@
 \ExplSyntaxOff
 \ExplSyntaxOn
 \tl_new:N  \l__mypackage_lang_tl
+\bool_new:N \g__mypackage_loaded_bool
 \tl_new:N  \l__mypackage_path_images_tl
 \tl_new:N  \l__mypackage_path_code_tl
 \tl_new:N  \l__mypackage_path_sources_tl
@@ -209,7 +223,11 @@
 \int_new:N \l__mypackage_toc_bibdepth_int
 \keys_define:nn { mypackage } {
   lang.code:n = {
-    \tl_set:Ne \l__mypackage_lang_tl {#1}
+    \bool_if:NTF \g__mypackage_loaded_bool {
+      \msg_error:nnnn { mypackage } { option-load-only } { lang } {#1}
+    } {
+      \tl_set:Ne \l__mypackage_lang_tl {#1}
+    }
   },
   lang.initial:n = british ,
   paths.code:n = {
@@ -265,81 +283,225 @@
   }
 }
 \cs_generate_variant:Nn \__mypackage_position_set:n { o }
+% One key per package loaded by mypackage: <package>={<options>}.  When
+% loading, the options are stored and given to the package when it is loaded
+% (see REQUIRED PACKAGES); with \mypackagesetup, they go through the setup
+% command of the package (\hypersetup, ...), or give an error if it has none.
+\clist_new:N \l__mypackage_package_load_clist
+\clist_set:Nn \l__mypackage_package_load_clist {
+  fontenc, adjustbox, babel, bbm, biblatex, caption, enumitem, geometry,
+  graphicx, hyperref, mhchem, multirow, subcaption, svg, tabularx,
+  tcolorbox, upgreek, xurl, xcolor
+}
+\prop_const_from_keyval:Nn \c__mypackage_package_setup_prop {
+  biblatex = \ExecuteBibliographyOptions ,
+  caption = \captionsetup ,
+  enumitem = \setlist ,
+  geometry = \geometry ,
+  graphicx = \setkeys { Gin } ,
+  hyperref = \hypersetup ,
+  mhchem = \mhchemoptions ,
+  minted = \setminted ,
+  subcaption = \captionsetup [ sub ] ,
+  svg = \svgsetup ,
+  tcolorbox = \tcbset ,
+}
+\msg_new:nnn { mypackage } { package-load-only } {
+  The~options~of~the~package~'#1'~can~only~be~given~when~mypackage~is~
+  loaded~(\iow_char:N \\usepackage[#1={...}]{mypackage}~or~the~class~
+  options):~'#2'~is~ignored.
+}
+\msg_new:nnn { mypackage } { option-load-only } {
+  The~option~'#1'~can~only~be~given~when~mypackage~is~loaded:~
+  '#2'~is~ignored.
+}
+\cs_new_protected:Npn \__mypackage_package_key:nn #1#2 {
+  \bool_if:NTF \g__mypackage_loaded_bool {
+    \__mypackage_package_setup:nn {#1} {#2}
+  } {
+    \tl_if_blank:nF {#2} {
+      \tl_if_empty:cF { l__mypackage_package_ #1 _tl } {
+        \tl_put_right:cn { l__mypackage_package_ #1 _tl } { , }
+      }
+      \tl_put_right:cn { l__mypackage_package_ #1 _tl } {#2}
+    }
+  }
+}
+\clist_map_inline:nn {
+  fontenc, adjustbox, babel, bbm, biblatex, caption, enumitem, geometry,
+  graphicx, hyperref, mhchem, minted, multirow, subcaption, svg, tabularx,
+  tcolorbox, upgreek, xurl, xcolor
+} {
+  \tl_new:c { l__mypackage_package_ #1 _tl }
+  \keys_define:nn { mypackage } {
+    #1 .code:n = { \__mypackage_package_key:nn {#1} {##1} } ,
+  }
+}
 \ProcessKeyOptions [ mypackage ]
+% \mypackagesetup{<keys>}: the options of mypackage after loading.
+\NewDocumentCommand \mypackagesetup { m } {
+  \keys_set:nn { mypackage } {#1}
+}
 \ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% REQUIRED PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\ExplSyntaxOn                                      % Font output encoding           %
-\bool_lazy_or:nnF {                                % - LuaTeX/XeTeX use TU          %
-  \sys_if_engine_luatex_p:                         %                                %
-} {                                                %                                %
+% Every package is loaded through \__mypackage_package_prepare:nn {<package>}     %
+% {<defaults>}: the options are, from the weakest to the strongest, the defaults    %
+% of mypackage, the options the document passed with \PassOptionsToPackage, and    %
+% the key <package>={...} of mypackage.  A package loaded before mypackage gets     %
+% the defaults and the key through its setup command (\hypersetup, ...), or, if    %
+% it has none, a second \RequirePackage (LaTeX's "Option clash" if they differ).    %
+% minted (loaded by tcolorbox) is set with \setminted after loading.                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\tl_new:N \l__mypackage_package_user_tl
+\tl_new:N \l__mypackage_package_tmp_tl
+\seq_new:N \l__mypackage_package_preloaded_seq
+\cs_new_protected:Npn \__mypackage_package_pass:nn #1#2 {
+  \tl_if_blank:nF {#2} { \PassOptionsToPackage {#2} {#1} }
+}
+\cs_generate_variant:Nn \__mypackage_package_pass:nn { nV , nv , ne }
+\cs_new_protected:Npn \__mypackage_package_prepare:nn #1#2 {
+  \IfPackageLoadedTF {#1} {
+    \seq_put_right:Nn \l__mypackage_package_preloaded_seq { {#1} {#2} }
+  } {
+    \cs_if_exist:cTF { @raw@opt@ #1 .sty } {
+      \tl_set_eq:Nc \l__mypackage_package_user_tl { @raw@opt@ #1 .sty }
+    } {
+      \cs_if_exist:cTF { opt@ #1 .sty } {
+        \tl_set_eq:Nc \l__mypackage_package_user_tl { opt@ #1 .sty }
+      } {
+        \tl_clear:N \l__mypackage_package_user_tl
+      }
+    }
+    \cs_undefine:c { opt@ #1 .sty }
+    \cs_undefine:c { @raw@opt@ #1 .sty }
+    \__mypackage_package_pass:nn {#1} {#2}
+    \__mypackage_package_pass:nV {#1} \l__mypackage_package_user_tl
+    \str_if_eq:nnF {#1} { minted } {
+      \__mypackage_package_pass:nv {#1} { l__mypackage_package_ #1 _tl }
+    }
+  }
+}
+% A package loaded before mypackage: defaults and key through its setup
+% command, or a second \RequirePackage with them.
+\cs_new_protected:Npn \__mypackage_package_preloaded:nn #1#2 {
+  \str_if_eq:nnF {#1} { minted } {
+    \tl_set:Ne \l__mypackage_package_tmp_tl {
+      \exp_not:n {#2} ,
+      \exp_not:v { l__mypackage_package_ #1 _tl }
+    }
+    \prop_if_in:NnTF \c__mypackage_package_setup_prop {#1} {
+      % The options the document loaded it with stay stronger than the defaults.
+      \tl_set:Ne \l__mypackage_package_tmp_tl {
+        \exp_not:n {#2} ,
+        \cs_if_exist:cT { @raw@opt@ #1 .sty } { \exp_not:v { @raw@opt@ #1 .sty } , }
+        \exp_not:v { l__mypackage_package_ #1 _tl }
+      }
+      \__mypackage_package_setup:nV {#1} \l__mypackage_package_tmp_tl
+    } {
+      \use:e {
+        \exp_not:N \RequirePackage [ \exp_not:V \l__mypackage_package_tmp_tl ] {#1}
+      }
+    }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_package_prepare:nn { ne }
+% \__mypackage_package_setup:nn {<package>} {<options>}: the options through the
+% setup command of the package, or the error package-load-only.
+\cs_new_protected:Npn \__mypackage_package_setup:nn #1#2 {
+  \tl_if_blank:nF {#2} {
+    \prop_get:NnNTF \c__mypackage_package_setup_prop {#1}
+      \l__mypackage_package_tmp_tl {
+        \use:e { \exp_not:V \l__mypackage_package_tmp_tl { \exp_not:n {#2} } }
+      } {
+        \msg_error:nnnn { mypackage } { package-load-only } {#1} {#2}
+      }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_package_setup:nn { nv , nV }
+\bool_lazy_or:nnTF {                               % Font output encoding:          %
+  \sys_if_engine_luatex_p:                         % - LuaTeX/XeTeX use TU, fontenc %
+} {                                                %   only with the key fontenc=   %
   \sys_if_engine_xetex_p:                          %                                %
-} {                                                % - pdfTeX only                  %
+} {                                                %                                %
+  \__mypackage_package_prepare:nn { fontenc } { }  %                                %
+} {                                                % - pdfTeX                       %
   \tl_if_in:NnTF \l__mypackage_lang_tl {russian} { %                                %
-    \RequirePackage [ T2A , T1 ] { fontenc }       % -- Cyrillic + Latin            %
+    \__mypackage_package_prepare:nn { fontenc } { T2A , T1 }
   } {                                              %                                %
-    \RequirePackage [ T1 ] { fontenc }             % -- Latin                       %
+    \__mypackage_package_prepare:nn { fontenc } { T1 }
   }                                                %                                %
 }                                                  %                                %
-\ExplSyntaxOff                                     %                                %
-\RequirePackage{adjustbox}                         % Create custom boxes            %
-\ExplSyntaxOn                                      %                                %
-\use:e {                                           %                                %
-  \exp_not:N \RequirePackage [                     % Multilingual text support      %
-    \l__mypackage_lang_tl,                         % - Language option              %
-  ]{babel}                                         %                                %
+\__mypackage_package_prepare:nn { adjustbox } { }  % Custom boxes                   %
+\__mypackage_package_prepare:ne { babel } {        % Multilingual text support      %
+  \l__mypackage_lang_tl                            % - the lang option              %
 }                                                  %                                %
-\ExplSyntaxOff                                     %                                %
-\RequirePackage{bbm}                               % Blackboard bold math fonts     %
-\RequirePackage[                                   % Bbliography management tool    %
-  backend=biber,                                   % - Backend                      %
-  style=numeric,                                   % - Citation style               %
-]{biblatex}                                        %                                %
-\RequirePackage[                                   % Customize figure captions      %
-    format=plain,                                  % - Caption text formatting      %
-    labelfont=bf,                                  % - Font style for label         %
-    justification=justified,                       % - Caption text alignment       %
-]{caption}                                         %                                %
-\RequirePackage{enumitem}                          % Bullet symbol for itemize      %
-\RequirePackage{geometry}                          % Set page layout and margins    %
-\RequirePackage{graphicx}                          % Include and adjust graphics    %
-\RequirePackage{hyperref}                          % Add hyperlinks to document     %
-\RequirePackage[                                   % Typeset chemical equations     %
-    version=4,                                     % - Version number               %
-]{mhchem}                                          %                                %
-\RequirePackage{multirow}                          % Multirow cells in tabulars     %
-\RequirePackage{subcaption}                        % Subfigures with captions       %
-\RequirePackage{svg}                               % Include and scale SVG files    %
-\RequirePackage{tabularx}                          % More tabular customisation     %
-\RequirePackage[                                   % Colored boxes and frames       %
-  breakable,                                       % - Support for breakable boxes  %
-  skins,                                           % - Various box skins            %
-  minted,                                          % - Support for minted package   %
-]{tcolorbox}                                       %                                %
-\RequirePackage{upgreek}                           % Greek letters typesetting      %
-\RequirePackage{xurl}                              % Better URL line breaking       %
-\RequirePackage[                                   % Color management               %
-  table,                                           % - Make multicolored tables     %
-  dvipsnames,                                      % - Makes color names accessible %
-]{xcolor}                                          %                                %
+\__mypackage_package_prepare:nn { bbm } { }        % Blackboard bold math fonts     %
+\__mypackage_package_prepare:nn { biblatex } {     % Bibliography management tool   %
+  backend = biber ,                                % - Backend                      %
+  style = numeric ,                                % - Citation style               %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { caption } {      % Figure captions                %
+  format = plain ,                                 % - Caption text formatting      %
+  labelfont = bf ,                                 % - Font style for label         %
+  justification = justified ,                      % - Caption text alignment       %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { enumitem } { }   % Lists                          %
+\__mypackage_package_prepare:nn { geometry } {     % Page layout and margins        %
+  a4paper ,                                        % - Paper size                   %
+  margin = 2.5cm ,                                 % - All margins size             %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { graphicx } { }   % Include and adjust graphics    %
+\__mypackage_package_prepare:nn { hyperref } {     % Hyperlinks                     %
+  linktoc = none ,                                 % - No link on TOC lines         %
+  colorlinks = true ,                              % - Coloured links, no boxes     %
+  linkcolor = black ,                              % - Color of links               %
+  urlcolor = black ,                               % - Color of URLs                %
+  citecolor = black ,                              % - Color of citations           %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { mhchem } {       % Chemical equations             %
+  version = 4 ,                                    % - Version number               %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { minted } { }     % Listings (loaded by tcolorbox) %
+\__mypackage_package_prepare:nn { multirow } { }   % Multirow cells in tabulars     %
+\__mypackage_package_prepare:nn { subcaption } { } % Subfigures with captions       %
+\__mypackage_package_prepare:nn { svg } { }        % Include and scale SVG files    %
+\__mypackage_package_prepare:nn { tabularx } { }   % More tabular customisation     %
+\__mypackage_package_prepare:nn { tcolorbox } {    % Colored boxes and frames       %
+  breakable ,                                      % - Breakable boxes              %
+  skins ,                                          % - Box skins                    %
+  minted ,                                         % - Support for minted           %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { upgreek } { }    % Upright Greek letters          %
+\__mypackage_package_prepare:nn { xurl } { }       % Better URL line breaking       %
+\__mypackage_package_prepare:nn { xcolor } {       % Colours                        %
+  table ,                                          % - Coloured table rows          %
+  dvipsnames ,                                     % - Color names                  %
+}                                                  %                                %
+\bool_lazy_and:nnT {                               % Load them, in this order       %
+  \bool_lazy_or_p:nn { \sys_if_engine_luatex_p: } { \sys_if_engine_xetex_p: }
+} {
+  \tl_if_empty_p:c { l__mypackage_package_fontenc_tl }
+} {
+  \clist_remove_all:Nn \l__mypackage_package_load_clist { fontenc }
+}
+\clist_map_inline:Nn \l__mypackage_package_load_clist {
+  \RequirePackage {#1}
+}
+\seq_map_inline:Nn \l__mypackage_package_preloaded_seq {
+  \__mypackage_package_preloaded:nn #1
+}
+\__mypackage_package_setup:nn { minted } {         % minted: black and white        %
+  style = bw ,                                     %                                %
+}                                                  %                                %
+\__mypackage_package_setup:nv { minted } { l__mypackage_package_minted_tl }
+\bool_gset_true:N \g__mypackage_loaded_bool
+\ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% SETUPS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\geometry{%                                        % Setup for "geometry" package   %
-  a4paper,%                                        % - Paper size                   %
-  margin=2.5cm,%                                   % - All margins size             %
-}                                                  %                                %
-\hypersetup{%                                      % Setup for "hyperref" package   %
-  linktoc=none,%                                   % - Add link to toc              %
-  colorlinks=true,%                                % - Make links colored           %
-  linkcolor=black,%                                % - Color of links               %
-  urlcolor=black,%                                 % - Color of URLs                %
-  citecolor=black,%                                % - Color of citations           %
-}                                                  %                                %
-\setminted{%                                       % Setup for "minted" package     %
-  style=bw,%                                       % - Black & white                %
-}                                                  %                                %
 \ExplSyntaxOn                                      % Bold only for keywords: after  %
 \cs_if_exist:NT \minted@defstyle {                 % minted (2 or 3) defines the    %
   \tl_gput_right:Nn \minted@defstyle {             % style, the class/type names    %

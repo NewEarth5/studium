@@ -31,6 +31,7 @@
 \themysection#Sn
 \themysubsection#Sn
 \themysubsubsection#Sn
+\mypackagesetup{options}#Sn
 \myinclude[options]{path}#Sn
 \myfigure[options]{path}[short caption]{caption}[placement]#Sn
 \myfigure*[options]{path}{caption}[placement]#Sn

@@ -21,6 +21,39 @@
 %       - short=<text>: name used in the list (same as the [<short>] argument,      %
 %                       which it overrides).                                        %
 %                                                                                   %
+% Options of the packages loaded by mypackage                                       %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Every package loaded by mypackage has a package (and class) option with its   %
+%     name: adjustbox, babel, bbm, biblatex, caption, enumitem, fontenc, geometry,  %
+%     graphicx, hyperref, mhchem, minted, multirow, subcaption, svg, tabularx,      %
+%     tcolorbox, upgreek, xurl, xcolor.                                             %
+%       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{mypackage}   %
+%       \documentclass[geometry={margin=2cm}]{myreport}                             %
+%     The options of a package, from the weakest to the strongest:                  %
+%       - the defaults of mypackage (hyperref: black coloured links; geometry:      %
+%         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
+%         caption: format=plain, labelfont=bf, justification=justified;             %
+%         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
+%         skins, minted; mhchem: version=4);                                        %
+%       - the options passed with \PassOptionsToPackage{...}{<package>} before;     %
+%       - the key <package>={...}.                                                  %
+%     A package loaded before mypackage keeps the options it was loaded with;       %
+%     the defaults and the key are then given to its setup command.                 %
+%     A value containing a command (fontsize=\small) cannot be a class option:      %
+%     use \mypackagesetup.                                                          %
+%                                                                                   %
+% \mypackagesetup{<keys>}                                                           %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Sets the options of mypackage after loading: paths, position, toc, size,      %
+%     and the package keys, which go through the setup command of the package:      %
+%     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
+%     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
+%     minted (\setminted), tcolorbox (\tcbset), enumitem (\setlist), graphicx       %
+%     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions).                    %
+%     lang and the other packages can only be set when loading (error).             %
+%                                                                                   %
 % \myabstract                                                                       %
 % \myabstract*                                                                      %
 %   Description:                                                                    %

@@ -52,6 +52,8 @@
 %   bibdepth=<n>                                   % - 1                            %
 % }                                                %                                %
 % size=<base> or size={...}                        % sizes, see mypackage.sty       %
+% <package>={<options>}                            % options of a package loaded by %
+%                                                  % mypackage, see mypackage.sty   %
 % sectioning=<break|nobreak>                       % page break for every level     %
 % sectioning={                                     % per level; defaults:           %
 %   part=<break|nobreak>,                          % - break                        %
@@ -127,6 +129,19 @@
   }
 }
 \cs_generate_variant:Nn \__myreport_sectioning_set:n { o }
+% The keys <package>={<options>} of mypackage are passed on to it.
+\tl_new:N \l__myreport_packages_tl
+\clist_map_inline:nn {
+  fontenc, adjustbox, babel, bbm, biblatex, caption, enumitem, geometry,
+  graphicx, hyperref, mhchem, minted, multirow, subcaption, svg, tabularx,
+  tcolorbox, upgreek, xurl, xcolor
+} {
+  \keys_define:nn { myreport } {
+    #1 .code:n = {
+      \tl_put_right:Nn \l__myreport_packages_tl { #1 = {##1} , }
+    } ,
+  }
+}
 \ProcessKeyOptions [ myreport ]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% LOAD CLASS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
@@ -147,6 +162,7 @@
     position = { \exp_not:V \l__myreport_position_tl }, % - Float placement              %
     toc = { \exp_not:V \l__myreport_toc_tl },      % - TOC options                  %
     size = { \exp_not:V \l__myreport_size_tl },    % - Sizes                        %
+    \exp_not:V \l__myreport_packages_tl            % - Options of its packages      %
   ] { mypackage }                                  %                                %
 }                                                  %                                %
 \ExplSyntaxOff                                     %                                %

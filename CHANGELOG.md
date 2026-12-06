@@ -18,6 +18,19 @@ working name studium, rename and module split planned for 0.8.0; the
 ### mypackage.sty
 
 #### Added
+- **Options of the loaded packages** (roadmap 0.7.5, "Package options"):
+  one key per package loaded by mypackage, `<package>={<options>}`
+  (adjustbox, babel, bbm, biblatex, caption, enumitem, fontenc, geometry,
+  graphicx, hyperref, mhchem, minted, multirow, subcaption, svg, tabularx,
+  tcolorbox, upgreek, xurl, xcolor). Weakest first: the defaults of
+  mypackage, the options passed with `\PassOptionsToPackage`, the key. The
+  defaults are unchanged.
+- `\mypackagesetup{<keys>}`: the options of mypackage after loading
+  (`paths`, `position`, `toc`, `size` and the package keys, which go
+  through `\hypersetup`, `\geometry`, `\captionsetup`, `\setminted`,
+  `\ExecuteBibliographyOptions`, `\tcbset`, `\setlist`, `\setkeys{Gin}`,
+  `\svgsetup`, `\mhchemoptions`). `lang` and the packages without a setup
+  command give the error "can only be given when mypackage is loaded".
 - **Sub-tables** (from the project variants): environments `mysubtab` /
   `mysubtab*` (a table made of sub-tables, label `tab:<label>`) and
   `mysubtable` (`[<options>]{<columns>}[<caption>]{<width>}[<position>]`,
@@ -146,6 +159,11 @@ working name studium, rename and module split planned for 0.8.0; the
   sub-figures and sub-tables ("The subtables of row <n> of table ...").
 
 #### Fixed
+- Options given to hyperref, geometry or minted before mypackage
+  (`\PassOptionsToPackage{colorlinks=false}{hyperref}`, or loading the
+  package first) were overridden by the `\hypersetup`, `\geometry` and
+  `\setminted` of mypackage; they now win over its defaults (roadmap
+  0.7.5, "Make hyperref options actually affect the document").
 - The same image used twice in `\myfigure` no longer needs a duplicate
   label: give the second one `label=`. Known issue of 0.7.0.
 - `\myfigure` in a subfolder of the images folder
@@ -173,6 +191,7 @@ working name studium, rename and module split planned for 0.8.0; the
 ### myreport.cls
 
 #### Added
+- The keys `<package>={...}` of mypackage are class options too (passed on).
 - Class option `size` (passed on to mypackage, like `paths`, `position`
   and `toc`).
 - `text={fontfamily=newtx}`: loads `newtxtext` and `newtxmath`
@@ -206,6 +225,10 @@ working name studium, rename and module split planned for 0.8.0; the
   subsubsections moved into mypackage (see above).
 
 ### Tests
+- Package options: new `pkg-options-packages`, `pkg-options-preloaded`,
+  `cls-options-packages`.
+- Consistent commands: new `pkg-labels-keys` (multirun) and
+  `pkg-commands-syntax`.
 - Merge of the project variants: new `pkg-subtable` (multirun),
   `pkg-subtable-size`, `cls-font-newtx`, `cls-numbering-parts` (multirun),
   `pkg-figure-subfolder` (multirun); `compat-algorithms` checks the
