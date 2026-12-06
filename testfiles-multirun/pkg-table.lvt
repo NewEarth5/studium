@@ -14,28 +14,28 @@
 \SHOWLIST{mylot}
 \mylistoftables
 \mychapter{Tables}
-\begin{mytable}{|c|c|}{default}{Default keys.}
+\begin{mytable}[label=default]{|c|c|}{Default keys.}
   a & b \\ c & d \\
 \end{mytable}
-\begin{mytable}[firstrow=2]{cc}{first2}[Short.]{firstrow=2. Second sentence.}
+\begin{mytable}[label=first2, firstrow=2]{cc}[Short.]{firstrow=2. Second sentence.}
   a & b \\
 \end{mytable}
-\begin{mytable}[contrastcol=blue!10]{cc}{contrast}{contrastcol.}
+\begin{mytable}[label=contrast, contrastcol=blue!10]{cc}{contrastcol.}
   a & b \\
 \end{mytable}
-\begin{mytable}[defaultcol=yellow, firstrow=3]{cc}{default3}{defaultcol, firstrow=3.}
+\begin{mytable}[label=default3, defaultcol=yellow, firstrow=3]{cc}{defaultcol, firstrow=3.}
   a & b \\
 \end{mytable}
-\begin{mytable}[oddcol=red]{cc}{odd}{oddcol only.}
+\begin{mytable}[label=odd, oddcol=red]{cc}{oddcol only.}
   a & b \\
 \end{mytable}
-\begin{mytable}[evencol=green]{cc}{even}{evencol only.}
+\begin{mytable}[label=even, evencol=green]{cc}{evencol only.}
   a & b \\
 \end{mytable}
-\begin{mytable}[oddcol=red, evencol=green, firstrow=2]{cc}{both}{Both.}[t]
+\begin{mytable}[label=both, oddcol=red, evencol=green, firstrow=2]{cc}{Both.}[t]
   a & b \\
 \end{mytable}
-\begin{mytable*}[firstrow=2]{cc}{star}{Starred: not in the list.}
+\begin{mytable*}[label=star, firstrow=2]{cc}{Starred: not in the list.}
   a & b \\
 \end{mytable*}
 \TYPE{arraystretch after the tables: \arraystretch}

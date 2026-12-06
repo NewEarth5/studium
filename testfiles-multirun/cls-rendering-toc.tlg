@@ -92,6 +92,7 @@ Completed box being shipped out [1]
 ....\glue 0.0
 ....\pdfdest name{mycontents} xyz
 ....\penalty 10000
+....\write1{\newlabel{toc}{{Contents}{\thepage }{}{mycontents}{}}}
 ....\glue 20.0
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0

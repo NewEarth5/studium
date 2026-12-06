@@ -9,6 +9,6 @@
 \begin{lstlisting}[language=C]
 int main(void) { return 0; }
 \end{lstlisting}
-\myprogram{hello}{hello.py}{python}{Program.}
+\myprogram[label=hello]{hello.py}{python}{Program.}
 \SHOWREF{code:py:hello}
 \end{document}

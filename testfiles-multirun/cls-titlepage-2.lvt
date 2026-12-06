@@ -3,21 +3,21 @@
 \input{regression-test}
 \documentclass{myreport}
 \input{mytest-helpers}
-\mycourse{Fluid mechanics}[MECA0025]
+\mycourse[id=MECA0025]{Fluid mechanics}
 \myaddprofessor{Delhez}{Eric}
-\myaddprofessor*{Smith}{Anna}
+\myaddprofessor[gender=f]{Smith}{Anna}
 \myaddassistant{Doe}{John}
 \myaddassistant{Roe}{Rick}
 \myacademicyear{2025-2026}
-\mytitle*{Project: fluid simulation}
+\mytitle[underline=false]{Project: fluid simulation}
 \mysubtitle{Flow around a windscreen}
 \mylogo[height=0.05]{square.jpg}
 \mydate{1 January 2026}
-\myaddauthor{Delvoie}{Romeo}[s111111]
-\myaddauthor{Lindsey}{Alexandre}[s222222]
-\myaddauthor*{Third}{Author}
+\myaddauthor[id=s111111]{Delvoie}{Romeo}
+\myaddauthor[id=s222222]{Lindsey}{Alexandre}
+\myaddauthor[gender=f]{Third}{Author}
 \begin{document}
 \START
 \showoutput
-\mymaketitle[2]
+\mymaketitle[style=2]
 \end{document}

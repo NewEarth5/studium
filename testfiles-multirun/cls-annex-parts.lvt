@@ -9,28 +9,28 @@
 \START
 \SHOWLIST{mytoc}
 \mytableofcontents
-\mypart{Main one}[label=m1]
-\mychapter{Main chapter}[label=mc]
-\mypart{Main two}[label=m2]
+\mypart[label=m1]{Main one}
+\mychapter[label=mc]{Main chapter}
+\mypart[label=m2]{Main two}
 \mychapter{Main two chapter}
 \SHOWCOUNTERS
 \begin{myannex}
 \SHOWFLAGS
-\mypart{First annex}[label=a1]
+\mypart[label=a1]{First annex}
 \SHOWCOUNTERS
 \SHOWTHE
-\mychapter{Annex chapter}[label=ac]
-\mysection{Annex section}[label=as]
+\mychapter[label=ac]{Annex chapter}
+\mysection[label=as]{Annex section}
 \myfigure{wide.png}{Figure in an annex.}
-\mypart{Second annex}[label=a2]
+\mypart[label=a2]{Second annex}
 \SHOWTHE
 \end{myannex}
 \SHOWFLAGS
 \SHOWCOUNTERS
-\mypart{Back in the main matter}[label=m3]
+\mypart[label=m3]{Back in the main matter}
 \SHOWTHE
 \begin{myannex}
-\mypart{Third annex}[label=a3]
+\mypart[label=a3]{Third annex}
 \SHOWTHE
 \end{myannex}
 \SHOWREF{part:m1}\SHOWREF{chap:mc}\SHOWREF{part:m2}\SHOWREF{part:m3}

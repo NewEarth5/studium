@@ -11,7 +11,9 @@ caption, an automatic label and an entry in the list of figures.}
 \myfigure*[<options>]{<file>}{<caption>}[<position>]
 \end{demosyntax}
 \begin{itemize}
-  \item \texttt{<options>}: \texttt{height=} and/or \texttt{width=} (with
+  \item \texttt{<options>}: \texttt{label=} (replaces the automatic
+    label, see below), \texttt{short=} (same as \texttt{<short caption>}),
+    \texttt{height=} and/or \texttt{width=} (with
     the default base \texttt{text}, a fraction of \verb|\textheight| /
     \verb|\textwidth|; a length such as \texttt{5cm} is also accepted),
     \texttt{base=} (\texttt{text}, \texttt{none} or a unit such as
@@ -21,7 +23,8 @@ caption, an automatic label and an entry in the list of figures.}
   \item \texttt{<file>}: image with its extension (\texttt{.png},
     \texttt{.jpg}, \texttt{.pdf}, \texttt{.svg}, \dots), looked up in the
     folder given by the \texttt{paths=\{images=...\}} option. The file name
-    without extension becomes the label: \texttt{fig:<name>}.
+    without extension becomes the label: \texttt{fig:<name>}
+    (\texttt{label=<label>} gives \texttt{fig:<label>} instead).
   \item \texttt{<short caption>}: text for the list of figures (default: the
     caption). Only its first sentence is kept, without the final full stop.
   \item \texttt{<position>}: float placement (\texttt{h}, \texttt{t},

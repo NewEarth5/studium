@@ -7,21 +7,21 @@
 \START
 \SHOWLIST{mytoc}
 \mytableofcontents
-\mychapter{Alpha}[label=a]
-\mysection{Alpha one}[label=a1]
-\mysubsection{Alpha one one}[label=a11]
-\mysubsubsection{Alpha one one one}[label=a111]
+\mychapter[label=a]{Alpha}
+\mysection[label=a1]{Alpha one}
+\mysubsection[label=a11]{Alpha one one}
+\mysubsubsection[label=a111]{Alpha one one one}
 \myfigure{wide.png}{First.}
 \myfigure{tall.png}{Second.}
-\begin{mytable}{cc}{t1}{A table.}
+\begin{mytable}[label=t1]{cc}{A table.}
   a & b \\
 \end{mytable}
 \SHOWTHE
-\mychapter{Beta}[label=b]
+\mychapter[label=b]{Beta}
 \SHOWCOUNTERS
 \myfigure{square.jpg}{Third.}
 \mysection*{Beta star}
-\mysection{Beta one}[label=b1]
+\mysection[label=b1]{Beta one}
 \SHOWFLAGS
 \SHOWREF{chap:a}\SHOWREF{sec:a1}\SHOWREF{subsec:a11}\SHOWREF{subsubsec:a111}
 \SHOWREF{chap:b}\SHOWREF{sec:b1}

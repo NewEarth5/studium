@@ -50,12 +50,12 @@ Unchanged from the former TODO.txt except where marked.
   - [x] Make the size base of a command an option in the clist to override the package default
   - [x] Commands with several sizes (subfigures, tables, etc.): sizes add up to 100% of the usable space after padding when the base is text
 
-- [ ] Make commands consistent
-  - [ ] Optional first argument that is a clist
-  - [ ] Label as a key of the clist
-  - [ ] Same place for mandatory and optional arguments across all commands
-  - [ ] No trailing optional argument after the last mandatory one (a `[` starting the next line is eaten)
-  - [ ] `*` for no toc/lof/lot/lol on all relevant commands
+- [x] Make commands consistent
+  - [x] Optional first argument that is a clist
+  - [x] Label as a key of the clist
+  - [x] Same place for mandatory and optional arguments across all commands
+  - [x] Trailing optional argument (position) only read when it touches the closing brace (a `[` starting the next line is text)
+  - [x] `*` for no toc/lof/lot/lol on all relevant commands
 
 - [ ] Package options
   - [ ] Change every package's default options with `<package>={<options>}`
@@ -79,11 +79,11 @@ Unchanged from the former TODO.txt except where marked.
 
 ### Report class
 
-- [ ] Make commands consistent
-  - [ ] Optional first argument that is a clist
-  - [ ] Label as a key of the clist
-  - [ ] Same place for mandatory and optional arguments across all commands
-  - [ ] `*` for no toc/lof/lot/lol on all relevant commands
+- [x] Make commands consistent
+  - [x] Optional first argument that is a clist
+  - [x] Label as a key of the clist
+  - [x] Same place for mandatory and optional arguments across all commands
+  - [x] `*` for no toc/lof/lot/lol on all relevant commands
 
 - [ ] Class options
   - [ ] Change every package's default options with `<package>={<options>}`

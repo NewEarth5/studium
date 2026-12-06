@@ -1386,7 +1386,7 @@
   \protected@edef \@currentlabel { \use:c { the #1 } }
   \label {#2}
 }
-\cs_generate_variant:Nn \mypackage_label:nn { nV }
+\cs_generate_variant:Nn \mypackage_label:nn { nV , ne }
 \cs_new_protected:Npn \mypackage_label_name:nn #1#2 {
   \protected@edef \@currentlabel { \use:c { #1 name } }
   \label {#2}
@@ -1545,7 +1545,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \box_new:N \l__mypackage_content_box
 \tl_new:N \l__mypackage_sub_label_tl
-\tl_set:Nn \l__mypackage_sub_label_tl { -NoValue- }
+\tl_new:N \l__mypackage_sub_short_tl
 \tl_new:N \l__mypackage_sub_type_tl
 \tl_set:Nn \l__mypackage_sub_type_tl { figure }
 \tl_new:N \l__mypackage_sub_prefix_tl
@@ -1560,6 +1560,51 @@
   \mypackage_anchor:n {#1}
   \mypackage_label:nn {#1} {#2}
 }
+% The keys common to every object: label=<label> (the label after the prefix
+% fig:, tab:, ...) and short=<text> (its line in the list).  The other keys are
+% left in \l__mypackage_object_rest_clist for the keys of the object itself.
+\tl_new:N \l__mypackage_object_label_tl
+\tl_new:N \l__mypackage_object_short_tl
+\tl_new:N \l__mypackage_object_default_tl
+\bool_new:N \l__mypackage_object_short_bool
+\clist_new:N \l__mypackage_object_rest_clist
+\keys_define:nn { mypackage / object } {
+  label.tl_set:N = \l__mypackage_object_label_tl,
+  short.code:n = {
+    \bool_set_true:N \l__mypackage_object_short_bool
+    \tl_set:Nn \l__mypackage_object_short_tl {#1}
+  },
+}
+\cs_new_protected:Npn \__mypackage_object_keys:n #1 {
+  \tl_clear:N \l__mypackage_object_label_tl
+  \tl_clear:N \l__mypackage_object_short_tl
+  \bool_set_false:N \l__mypackage_object_short_bool
+  \keys_set_known:nnN { mypackage / object } {#1} \l__mypackage_object_rest_clist
+}
+% \__mypackage_object_start:nnn {<counter>} {<prefix>} {<default label>}: the
+% counter, the anchor, and the label <prefix>:<label> (label= or the default);
+% no label when both are empty.
+\cs_new_protected:Npn \__mypackage_object_start:nnn #1#2#3 {
+  \stepcounter {#1}
+  \mypackage_anchor:n {#1}
+  \tl_if_empty:NTF \l__mypackage_object_label_tl {
+    \tl_set:Ne \l__mypackage_object_default_tl {#3}
+    \tl_if_blank:VF \l__mypackage_object_default_tl {
+      \mypackage_label:ne {#1} { #2 : \exp_not:V \l__mypackage_object_default_tl }
+    }
+  } {
+    \mypackage_label:ne {#1} { #2 : \exp_not:V \l__mypackage_object_label_tl }
+  }
+}
+% \__mypackage_object_short:nn {<short argument>} {<caption>}: the text of the
+% list line (short= wins over the [<short>] argument).
+\cs_new:Npn \__mypackage_object_short:nn #1#2 {
+  \bool_if:NTF \l__mypackage_object_short_bool {
+    \exp_not:V \l__mypackage_object_short_tl
+  } {
+    \exp_not:n {#1}
+  }
+}
 \cs_new:Npn \__mypackage_caption_label:n #1 {
   \textbf { \csname #1 name \endcsname \space \use:c { the #1 } \c_colon_str } \hspace { 0.75em }
 }
@@ -1572,6 +1617,7 @@
 \cs_new_protected:Npn \__mypackage_list_add:nn #1#2 {
   \addcontentsline {\prop_item:Nn \c__mypackage_listof_prop {#1}} {#1} { \makebox [ 3.5em ] [l] { \use:c { the #1 } } \mycleanfirstline {#2} }
 }
+\cs_generate_variant:Nn \__mypackage_list_add:nn { ne , nV }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% IMAGES AND FIGURES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1580,8 +1626,10 @@
 %     With both width= and height=, the image keeps its proportions and fits in     %
 %     the box.  Without size, the default size={figure=...} (height=0.2).           %
 % \myfigure(*)[<options>]{<file>}[<short>]{<caption>}[<placement>]                  %
-% \begin{mysubfig}{<label>}[<short>]{<caption>}[<placement>] ... \end{mysubfig}     %
-% \begin{mysubfig*}{<label>}{<caption>}[<placement>] ... \end{mysubfig*}            %
+%     options: label= (default: the file name), short=, and those of \myinclude.    %
+% \begin{mysubfig}[label=, short=]{<caption>}[<placement>] ... \end{mysubfig}       %
+% \begin{mysubfig*}[label=]{<caption>}[<placement>] ... \end{mysubfig*}             %
+%     no label without label=; subfigures fig:<label>:<a>.                          %
 % \mysubfigure[<options>]{<file>}[<caption>]{<width>}[<position>]                   %
 %     <width>: a size (with the base of <options>); with base=text it is a          %
 %     fraction of the space left in the row by the gaps between the subfigures      %
@@ -1647,55 +1695,75 @@
 \NewDocumentCommand \myinclude { O{} m } {
   \__mypackage_include:Nnn \l__mypackage_size_figure_tl {#1} {#2}
 }
-\NewDocumentCommand \myfigure { s O{} m O{#5} +m O{\l__mypackage_position_figure_tl} } {
+\cs_generate_variant:Nn \__mypackage_include:Nnn { NV }
+\NewDocumentCommand \myfigure { s O{} m O{#5} +m !O{\l__mypackage_position_figure_tl} } {
   \filename@parse {#3}
   \begin { __mypackage_float } { figure } {#6}
+    \__mypackage_object_keys:n {#2}
     \centering
     \sbox \l__mypackage_content_box {
-      \__mypackage_include:Nnn \l__mypackage_size_figure_tl {#2} {#3}
+      \__mypackage_include:NVn \l__mypackage_size_figure_tl
+        \l__mypackage_object_rest_clist {#3}
     }
     \begin { minipage } { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
       \centering
-      \__mypackage_object_start:nn { myfigure } { fig: \filename@base }
+      \__mypackage_object_start:nnn { myfigure } { fig } { \filename@base }
       \usebox \l__mypackage_content_box
       \caption* { \__mypackage_caption_label:n { myfigure } #5 }
-      \IfBooleanF {#1} { \__mypackage_list_add:nn { myfigure } {#4} }
+      \IfBooleanF {#1} {
+        \__mypackage_list_add:ne { myfigure } { \__mypackage_object_short:nn {#4} {#5} }
+      }
     \end { minipage }
   \end { __mypackage_float }
 }
-% __mypackage_sub {<figure|table>} {<fig|tab>} {<label>} [<short>] {<caption>} {<placement>}
-\NewDocumentEnvironment { __mypackage_sub } { m m m o m m } {
+% __mypackage_sub {<figure|table>} {<fig|tab>} {<keys>} {<listed: true|false>}
+%   {<caption>} {<placement>}: keys label= and short=; the sub-objects are
+%   labelled <prefix>:<label>:<letter> only when the group has a label.
+\NewDocumentEnvironment { __mypackage_sub } { m m m m m m } {
   \tl_set:Nn \l__mypackage_sub_type_tl {#1}
   \tl_set:Nn \l__mypackage_sub_prefix_tl {#2}
-  \tl_set:Nn \l__mypackage_sub_label_tl {#3}
+  \__mypackage_object_keys:n {#3}
+  \keys_set:nV { mypackage / sub #2 } \l__mypackage_object_rest_clist
+  \tl_set_eq:NN \l__mypackage_sub_label_tl \l__mypackage_object_label_tl
+  \tl_set:Ne \l__mypackage_sub_short_tl { \__mypackage_object_short:nn {#5} {#5} }
   \begin { __mypackage_float } {#1} {#6}
     \centering
-    \__mypackage_object_start:nn { my #1 } { #2 : #3 }
+    \__mypackage_object_start:nnn { my #1 } {#2} { }
 } {
     \caption* { \__mypackage_caption_label:n { my #1 } #5 }
-    \IfNoValueF {#4} { \__mypackage_list_add:nn { my #1 } {#4} }
+    \bool_if:nT {#4} {
+      \__mypackage_list_add:nV { my #1 } \l__mypackage_sub_short_tl
+    }
   \end { __mypackage_float }
 }
-\NewDocumentEnvironment { mysubfig } { m O{#3} +m O{\l__mypackage_position_figure_tl} +b } {
-  \begin { __mypackage_sub } { figure } { fig } {#1} [#2] {#3} {#4}
-    \__mypackage_sub_body:n {#5}
-  \end { __mypackage_sub }
-} { }
-\NewDocumentEnvironment { mysubfig* } { m +m O{\l__mypackage_position_figure_tl} +b } {
-  \begin { __mypackage_sub } { figure } { fig } {#1} {#2} {#3}
+\NewDocumentEnvironment { mysubfig } { O{} +m !O{\l__mypackage_position_figure_tl} +b } {
+  \begin { __mypackage_sub } { figure } { fig } {#1} { \c_true_bool } {#2} {#3}
     \__mypackage_sub_body:n {#4}
   \end { __mypackage_sub }
 } { }
-\NewDocumentEnvironment { mysubtab } { m O{#3} +m O{\l__mypackage_position_table_tl} +b } {
-  \begin { __mypackage_sub } { table } { tab } {#1} [#2] {#3} {#4}
-    \__mypackage_sub_body:n {#5}
-  \end { __mypackage_sub }
-} { }
-\NewDocumentEnvironment { mysubtab* } { m +m O{\l__mypackage_position_table_tl} +b } {
-  \begin { __mypackage_sub } { table } { tab } {#1} {#2} {#3}
+\NewDocumentEnvironment { mysubfig* } { O{} +m !O{\l__mypackage_position_figure_tl} +b } {
+  \begin { __mypackage_sub } { figure } { fig } {#1} { \c_false_bool } {#2} {#3}
     \__mypackage_sub_body:n {#4}
   \end { __mypackage_sub }
 } { }
+\NewDocumentEnvironment { mysubtab } { O{} +m !O{\l__mypackage_position_table_tl} +b } {
+  \begin { __mypackage_sub } { table } { tab } {#1} { \c_true_bool } {#2} {#3}
+    \__mypackage_sub_body:n {#4}
+  \end { __mypackage_sub }
+} { }
+\NewDocumentEnvironment { mysubtab* } { O{} +m !O{\l__mypackage_position_table_tl} +b } {
+  \begin { __mypackage_sub } { table } { tab } {#1} { \c_false_bool } {#2} {#3}
+    \__mypackage_sub_body:n {#4}
+  \end { __mypackage_sub }
+} { }
+% Objects without keys of their own (only label= and short=, read by
+% \__mypackage_object_keys:n): empty modules, so that any other key is an
+% error naming the object.
+\keys_define:nn { mypackage / subfig } { }
+\keys_define:nn { mypackage / subtab } { }
+\keys_define:nn { mypackage / pseudocode } { }
+% mysubtable: base= (read when the widths are recorded).
+\keys_define:nn { mypackage / subtable } { base.code:n = { } }
 % Pass 1 (the row list and its number are global: the content is typeset in
 % a box, whose group would forget them).  The queue receives one item per subfigure, in order:
 % {<subfigures in its row>} {<1: first of its row, 0: not>} {<base>} {<width>}.
@@ -1835,15 +1903,19 @@
 \cs_new_protected:Npn \__mypackage_subfigure:nnnnn #1#2#3#4#5 {
   \__mypackage_sub_start:nn {#1} {#4}
   \begin { subfigure } [#5] { \l__mypackage_sub_width_dim }
+    \__mypackage_object_keys:n {#1}
     \centering
     \sbox \l__mypackage_content_box {
-      \__mypackage_include:Nnn \l__mypackage_size_subfigure_tl {#1} {#2}
+      \__mypackage_include:NVn \l__mypackage_size_subfigure_tl
+        \l__mypackage_object_rest_clist {#2}
     }
     \begin { minipage } [t] { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
       \centering
       \mode_leave_vertical:
-      \__mypackage_object_start:nn { mysubfigure } {
-        fig: \l__mypackage_sub_label_tl : \alph { mysubfigure }
+      \__mypackage_object_start:nnn { mysubfigure } { fig } {
+        \tl_if_empty:NF \l__mypackage_sub_label_tl {
+          \l__mypackage_sub_label_tl : \alph { mysubfigure }
+        }
       }
       \usebox \l__mypackage_content_box
       \IfNoValueF {#3} {
@@ -1852,7 +1924,7 @@
     \end { minipage }
   \end { subfigure }
 }
-\NewDocumentCommand \mysubfigure { O{} m +o m O{t} } {
+\NewDocumentCommand \mysubfigure { O{} m +o m !O{t} } {
   \bool_if:NTF \l__mypackage_sub_scan_bool {
     \__mypackage_sub_record:nn {#1} {#4}
   } {
@@ -1864,6 +1936,8 @@
 \cs_new_protected:Npn \__mypackage_subtable:nnnnnn #1#2#3#4#5#6 {
   \__mypackage_sub_start:nn {#1} {#4}
   \begin { subtable } [#5] { \l__mypackage_sub_width_dim }
+    \__mypackage_object_keys:n {#1}
+    \keys_set:nV { mypackage / subtable } \l__mypackage_object_rest_clist
     \centering
     \sbox \l__mypackage_content_box {
       \cs_set:Npn \arraystretch { 1.2 }
@@ -1872,8 +1946,10 @@
     \begin { minipage } [t] { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
       \centering
       \mode_leave_vertical:
-      \__mypackage_object_start:nn { mysubtable } {
-        tab: \l__mypackage_sub_label_tl : \alph { mysubtable }
+      \__mypackage_object_start:nnn { mysubtable } { tab } {
+        \tl_if_empty:NF \l__mypackage_sub_label_tl {
+          \l__mypackage_sub_label_tl : \alph { mysubtable }
+        }
       }
       \usebox \l__mypackage_content_box
       \IfNoValueF {#3} {
@@ -1882,7 +1958,7 @@
     \end { minipage }
   \end { subtable }
 }
-\NewDocumentEnvironment { mysubtable } { O{} m +o m O{t} +b } {
+\NewDocumentEnvironment { mysubtable } { O{} m +o m !O{t} +b } {
   \bool_if:NTF \l__mypackage_sub_scan_bool {
     \__mypackage_sub_record:nn {#1} {#4}
   } {
@@ -1898,9 +1974,9 @@
 %     millimetres per digit of the last line number, or a size), width (a size,     %
 %     default size={program=...}: the width of the line; a narrower listing is      %
 %     centred), base, minted={...}.                                                 %
-% \myprogram(*)[<options>]{<label>}{<file>}{<language>}[<short>]{<caption>}         %
-%     [<placement>] the same with a caption and the label                           %
-%     code:<extension>:<label>.                                                     %
+% \myprogram(*)[<options>]{<file>}{<language>}[<short>]{<caption>}[<placement>]     %
+%     the same with a caption; label code:<extension>:<file name>, or               %
+%     code:<extension>:<label> with label=; short= as [<short>].                    %
 %                                                                                   %
 % \myprogram typesets the listing once in a box: if the box and its caption are     %
 % shorter than \textheight - 1cm, the box goes into a float; if not, the            %
@@ -2123,21 +2199,29 @@
     }
   \group_end:
 }
+\tl_new:N \l__mypackage_program_short_tl
 \cs_new_protected:Npn \__mypackage_program_caption:n #1 {
   \captionof* { listing } {
     \__mypackage_caption_label:n { myprogram } #1
   }
 }
-\NewDocumentCommand \myprogram { s O{} m m m O{#7} +m O{\l__mypackage_position_program_tl} } {
+% \myprogram(*)[<options>]{<file>}{<language>}[<short>]{<caption>}[<placement>]
+\cs_generate_variant:Nn \__mypackage_program_need_box:nn { V }
+\NewDocumentCommand \myprogram { s O{} m m O{#6} +m !O{\l__mypackage_position_program_tl} } {
+  \__mypackage_program:nnnnnnnn {#1} {#2} {} {#3} {#4} {#5} {#6} {#7}
+}
+\cs_new_protected:Npn \__mypackage_program:nnnnnnnn #1#2#3#4#5#6#7#8 {
   \group_begin:
+    \__mypackage_object_keys:n {#2}
+    \tl_set:Ne \l__mypackage_program_short_tl { \__mypackage_object_short:nn {#6} {#7} }
     \filename@parse {#4}
-    \__mypackage_program_need_box:nn {#2} {#4}
+    \__mypackage_program_need_box:Vn \l__mypackage_object_rest_clist {#4}
     \centering
-    \__mypackage_object_start:nn { myprogram } { code: \filename@ext : #3 }
+    \__mypackage_object_start:nnn { myprogram } { code: \filename@ext } { \filename@base }
     \bool_if:NT \g__mypackage_program_measure_bool {
       \sbox \l__mypackage_program_box {
         \bool_set_true:N \l__mypackage_program_boxed_bool
-        \myincludeprogram [#2] {#4} {#5}
+        \use:e { \exp_not:N \myincludeprogram [ \exp_not:V \l__mypackage_object_rest_clist ] } {#4} {#5}
       }
       \hbox_set:Nn \l__mypackage_content_box {
         \begin { minipage } [b] { \textwidth }
@@ -2157,7 +2241,7 @@
         \begin { minipage } { \box_wd:N \l__mypackage_program_box }
           \usebox \l__mypackage_program_box
           \__mypackage_program_caption:n {#7}
-          \IfBooleanF {#1} { \__mypackage_list_add:nn { myprogram } {#6} }
+          \IfBooleanF {#1} { \__mypackage_list_add:nV { myprogram } \l__mypackage_program_short_tl }
         \end { minipage }
       }
       \begin { __mypackage_float } { listing } {#8}
@@ -2168,8 +2252,8 @@
       \end { __mypackage_float }
     } {
       \group_begin:
-        \IfBooleanF {#1} { \__mypackage_list_add:nn { myprogram } {#6} }
-        \myincludeprogram [#2] {#4} {#5}
+        \IfBooleanF {#1} { \__mypackage_list_add:nV { myprogram } \l__mypackage_program_short_tl }
+        \use:e { \exp_not:N \myincludeprogram [ \exp_not:V \l__mypackage_object_rest_clist ] } {#4} {#5}
         \__mypackage_program_caption:n {#7}
       \group_end:
     }
@@ -2178,51 +2262,76 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% EQUATIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{myequation}[<label>]{<name>} ... \end{myequation} numbered when it         %
-%     has a label (eq:<label>), listed under <name> in the list of equations.       %
-% \begin{myequation*}[<label>] ... \end{myequation*}          not listed.           %
+% \begin{myequation}[label=<label>, name=<name>] ... \end{myequation} numbered;     %
+%     label eq:<label>; listed under <name> when name= is given.                    %
+% \begin{myequation*}[name=<name>] ... \end{myequation*} not numbered; listed       %
+%     (without a number) when name= is given.                                       %
 % The content is set in an "aligned" environment (& aligns).                        %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\NewDocumentEnvironment { __mypackage_equation } { m o } {
+% __mypackage_equation {<numbered: true|false>} {<keys>}: keys label= (numbered
+% equations only) and name= (the line in the list of equations).
+\tl_new:N \l__mypackage_equation_name_tl
+\bool_new:N \l__mypackage_equation_name_bool
+\keys_define:nn { mypackage / equation } {
+  name.code:n = {
+    \bool_set_true:N \l__mypackage_equation_name_bool
+    \tl_set:Nn \l__mypackage_equation_name_tl {#1}
+  },
+}
+\keys_define:nn { mypackage / equation* } {
+  name.meta:nn = { mypackage / equation } { name = {#1} },
+}
+\NewDocumentEnvironment { __mypackage_equation } { m m } {
+  \bool_set_false:N \l__mypackage_equation_name_bool
+  \bool_if:nTF {#1} {
+    \__mypackage_object_keys:n {#2}
+    \keys_set:nV { mypackage / equation } \l__mypackage_object_rest_clist
+  } {
+    \keys_set:nn { mypackage / equation* } {#2}
+  }
   \begin { equation* }
-    \IfNoValueF {#1} { \__mypackage_object_start:nn { myequation } { eq: #1 } }
+    \bool_if:nT {#1} { \__mypackage_object_start:nnn { myequation } { eq } { } }
     \begin { aligned }
 } {
     \end { aligned }
-    \IfNoValueF {#1} { \tag { \themyequation } }
-    \IfNoValueF {#2} {
-      \IfNoValueTF {#1} {
-        \addcontentsline { myloe } { myequation } { \makebox [ 3.5em ] [l] { } \mycleanfirstline {#2} }
+    \bool_if:nT {#1} { \tag { \themyequation } }
+    \bool_if:NT \l__mypackage_equation_name_bool {
+      \bool_if:nTF {#1} {
+        \__mypackage_list_add:nV { myequation } \l__mypackage_equation_name_tl
       } {
-        \__mypackage_list_add:nn { myequation } {#2}
+        \addcontentsline { myloe } { myequation } {
+          \makebox [ 3.5em ] [l] { } \mycleanfirstline { \l__mypackage_equation_name_tl }
+        }
       }
     }
   \end { equation* }
 }
-\NewDocumentEnvironment { myequation } { o m } {
-  \begin { __mypackage_equation } {#1} [#2]
+\NewDocumentEnvironment { myequation } { O{} } {
+  \begin { __mypackage_equation } { \c_true_bool } {#1}
 } {
   \end { __mypackage_equation }
 }
-\NewDocumentEnvironment { myequation* } { o } {
-  \begin { __mypackage_equation } {#1}
+\NewDocumentEnvironment { myequation* } { O{} } {
+  \begin { __mypackage_equation } { \c_false_bool } {#1}
 } {
   \end { __mypackage_equation }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% TABLES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{mytable}[<options>]{<columns>}{<label>}[<short>]{<caption>}[<place>]       %
-% \begin{mytable*}[<options>]{<columns>}{<label>}{<caption>}[<place>]               %
-%     options: firstrow (first coloured row), contrastcol (colour of the rows       %
+% \begin{mytable}[<options>]{<columns>}[<short>]{<caption>}[<place>]                %
+% \begin{mytable*}[<options>]{<columns>}{<caption>}[<place>]                        %
+%     options: label= (tab:<label>, none without it), short=,                       %
+%     firstrow (first coloured row), contrastcol (colour of the rows                %
 %     of the same parity as firstrow), defaultcol (the other rows), oddcol and      %
 %     evencol (override the colour of the odd / even rows).  The caption is as     %
 %     wide as the table (at least 0.75 \linewidth).                                %
-% \begin{mysubtab}{<label>}[<short>]{<caption>}[<placement>] ... \end{mysubtab}     %
-% \begin{mysubtab*}{<label>}{<caption>}[<placement>] ... \end{mysubtab*}            %
+% \begin{mysubtab}[label=, short=]{<caption>}[<placement>] ... \end{mysubtab}       %
+% \begin{mysubtab*}[label=]{<caption>}[<placement>] ... \end{mysubtab*}             %
 % \begin{mysubtable}[<options>]{<columns>}[<caption>]{<width>}[<position>]          %
 %   <rows> \end{mysubtable}  a sub-table of a mysubtab group, label                 %
-%     tab:<label>:<a>; <width> and the rows of sub-tables as for \mysubfigure.      %
+%     tab:<label>:<a> (label= in <options>: tab:<label>); <width> and the           %
+%     rows of sub-tables as for \mysubfigure.                                       %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \tl_new:N \l__mypackage_table_firstrow_tl
 \tl_new:N \l__mypackage_table_contrastcol_tl
@@ -2241,13 +2350,14 @@
   evencol.tl_set:N = \l__mypackage_table_evencol_tl,
   evencol.initial:n = { },
 }
-% \__mypackage_table:nnnnnnn {<options>} {<columns>} {<label>} {<short>|no value}
+% \__mypackage_table:nnnnnn {<options>} {<columns>} {<short>|no value}
 %   {<caption>} {<placement>} {<rows>}: the tabular is typeset in a box first,
 %   so that the caption is as wide as the table (at least 0.75 \linewidth, as
 %   for figures).
-\cs_new_protected:Npn \__mypackage_table:nnnnnnn #1#2#3#4#5#6#7 {
+\cs_new_protected:Npn \__mypackage_table:nnnnnn #1#2#3#4#5#6 {
   \group_begin:
-  \keys_set:nn { mypackage / table } {#1}
+  \__mypackage_object_keys:n {#1}
+  \keys_set:nV { mypackage / table } \l__mypackage_object_rest_clist
   \int_if_odd:nTF { \l__mypackage_table_firstrow_tl } {
     \tl_if_empty:NT \l__mypackage_table_oddcol_tl {
       \tl_set_eq:NN \l__mypackage_table_oddcol_tl \l__mypackage_table_contrastcol_tl
@@ -2274,34 +2384,36 @@
         \exp_not:V \l__mypackage_table_evencol_tl
       }
     }
-    \begin { tabular } {#2} #7 \end { tabular }
+    \begin { tabular } {#2} #6 \end { tabular }
   }
-  \begin { __mypackage_float } { table } {#6}
+  \begin { __mypackage_float } { table } {#5}
     \centering
     \begin { minipage } { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
       \centering
-      \__mypackage_object_start:nn { mytable } { tab: #3 }
+      \__mypackage_object_start:nnn { mytable } { tab } { }
       \usebox \l__mypackage_content_box
-      \caption* { \__mypackage_caption_label:n { mytable } #5 }
-      \IfNoValueF {#4} { \__mypackage_list_add:nn { mytable } {#4} }
+      \caption* { \__mypackage_caption_label:n { mytable } #4 }
+      \IfNoValueF {#3} {
+        \__mypackage_list_add:ne { mytable } { \__mypackage_object_short:nn {#3} {#4} }
+      }
     \end { minipage }
   \end { __mypackage_float }
   \group_end:
 }
-\cs_generate_variant:Nn \__mypackage_table:nnnnnnn { nnno }
-\NewDocumentEnvironment { mytable } { O{} m m O{#5} +m O{\l__mypackage_position_table_tl} +b } {
-  \__mypackage_table:nnnnnnn {#1} {#2} {#3} {#4} {#5} {#6} {#7}
+\cs_generate_variant:Nn \__mypackage_table:nnnnnn { nno }
+\NewDocumentEnvironment { mytable } { O{} m O{#4} +m !O{\l__mypackage_position_table_tl} +b } {
+  \__mypackage_table:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
 } { }
-\NewDocumentEnvironment { mytable* } { O{} m m +m O{\l__mypackage_position_table_tl} +b } {
-  \__mypackage_table:nnnonnn {#1} {#2} {#3} { \c_novalue_tl } {#4} {#5} {#6}
+\NewDocumentEnvironment { mytable* } { O{} m +m !O{\l__mypackage_position_table_tl} +b } {
+  \__mypackage_table:nnonnn {#1} {#2} { \c_novalue_tl } {#3} {#4} {#5}
 } { }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% PSEUDOCODE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{mypseudocode}{<label>}[<short>]{<caption>}[<placement>]                    %
-% \begin{mypseudocode*}{<label>}{<caption>}[<placement>]                            %
+% \begin{mypseudocode}[label=, short=]{<caption>}[<placement>]                      %
+% \begin{mypseudocode*}[label=]{<caption>}[<placement>]                             %
 %     a "codebox" (package clrscode3e, loaded by mypackage) numbered as a           %
-%     program; label code:pseudo:<label>.                                           %
+%     program; label code:pseudo:<label> with label=, none without.                 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \msg_new:nnnn { mypackage } { no-codebox } {
   mypseudocode~needs~the~codebox~environment~of~the~package~clrscode3e.
@@ -2311,28 +2423,35 @@
   loaded:~the~two~cannot~be~used~together.~The~content~is~typeset~in~a~
   plain~box.
 }
-\NewDocumentEnvironment { __mypackage_pseudocode } { m o m m } {
+% __mypackage_pseudocode {<keys>} {<listed: true|false>} {<caption>} {<placement>}
+\NewDocumentEnvironment { __mypackage_pseudocode } { m m m m } {
   \cs_if_exist:NF \codebox {
     \msg_error:nn { mypackage } { no-codebox }
     \cs_set_eq:NN \endcodebox \endminipage
     \cs_set:Npn \codebox { \minipage { \linewidth } }
   }
+  \__mypackage_object_keys:n {#1}
+  \keys_set:nV { mypackage / pseudocode } \l__mypackage_object_rest_clist
+  \tl_set:Ne \l__mypackage_pseudocode_short_tl { \__mypackage_object_short:nn {#3} {#3} }
   \begin { __mypackage_float } { figure } {#4}
-    \__mypackage_object_start:nn { myprogram } { code:pseudo: #1 }
+    \__mypackage_object_start:nnn { myprogram } { code:pseudo } { }
     \begin { codebox }
 } {
     \end { codebox }
     \caption* { \__mypackage_caption_label:n { myprogram } #3 }
-    \IfNoValueF {#2} { \__mypackage_list_add:nn { myprogram } {#2} }
+    \bool_if:nT {#2} {
+      \__mypackage_list_add:nV { myprogram } \l__mypackage_pseudocode_short_tl
+    }
   \end { __mypackage_float }
 }
-\NewDocumentEnvironment { mypseudocode } { m O{#3} +m O{\l__mypackage_position_pseudocode_tl} } {
-  \begin { __mypackage_pseudocode } {#1} [#2] {#3} {#4}
+\tl_new:N \l__mypackage_pseudocode_short_tl
+\NewDocumentEnvironment { mypseudocode } { O{} +m !O{\l__mypackage_position_pseudocode_tl} } {
+  \begin { __mypackage_pseudocode } {#1} { \c_true_bool } {#2} {#3}
 } {
   \end { __mypackage_pseudocode }
 }
-\NewDocumentEnvironment { mypseudocode* } { m +m O{\l__mypackage_position_pseudocode_tl} } {
-  \begin { __mypackage_pseudocode } {#1} {#2} {#3}
+\NewDocumentEnvironment { mypseudocode* } { O{} +m !O{\l__mypackage_position_pseudocode_tl} } {
+  \begin { __mypackage_pseudocode } {#1} { \c_false_bool } {#2} {#3}
 } {
   \end { __mypackage_pseudocode }
 }
@@ -2362,10 +2481,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% REFERENCES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \myref[<prefix>]{<type>:<label>}: "<prefix><Word> <number>" (or the word          %
-% alone for the abstract and the introduction), linked to the label. The            %
-% word is chosen from the beginning of <type> (fig..., eq..., tab..., ...).         %
-% \myseeref[<prefix>]{<label>}: the same, preceded by babel's \seename.             %
+% \myref[prefix=<text>]{<type>:<label>}: "<text><Word> <number>" (or the word       %
+% alone for abst, intro, toc, lof, lot, lop, loe and bib), linked to the label.     %
+% The word is chosen from the beginning of <type> (fig..., eq..., tab..., ...).     %
+% \myseeref[prefix=<text>]{<label>}: the same, preceded by babel's \seename.        %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_generate_variant:Nn \regex_extract_once:NnNTF { NV }
 \seq_const_from_clist:Nn \c__mypackage_ref_types_seq {
@@ -2381,12 +2500,29 @@
   { subsubsec } { \mysubsubsectionname } { n },
   { code } { \myprogramname } { n },
   { ann } { \myannexname } { n },
+  { toc } { \mycontentsname } { w },
+  { lof } { \mylistfigurename } { w },
+  { lot } { \mylisttablename } { w },
+  { lop } { \mylistprogramname } { w },
+  { loe } { \mylistequationname } { w },
+  { bib } { \mybibname } { w },
 }
 \regex_const:Nn \c__mypackage_ref_type_regex { \A ([^:]*) }
 \str_new:N \l__mypackage_ref_type_str
 \seq_new:N \l__mypackage_ref_seq
 \tl_new:N  \l__mypackage_ref_text_tl
+\tl_new:N \l__mypackage_ref_prefix_tl
+\keys_define:nn { mypackage / ref } {
+  prefix.tl_set:N = \l__mypackage_ref_prefix_tl,
+}
 \NewDocumentCommand \myref { O{} m } {
+  \group_begin:
+    \tl_clear:N \l__mypackage_ref_prefix_tl
+    \keys_set:nn { mypackage / ref } {#1}
+    \exp_args:NV \__mypackage_ref:nn \l__mypackage_ref_prefix_tl {#2}
+  \group_end:
+}
+\cs_new_protected:Npn \__mypackage_ref:nn #1#2 {
   \str_set:Nn \l__mypackage_ref_type_str {#2}
   \regex_extract_once:NVNTF \c__mypackage_ref_type_regex \l__mypackage_ref_type_str \l__mypackage_ref_seq {
     \str_set:Ne \l__mypackage_ref_type_str { \seq_item:Nn \l__mypackage_ref_seq { 2 } }
@@ -2416,7 +2552,12 @@
   }
 }
 \NewDocumentCommand \myseeref { O{} m } {
-  \myref [ #1 \seename \nobreakspace ] {#2}
+  \group_begin:
+    \tl_clear:N \l__mypackage_ref_prefix_tl
+    \keys_set:nn { mypackage / ref } {#1}
+    \tl_put_right:Nn \l__mypackage_ref_prefix_tl { \seename \nobreakspace }
+    \exp_args:NV \__mypackage_ref:nn \l__mypackage_ref_prefix_tl {#2}
+  \group_end:
 }
 \ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

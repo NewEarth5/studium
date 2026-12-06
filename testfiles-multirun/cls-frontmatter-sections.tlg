@@ -30,7 +30,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{myabstract}) h
 l. ...
 REF abst: number=[Abstract] page=[I] anchor=[myabstract]
 REF intro: number=[Introduction] page=[1] anchor=[myintroduction]
-REF toc:x: number=[Contents] page=[II] anchor=[mycontents]
+REF toc: number=[Contents] page=[II] anchor=[mycontents]
 FLAGS: part=F, chapter=F, section=T, subsection=F, subsubsection=F, annex=F, bib=F, highest=mysection
 pdfTeX warning (ext4): destination with the same identifier (name{page.I}) has been already used, duplicate ignored
 <to be read again> 

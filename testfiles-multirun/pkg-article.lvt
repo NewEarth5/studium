@@ -8,13 +8,13 @@
 \START
 \section{A standard section}
 \myfigure{wide.png}{A figure.}
-\begin{mytable}{c}{t}{A table.}
+\begin{mytable}[label=t]{c}{A table.}
   x \\
 \end{mytable}
-\begin{myequation}[e]{An equation}
+\begin{myequation}[label=e, name=An equation]
   a = b
 \end{myequation}
-\begin{mysubfig}{grp}{Group.}
+\begin{mysubfig}[label=grp]{Group.}
   \mysubfigure{wide.png}[A]{0.4}
   \mysubfigure{tall.png}[B]{0.4}
 \end{mysubfig}

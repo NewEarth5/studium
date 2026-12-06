@@ -53,11 +53,11 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 LaTeX Warning: `h' float specifier changed to `ht'.
 LaTeX Warning: `h' float specifier changed to `ht'.
 LaTeX Warning: `h' float specifier changed to `ht'.
-REF toc:toc: number=[Contents] page=[I] anchor=[mycontents]
-REF lof:lof: number=[List of Figures] page=[II] anchor=[mylistfigure]
-REF lot:lot: number=[List of Tables] page=[III] anchor=[mylisttable]
-REF lop:lop: number=[List of Programs] page=[IV] anchor=[mylistprogram]
-REF loe:loe: number=[List of Equations] page=[V] anchor=[mylistequation]
+REF toc: number=[Contents] page=[I] anchor=[mycontents]
+REF lof: number=[List of Figures] page=[II] anchor=[mylistfigure]
+REF lot: number=[List of Tables] page=[III] anchor=[mylisttable]
+REF lop: number=[List of Programs] page=[IV] anchor=[mylistprogram]
+REF loe: number=[List of Equations] page=[V] anchor=[mylistequation]
 [1
  <./images/wide.png (PNG copy)> <./images/tall.png (PNG copy)>] [2 <./images/square.jpg>]
 (cls-listof.aux)

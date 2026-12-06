@@ -98,10 +98,10 @@ TEST 2: Text of every reference (\hyperref is spied on)
 abst ->
 Abstract
 see\protect \nobreakspace  Abstract
-toc:toc ->
+toc ->
 Contents
 see\protect \nobreakspace  Contents
-lof:lof ->
+lof ->
 List of Figures
 see\protect \nobreakspace  List of Figures
 intro ->

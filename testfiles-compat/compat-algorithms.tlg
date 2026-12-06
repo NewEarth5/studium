@@ -5,7 +5,6 @@ REF code:py:hello: number=[1.1] page=[1] anchor=[myprogram.1.1]
 For immediate help type H <return>.
  ...                                              
 l. ...
-        ody
 mypackage loads clrscode3e itself, except when a package defining the same commands (algpseudocode, algorithmic, algorithm2e or clrscode) is loaded: the two cannot be used together. The content is typeset in a plain box.
 REF code:pseudo:euclid: number=[1.2] page=[1] anchor=[myprogram.1.2]
 [1

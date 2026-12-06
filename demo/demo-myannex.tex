@@ -9,7 +9,7 @@ and labels take the prefix \texttt{ann:}.}
 \mysection*{Syntax}
 \begin{demosyntax}
 \begin{myannex}
-  \mychapter{<title>}[label=<label>]     % -> Annex A, label ann:chap:<label>
+  \mychapter[label=<label>]{<title>}     % -> Annex A, label ann:chap:<label>
   ...
 \end{myannex}
 \end{demosyntax}
@@ -24,10 +24,10 @@ and \texttt{toc=\{annexdepth=...\}} control page breaks and TOC depth.}
 Main text.
 \begin{demo}
 \begin{myannex}
-\mychapter{First annex}[label=first]
+\mychapter[label=first]{First annex}
 \mysection{A section of the annex}
 Annex text.
-\mychapter{Second annex}[label=second]
+\mychapter[label=second]{Second annex}
 Text.
 \end{myannex}
 Back in the main matter: \myref{ann:chap:first}, \myref{ann:chap:second}.

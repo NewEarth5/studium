@@ -22,19 +22,19 @@
   \TYPE{0.04 textheight=\the\dimexpr0.04\textheight\relax, 0.08 textheight=\the\dimexpr0.08\textheight\relax}%
 }
 \TEST{Default t: the baseline is the bottom of the image}{%
-  \begin{mysubfig}{deft}{Default.}[H]
+  \begin{mysubfig}[label=deft]{Default.}[H]
     \mysubfigure[height=0.04]{wide.png}[Short]{0.45}\B
     \mysubfigure[height=0.08]{wide.png}[A longer caption that takes more than one line of text]{0.45}\B
   \end{mysubfig}
 }
 \TEST{T: the baseline is the top}{%
-  \begin{mysubfig}{tops}{Tops.}[H]
+  \begin{mysubfig}[label=tops]{Tops.}[H]
     \mysubfigure[height=0.04]{wide.png}[Short]{0.45}[T]\B
     \mysubfigure[height=0.08]{wide.png}[Long]{0.45}[T]\B
   \end{mysubfig}
 }
 \TEST{mysubtable default t: the baseline is the bottom row}{%
-  \begin{mysubtab}{tabt}{Tables.}[H]
+  \begin{mysubtab}[label=tabt]{Tables.}[H]
     \begin{mysubtable}{cc}[Two rows]{0.45}
       a & b \\ c & d
     \end{mysubtable}\B

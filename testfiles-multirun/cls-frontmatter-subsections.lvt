@@ -11,18 +11,18 @@
 \myabstract
 Abstract text.
 \SHOWCOUNTERS
-\mytableofcontents[x]
+\mytableofcontents
 \SHOWCOUNTERS
 \myintroduction
 Introduction text.
 \SHOWCOUNTERS
 \SHOWTHE
-\mysubsection{Main subsection}[label=main]
+\mysubsection[label=main]{Main subsection}
 \SHOWCOUNTERS
 \myintroduction*
 \SHOWCOUNTERS
 \myabstract*
 \SHOWREF{abst}\SHOWREF{intro}
-\SHOWREF{toc:x}
+\SHOWREF{toc}
 \SHOWFLAGS
 \end{document}

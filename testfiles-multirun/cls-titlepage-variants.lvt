@@ -1,5 +1,5 @@
 % cls-titlepage-variants: the values stored by the title-page commands,
-% the defaults of an empty title page, \mymaketitle* (keeps the
+% the defaults of an empty title page, \mymaketitle[margins=page] (keeps the
 % geometry), and calling \mymaketitle more than once.  The title-page
 % commands are used at top level (not inside \TEST groups), as in a
 % real document.
@@ -17,19 +17,19 @@
 \TYPE{Empty title page, both styles, twice each}
 \SEPARATOR
 \mymaketitle
-\mymaketitle[2]
-\mymaketitle[2]
+\mymaketitle[style=2]
+\mymaketitle[style=2]
 \mymaketitle
 \TYPE{done}
 \SEPARATOR
 \TYPE{Stored values}
 \SEPARATOR
-\mycourse{Course}[ID]
-\myaddprofessor*{Prof}{One}
-\myaddprofessor*{Prof}{Two}
+\mycourse[id=ID]{Course}
+\myaddprofessor[gender=f]{Prof}{One}
+\myaddprofessor[gender=f]{Prof}{Two}
 \myaddassistant{Assist}{One}
-\myaddassistant*{Assist}{Two}
-\myaddauthor{Author}{One}[id1]
+\myaddassistant[gender=f]{Assist}{Two}
+\myaddauthor[id=id1]{Author}{One}
 \myaddauthor{Author}{Two}
 \mytitle{Title}
 \mysubtitle{Subtitle}
@@ -47,7 +47,7 @@
 \TYPE{Geometry kept by \string\mymaketitle* and restored by \string\mymaketitle}
 \SEPARATOR
 \TYPE{before: \the\textwidth}
-\mymaketitle*
+\mymaketitle[margins=page]
 \TYPE{after starred: \the\textwidth}
 \mymaketitle
 \TYPE{after unstarred: \the\textwidth}
@@ -55,8 +55,8 @@
 \TYPE{Filled title page, both styles, twice each}
 \SEPARATOR
 \mymaketitle
-\mymaketitle[2]
-\mymaketitle[2]
+\mymaketitle[style=2]
+\mymaketitle[style=2]
 \mymaketitle
 \TYPE{done}
 \end{document}

@@ -65,6 +65,36 @@ working name studium, rename and module split planned for 0.8.0; the
   {<size>} {<w|h>}` and `\l_mypackage_size_fraction_bool`.
 
 #### Changed
+- **Consistent commands** (roadmap 0.7.5, "Make commands consistent").
+  Rules: labels and other settings are keys of the first optional
+  argument; no command has a mandatory label; an empty mandatory argument
+  never means "nothing"; an optional argument may sit between two
+  mandatory ones (`[<short>]{<caption>}`); the float position stays the
+  last optional argument, read only when it touches the closing brace (a
+  `[` on the next line is text). Unknown keys are errors. Old documents
+  must be updated (breaking before 1.0 is accepted):
+  - common keys of the objects: `label=` (replaces the automatic label, or
+    gives one) and `short=` (the text in the list; overrides `[<short>]`);
+  - `\myfigure[label=..., short=..., <image options>]{<file>}...`: the
+    default label stays `fig:<file name>`;
+  - `mysubfig(*)` / `mysubtab(*)`: `{<label>}[<short>]{<caption>}` becomes
+    `[label=..., short=...]{<caption>}`. Without `label=` the group and its
+    sub-objects have no label; `label=` on a `\mysubfigure` /
+    `mysubtable` gives it `fig:<label>` / `tab:<label>` instead of
+    `<prefix>:<group>:<letter>`;
+  - `mytable(*)`: `{<columns>}{<label>}` becomes `[label=...]{<columns>}`
+    (no label without it);
+  - `\myprogram(*)`: `{<label>}{<file>}{<lang>}` becomes
+    `[label=...]{<file>}{<lang>}`; the default label is
+    `code:<extension>:<file name>`;
+  - `mypseudocode(*)`: `{<label>}` becomes `[label=..., short=...]` (no
+    label without it);
+  - `myequation[label=..., name=...]` is always numbered; `myequation*`
+    is never numbered and takes `[name=...]` only (listed without a
+    number when it has a name). Before: `myequation[<label>]{<name>}`,
+    numbered only with a label, and `myequation*[<label>]`;
+  - `\myref` / `\myseeref`: `[<prefix>]` becomes `[prefix=...]` (keep the
+    braces for a final space: `prefix={the }`).
 - `\mysubfigure`: with `base=text`, `<width>` is a fraction of the space
   left in its row by the gaps between the subfigures (`size={gap=...}`),
   not of `\textwidth`: widths that add up to 1 fill the row exactly
@@ -116,6 +146,8 @@ working name studium, rename and module split planned for 0.8.0; the
   sub-figures and sub-tables ("The subtables of row <n> of table ...").
 
 #### Fixed
+- The same image used twice in `\myfigure` no longer needs a duplicate
+  label: give the second one `label=`. Known issue of 0.7.0.
 - `\myfigure` in a subfolder of the images folder
   (`\myfigure{diagrams/flow.png}`): the label is `fig:flow`; checked with a
   new test (it already worked).
@@ -147,6 +179,22 @@ working name studium, rename and module split planned for 0.8.0; the
   (Times-like text and maths); the default stays `cmr`.
 
 #### Changed
+- **Consistent commands** (see mypackage):
+  - `\mypart` ... `\mysubsubsection`: `{<title>}[<keys>]` becomes
+    `[<keys>]{<title>}`; new key `short=` (text in the table of
+    contents);
+  - `\mytableofcontents`, `\mylistoffigures`, `\mylistoftables`,
+    `\mylistofprograms`, `\mylistofequations`, `\mybibliography`: the
+    optional `[<label>]` is removed; their labels are fixed: `toc`, `lof`,
+    `lot`, `lop`, `loe`, `bib` (first use only). `\myref{lof}` writes the
+    name of the list;
+  - `\mycourse{<name>}[<ID>]` becomes `\mycourse[id=<ID>]{<name>}`;
+  - `\myaddprofessor*`, `\myaddassistant*`, `\myaddauthor*` (female)
+    become `[gender=f]`; `\myaddauthor{..}{..}[<ID>]` becomes
+    `[id=<ID>]`;
+  - `\mytitle*` becomes `\mytitle[underline=false]`;
+  - `\mymaketitle[<n>]` / `\mymaketitle*` become
+    `\mymaketitle[style=<n>]` / `[margins=page]`.
 - `\myintroduction(*)`: always unnumbered, at the highest level used,
   label `intro` (first introduction only); the options `number=` and
   `label=` are removed. `*`: not in the table of contents.

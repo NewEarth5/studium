@@ -100,10 +100,10 @@ TEST 2: Text of every reference (\hyperref is spied on)
 abst ->
 R\'esum\'e
 voir\protect \nobreakspace  R\'esum\'e
-toc:toc ->
+toc ->
 Table des mati\`eres
 voir\protect \nobreakspace  Table des mati\`eres
-lof:lof ->
+lof ->
 Liste des figures
 voir\protect \nobreakspace  Liste des figures
 intro ->

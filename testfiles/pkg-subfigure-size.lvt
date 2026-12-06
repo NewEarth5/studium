@@ -24,20 +24,20 @@
   \TYPE{(textwidth-1em)/2=\the\dimexpr(\textwidth-1em)/2\relax}%
 }
 \TEST{Two halves fill the row}{%
-  \begin{mysubfig}{halves}{Two halves.}[H]
+  \begin{mysubfig}[label=halves]{Two halves.}[H]
     \mysubfigure{wide.png}[A]{0.5}\W
     \mysubfigure{wide.png}[B]{0.5}\W
   \end{mysubfig}
 }
 \TEST{Three thirds, with hfill (kept)}{%
-  \begin{mysubfig}{thirds}{Three thirds.}[H]
+  \begin{mysubfig}[label=thirds]{Three thirds.}[H]
     \mysubfigure{wide.png}[A]{0.3333}\W\hfill
     \mysubfigure{wide.png}[B]{0.3333}\W\hfill
     \mysubfigure{wide.png}[C]{0.3333}\W
   \end{mysubfig}
 }
 \TEST{Rows: a row of 0.6 + 0.6 is too wide}{%
-  \begin{mysubfig}{rows}{Three rows.}[H]
+  \begin{mysubfig}[label=rows]{Three rows.}[H]
     \mysubfigure{wide.png}[A]{0.5}\W
     \mysubfigure{wide.png}[B]{0.5}\W\\
     \mysubfigure{wide.png}{0.6}\W
@@ -47,7 +47,7 @@
   \end{mysubfig}
 }
 \TEST{Lengths and base=cm: a fraction ignores them (too wide)}{%
-  \begin{mysubfig}{abs}{Lengths.}[H]
+  \begin{mysubfig}[label=abs]{Lengths.}[H]
     \mysubfigure{wide.png}{4cm}\W
     \mysubfigure[base=cm]{wide.png}{4}\W
     \mysubfigure{wide.png}{0.5}\W
@@ -55,7 +55,7 @@
 }
 \TEST{Gap set to 0pt}{%
   \SETGAP{0pt}%
-  \begin{mysubfig*}{nogap}{No gap.}[H]
+  \begin{mysubfig*}[label=nogap]{No gap.}[H]
     \mysubfigure{wide.png}{0.25}\W
     \mysubfigure{wide.png}{0.75}\W
   \end{mysubfig*}

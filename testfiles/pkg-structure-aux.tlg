@@ -11,7 +11,6 @@ pdfTeX warning (ext4): destination with the same identifier (name{mychapter.0}) 
 <to be read again> 
                    \relax 
 l. ...
-          {After two chapters: unchanged until the next run}{\SHOWFLAGS\SHOW...
 ============================================================
 TEST 2: After two chapters: unchanged until the next run
 ============================================================

@@ -6,10 +6,10 @@
 \demoheader{\string\mylistof...}{Lists of figures, tables, programs and
 equations.}
 \begin{demosyntax}
-\mylistoffigures[<label>]     % lof:<label>    starred forms (*) are not
-\mylistoftables[<label>]      % lot:<label>    listed in the TOC
-\mylistofprograms[<label>]    % lop:<label>
-\mylistofequations[<label>]   % loe:<label>
+\mylistoffigures     % label: lof    starred forms (*) are not
+\mylistoftables      % label: lot    listed in the TOC
+\mylistofprograms    % label: lop
+\mylistofequations   % label: loe
 \end{demosyntax}
 \begin{demo}
 \mytableofcontents
@@ -21,11 +21,11 @@ equations.}
 \mychapter{Content}
 \myfigure[height=0.06]{wide.png}[A figure]{A figure. The list shows the
 short caption, first sentence only.}
-\begin{mytable}{cc}{t}{A table.}
+\begin{mytable}[label=t]{cc}{A table.}
   a & b \\
 \end{mytable}
-\myprogram{hello}{hello.py}{python}{A program.}
-\begin{myequation}[e]{An equation}
+\myprogram[label=hello]{hello.py}{python}{A program.}
+\begin{myequation}[label=e, name=An equation]
   a = b
 \end{myequation}
 \end{document}

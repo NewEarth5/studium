@@ -9,11 +9,11 @@
 \START
 \SHOWLIST{mytoc}
 \mytableofcontents
-\mypart{First part}[label=p1]
-\mychapter{First chapter}[label=c1]
-\mysection{First section}[label=s1]
-\mysubsection{First subsection}[label=ss1]
-\mysubsubsection{First subsubsection}[label=sss1]
+\mypart[label=p1]{First part}
+\mychapter[label=c1]{First chapter}
+\mysection[label=s1]{First section}
+\mysubsection[label=ss1]{First subsection}
+\mysubsubsection[label=sss1]{First subsubsection}
 \SHOWCOUNTERS
 \SHOWTHE
 \myfigure{wide.png}{A figure.}
@@ -23,16 +23,16 @@
 \SHOWTHE
 \mysection{Second section}
 \mysection*{Unnumbered section}
-\mychapter{Second chapter}[label=c2]
+\mychapter[label=c2]{Second chapter}
 \SHOWTHE
 \myfigure{tall.png}{With parts, figures are numbered in the part.}
-\mychapter{Forced number}[number=7, label=c7]
+\mychapter[number=7, label=c7]{Forced number}
 \mychapter*{Unnumbered chapter}
-\mypart{Second part}[name=Book, label=p2]
-\mychapter{Chapter of the second part}[label=c21]
+\mypart[name=Book, label=p2]{Second part}
+\mychapter[label=c21]{Chapter of the second part}
 \SHOWTHE
 \mypart*{Unnumbered part}
-\mypart{Forced part number}[number=5, label=p5]
+\mypart[number=5, label=p5]{Forced part number}
 \SHOWFLAGS
 \SHOWCOUNTERS
 \SHOWREF{part:p1}\SHOWREF{chap:c1}\SHOWREF{sec:s1}\SHOWREF{subsec:ss1}

@@ -8,10 +8,10 @@
 \mychapter{Floats}
 \showoutput
 \myfigure[height=0.05]{wide.png}{A figure caption that is long enough to wrap onto a second line of text in the caption box.}
-\begin{mytable}{|c|c|}{t}{A table.}
+\begin{mytable}[label=t]{|c|c|}{A table.}
   \hline a & b \\ \hline
 \end{mytable}
-\begin{myequation}[e]{Equation}
+\begin{myequation}[label=e, name=Equation]
   a &= b
 \end{myequation}
 \clearpage

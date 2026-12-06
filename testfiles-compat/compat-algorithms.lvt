@@ -18,9 +18,9 @@
 \EndProcedure
 \end{algorithmic}
 \end{algorithm}
-\myprogram{hello}{hello.py}{python}{Program.}
+\myprogram[label=hello]{hello.py}{python}{Program.}
 \SHOWREF{code:py:hello}
-\begin{mypseudocode}{euclid}{Without clrscode3e.}
+\begin{mypseudocode}[label=euclid]{Without clrscode3e.}
   Body
 \end{mypseudocode}
 \SHOWREF{code:pseudo:euclid}

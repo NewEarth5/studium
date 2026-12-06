@@ -1,0 +1,56 @@
+% pkg-commands-syntax: the argument rules of 0.7.5 ("Make commands
+% consistent"): unknown keys are errors, and the trailing position
+% argument is only read when it touches the closing brace (a [ on the
+% next line is text, so [Q] gives no "Unknown float option" error).
+\input{regression-test}
+\documentclass[paths={code=code/}]{myreport}
+\input{mytest-helpers}
+\hbadness=10000
+\begin{document}
+\START
+\mychapter{Syntax}
+\TEST{Unknown keys}{%
+  \myfigure[foo=1, height=0.05]{wide.png}{Caption.}%
+  \begin{mytable}[foo]{c}{Caption.}
+    x \\
+  \end{mytable}
+  \begin{mysubfig}[foo=1]{Caption.}
+    \mysubfigure{wide.png}{1}
+  \end{mysubfig}
+  \begin{mypseudocode}[foo=1]{Caption.}
+  \proc{A}(x)
+  \end{mypseudocode}
+  \begin{myequation}[foo=1]
+    a = b
+  \end{myequation}
+  \begin{myequation*}[label=x]
+    a = b
+  \end{myequation*}
+  \mysection[foo=1]{Title}%
+  \myref[foo=1]{fig:wide}%
+}
+\TEST{Title-page keys}{%
+  \myaddauthor[gender=x]{Last}{First}%
+  \myaddprofessor[id=1]{Last}{First}%
+  \mytitle[underline=maybe]{Title}%
+  \mycourse[foo=1]{Course}%
+}
+\TEST{Position on the next line is text}{%
+  \myfigure*[height=0.05]{wide.png}{Caption.}
+  [Q]
+  \begin{mysubfig*}{Caption.}
+    \mysubfigure{wide.png}{1}
+  \end{mysubfig*}
+  [Q]
+  \begin{mytable*}{c}{Caption.}
+    x \\
+  \end{mytable*}
+  [Q]
+  \par
+  \TYPE{no float option error above}%
+}
+\TEST{Position touching the brace}{%
+  \myfigure*[height=0.05]{wide.png}{Caption.}[H]%
+  \TYPE{H read as the position}%
+}
+\end{document}

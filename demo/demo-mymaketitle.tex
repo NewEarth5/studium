@@ -7,18 +7,18 @@ that fill it in.}
 
 \mysection*{Syntax}
 \begin{demosyntax}
-\mycourse{<course name>}[<course ID>]  % no star: the ID is a \cite key
-\myaddprofessor[*]{<surname>}{<first name>}  % * = female; repeat for more
-\myaddassistant[*]{<surname>}{<first name>}
-\myaddauthor[*]{<surname>}{<first name>}[<student ID>]
+\mycourse[id=<course ID>]{<course name>}  % the ID is shown after the name
+\myaddprofessor[gender=f]{<surname>}{<first name>}  % gender=f|m (default m); repeat
+\myaddassistant[gender=f]{<surname>}{<first name>}
+\myaddauthor[gender=f, id=<student ID>]{<surname>}{<first name>}
 \myacademicyear{<text>}      % default: \mycurrentacyear
-\mytitle[*]{<title>}         % * = not underlined
+\mytitle[underline=false]{<title>}  % default: underlined
 \mysubtitle{<subtitle>}
 \myimage[<options>]{<file>}  % default width=1
 \mylogo[<options>]{<file>}   % default height=0.035
 \mydate{<date>}              % default: \today
-\mymaketitle[<style: 1 or 2>]
-\mymaketitle*[<style>]       % keep the current margins
+\mymaketitle[style=<style: 1 or 2>]
+\mymaketitle[style=<style>, margins=page]       % keep the current margins
 \end{demosyntax}
 \demonote{Labels are plural and gendered automatically: two female
 professors give ``Professors'' in English, ``Professeures'' in French.
@@ -26,7 +26,7 @@ Style 1 shows the professors, not the assistants. An item given an empty
 value (\texttt{\string\mydate\{\}}) is not shown.}
 
 \begin{demo}
-\mycourse{Fluid mechanics}[MECA0025]
+\mycourse[id=MECA0025]{Fluid mechanics}
 \myaddprofessor{Salles}{Loic}
 \myaddassistant{Devigne}{Olivier}
 \myacademicyear{2025-2026}
@@ -35,8 +35,8 @@ value (\texttt{\string\mydate\{\}}) is not shown.}
 \myimage[width=0.5]{wide.png}
 \mylogo{square.jpg}
 \mydate{10 October 2026}
-\myaddauthor{Delvoie}{Roméo}[s111111]
-\myaddauthor{Lindsey}{Alexandre}[s222222]
+\myaddauthor[id=s111111]{Delvoie}{Roméo}
+\myaddauthor[id=s222222]{Lindsey}{Alexandre}
 \mymaketitle
 \end{demo}
 \end{document}

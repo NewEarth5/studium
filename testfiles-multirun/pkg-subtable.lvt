@@ -14,7 +14,7 @@
 \SHOWLIST{mylot}
 \mylistoftables
 \mychapter{Subtables}
-\begin{mysubtab}{two}{Two sub-tables.}
+\begin{mysubtab}[label=two]{Two sub-tables.}
   \begin{mysubtable}{cc}[First]{0.5}
     a & b \\ c & d \\
   \end{mysubtable}
@@ -23,7 +23,7 @@
   \end{mysubtable}
 \end{mysubtab}
 \SHOWSUB
-\begin{mysubtab}{rows}[Short]{Two rows, the last sub-table without caption.}[t]
+\begin{mysubtab}[label=rows, short=Short]{Two rows, the last sub-table without caption.}[t]
   \begin{mysubtable}{c}[Alone]{1}
     x \\
   \end{mysubtable}\\
@@ -35,12 +35,12 @@
   \end{mysubtable}
 \end{mysubtab}
 \SHOWSUB
-\begin{mysubtab*}{star}{Starred group.}
+\begin{mysubtab*}[label=star]{Starred group.}
   \begin{mysubtable}{c}[Only]{0.5}
     s \\
   \end{mysubtable}
 \end{mysubtab*}
-\begin{mytable}{cc}{after}{A normal table after the groups.}
+\begin{mytable}[label=after]{cc}{A normal table after the groups.}
   a & b \\
 \end{mytable}
 \SHOWSUB

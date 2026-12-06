@@ -324,14 +324,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% TITLE PAGE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \mycourse{<name>}[<ID>] course (ID in brackets)                                   %
-% \myaddprofessor(*){<last>}{<first>}, \myaddassistant(*){<last>}{<first>}          %
-% \myaddauthor(*){<last>}{<first>}[<ID>] (*: female, for the role names)            %
-% \mytitle(*){<title>} (*: not underlined), \mysubtitle{<subtitle>}                 %
+% \mycourse[id=<ID>]{<name>} course (ID in brackets after the name)                 %
+% \myaddprofessor[gender=f|m]{<last>}{<first>}, the same for \myaddassistant        %
+% \myaddauthor[gender=f|m, id=<ID>]{<last>}{<first>} (gender: for the role names,   %
+%     default m)                                                                    %
+% \mytitle[underline=true|false]{<title>}, \mysubtitle{<subtitle>}                  %
 % \myimage[<options>]{<file>}, \mylogo[<options>]{<file>}                           %
 % \mydate{<date>} (default \today), \myacademicyear{<years>} (default: the          %
 %     current academic year)                                                        %
-% \mymaketitle(*)[<style 1 or 2>]  (*: keeps the page geometry)                     %
+% \mymaketitle[style=<1 or 2>, margins=title|page]                                  %
 % An item left empty is not shown.                                                  %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \tl_new:N \g__myreport_course_tl
@@ -351,41 +352,64 @@
 }
 \seq_new:N \g__myreport_author_id_seq
 \seq_new:N \l__myreport_author_seq
-\NewDocumentCommand \mycourse { m o } {
-  \tl_gset:Nn \g__myreport_course_tl {#1}
-  \IfNoValueF {#2} {
-    \tl_if_blank:nF {#2} { \tl_gset:Nn \g__myreport_course_id_tl {#2} }
-  }
+\keys_define:nn { myreport / course } {
+  id.code:n = { \tl_if_blank:nF {#1} { \tl_gset:Nn \g__myreport_course_id_tl {#1} } },
 }
+\NewDocumentCommand \mycourse { O{} m } {
+  \tl_gset:Nn \g__myreport_course_tl {#2}
+  \keys_set:nn { myreport / course } {#1}
+}
+% \__myreport_add_person:nnnn {<f|m>} {<role>} {<last name>} {<first name>}
 \cs_new_protected:Npn \__myreport_add_person:nnnn #1#2#3#4 {
-  \seq_gput_right:cn { g__myreport_ #1 _seq } { \textsc {#3} \space #4 }
-  \seq_gput_right:ce { g__myreport_ #1 _gender_seq } {
-    \IfBooleanTF {#2} {
-      f
-    } {
-      m
-    }
-  }
+  \seq_gput_right:cn { g__myreport_ #2 _seq } { \textsc {#3} \space #4 }
+  \seq_gput_right:cn { g__myreport_ #2 _gender_seq } {#1}
 }
-\NewDocumentCommand \myaddprofessor { s m m } {
-  \__myreport_add_person:nnnn { professor } {#1} {#2} {#3}
+\cs_generate_variant:Nn \__myreport_add_person:nnnn { V }
+% Keys of \myaddauthor, \myaddprofessor, \myaddassistant: gender=f|m (default m),
+% and id=<id> (\myaddauthor only).
+\tl_new:N \l__myreport_person_gender_tl
+\tl_new:N \l__myreport_person_id_tl
+\keys_define:nn { myreport / person } {
+  gender.choices:nn = { f , m } { \tl_set:Ne \l__myreport_person_gender_tl { \l_keys_choice_tl } },
 }
-\NewDocumentCommand \myaddassistant { s m m } {
-  \__myreport_add_person:nnnn { assistant } {#1} {#2} {#3}
+\keys_define:nn { myreport / author } {
+  gender.meta:nn = { myreport / person } { gender = {#1} },
+  id.tl_set:N = \l__myreport_person_id_tl,
 }
-\NewDocumentCommand \myaddauthor { s m m O{} } {
-  \__myreport_add_person:nnnn { author } {#1} {#2} {#3}
-  \seq_gput_right:Nn \g__myreport_author_id_seq {#4}
+\cs_new_protected:Npn \__myreport_person_keys:nn #1#2 {
+  \tl_set:Nn \l__myreport_person_gender_tl { m }
+  \tl_clear:N \l__myreport_person_id_tl
+  \keys_set:nn { myreport / #1 } {#2}
+}
+\NewDocumentCommand \myaddprofessor { O{} m m } {
+  \group_begin:
+    \__myreport_person_keys:nn { person } {#1}
+    \__myreport_add_person:Vnnn \l__myreport_person_gender_tl { professor } {#2} {#3}
+  \group_end:
+}
+\NewDocumentCommand \myaddassistant { O{} m m } {
+  \group_begin:
+    \__myreport_person_keys:nn { person } {#1}
+    \__myreport_add_person:Vnnn \l__myreport_person_gender_tl { assistant } {#2} {#3}
+  \group_end:
+}
+\NewDocumentCommand \myaddauthor { O{} m m } {
+  \group_begin:
+    \__myreport_person_keys:nn { author } {#1}
+    \__myreport_add_person:Vnnn \l__myreport_person_gender_tl { author } {#2} {#3}
+    \seq_gput_right:NV \g__myreport_author_id_seq \l__myreport_person_id_tl
+  \group_end:
 }
 \NewDocumentCommand \myacademicyear { m } {
   \tl_gset:Nn \g__myreport_acyear_tl {#1}
 }
-\NewDocumentCommand \mytitle { s m } {
-  \IfBooleanTF {#1} {
-    \bool_gset_false:N \g__myreport_title_underline_bool
-  } {
-    \bool_gset_true:N \g__myreport_title_underline_bool
-  }
+\keys_define:nn { myreport / title } {
+  underline.bool_gset:N = \g__myreport_title_underline_bool,
+  underline.default:n = true,
+}
+\NewDocumentCommand \mytitle { O{} m } {
+  \bool_gset_true:N \g__myreport_title_underline_bool
+  \keys_set:nn { myreport / title } {#1}
   \tl_gset:Nn \g__myreport_title_tl {#2}
 }
 \NewDocumentCommand \mysubtitle { m } {
@@ -604,24 +628,38 @@
     \__myreport_title_date:
   \end { tabularx }
 }
-\NewDocumentCommand \mymaketitle { s O{1} } {
+% \mymaketitle[style=<n>, margins=title|page]: title page <n> (default 1);
+% margins=title (default) uses 1cm margins on the title page, margins=page
+% keeps the margins of the document.
+\tl_new:N \l__myreport_maketitle_style_tl
+\bool_new:N \l__myreport_maketitle_margins_bool
+\keys_define:nn { myreport / maketitle } {
+  style.tl_set:N = \l__myreport_maketitle_style_tl,
+  margins.choice:,
+  margins / title.code:n = { \bool_set_true:N \l__myreport_maketitle_margins_bool },
+  margins / page.code:n = { \bool_set_false:N \l__myreport_maketitle_margins_bool },
+}
+\NewDocumentCommand \mymaketitle { O{} } {
+  \tl_set:Nn \l__myreport_maketitle_style_tl { 1 }
+  \bool_set_true:N \l__myreport_maketitle_margins_bool
+  \keys_set:nn { myreport / maketitle } {#1}
   \hypersetup { pageanchor = false }
-  \IfBooleanF {#1} { \newgeometry { margin = 1cm } }
-  \cs_if_exist:cT { __myreport_titlepage_ #2 : } {
+  \bool_if:NT \l__myreport_maketitle_margins_bool { \newgeometry { margin = 1cm } }
+  \cs_if_exist:cT { __myreport_titlepage_ \l__myreport_maketitle_style_tl : } {
     \begin { titlepage }
       \setlength { \parindent } { 0cm }
-      \use:c { __myreport_titlepage_ #2 : }
+      \use:c { __myreport_titlepage_ \l__myreport_maketitle_style_tl : }
     \end { titlepage }
   }
-  \IfBooleanF {#1} { \restoregeometry }
+  \bool_if:NT \l__myreport_maketitle_margins_bool { \restoregeometry }
   \hypersetup { pageanchor = true }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% SECTIONING %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \mypart(*){<title>}[name=<word>, number=<n>, label=<label>]                       %
+% \mypart(*)[name=<word>, number=<n>, label=<label>, short=<TOC text>]{<title>}     %
 % \mychapter(*), \mysection(*), \mysubsection(*), \mysubsubsection(*)               %
-%     {<title>}[number=<n>, label=<label>]                                          %
+%     [number=<n>, label=<label>, short=<TOC text>]{<title>}                        %
 % *: unnumbered and not in the TOC. Labels: part:, chap:, sec:, subsec:,            %
 % subsubsec: (ann:<prefix>: in an annex). Inside a myannex environment the          %
 % parts are named \myannexname and the pages are numbered a, b, ...                 %
@@ -644,10 +682,17 @@
     \bool_set_true:N \l__myreport_section_label_bool
     \tl_set:Nn \l__myreport_section_label_tl {#1}
   },
+  short.code:n = {
+    \bool_set_true:N \l__myreport_section_short_bool
+    \tl_set:Nn \l__myreport_section_short_tl {#1}
+  },
 }
+\bool_new:N \l__myreport_section_short_bool
+\tl_new:N \l__myreport_section_short_tl
 \keys_define:nn { myreport / part } {
   number.meta:nn = { myreport / section } { number = {#1} },
   label.meta:nn = { myreport / section } { label = {#1} },
+  short.meta:nn = { myreport / section } { short = {#1} },
   name.code:n = {
     \bool_set_true:N \l__myreport_section_name_bool
     \tl_set:Nn \l__myreport_section_givenname_tl {#1}
@@ -664,6 +709,7 @@
   \bool_set_false:N \l__myreport_section_number_bool
   \bool_set_false:N \l__myreport_section_label_bool
   \bool_set_false:N \l__myreport_section_name_bool
+  \bool_set_false:N \l__myreport_section_short_bool
   \str_if_eq:nnTF {#1} { part } {
     \keys_set:nn { myreport / part } {#4}
   } {
@@ -703,9 +749,12 @@
   }
   \IfBooleanF {#2} {
     \__myreport_section_numtext:n {#1}
+    \bool_if:NF \l__myreport_section_short_bool {
+      \tl_set:Nn \l__myreport_section_short_tl {#3}
+    }
     \mypackage_add_to_toc:nn {#1} {
       \use:c { my #1 box } [l] { \l__myreport_section_numtext_tl }
-      \hspace { 1em } #3
+      \hspace { 1em } \l__myreport_section_short_tl
     }
   }
 }
@@ -718,20 +767,20 @@
     \tl_set:Nn \l__myreport_section_numtext_tl { \use:c { themy #1 } }
   }
 }
-\NewDocumentCommand \mypart { s m O{} } {
-  \__myreport_section:nnnn { part } {#1} {#2} {#3}
+\NewDocumentCommand \mypart { s O{} m } {
+  \__myreport_section:nnnn { part } {#1} {#3} {#2}
 }
-\NewDocumentCommand \mychapter { s m O{} } {
-  \__myreport_section:nnnn { chapter } {#1} {#2} {#3}
+\NewDocumentCommand \mychapter { s O{} m } {
+  \__myreport_section:nnnn { chapter } {#1} {#3} {#2}
 }
-\NewDocumentCommand \mysection { s m O{} } {
-  \__myreport_section:nnnn { section } {#1} {#2} {#3}
+\NewDocumentCommand \mysection { s O{} m } {
+  \__myreport_section:nnnn { section } {#1} {#3} {#2}
 }
-\NewDocumentCommand \mysubsection { s m O{} } {
-  \__myreport_section:nnnn { subsection } {#1} {#2} {#3}
+\NewDocumentCommand \mysubsection { s O{} m } {
+  \__myreport_section:nnnn { subsection } {#1} {#3} {#2}
 }
-\NewDocumentCommand \mysubsubsection { s m O{} } {
-  \__myreport_section:nnnn { subsubsection } {#1} {#2} {#3}
+\NewDocumentCommand \mysubsubsection { s O{} m } {
+  \__myreport_section:nnnn { subsubsection } {#1} {#3} {#2}
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% FRONT MATTER %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -740,19 +789,13 @@
 % \myintroduction(*) unnumbered introduction, at the highest level used, starts     %
 %     the arabic page numbering; label intro                                        %
 % (the labels abst and intro are given at the first use only)                       %
-% \mytableofcontents(*)[<label>] label toc:                                         %
-% \mylistoffigures(*)[<label>], \mylistoftables(*), \mylistofprograms(*),           %
-% \mylistofequations(*) labels lof:, lot:, lop:, loe:                               %
+% \mytableofcontents(*) label toc                                                   %
+% \mylistoffigures(*), \mylistoftables(*), \mylistofprograms(*),                    %
+% \mylistofequations(*) labels lof, lot, lop, loe (first use only)                  %
 % *: no line in the table of contents.                                              %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_new_protected:Npn \__myreport_front_pagenumbering: {
   \__myreport_set_pagenumbering:n { Roman }
-}
-\cs_new_protected:Npn \__myreport_front_anchor:nnn #1#2#3 {
-  \mypackage_anchor_name:n {#1}
-  \IfNoValueF {#3} {
-    \mypackage_label_name:nn {#1} { #2 \c_colon_str #3 }
-  }
 }
 % \__myreport_front_label:nn {<anchor>} {<label>}: the anchor, and the fixed label
 % at the first use only (a second abstract or introduction is not labelled).
@@ -763,8 +806,10 @@
     \bool_gset_true:c { g__myreport_ #2 _label_bool }
   }
 }
-\bool_new:N \g__myreport_abst_label_bool
-\bool_new:N \g__myreport_intro_label_bool
+\cs_generate_variant:Nn \__myreport_front_label:nn { ne }
+\clist_map_inline:nn { abst , intro , toc , lof , lot , lop , loe , bib } {
+  \bool_new:c { g__myreport_ #1 _label_bool }
+}
 \NewDocumentCommand \myabstract { s } {
   \__myreport_front_pagenumbering:
   \__myreport_front_heading:n { \myabstractname }
@@ -795,35 +840,35 @@
   mylop = lop,
   myloe = loe
 }
-\cs_new_protected:Npn \__myreport_listof:nnnnn #1#2#3 {
+\cs_new_protected:Npn \__myreport_listof:nn #1#2 {
   \group_begin:
     \clearpage
     \cs_set_eq:NN \\ \space
     \__myreport_front_pagenumbering:
-    \__myreport_front_heading:n { \use:c { #3 name } }
-    \__myreport_front_anchor:nnn {#3} { \prop_item:Ne \c__myreport_listof_extensions_prop { \prop_item:Nn \c__myreport_listof_names_prop {#3} } } {#2}
+    \__myreport_front_heading:n { \use:c { #2 name } }
+    \__myreport_front_label:ne {#2} { \prop_item:Ne \c__myreport_listof_extensions_prop { \prop_item:Nn \c__myreport_listof_names_prop {#2} } }
     \addvspace { 20pt }
-    \@starttoc {\prop_item:Nn \c__myreport_listof_names_prop {#3}}
+    \@starttoc {\prop_item:Nn \c__myreport_listof_names_prop {#2}}
     \IfBooleanF {#1} {
-      \mypackage_add_to_toc:ee { \mypackage_highest_level: } { \exp_not:c { #3 name } }
+      \mypackage_add_to_toc:ee { \mypackage_highest_level: } { \exp_not:c { #2 name } }
     }
   \group_end:
   \clearpage
 }
-\NewDocumentCommand \mytableofcontents { s o } {
-  \__myreport_listof:nnnnn {#1} {#2} { mycontents }
+\NewDocumentCommand \mytableofcontents { s } {
+  \__myreport_listof:nn {#1} { mycontents }
 }
-\NewDocumentCommand \mylistoffigures { s o } {
-  \__myreport_listof:nnnnn {#1} {#2} { mylistfigure }
+\NewDocumentCommand \mylistoffigures { s } {
+  \__myreport_listof:nn {#1} { mylistfigure }
 }
-\NewDocumentCommand \mylistoftables { s o } {
-  \__myreport_listof:nnnnn {#1} {#2} { mylisttable }
+\NewDocumentCommand \mylistoftables { s } {
+  \__myreport_listof:nn {#1} { mylisttable }
 }
-\NewDocumentCommand \mylistofprograms { s o } {
-  \__myreport_listof:nnnnn {#1} {#2} { mylistprogram }
+\NewDocumentCommand \mylistofprograms { s } {
+  \__myreport_listof:nn {#1} { mylistprogram }
 }
-\NewDocumentCommand \mylistofequations { s o } {
-  \__myreport_listof:nnnnn {#1} {#2} { mylistequation }
+\NewDocumentCommand \mylistofequations { s } {
+  \__myreport_listof:nn {#1} { mylistequation }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% TABLE OF CONTENTS LINES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -903,7 +948,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% BIBLIOGRAPHY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \mybibliography(*)[<label>]: the bibliography at the front-matter level           %
+% \mybibliography(*): the bibliography (label bib) at the front-matter level        %
 % (part, chapter or section), the entries of no category first, then one            %
 % heading per category of mypackage, one level below. *: no TOC lines.              %
 % Biblatex headings myreport/<level> (unnumbered) and myreport/<level>/toc          %
@@ -927,12 +972,11 @@
 }
 \tl_new:N \l__myreport_bib_level_tl
 \tl_new:N \l__myreport_bib_toc_tl
-\NewDocumentCommand \mybibliography { s o } {
+\NewDocumentCommand \mybibliography { s } {
   \bool_set_true:N \l_mypackage_bibliography_bool
   \clearpage
   \__myreport_set_pagenumbering:n { roman }
-  \mypackage_anchor_name:n { mybib }
-  \IfNoValueF {#2} { \mypackage_label_name:nn { mybib } { bib \c_colon_str #2 } }
+  \__myreport_front_label:nn { mybib } { bib }
   \tl_set:Ne \l__myreport_bib_level_tl { \__myreport_front_level: }
   \IfBooleanTF {#1} {
     \tl_clear:N \l__myreport_bib_toc_tl

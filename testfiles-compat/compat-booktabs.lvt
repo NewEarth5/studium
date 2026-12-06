@@ -7,7 +7,7 @@
 \begin{document}
 \START
 \mychapter{Tables}
-\begin{mytable}[firstrow=2]{lcc}{bt}{Booktabs table.}
+\begin{mytable}[label=bt, firstrow=2]{lcc}{Booktabs table.}
   \toprule
   Name & \multicolumn{2}{c}{Values} \\
   \midrule

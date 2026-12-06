@@ -6,10 +6,10 @@
 \START
 \SHOWLIST{mytoc}
 \mytableofcontents
-\mysection{Main}[label=m]
+\mysection[label=m]{Main}
 \begin{myannex}
-\mysection{Annex one}[label=a1]
-\mysubsection{Annex sub}[label=asub]
+\mysection[label=a1]{Annex one}
+\mysubsection[label=asub]{Annex sub}
 \SHOWTHE
 \end{myannex}
 \SHOWREF{sec:m}\SHOWREF{ann:sec:a1}\SHOWREF{ann:subsec:asub}
