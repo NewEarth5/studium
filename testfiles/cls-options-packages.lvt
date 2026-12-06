@@ -1,8 +1,10 @@
 % cls-options-packages: the keys <package>={...} given to myreport are passed
-% on to mypackage.
+% on to mypackage; the keys of the packages loaded by the class itself
+% (amsmath, the font packages) reach them.
 \input{regression-test}
 \documentclass[hyperref={linkcolor=blue}, geometry={margin=2cm},
-  biblatex={style=authoryear}]{myreport}
+  biblatex={style=authoryear}, amsmath={fleqn}, text={fontfamily=lmr},
+  lmodern={nomath}]{myreport}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
@@ -10,4 +12,6 @@
 \TYPE{linkcolor: \@linkcolor}
 \TYPE{left margin: \Gm@lmargin}
 \TYPE{biblatex style: \blx@bbxfile}
+\TYPE{amsmath fleqn: \if@fleqn true\else false\fi}
+\TYPE{lmodern options: \csname opt@lmodern.sty\endcsname}
 \end{document}

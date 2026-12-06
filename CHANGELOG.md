@@ -192,6 +192,13 @@ working name studium, rename and module split planned for 0.8.0; the
 
 #### Added
 - The keys `<package>={...}` of mypackage are class options too (passed on).
+- PDF properties: the title (`\mytitle`) and the authors (`\myaddauthor`,
+  "First Last") fill `pdftitle` and `pdfauthor` before the first page is
+  shipped out, unless the document set them.
+- Keys for the packages the class loads itself: `amsmath`, `amsfonts`,
+  `amssymb` and the font packages (`lmodern`, `tgtermes`, ..., `newtxtext`,
+  `newtxmath`), stronger than `\PassOptionsToPackage` (roadmap 0.7.5, class
+  options, "Change every package's default options").
 - Class option `size` (passed on to mypackage, like `paths`, `position`
   and `toc`).
 - `text={fontfamily=newtx}`: loads `newtxtext` and `newtxmath`
@@ -226,7 +233,7 @@ working name studium, rename and module split planned for 0.8.0; the
 
 ### Tests
 - Package options: new `pkg-options-packages`, `pkg-options-preloaded`,
-  `cls-options-packages`.
+  `cls-options-packages`, `cls-pdfinfo`, `cls-pdfinfo-user`.
 - Consistent commands: new `pkg-labels-keys` (multirun) and
   `pkg-commands-syntax`.
 - Merge of the project variants: new `pkg-subtable` (multirun),

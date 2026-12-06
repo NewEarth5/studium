@@ -3,6 +3,8 @@ Don't change this file in any respect.
 linkcolor: blue
 left margin: 56.9055pt
 biblatex style: authoryear
+amsmath fleqn: true
+lmodern options: nomath,
 (cls-options-packages.aux)
 LaTeX Warning: There were undefined references.
 Package rerunfilecheck Warning: File `cls-options-packages.out' has changed.

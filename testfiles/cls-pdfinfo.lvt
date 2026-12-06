@@ -1,0 +1,17 @@
+% cls-pdfinfo: before the first page is shipped out, the title of \mytitle
+% and the authors of \myaddauthor become the PDF title and author, unless the
+% document set them (here pdfauthor, with the hyperref key).
+\input{regression-test}
+\documentclass[hyperref={pdfsubject={Subject}}]{myreport}
+\input{mytest-helpers}
+\makeatletter
+\mytitle{Fluid simulation}
+\myaddauthor{Lindsey}{Alexandre}
+\myaddauthor[gender=f]{Dupont}{Anne}
+\begin{document}
+\START
+\TYPE{before the first page: title=[\@pdftitle] author=[\@pdfauthor]}
+Text.
+\newpage
+\TYPE{after the first page: title=[\@pdftitle] author=[\@pdfauthor]}
+\end{document}

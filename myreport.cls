@@ -54,6 +54,9 @@
 % size=<base> or size={...}                        % sizes, see mypackage.sty       %
 % <package>={<options>}                            % options of a package loaded by %
 %                                                  % mypackage, see mypackage.sty   %
+%                                                  % or by the class (amsmath,      %
+%                                                  % amsfonts, amssymb, the font    %
+%                                                  % packages)                      %
 % sectioning=<break|nobreak>                       % page break for every level     %
 % sectioning={                                     % per level; defaults:           %
 %   part=<break|nobreak>,                          % - break                        %
@@ -140,6 +143,18 @@
     #1 .code:n = {
       \tl_put_right:Nn \l__myreport_packages_tl { #1 = {##1} , }
     } ,
+  }
+}
+% The packages loaded by the class itself: <package>={<options>} is passed to
+% the package with \PassOptionsToPackage, after the options the document
+% passed itself (so the key wins).
+\clist_map_inline:nn {
+  amsmath, amsfonts, amssymb, lmodern, tgtermes, tgpagella, tgbonum,
+  tgschola, mathptmx, utopia, palatino, bookman, charter, tgadventor,
+  tgheros, helvet, tgcursor, courier, newtxtext, newtxmath
+} {
+  \keys_define:nn { myreport } {
+    #1 .code:n = { \tl_if_blank:nF {##1} { \PassOptionsToPackage {##1} {#1} } } ,
   }
 }
 \ProcessKeyOptions [ myreport ]
@@ -350,6 +365,8 @@
 %     current academic year)                                                        %
 % \mymaketitle[style=<1 or 2>, margins=title|page]                                  %
 % An item left empty is not shown.                                                  %
+% \mytitle and the \myaddauthor names also fill the PDF title and author, unless    %
+% the document sets them.                                                           %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \tl_new:N \g__myreport_course_tl
 \tl_new:N \g__myreport_course_id_tl
@@ -365,6 +382,7 @@
 \clist_map_inline:nn { professor , assistant , author } {
   \seq_new:c { g__myreport_ #1 _seq }
   \seq_new:c { g__myreport_ #1 _gender_seq }
+  \seq_new:c { g__myreport_ #1 _plain_seq }
 }
 \seq_new:N \g__myreport_author_id_seq
 \seq_new:N \l__myreport_author_seq
@@ -379,6 +397,7 @@
 \cs_new_protected:Npn \__myreport_add_person:nnnn #1#2#3#4 {
   \seq_gput_right:cn { g__myreport_ #2 _seq } { \textsc {#3} \space #4 }
   \seq_gput_right:cn { g__myreport_ #2 _gender_seq } {#1}
+  \seq_gput_right:cn { g__myreport_ #2 _plain_seq } { #4 ~ #3 }
 }
 \cs_generate_variant:Nn \__myreport_add_person:nnnn { V }
 % Keys of \myaddauthor, \myaddprofessor, \myaddassistant: gender=f|m (default m),
@@ -440,6 +459,36 @@
 \NewDocumentCommand \mydate { m } {
   \tl_gset:Nn \g__myreport_date_tl {#1}
 }
+% PDF properties: before the first page is shipped out (where hyperref writes
+% them), the title of \mytitle and the authors of \myaddauthor ("First Last",
+% separated by commas) become pdftitle and pdfauthor, unless the document
+% set them (hyperref={pdftitle=...} or \hypersetup).
+\bool_new:N \g__myreport_pdfinfo_bool
+\cs_new_protected:Npn \__myreport_pdfinfo: {
+  \tl_if_empty:cT { @pdftitle } {
+    \tl_if_blank:VF \g__myreport_title_tl {
+      \use:e {
+        \exp_not:N \hypersetup { pdftitle = { \exp_not:V \g__myreport_title_tl } }
+      }
+    }
+  }
+  \tl_if_empty:cT { @pdfauthor } {
+    \seq_if_empty:NF \g__myreport_author_plain_seq {
+      \use:e {
+        \exp_not:N \hypersetup {
+          pdfauthor = { \seq_use:Nn \g__myreport_author_plain_seq { ,~ } }
+        }
+      }
+    }
+  }
+}
+\AddToHook { shipout/before } [ myreport/pdfinfo ] {
+  \bool_if:NF \g__myreport_pdfinfo_bool {
+    \bool_gset_true:N \g__myreport_pdfinfo_bool
+    \__myreport_pdfinfo:
+  }
+}
+\DeclareHookRule { shipout/before } { myreport/pdfinfo } { before } { hyperref }
 \cs_new:Npn \__myreport_role:n #1 {
   \int_compare:nNnTF { \seq_count:c { g__myreport_ #1 _seq } } = { 1 } {
     \str_if_eq:eeTF { \seq_item:cn { g__myreport_ #1 _gender_seq } { 1 } } { f } {

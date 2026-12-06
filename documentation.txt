@@ -38,6 +38,11 @@
 %         skins, minted; mhchem: version=4);                                        %
 %       - the options passed with \PassOptionsToPackage{...}{<package>} before;     %
 %       - the key <package>={...}.                                                  %
+%     myreport also has keys for the packages it loads itself: amsmath, amsfonts,   %
+%     amssymb and the font packages (lmodern, tgtermes, tgpagella, tgbonum,         %
+%     tgschola, mathptmx, utopia, palatino, bookman, charter, tgadventor,           %
+%     tgheros, helvet, tgcursor, courier, newtxtext, newtxmath); these can          %
+%     only be class options.                                                        %
 %     A package loaded before mypackage keeps the options it was loaded with;       %
 %     the defaults and the key are then given to its setup command.                 %
 %     A value containing a command (fontsize=\small) cannot be a class option:      %
@@ -161,6 +166,10 @@
 %     - \myacademicyear default: \mycurrentacyear. \mydate default: \today.         %
 %       An empty value (\mydate{}) is not shown.                                    %
 %     - \myimage default: width=1. \mylogo default: height=0.035.                   %
+%     - The PDF properties Title and Author are filled from \mytitle and the        %
+%       \myaddauthor names ("First Last", separated by commas), unless the          %
+%       document sets them (hyperref={pdftitle=..., pdfauthor=...} or               %
+%       \hypersetup).                                                               %
 %     - style= (default 1): the layout of the title page. margins=title             %
 %       (default) uses the title-page margins, margins=page keeps the current       %
 %       ones.                                                                       %

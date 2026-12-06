@@ -86,7 +86,7 @@ Unchanged from the former TODO.txt except where marked.
   - [x] `*` for no toc/lof/lot/lol on all relevant commands
 
 - [ ] Class options
-  - [ ] Change every package's default options with `<package>={<options>}`
+  - [x] Change every package's default options with `<package>={<options>}`
   - [ ] Annex sectioning per level: `sectioning={..., annex={part=..., ...}}`
 
 - [ ] Layout options
