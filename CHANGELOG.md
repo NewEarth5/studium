@@ -15,6 +15,13 @@ The roadmap moved from `TODO.txt` to `ROADMAP.md` (adopted 2026-12-06:
 working name studium, rename and module split planned for 0.8.0; the
 0.7.5 items are unchanged).
 
+### Licence (all files)
+- Copyright line and LPPL 1.3c notice ("or any later version",
+  maintenance status "maintained", Current Maintainer Alexandre Lindsey)
+  at the top of `mypackage.sty`, `myreport.cls`, the `.cwl` files,
+  `documentation.txt`, `mydemo.sty`, the test helpers and the l3build
+  files; README "Licence" section (roadmap 0.7.5, "LPPL 1.3c notice").
+
 ### mypackage.sty
 
 #### Added
@@ -273,6 +280,9 @@ working name studium, rename and module split planned for 0.8.0; the
 - Robustness: new `pkg-robustness`, `cls-robustness`; `pkg-load` lists
   amsmath, bookmark, csquotes; `pkg-options-packages` also checks
   `amsmath={fleqn}`.
+- `cls-robustness` checks the unknown font family in the document (the
+  error at load time printed a line number of the class, which changed at
+  every edit).
 - CI: new job "Oldest LaTeX (TeX Live 2023)" in `tests.yml` (typesets
   every demo with TeX Live 2023).
 - Package options: new `pkg-options-packages`, `pkg-options-preloaded`,

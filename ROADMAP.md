@@ -104,7 +104,7 @@ page, structure and look**, with its own rules and features.
   - [ ] Hook names fixed once: `stu/<object>/before`, `stu/<object>/after`, `stu/caption`, `stu/titlepage`, ...
   - [ ] Listed in the manual and tested
 
-- [ ] LPPL 1.3c notice ("or any later version") and copyright line at the top of every source file
+- [x] LPPL 1.3c notice ("or any later version") and copyright line at the top of every source file
 
 ### Report class
 
@@ -136,7 +136,7 @@ page, structure and look**, with its own rules and features.
 
 - [ ] Hooks for overrides
 
-- [ ] LPPL 1.3c notice
+- [x] LPPL 1.3c notice
 
 ---
 
