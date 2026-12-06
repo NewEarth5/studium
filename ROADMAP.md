@@ -3,11 +3,7 @@
 Adopted 2026-12-06 (replaces the former `TODO.txt`).
 
 Working name: **studium** (prefix `stu`), free on CTAN as a package id and
-as a file name on 2026-12-06. Final choice before 0.8.0; alternatives are in
-[Naming](#naming).
-
-Legend: `[NEW]` = not in the former TODO.txt, `[MOVED]` = moved from another
-version.
+as a file name on 2026-12-06. Final choice before 0.8.0.
 
 ## Bundle layout after 0.8.0
 
@@ -53,30 +49,33 @@ Unchanged from the former TODO.txt except where marked.
   - [x] Make all sizes a percentage of `\textwidth` (width) or `\textheight` (height) for figures, subfigures, tables, listings, etc.
   - [x] Make the size base of a command an option in the clist to override the package default
   - [x] Commands with several sizes (subfigures, tables, etc.): sizes add up to 100% of the usable space after padding when the base is text
+
 - [ ] Make commands consistent
   - [ ] Optional first argument that is a clist
   - [ ] Label as a key of the clist
   - [ ] Same place for mandatory and optional arguments across all commands
-  - [ ] No trailing optional argument after the last mandatory one (a `[` starting the next line is eaten) `[NEW]`
+  - [ ] No trailing optional argument after the last mandatory one (a `[` starting the next line is eaten)
   - [ ] `*` for no toc/lof/lot/lol on all relevant commands
+
 - [ ] Package options
   - [ ] Change every package's default options with `<package>={<options>}`
   - [ ] Make hyperref options actually affect the document
-  - [ ] `\mypackagesetup{...}` to set the same keys after loading `[NEW]`
+  - [ ] `\mypackagesetup{...}` to set the same keys after loading
+
 - [ ] Improve robustness
   - [ ] Self-sustaining package (no exterior includes), unused imports removed
   - [ ] Error and warning messages
   - [ ] Every command key validated, with an error or warning
   - [x] Error message when mypseudocode is used without clrscode3e
-  - [ ] `\NeedsTeXFormat` set to the oldest LaTeX actually tested (e-type expl3 functions need a 2023 kernel), with an l3build config that tests it `[NEW]`
+  - [ ] `\NeedsTeXFormat` set to the oldest LaTeX actually tested (e-type expl3 functions need a 2023 kernel), with an l3build config that tests it
+
 - [ ] Improve unit and value typesetting
   - [ ] An equivalent of siunitx (or an addition to it) for imperial units
   - [ ] Improve/simplify the siunitx interface
   - [ ] Unit standard setting (imperial or metric) with automatic conversion, unit mapping tables and rounding settings
 - [ ] Hooks for overrides
-- [ ] LPPL 1.3c notice ("or any later version") and copyright line at the top of every source file `[MOVED from 1.0]`
 
-Moved to 0.8.0: "Labels compatible with cleveref" (free with standard counters).
+- [ ] LPPL 1.3c notice ("or any later version") and copyright line at the top of every source file
 
 ### Report class
 
@@ -85,68 +84,71 @@ Moved to 0.8.0: "Labels compatible with cleveref" (free with standard counters).
   - [ ] Label as a key of the clist
   - [ ] Same place for mandatory and optional arguments across all commands
   - [ ] `*` for no toc/lof/lot/lol on all relevant commands
+
 - [ ] Class options
   - [ ] Change every package's default options with `<package>={<options>}`
   - [ ] Annex sectioning per level: `sectioning={..., annex={part=..., ...}}`
+
 - [ ] Layout options
   - [ ] Interline spacing (default, double, or a dimension)
   - [ ] Paper size
   - [ ] Margins
   - [ ] One-sided or two-sided
   - [ ] Print or screen mode
+
 - [ ] Improve robustness
   - [ ] Self-sustaining class
   - [ ] Error and warning messages
   - [ ] Every command key validated
+
 - [ ] Hooks for overrides
-- [ ] LPPL 1.3c notice `[MOVED from 1.0]`
+
+- [ ] LPPL 1.3c notice
 
 ---
 
-## 0.8.0 Foundations (breaking, done once before 1.0) `[NEW]`
+## 0.8.0 Foundations (breaking, done once before 1.0)
 
-### Naming
+### Package
 
-- [ ] Confirm the name (CTAN package id and file search) and the prefix
-- [ ] Rename files, `\stu...` commands, keys, messages, colours (`studium-...`), internals (`\__studium_...`), counters
-- [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix
-- [ ] Update tests, demos, `.cwl` files, README and CHANGELOG
-
-### Split into modules
+- [ ] Naming
+  - [ ] Confirm the name (CTAN package id and file search) and the prefix
+  - [ ] Rename files, `\stu...` commands, keys, messages, colours (`studium-...`), internals (`\__studium_...`), counters
+  - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix
+  - [ ] Update tests, demos, `.cwl` files, README and CHANGELOG
 
 - [ ] Create the files of [Bundle layout](#bundle-layout-after-080)
-- [ ] Every leaf loads alone (`\usepackage{studium-table}` works without `studium.sty`), with one l3build test per leaf loaded alone
-- [ ] Groups (`studium-floats`) only load their leaves; no groups of groups
-- [ ] Commands of a module that is not loaded give an error naming the module
-- [ ] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
-- [ ] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
+  - [ ] Every leaf loads alone (`\usepackage{studium-table}` works without `studium.sty`), with one l3build test per leaf loaded alone
+  - [ ] Groups (`studium-floats`) only load their leaves; no groups of groups
+  - [ ] Commands of a module that is not loaded give an error naming the module
+  - [ ] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
+  - [ ] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
 
-### Standard LaTeX underneath (package)
+- [ ] Standard LaTeX underneath
+  - [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
+  - [ ] Standard `\listoffigures`, `\listoftables`, list of listings
+  - [ ] Reference names from the counter (`\@currentcounter`), labels kept as typed
+  - [ ] Equations on the standard `equation` counter (`\eqref` and `align` work)
+  - [ ] Labels compatible with cleveref
 
-- [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
-- [ ] Standard `\listoffigures`, `\listoftables`, list of listings
-- [ ] Reference names from the counter (`\@currentcounter`), labels kept as typed
-- [ ] Equations on the standard `equation` counter (`\eqref` and `align` work)
-- [ ] Labels compatible with cleveref `[MOVED from 0.7.5]`
+### Report class
 
-### Sectioning on the standard commands (class)
+- [ ] Sectioning on the standard commands (class)
+  - [ ] `\part`, `\chapter`, `\section`, ... keep their syntax (`*`, `[short]`, `{title}`); an optional argument containing `=` is read as keys: `\chapter[label=intro, toc={Short}]{Title}`
+  - [ ] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working
+  - [ ] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings
+  - [ ] Numbering from the highest level used: `structure=auto|part|chapter|section` (default auto); the source scan only for auto
+  - [ ] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
+  - [ ] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line, `label=`)
+  - [ ] Annexes on `\appendix`: letters, page numbering a, b, ...
 
-- [ ] `\part`, `\chapter`, `\section`, ... keep their syntax (`*`, `[short]`, `{title}`); an optional argument containing `=` is read as keys: `\chapter[label=intro, toc={Short}]{Title}`
-- [ ] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working
-- [ ] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings
-- [ ] Numbering from the highest level used: `structure=auto|part|chapter|section` (default auto); the source scan only for auto
-- [ ] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
-- [ ] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line, `label=`)
-- [ ] Annexes on `\appendix`: letters, page numbering a, b, ...
-
-### Dependencies only when needed
-
-- [ ] `code=minted|listings|auto` (auto: minted when shell-escape is on, otherwise listings)
-- [ ] svg, chemmacros, mhchem, bbm, upgreek only with their module or option
-- [ ] babel not loaded when babel or polyglossia already is; language from the class options
-- [ ] biblatex style as an option (numeric, authoryear, ieee, apa, ...); `\addbibresource` left to the user or a key
-- [ ] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
-- [ ] `\pagenumbering` no longer redefined
+- [ ] Dependencies only when needed
+  - [ ] `code=minted|listings|auto` (auto: minted when shell-escape is on, otherwise listings)
+  - [ ] svg, chemmacros, mhchem, bbm, upgreek only with their module or option
+  - [ ] babel not loaded when babel or polyglossia already is; language from the class options
+  - [ ] biblatex style as an option (numeric, authoryear, ieee, apa, ...); `\addbibresource` left to the user or a key
+  - [ ] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
+  - [ ] `\pagenumbering` no longer redefined
 
 ---
 
@@ -157,100 +159,148 @@ Moved to 0.8.0: "Labels compatible with cleveref" (free with standard counters).
 - [ ] Program include works as intended
   - [ ] Colours
   - [ ] Line numbers
-  - [ ] Inline code `\stucode[<language>]{...}` `[NEW]`
+  - [ ] Inline code `\stucode[<language>]{...}`
+
 - [ ] Tables easier to read and write
   - [ ] Column type that always takes a percentage of the width
-  - [ ] Centred p/m/b columns with l/c/r prefixes instead of `>{\centering\arraybackslash}`
-  - [ ] X-type columns sharing the space evenly
-  - [ ] Better colour controls
+  - [ ] Have `siunitx` compatibility with S column type
+  - [ ] Create N and U column types that are right and left aligned respectively, and wrap in `siunitx`'s `\num` and `\unit`
+  - [ ] Better colour controls, with no colours as the default
   - [ ] `firstrow` consistent with multicolumns and multirows (real row number, pattern kept)
   - [ ] Easy line styles between rows and columns (dotted, dashed, ...)
   - [ ] Built with tabularray, tabularx, array, arydshln, etc.
   - [ ] Clearer overfull row warnings
+  - [ ] Create custom \toprule, \midrule, and \bottomrule to make their differences clearer
+
 - [ ] Page split into columns with figures, text, etc. on either side
   - [ ] Environment that splits a page (no page break inside)
   - [ ] Everything behaves correctly inside (except footnotes)
   - [ ] Floats stay inside their column
   - [ ] Nesting or n columns with sizes
   - [ ] Replaces mysub and mysubfigure: the figure command works inside it
-- [ ] Figures of any content: TikZ, pgfplots, `\includepdf` pages, text `[NEW]`
+
+- [ ] Figures of any content
+  - [ ] TikZ, pgfplots, `\includepdf` pages, text
+  - [ ] Make `\stuinclude` compatible with `\includepdf`
+
 - [ ] Bibliography
   - [ ] Remove empty bib warnings
   - [ ] Easier custom reference types
   - [ ] Easier custom reference categories
-  - [ ] Several `.bib` files `[NEW]`
+  - [ ] Several `.bib` files support
+
 - [ ] Glossary and acronyms
   - [ ] Environment with a sub-element per entry
-  - [ ] List of symbols / nomenclature `[NEW]`
-- [ ] Theorem-like environments (definition, theorem, lemma, example, remark, proof), localised, numbered like other objects `[NEW]`
-- [ ] Draft mode: label names in the margin, DRAFT watermark, `\stutodo{...}`, optional line numbers `[NEW]`
-- [ ] Public word interface: `\stusetword[<language>]{<word>}{<text>}` `[NEW]`
-- [ ] Organisation profiles: `profile=<name>` loads `studium-<name>.cfg` (logo, unit or company name, colours, words, title page defaults); a template `.cfg`; ULiege as its own profile, without logo files that cannot be relicensed `[NEW]`
+  - [ ] List of symbols / nomenclature
+  - [ ] Make it have a `.bib` style implementation?
+
+- [ ] Theorem-like environments
+  - [ ] definition, theorem, lemma, example, remark, proof
+  - [ ] localised
+  - [ ] numbered like other objects
+
+- [ ] Draft mode
+  - [ ] label names in the margin
+  - [ ] DRAFT watermark
+  - [ ] `\stutodo{...}` that adds red text to the location and can have a list of TODOs?
+  - [ ] optional line numbers
+
+- [ ] Public word interface `\stusetword[<language>]{<word>}{<text>}`
+  - [ ] add languages
+  - [ ] changes words
+
+- [ ] Organisation profiles
+  - [ ] `profile=<name>` loads `studium-<name>.cfg`
+  - [ ] logo, unit or company name, colours, words, title page defaults
+  - [ ] a template `.cfg`
+  - [ ] ULiege as its own profile, without logo files that cannot be relicensed
 
 ### Report class
 
 - [ ] List-of separators between parts/chapters (spacing, names or nothing)
+
 - [ ] Title page
-  - [ ] Uses the title data of `studium-title` (also fills pdftitle/pdfauthor) `[NEW]`
+  - [ ] Uses the title data of `studium-title` (also fills pdftitle/pdfauthor)
   - [ ] Custom role names (professor, assistant, supervisor, manager, ...), gender, etc.
   - [ ] Background image option (`\stubgimage{}`)
   - [ ] Spacing scales with paper size
   - [ ] Style 1 cut-off for long lists ("et al.")
-- [ ] Front matter: acknowledgements, dedication, declaration of authorship, keywords, second-language abstract, list of abbreviations, executive summary `[NEW]`
-- [ ] Localisation: indentation, decimal separator, SI defaults per language
-- [ ] Sectioning: keep headings off the bottom of a page with a minimum of lines after them (mostly done by 0.8.0), as a class option
+
+- [ ] Front matter
+  - [ ] acknowledgements
+  - [ ] dedication
+  - [ ] declaration of authorship
+  - [ ] keywords
+  - [ ] second-language abstract
+  - [ ] list of abbreviations
+  - [ ] executive summary
+
+- [ ] Localisation
+  - [ ] indentation
+  - [ ] decimal separator
+  - [ ] SI defaults
+
+- [ ] Sectioning
+  - [ ] keep headings off the bottom of a page with a minimum of lines after them (mostly done by 0.8.0)
+  - [ ] class option?
+
 - [ ] Page numbering continues across annexes inserted in the middle
-- [ ] Presentation
+
+- [ ] Presentation (may be moved to `studium-kreport.cls`)
   - [ ] Main and secondary colour options (defaults = current look)
   - [ ] Header and footer on every page, with commands for part/chapter name and number, page number
   - [ ] `\markboth` in headings so `\leftmark`/`\rightmark` work (free from 0.8.0)
-- [ ] Word or page count report in the log `[NEW]`
+
+- [ ] Word or page count report:
+  - [ ] In the log
+  - [ ] Recap/stats page command only visible in draft mode
+  - [ ] Different stats with and without listofs, titlepage, abstract, introduction, conclusion? (may need to add custom \conclusion), annexes, bibliography, etc. 
 
 ---
 
 ## 0.9.0 Documentation and metadata
 
 - [ ] User manual `studium-doc.tex` -> `studium-doc.pdf` (l3doc or a plain class), built by `l3build doc`
-- [ ] `.dtx`/`.ins` only if docstrip is wanted to generate the modules (decide after the split)
+
 - [ ] README.md for users: purpose, author and contact, licence, requirements, install
+
 - [ ] One `.cwl` per module
+
 - [ ] Remove documentation.txt (replaced by the manual)
+
 - [ ] Engine support list
+
 - [ ] Tagged PDF (needs the standard sectioning and floats of 0.8.0)
+
 - [ ] Accessibility (PDF/UA-2)
 
 ## 0.9.5 New classes `[NEW]`
 
-- [ ] `studium-beamer.cls`: beamer + core, title, refs, code, math, units (objects as non-floating blocks), title slide from the title data, profile colours
-- [ ] `studium-kreport.cls`: scrreprt + the same modules; `\RedeclareSectionCommand`, scrlayer-scrpage, tocbasic
+- [ ] `studium-beamer.cls`
+  - [ ] beamer + core, title, refs, code, math, units (objects as non-floating blocks)
+  - [ ] title slide from the title data
+  - [ ] profile colours
+
+- [ ] `studium-kreport.cls`
+  - [ ] scrreprt + the same modules
+  - [ ]`\RedeclareSectionCommand`, scrlayer-scrpage, tocbasic
+  - [ ] makes nicer reports to "sell"
+
+- [ ] `studium-thesis.cls`
+  - [ ] thesis + the same modules?
+  - [ ] adds and respects all of the thesis guidelines
 
 ## 1.0.0 CTAN
 
 - [ ] `uploadconfig` in build.lua (pkg, version, author, `license = "lppl1.3c"`, summary, ctanPath, repository, bugtracker)
+
 - [ ] `l3build ctan`: zip with top directory `studium`, README, sources, PDF manual; no `.git`, `.github`, `.vscode`, `build/`; LF line endings
+
 - [ ] Upload with `l3build upload`, always from the same email address
+
 - [ ] TeX Live and MiKTeX pick it up from CTAN
 
 ---
-
-## Naming
-
-Free on CTAN (package id and file names) on 2026-12-06, none tied to universities:
-
-| Name | Latin meaning | Prefix | Note |
-|---|---|---|---|
-| studium | zeal, pursuit, study | `stu` | Classical sense is broad ("devoted work"); Italian *studio* also means an office or firm |
-| opus | a work | `opus` | Broadest; whole name works as prefix |
-| fabrica | workshop | `fab` | Fits labs and companies |
-| forma | form, template | `forma` | Says what a template bundle is |
-| stilus | writing tool, style | `stil` | Origin of the word "style" |
-| charta | paper, document | `cha` | |
-| relatio | report, account | `rel` | Most descriptive for reports |
-| folium | sheet, leaf | `fol` | |
-
-Taken or clashing: quire, labbook, seminar, acta (vxu), textus (missaali),
-officina (w-a-schmidt), nexus (nexus-otf), scriptor and scrinium (`scr` is
-KOMA-Script's prefix), documentum (`doc` is the doc package).
 
 ## Supported languages
 
