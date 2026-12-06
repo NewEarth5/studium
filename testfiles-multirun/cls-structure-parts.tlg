@@ -19,16 +19,14 @@ Don't change this file in any respect.
 -------- cls-structure-parts.mytoc (end) -----------
 (cls-structure-parts.mytoc
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ] [1
 ]
 COUNTERS: part=1, chapter=1, section=1, subsection=1, subsubsection=1, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=2 (2)
-THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.1] subsubsection=[1.1.1.1.1] figure=[1.1.0] subfigure=[1.1.0.] table=[1.1.0] program=[1.1.0] equation=[1.1.0]
+THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.1] subsubsection=[1.1.1.1.1] figure=[1.0] subfigure=[1.0.] table=[1.0] program=[1.0] equation=[1.0]
 <images/wide.png, id=47, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.2] subsubsection=[1.1.1.2.0] figure=[1.1.1] subfigure=[1.1.1.] table=[1.1.0] program=[1.1.0] equation=[1.1.0]
+THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.2] subsubsection=[1.1.1.2.0] figure=[1.1] subfigure=[1.1.] table=[1.0] program=[1.0] equation=[1.0]
 [2
 pdfTeX warning (ext4): destination with the same identifier (name{mysubsubsection.1.1.1.1.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -39,7 +37,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{mysection.1.1.
                                                   \__shipout_drop_firstpage_...
 l. ...
                                           <./images/wide.png (PNG copy)>]
-THE: part=[1] chapter=[1.2] section=[1.2.0] subsection=[1.2.0.0] subsubsection=[1.2.0.0.0] figure=[1.2.0] subfigure=[1.2.0.] table=[1.2.0] program=[1.2.0] equation=[1.2.0]
+THE: part=[1] chapter=[1.2] section=[1.2.0] subsection=[1.2.0.0] subsubsection=[1.2.0.0.0] figure=[1.1] subfigure=[1.1.] table=[1.0] program=[1.0] equation=[1.0]
 <images/tall.png, id=56, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
@@ -54,7 +52,7 @@ l. ...
 ]
 [6
 ]
-THE: part=[2] chapter=[2.1] section=[2.1.0] subsection=[2.1.0.0] subsubsection=[2.1.0.0.0] figure=[2.1.0] subfigure=[2.1.0.] table=[2.1.0] program=[2.1.0] equation=[2.1.0]
+THE: part=[2] chapter=[2.1] section=[2.1.0] subsection=[2.1.0.0] subsubsection=[2.1.0.0.0] figure=[2.0] subfigure=[2.0.] table=[2.0] program=[2.0] equation=[2.0]
 [7
 ]
 pdfTeX warning (ext4): destination with the same identifier (name{mypart.2}) has been already used, duplicate ignored
@@ -64,7 +62,7 @@ l. ...
             {Forced part number}[number=5, label=p5] [8
 ]
 FLAGS: part=T, chapter=T, section=T, subsection=T, subsubsection=T, annex=F, bib=F, highest=mypart
-COUNTERS: part=5, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=9 (9)
+COUNTERS: part=5, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=9 (9)
 REF part:p1: number=[1] page=[1] anchor=[mypart.1]
 REF chap:c1: number=[1.1] page=[2] anchor=[mychapter.1.1]
 REF sec:s1: number=[1.1.1] page=[2] anchor=[mysection.1.1.1]
@@ -75,8 +73,8 @@ REF chap:c7: number=[1.7] page=[4] anchor=[mychapter.1.7]
 REF part:p2: number=[2] page=[6] anchor=[mypart.2]
 REF chap:c21: number=[2.1] page=[7] anchor=[mychapter.2.1]
 REF part:p5: number=[5] page=[9] anchor=[mypart.5]
-REF fig:wide: number=[1.1.1] page=[2] anchor=[myfigure.1.1.1]
-REF fig:tall: number=[1.2.1] page=[3] anchor=[myfigure.1.2.1]
+REF fig:wide: number=[1.1] page=[2] anchor=[myfigure.1.1]
+REF fig:tall: number=[1.2] page=[3] anchor=[myfigure.1.2]
 [9
 ]
 (cls-structure-parts.aux)

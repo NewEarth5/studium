@@ -14,6 +14,18 @@ yet, with the version that should address them).
 ### mypackage.sty
 
 #### Added
+- **Sub-tables** (from the project variants): environments `mysubtab` /
+  `mysubtab*` (a table made of sub-tables, label `tab:<label>`) and
+  `mysubtable` (`[<options>]{<columns>}[<caption>]{<width>}[<position>]`,
+  label `tab:<label>:<letter>`, counter `mysubtable`, `\themysubtable`).
+  The widths follow the rules of `\mysubfigure` (shares of the row after
+  the gaps, rows, warning, `base=`).
+- `mypseudocode` loads nothing itself any more: mypackage loads `clrscode3e`
+  at the end of the preamble, unless `algpseudocode`, `algorithmic`,
+  `algorithm2e` or `clrscode` is loaded (they define the same commands).
+  `mypseudocode` without `codebox` gives the error "mypseudocode needs the
+  codebox environment of the package clrscode3e" (roadmap 0.7.5, "Error
+  message when mypseudocode is used without clrscode3e").
 - **Sizes** (roadmap 0.7.5, "Better and more consistent size controls").
   Every size of a command is a number or a length; a number is read
   according to a *base*:
@@ -72,8 +84,33 @@ yet, with the version that should address them).
   captions itself).
 - `\mysub`, `mysub*`: the content is read as an argument (`+b`); it cannot
   contain verbatim material (it could not before either, inside a float).
+- `mysub` / `mysub*` renamed `mysubfig` / `mysubfig*` (pairs with
+  `mysubtab`; no alias, breaking before 1.0 is accepted).
+- With parts, figures, tables, programs and equations are numbered
+  `<part>.<n>` (before `<part>.<chapter>.<n>`).  The numbered objects
+  restart at each new number of the level shown in their number (the
+  highest level used); this is now done by the package (`\counterwithin*`,
+  moved when the highest level changes), not by the class, so that every
+  class using mypackage gets it.
+- `mytable` / `mytable*`: the tabular is typeset in a box first and the
+  caption is as wide as the table (at least 0.75 `\linewidth`, as for
+  figures), instead of the whole line. The rows are read as an argument
+  (`+b`): no verbatim material inside. The row-colour options are kept.
+- `\myref`, `\myseeref`: a non-breaking space between the word and the
+  number ("Figure~1.2"), so that they are never split across lines.
+  `\myref` also accepts a label without `:` (`abst`, `intro`).
+- Programs: black and white by default: minted style `bw` (class/type and
+  imported names not in bold), white background and number column, black
+  frame of 0.5pt, grey line numbers, `\small` code. The former colours stay
+  available (`bgcol=mypackage-program-bg, numbgcol=mypackage-program-numbg,
+  numcol=mypackage-program-num`).
+- Message "The subfigures of row ..." is now `sub-row-too-wide`, shared by
+  sub-figures and sub-tables ("The subtables of row <n> of table ...").
 
 #### Fixed
+- `\myfigure` in a subfolder of the images folder
+  (`\myfigure{diagrams/flow.png}`): the label is `fig:flow`; checked with a
+  new test (it already worked).
 - `\myinclude`/`\myfigure`/`\mysubfigure` with both `height=` and `width=`
   no longer distort the image: it keeps its proportions and fits in the
   box (`keepaspectratio`; `.svg` files already did). Known issue of 0.7.0.
@@ -87,13 +124,38 @@ yet, with the version that should address them).
   `p{}` columns adding up to `\textwidth` are overfull; left for 0.8.0
   (percentage column type).
 
+#### Removed
+- `chemmacros` is no longer loaded (heavy, unused by the package; load it
+  in the document if needed). As a side effect, the `psfrag.pro` special
+  it brought into every PDF is gone.
+- `mysub`, `mysub*` (see `mysubfig`).
+
 ### myreport.cls
 
 #### Added
 - Class option `size` (passed on to mypackage, like `paths`, `position`
   and `toc`).
+- `text={fontfamily=newtx}`: loads `newtxtext` and `newtxmath`
+  (Times-like text and maths); the default stays `cmr`.
+
+#### Changed
+- `\myintroduction(*)`: always unnumbered, at the highest level used,
+  label `intro` (first introduction only); the options `number=` and
+  `label=` are removed. `*`: not in the table of contents.
+- `\myabstract(*)`: label `abst` (first abstract only); the optional
+  `<label>` is removed.
+- A sectioning command with `number=<n>` now steps the counter to `<n>`,
+  so that lower levels and numbered objects restart too.
+- The reset of the numbered objects at sections, subsections and
+  subsubsections moved into mypackage (see above).
 
 ### Tests
+- Merge of the project variants: new `pkg-subtable` (multirun),
+  `pkg-subtable-size`, `cls-font-newtx`, `cls-numbering-parts` (multirun),
+  `pkg-figure-subfolder` (multirun); `compat-algorithms` checks the
+  `mypseudocode` error; `compat-chemistry` no longer expects `\ch`;
+  `pkg-load` (packages, `mysubfig`, `mysubtab`, `mysubtable`); the
+  front-matter and reference tests use the fixed labels `abst` / `intro`.
 - New: `pkg-options-size`, `pkg-options-size-keys`, `pkg-size`,
   `pkg-subfigure-size`, `pkg-program-size` (`testfiles/`).
 - `pkg-include`: the empty option list now gives the default size, a new
@@ -103,7 +165,7 @@ yet, with the version that should address them).
   (`pkg-subfigure`, ...), `\myfigure` with both sizes (`pkg-figure`), the
   boxes of `\myprogram` floats.
 
-## [0.7.0] - unreleased (branch `v0.7.0`)
+## [0.7.0] - 2026-11-03
 
 Refactoring release (roadmap 0.7.0). The commands, their arguments and the
 output are unchanged: the demo report gives a pixel-identical PDF and every

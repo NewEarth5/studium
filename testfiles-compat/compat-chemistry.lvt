@@ -1,5 +1,5 @@
-% compat-chemistry: chemmacros, mhchem and siunitx (all loaded or used by
-% the package) together.
+% compat-chemistry: mhchem and siunitx (mhchem loaded by the package) together.
+% chemmacros is no longer loaded by the package (0.7.5): \ch is undefined.
 \input{regression-test}
 \documentclass{myreport}
 \usepackage{siunitx}

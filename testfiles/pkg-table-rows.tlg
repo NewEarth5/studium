@@ -3,8 +3,6 @@ Don't change this file in any respect.
 mytable: rownum=4
 mytable*: rownum=3
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 (pkg-table-rows.aux)
 LaTeX Warning: There were undefined references.

@@ -160,6 +160,8 @@
 % default family of the document (\familydefault, used by \normalfont, so also      %
 % in captions, footnotes, ...). The default cmr leaves LaTeX's default alone,       %
 % so that a main font chosen with fontspec still works.                             %
+% newtx is not a family but a set of packages (newtxtext, newtxmath: Times-like     %
+% text and maths fonts); they set the families themselves.                          %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
 \prop_const_from_keyval:Nn \c__myreport_font_packages_prop {
@@ -184,14 +186,16 @@
   lmtt = lmodern,
   qcr = tgcursor,
   pcr = courier,
+  newtx = { newtxtext , newtxmath },
 }
+\clist_const:Nn \c__myreport_font_nofamily_clist { cmr , newtx }
 \tl_new:N \l__myreport_font_package_tl
 \exp_args:NNV \prop_get:NnNT \c__myreport_font_packages_prop \l__myreport_text_fontfamily_tl \l__myreport_font_package_tl {
   \tl_if_empty:NF \l__myreport_font_package_tl {
     \exp_args:NV \RequirePackage \l__myreport_font_package_tl
   }
 }
-\str_if_eq:VnF \l__myreport_text_fontfamily_tl { cmr } {
+\clist_if_in:NVF \c__myreport_font_nofamily_clist \l__myreport_text_fontfamily_tl {
   \cs_set:Npe \familydefault { \l__myreport_text_fontfamily_tl }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -678,18 +682,12 @@
   \IfBooleanTF {#2} {
     \__myreport_heading_any:nnn {#1} { } {#3}
   } {
-    \clist_if_in:nnT { section , subsection , subsubsection } {#1} {
-      \mypackage_if_above_used:nF {#1} {
-        \clist_map_inline:nn { myfigure , myprogram , myequation , mytable } {
-          \setcounter {##1} { 0 }
-        }
-      }
+    % A forced number is stepped to as well, so that the counters reset by
+    % this level (lower levels, numbered objects) restart.
+    \bool_if:NT \l__myreport_section_number_bool {
+      \setcounter { my #1 } { \int_eval:n { \l__myreport_section_number_tl - 1 } }
     }
-    \bool_if:NTF \l__myreport_section_number_bool {
-      \setcounter { my #1 } { \l__myreport_section_number_tl }
-    } {
-      \stepcounter { my #1 }
-    }
+    \stepcounter { my #1 }
     \__myreport_section_numtext:n {#1}
     \__myreport_heading_any:nVn {#1} \l__myreport_section_numtext_tl {#3}
   }
@@ -738,13 +736,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% FRONT MATTER %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \myabstract(*)[<label>] abstract (pages I, II, ...), label abst:                  %
-% \myintroduction(*)[number=<n>, label=<label>] introduction, at the highest        %
-%     level used, starts the arabic page numbering; label intro:                    %
+% \myabstract(*) abstract (pages I, II, ...), label abst                            %
+% \myintroduction(*) unnumbered introduction, at the highest level used, starts     %
+%     the arabic page numbering; label intro                                        %
+% (the labels abst and intro are given at the first use only)                       %
 % \mytableofcontents(*)[<label>] label toc:                                         %
 % \mylistoffigures(*)[<label>], \mylistoftables(*), \mylistofprograms(*),           %
 % \mylistofequations(*) labels lof:, lot:, lop:, loe:                               %
-% *: no line in the table of contents (\myintroduction*: also unnumbered).          %
+% *: no line in the table of contents.                                              %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_new_protected:Npn \__myreport_front_pagenumbering: {
   \__myreport_set_pagenumbering:n { Roman }
@@ -755,44 +754,31 @@
     \mypackage_label_name:nn {#1} { #2 \c_colon_str #3 }
   }
 }
-\NewDocumentCommand \myabstract { s o } {
+% \__myreport_front_label:nn {<anchor>} {<label>}: the anchor, and the fixed label
+% at the first use only (a second abstract or introduction is not labelled).
+\cs_new_protected:Npn \__myreport_front_label:nn #1#2 {
+  \mypackage_anchor_name:n {#1}
+  \bool_if:cF { g__myreport_ #2 _label_bool } {
+    \mypackage_label_name:nn {#1} {#2}
+    \bool_gset_true:c { g__myreport_ #2 _label_bool }
+  }
+}
+\bool_new:N \g__myreport_abst_label_bool
+\bool_new:N \g__myreport_intro_label_bool
+\NewDocumentCommand \myabstract { s } {
   \__myreport_front_pagenumbering:
   \__myreport_front_heading:n { \myabstractname }
-  \__myreport_front_anchor:nnn { myabstract } { abst } {#2}
+  \__myreport_front_label:nn { myabstract } { abst }
   \IfBooleanF {#1} {
     \mypackage_add_to_toc:en { \mypackage_highest_level: } { \myabstractname }
   }
 }
-\NewDocumentCommand \myintroduction { s O{} } {
-  \bool_set_false:N \l__myreport_section_number_bool
-  \bool_set_false:N \l__myreport_section_label_bool
-  \keys_set:nn { myreport / section } {#2}
+\NewDocumentCommand \myintroduction { s } {
   \__myreport_set_pagenumbering:n { arabic }
-  \exp_args:Ne \__myreport_introduction:nn { \mypackage_highest_level: } {#1}
-}
-\cs_new_protected:Npn \__myreport_introduction:nn #1#2 {
-  \IfBooleanTF {#2} {
-    \__myreport_heading_any:nnn {#1} { } { \myintroductionname }
-  } {
-    \bool_if:NT \l__myreport_section_number_bool {
-      \setcounter { my #1 } { \l__myreport_section_number_tl }
-    }
-    \tl_set:Nn \l__myreport_section_name_tl { \mypartname }
-    \__myreport_section_numtext:n {#1}
-    \__myreport_heading_any:nVn {#1} \l__myreport_section_numtext_tl { \myintroductionname }
-  }
-  \mypackage_anchor_name:n { myintroduction }
-  \bool_if:NT \l__myreport_section_label_bool {
-    \tl_set:Ne \l__myreport_section_fulllabel_tl {
-      intro \c_colon_str \exp_not:V \l__myreport_section_label_tl
-    }
-    \mypackage_label_name:nV { myintroduction } \l__myreport_section_fulllabel_tl
-  }
-  \IfBooleanF {#2} {
-    \mypackage_add_to_toc:nn {#1} {
-      \use:c { my #1 box } [l] { \l__myreport_section_numtext_tl }
-      \hspace { 1em } \myintroductionname
-    }
+  \__myreport_heading_any:enn { \mypackage_highest_level: } { } { \myintroductionname }
+  \__myreport_front_label:nn { myintroduction } { intro }
+  \IfBooleanF {#1} {
+    \mypackage_add_to_toc:en { \mypackage_highest_level: } { \myintroductionname }
   }
 }
 \prop_const_from_keyval:Nn \c__myreport_listof_names_prop {

@@ -1,0 +1,44 @@
+% pkg-subtable-size: the widths of the mysubtable environments in a mysubtab
+% group (0.7.5): the same rules as \mysubfigure (see pkg-subfigure-size).
+% WIDTH: width of the sub-table, and whether it starts its row.
+\input{regression-test}
+\documentclass{article}
+\usepackage{mypackage}
+\input{mytest-helpers}
+\ExplSyntaxOn
+\NewDocumentCommand \W { } {
+  \bool_if:NF \l__mypackage_sub_scan_bool {
+    \typeout { WIDTH~\dim_use:N \l__mypackage_sub_width_dim
+      \bool_if:NT \l__mypackage_sub_first_bool { ~(first~of~its~row) } }
+  }
+}
+\ExplSyntaxOff
+% The width is local to the environment: shown at its end.
+\AddToHook{env/mysubtable/end}{\W}
+\hbadness=10000
+\begin{document}
+\START
+\TEST{Reference lengths}{%
+  \TYPE{textwidth=\the\textwidth, 1em=\the\dimexpr1em\relax}%
+  \TYPE{(textwidth-1em)/2=\the\dimexpr(\textwidth-1em)/2\relax}%
+}
+\TEST{Two halves fill the row}{%
+  \begin{mysubtab}{halves}{Two halves.}[H]
+    \begin{mysubtable}{cc}[A]{0.5}a & b \\\end{mysubtable}
+    \begin{mysubtable}{cc}[B]{0.5}c & d \\\end{mysubtable}
+  \end{mysubtab}
+}
+\TEST{Rows: a row of 0.6 + 0.6 is too wide}{%
+  \begin{mysubtab}{rows}{Two rows.}[H]
+    \begin{mysubtable}{c}[A]{1}a \\\end{mysubtable}\\
+    \begin{mysubtable}{c}{0.6}b \\\end{mysubtable}
+    \begin{mysubtable}{c}{0.6}c \\\end{mysubtable}
+  \end{mysubtab}
+}
+\TEST{A length and base=cm}{%
+  \begin{mysubtab*}{abs}{Lengths.}[H]
+    \begin{mysubtable}{c}{4cm}a \\\end{mysubtable}
+    \begin{mysubtable}[base=cm]{c}{4}b \\\end{mysubtable}
+  \end{mysubtab*}
+}
+\end{document}

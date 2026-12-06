@@ -2,8 +2,6 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 (compat-reporttex.mytoc
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 <images/wide.png, id=19, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
@@ -20,6 +18,7 @@ TEST 1: References in French
 .\T1/cmr/m/n/10.95 o
 .\T1/cmr/m/n/10.95 i
 .\T1/cmr/m/n/10.95 r
+.\penalty 10000
 .\glue 3.63054 plus 1.81337 minus 1.20892
 .\T1/cmr/m/n/10.95 F
 .\T1/cmr/m/n/10.95 i
@@ -27,6 +26,7 @@ TEST 1: References in French
 .\T1/cmr/m/n/10.95 u
 .\T1/cmr/m/n/10.95 r
 .\T1/cmr/m/n/10.95 e
+.\penalty 10000
 .\glue 3.63054 plus 1.81337 minus 1.20892
 .\T1/cmr/m/n/10.95 1
 .\T1/cmr/m/n/10.95 .
@@ -49,6 +49,7 @@ l. ...
 .\T1/cmr/m/n/10.95 i
 .\T1/cmr/m/n/10.95 o
 .\T1/cmr/m/n/10.95 n
+.\penalty 10000
 .\glue 3.63054 plus 1.81337 minus 1.20892
 .\T1/cmr/m/n/10.95 1
 .\T1/cmr/m/n/10.95 .

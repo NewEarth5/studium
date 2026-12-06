@@ -1,4 +1,4 @@
-% pkg-subfigure-size: the widths of \mysubfigure in a mysub group.  With
+% pkg-subfigure-size: the widths of \mysubfigure in a mysubfig group.  With
 % base=text the widths are fractions of the space that the gaps between the
 % subfigures of a row leave (size={gap=...}, 1em): widths adding up to 1
 % fill the row.  Rows end at \\ or a blank line.  A row wider than the line
@@ -24,43 +24,43 @@
   \TYPE{(textwidth-1em)/2=\the\dimexpr(\textwidth-1em)/2\relax}%
 }
 \TEST{Two halves fill the row}{%
-  \begin{mysub}{halves}{Two halves.}[H]
+  \begin{mysubfig}{halves}{Two halves.}[H]
     \mysubfigure{wide.png}[A]{0.5}\W
     \mysubfigure{wide.png}[B]{0.5}\W
-  \end{mysub}
+  \end{mysubfig}
 }
 \TEST{Three thirds, with hfill (kept)}{%
-  \begin{mysub}{thirds}{Three thirds.}[H]
+  \begin{mysubfig}{thirds}{Three thirds.}[H]
     \mysubfigure{wide.png}[A]{0.3333}\W\hfill
     \mysubfigure{wide.png}[B]{0.3333}\W\hfill
     \mysubfigure{wide.png}[C]{0.3333}\W
-  \end{mysub}
+  \end{mysubfig}
 }
 \TEST{Rows: a row of 0.6 + 0.6 is too wide}{%
-  \begin{mysub}{rows}{Three rows.}[H]
+  \begin{mysubfig}{rows}{Three rows.}[H]
     \mysubfigure{wide.png}[A]{0.5}\W
     \mysubfigure{wide.png}[B]{0.5}\W\\
     \mysubfigure{wide.png}{0.6}\W
     \mysubfigure{wide.png}{0.6}\W
 
     \mysubfigure{wide.png}[E]{1}\W
-  \end{mysub}
+  \end{mysubfig}
 }
 \TEST{Lengths and base=cm: a fraction ignores them (too wide)}{%
-  \begin{mysub}{abs}{Lengths.}[H]
+  \begin{mysubfig}{abs}{Lengths.}[H]
     \mysubfigure{wide.png}{4cm}\W
     \mysubfigure[base=cm]{wide.png}{4}\W
     \mysubfigure{wide.png}{0.5}\W
-  \end{mysub}
+  \end{mysubfig}
 }
 \TEST{Gap set to 0pt}{%
   \SETGAP{0pt}%
-  \begin{mysub*}{nogap}{No gap.}[H]
+  \begin{mysubfig*}{nogap}{No gap.}[H]
     \mysubfigure{wide.png}{0.25}\W
     \mysubfigure{wide.png}{0.75}\W
-  \end{mysub*}
+  \end{mysubfig*}
 }
-\TEST{Outside a mysub group: a fraction of the text width}{%
+\TEST{Outside a mysubfig group: a fraction of the text width}{%
   \begin{figure}[H]
     \mysubfigure{wide.png}{0.5}\W
   \end{figure}

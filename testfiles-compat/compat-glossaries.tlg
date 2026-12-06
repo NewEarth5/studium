@@ -8,7 +8,5 @@ Package glossaries Warning: No \printglossary or \printglossaries found.
 (Remove \makeglossaries if you don't want any glossaries.) 
 This document will not have a glossary.
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
  <./images/wide.png (PNG copy)>]
 (compat-glossaries.aux)

@@ -1,4 +1,4 @@
-% pkg-subfigure: the mysub / mysub* environments and \mysubfigure.
+% pkg-subfigure: the mysubfig / mysubfig* environments and \mysubfigure.
 \input{regression-test}
 \documentclass{myreport}
 \input{mytest-helpers}
@@ -15,19 +15,19 @@
 \SHOWLIST{mylof}
 \mylistoffigures
 \mychapter{Subfigures}
-\begin{mysub}{two}{Two subfigures.}
+\begin{mysubfig}{two}{Two subfigures.}
   \mysubfigure{wide.png}[First]{0.48}
   \mysubfigure[height=0.1]{tall.png}[Two]{0.48}
-\end{mysub}
+\end{mysubfig}
 \SHOWCOUNTERS
-\begin{mysub}{three}[Short]{Three subfigures, the last without caption.}[t]
+\begin{mysubfig}{three}[Short]{Three subfigures, the last without caption.}[t]
   \mysubfigure{wide.png}[A]{0.32}
   \mysubfigure{square.jpg}[B]{0.32}[b]
   \mysubfigure{tall.png}{0.32}
-\end{mysub}
-\begin{mysub*}{star}{Starred group.}
+\end{mysubfig}
+\begin{mysubfig*}{star}{Starred group.}
   \mysubfigure{wide.png}[Only]{0.5}
-\end{mysub*}
+\end{mysubfig*}
 \myfigure{sig.jpg}{A normal figure after the groups.}
 \SHOWCOUNTERS
 \SHOWREF{fig:two}\SHOWREF{fig:two:a}\SHOWREF{fig:two:b}

@@ -28,7 +28,7 @@ babel: loaded
 bbm: loaded
 biblatex: loaded
 caption: loaded
-chemmacros: loaded
+clrscode3e: loaded
 enumitem: loaded
 geometry: loaded
 graphicx: loaded
@@ -66,8 +66,11 @@ mychapterbox: ok
 mysectionbox: ok
 mysubsectionbox: ok
 mysubsubsectionbox: ok
-mysub: ok
-mysub*: ok
+mysubfig: ok
+mysubfig*: ok
+mysubtab: ok
+mysubtab*: ok
+mysubtable: ok
 myequation: ok
 myequation*: ok
 mytable: ok

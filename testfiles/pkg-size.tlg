@@ -32,9 +32,7 @@ RESOLVE em | -1 | w -> [-1em] fraction=F
 ============================================================
 TEST 5: base=none: a number is an error
 ============================================================
-! Package mypackage Error: The size '2' has no unit. With base=none every size
-(mypackage)                needs one (for example '2cm'). It is read as a
-(mypackage)                fraction of the text width.
+! Package mypackage Error: The size '2' has no unit. With base=none every size needs one (for example '2cm'). It is read as a fraction of the text width.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -46,13 +44,9 @@ RESOLVE none | 2 | w -> [2\textwidth ] fraction=T
 ============================================================
 TEST 6: base=text: warning outside 0..1
 ============================================================
-Package mypackage Warning: The size '1.5' is not between 0 and 1: with
-(mypackage)                base=text it is a fraction of the text width (1 =
-(mypackage)                the whole text width).
+Package mypackage Warning: The size '1.5' is not between 0 and 1: with base=text it is a fraction of the text width (1 = the whole text width).
 RESOLVE text | 1.5 | w -> [1.5\textwidth ] fraction=T
-Package mypackage Warning: The size '-0.1' is not between 0 and 1: with
-(mypackage)                base=text it is a fraction of the text height (1 =
-(mypackage)                the whole text height).
+Package mypackage Warning: The size '-0.1' is not between 0 and 1: with base=text it is a fraction of the text height (1 = the whole text height).
 RESOLVE text | -0.1 | h -> [-0.1\textheight ] fraction=T
 ============================================================
 ============================================================
@@ -78,9 +72,7 @@ File: images/wide.png Graphic file (type png)
 ============================================================
 TEST 8: Unknown base: error, the base is kept
 ============================================================
-! Package mypackage Error: Unknown size base 'furlong': use 'text', 'none' or
-(mypackage)                a unit (em, ex, pt, pc, in, cm, mm, bp, dd, cc,
-(mypackage)                sp, px). The base 'text' is kept.
+! Package mypackage Error: Unknown size base 'furlong': use 'text', 'none' or a unit (em, ex, pt, pc, in, cm, mm, bp, dd, cc, sp, px). The base 'text' is kept.
 Type <return> to continue.
  ...                                              
 l. ...

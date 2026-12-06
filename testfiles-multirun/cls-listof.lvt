@@ -20,10 +20,10 @@
 \mychapter{Content}
 \myfigure{wide.png}[Short figure caption.]{Long figure caption. It has two sentences.}
 \myfigure*{tall.png}{Starred figure: not in the list.}
-\begin{mysub}{grp}[Short group caption]{Group caption.}
+\begin{mysubfig}{grp}[Short group caption]{Group caption.}
   \mysubfigure{wide.png}[Left]{0.45}
   \mysubfigure{square.jpg}[Right]{0.45}
-\end{mysub}
+\end{mysubfig}
 \begin{mytable}{ll}{t1}[Short table caption]{Table caption.}
   a & b \\
 \end{mytable}

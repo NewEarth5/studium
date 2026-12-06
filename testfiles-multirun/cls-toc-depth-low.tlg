@@ -8,8 +8,6 @@ Don't change this file in any respect.
 -------- cls-toc-depth-low.mytoc (end) -----------
 (cls-toc-depth-low.mytoc
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 FLAGS: part=F, chapter=F, section=F, subsection=T, subsubsection=T, annex=F, bib=F, highest=mysubsection
 [1

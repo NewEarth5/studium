@@ -33,7 +33,7 @@
 \ExplSyntaxOff
 
 \TEST{Required packages are loaded}{%
-  \@for\@tempa:=adjustbox,babel,bbm,biblatex,caption,chemmacros,enumitem,%
+  \@for\@tempa:=adjustbox,babel,bbm,biblatex,caption,clrscode3e,enumitem,%
     geometry,graphicx,hyperref,mhchem,multirow,subcaption,svg,tabularx,%
     tcolorbox,upgreek,xurl,xcolor,%
     minted\do{%
@@ -46,7 +46,7 @@
     myref,myseeref,mycurrentacyear,mycleantext,mycleanline,%
     mycleanfirstline,mylenmax,mylenmin,myhighestsec,%
     mypartbox,mychapterbox,mysectionbox,mysubsectionbox,mysubsubsectionbox,%
-    mysub,mysub*,myequation,myequation*,mytable,mytable*,mypseudocode,%
+    mysubfig,mysubfig*,mysubtab,mysubtab*,mysubtable,myequation,myequation*,mytable,mytable*,mypseudocode,%
     mypseudocode*,myannex\do{%
       \@ifundefined\@tempa{\TYPE{\@tempa: UNDEFINED}}{\TYPE{\@tempa: ok}}}%
 }

@@ -1,0 +1,20 @@
+% cls-font-newtx: text={fontfamily=newtx} loads newtxtext and newtxmath
+% (Times-like text and maths) and leaves the families to them (newtx is not
+% a family name).
+\input{regression-test}
+\documentclass[text={fontfamily=newtx}]{myreport}
+\input{mytest-helpers}
+\makeatletter
+\begin{document}
+\START
+\TEST{Font family}{%
+  \TYPE{body: \f@family}%
+  \begingroup\normalfont\TYPE{normalfont: \f@family}\endgroup
+  \begingroup\footnotesize\TYPE{footnotesize: \f@family}\endgroup
+  \TYPE{familydefault: \familydefault; rmdefault: \rmdefault;
+    sfdefault: \sfdefault; ttdefault: \ttdefault}%
+  \@for\@tempa:=newtxtext,newtxmath\do{%
+    \@ifpackageloaded\@tempa{\TYPE{\@tempa: loaded}}{\TYPE{\@tempa: MISSING}}}%
+  \SHOWTEXT{Ab}%
+}
+\end{document}

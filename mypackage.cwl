@@ -46,3 +46,14 @@
 \end{mytable}
 \begin{mytable}*[options]{column types}{label}[short caption]{caption}[placement]#Sn
 \end{mytable}
+\begin{mysubfig}{label}[short caption]{caption}[placement]#Sn
+\end{mysubfig}
+\begin{mysubfig*}{label}{caption}[placement]#Sn
+\end{mysubfig*}
+\mysubfigure[options]{path}[caption]{width}[alignment]#Sn
+\begin{mysubtab}{label}[short caption]{caption}[placement]#Sn
+\end{mysubtab}
+\begin{mysubtab*}{label}{caption}[placement]#Sn
+\end{mysubtab*}
+\begin{mysubtable}[options]{column types}[caption]{width}[alignment]#Sn
+\end{mysubtable}

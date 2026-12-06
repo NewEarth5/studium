@@ -2,41 +2,35 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% DOCUMENTATION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \myabstract[<label>]                                                              %
+% \myabstract                                                                       %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an abstract on a new blank page.                                      %
 %     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
+%     The first abstract has the label 'abst' (\myref{abst}).                       %
 %                                                                                   %
-% \myabstract*[<label>]                                                             %
+% \myabstract*                                                                      %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an abstract on a new blank page.                                      %
 %     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
+%     The first abstract has the label 'abst' (\myref{abst}).                       %
 %                                                                                   %
-% \myintroduction[<label>]                                                          %
+% \myintroduction                                                                   %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates an introduction on a new blank page.                                  %
+%     Creates an unnumbered introduction on a new blank page, at the highest        %
+%     sectioning level used, and starts the arabic page numbering.                  %
 %     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
+%     The first introduction has the label 'intro' (\myref{intro}).                 %
 %                                                                                   %
-% \myintroduction*[<label>]                                                         %
+% \myintroduction*                                                                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates an introduction on a new blank page.                                  %
+%     Creates an unnumbered introduction on a new blank page, at the highest        %
+%     sectioning level used, and starts the arabic page numbering.                  %
 %     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
+%     The first introduction has the label 'intro' (\myref{intro}).                 %
 %                                                                                   %
 % \mypart{<title>}[<label>]                                                         %
 %   Description:                                                                    %
@@ -352,8 +346,8 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'h' is used.                             %
 %                                                                                   %
-% \begin{mysub}{<label>}[<short>]{<caption>}[<position>]                            %
-% \end{mysub}                                                                       %
+% \begin{mysubfig}{<label>}[<short>]{<caption>}[<position>]                         %
+% \end{mysubfig}                                                                    %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a subfigure environment that can be referenced with a caption.        %
@@ -368,8 +362,8 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'h' is used.                             %
 %                                                                                   %
-% \begin{mysub*}{<label>}{<caption>}[<position>]                                    %
-% \end{mysub*}                                                                      %
+% \begin{mysubfig*}{<label>}{<caption>}[<position>]                                 %
+% \end{mysubfig*}                                                                   %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a subfigure environment that can be referenced with a caption.        %
@@ -411,6 +405,38 @@
 %                              Can be 'c', 't', 'T', 'b', 'B' or a                  %
 %                              combination of them.                                 %
 %                              By default, 'T' is used.                             %
+%                                                                                   %
+% \begin{mysubtab}{<label>}[<short>]{<caption>}[<position>]                         %
+% \end{mysubtab}                                                                    %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Creates a table made of sub-tables (mysubtable environments), with a          %
+%     caption, that can be referenced (tab:<label>).                                %
+%     Adds a line in the list of tables.                                            %
+%   Parameters:                                                                     %
+%   -----------                                                                     %
+%     The same as mysubfig.                                                         %
+%                                                                                   %
+% \begin{mysubtab*}{<label>}{<caption>}[<position>]                                 %
+% \end{mysubtab*}                                                                   %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     The same as mysubtab, without a line in the list of tables.                   %
+%                                                                                   %
+% \begin{mysubtable}[<options>]{<columns>}[<caption>]{<width>}[<position>]          %
+% \end{mysubtable}                                                                  %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     A sub-table of a mysubtab group: (a), (b), ..., label tab:<label>:<letter>.   %
+%     The rows of the table are written inside the environment.                     %
+%   Parameters:                                                                     %
+%   -----------                                                                     %
+%     - <options> (optional): 'base=' (see "Sizes"), applies to <width>.            %
+%     - <columns>: the columns, as for mytable.                                     %
+%     - <caption> (optional): the subcaption, shown underneath it.                  %
+%     - <width>: the width of the sub-table, with the same rules as the             %
+%                <width> of \mysubfigure (rows, gaps, warnings).                    %
+%     - <position> (optional): the vertical alignment, as for \mysubfigure.         %
 %                                                                                   %
 % \myprogram[<options>]{<label>}{<file>}{<lang>}[<short>]{<caption>}[<position>]    %
 %   Description:                                                                    %
@@ -490,6 +516,7 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a table that can be referenced and have alternating colored rows.     %
+%     The caption is as wide as the table (at least 3/4 of the line).               %
 %     Adds a line in the list of tables.                                            %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
@@ -554,8 +581,8 @@
 %     - <prefix> (optional): text to add to the begin of the reference.             %
 %                            By default, prefix is ''.                              %
 %     - <label>: the label with a prefix.                                           %
-%                The prefixes can be 'abst:' for the abstract,                      %
-%                'intro:' for the introduction, 'part:' for a part,                 %
+%                The labels can be 'abst' for the abstract,                         %
+%                'intro' for the introduction; the prefixes 'part:' for a part,     %
 %                'chap:' for a chapter, 'sec:' for a section,                       %
 %                'subsec:' for a subsection, 'subsubsection:' for a subsubsection,  %
 %                'ann:' for an annex, 'toc:' for the table of contents,             %
@@ -572,8 +599,8 @@
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - <label>: the label with a prefix.                                           %
-%                The prefixes can be 'abst:' for the abstract,                      %
-%                'intro:' for the introduction, 'part:' for a part,                 %
+%                The labels can be 'abst' for the abstract,                         %
+%                'intro' for the introduction; the prefixes 'part:' for a part,     %
 %                'chap:' for a chapter, 'sec:' for a section,                       %
 %                'subsec:' for a subsection, 'subsubsection:' for a subsubsection,  %
 %                'ann:' for an annex, 'toc:' for the table of contents,             %

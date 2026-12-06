@@ -23,9 +23,7 @@ TEST 3: In the text: as wide as the line (centred)
 ============================================================
 TEST 4: base=none: a number is an error
 ============================================================
-! Package mypackage Error: The size '8' has no unit. With base=none every size
-(mypackage)                needs one (for example '8cm'). It is read as a
-(mypackage)                fraction of the text width.
+! Package mypackage Error: The size '8' has no unit. With base=none every size needs one (for example '8cm'). It is read as a fraction of the text width.
 Type <return> to continue.
  ...                                              
 l. ...

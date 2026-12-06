@@ -42,6 +42,7 @@ TEST 2: \myref still works
 .\T1/cmr/m/n/10 u
 .\T1/cmr/m/n/10 r
 .\T1/cmr/m/n/10 e
+.\penalty 10000
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 1
 .\T1/cmr/m/n/10 .
@@ -54,8 +55,6 @@ TEST 2: \myref still works
 l. ...
 ============================================================
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
  <./images/wide.png (PNG copy)>]
 (compat-cleveref.aux)
 LaTeX Warning: There were undefined references.

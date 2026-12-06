@@ -22,7 +22,7 @@
 \begin{document}
 \mymaketitle[2]
 
-\myabstract[abstract]
+\myabstract
 This document uses every command of the class once, so that a change in
 any of them is visible at a glance.
 
@@ -32,8 +32,8 @@ any of them is visible at a glance.
 \mylistofprograms
 \mylistofequations
 
-\myintroduction[number=1, label=intro]
-The introduction is numbered as the first part; see \myref{part:theory}.
+\myintroduction
+The introduction is not numbered; see \myref{part:theory}.
 
 \mypart{Theory}[label=theory]
 \mychapter{Definitions}[label=defs]
@@ -53,10 +53,10 @@ See \myseeref{eq:re} and \myref{subsec:cfl}.
 \mychapter{Set-up}[label=setup]
 \myfigure{wide.png}[Domain]{The simulation domain. A second sentence that
 does not go to the list of figures.}
-\begin{mysub}{mesh}{The mesh and a zoom on it.}
+\begin{mysubfig}{mesh}{The mesh and a zoom on it.}
   \mysubfigure{wide.png}[Mesh]{0.55}\hfill
   \mysubfigure{square.jpg}[Zoom]{0.35}
-\end{mysub}
+\end{mysubfig}
 \begin{mytable}[firstrow=2]{|l|c|}{params}{Simulation parameters.}
   \hline \textbf{Parameter} & \textbf{Value} \\ \hline
   Velocity & \qty{14.4}{\meter\per\second} \\

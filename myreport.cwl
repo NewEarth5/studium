@@ -11,10 +11,10 @@
 \myauthor{csv of names}[csv of IDs]#Sn
 \mymaketitle#Sn
 \mymaketitle*#Sn
-\myabstract[label]#Sn
-\myabstract*[label]#Sn
-\myintroduction[label]#Sn
-\myintroduction*[label]#Sn
+\myabstract#Sn
+\myabstract*#Sn
+\myintroduction#Sn
+\myintroduction*#Sn
 \mypart{name}[label]#Sn
 \mypart*{name}[label]#Sn
 \mychapter{name}[label]#Sn

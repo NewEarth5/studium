@@ -1,0 +1,31 @@
+% cls-numbering-parts: with parts, the numbered objects are numbered
+% <part>.<n> and restart with each part only, not with each chapter
+% (0.7.5).  A forced number (number=) restarts the lower levels too.
+\input{regression-test}
+\documentclass{myreport}
+\input{mytest-helpers}
+\begin{document}
+\START
+\mypart{One}
+\mychapter{One A}
+\myfigure{wide.png}{Figure one.}
+\begin{mytable}{c}{t1}{Table one.}
+  a \\
+\end{mytable}
+\mychapter{One B}
+\myfigure{tall.png}{Figure two of part one.}
+\begin{myequation}[e1]{Equation}
+  a = b
+\end{myequation}
+\SHOWTHE
+\mypart{Two}
+\mychapter{Two A}
+\mysection{Section}
+\myfigure{square.jpg}{First figure of part two.}
+\mychapter{Forced}[number=7]
+\mysection{Section of the forced chapter}
+\SHOWTHE
+\SHOWCOUNTERS
+\SHOWREF{fig:wide}\SHOWREF{tab:t1}\SHOWREF{fig:tall}\SHOWREF{eq:e1}
+\SHOWREF{fig:square}
+\end{document}

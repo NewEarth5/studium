@@ -5,10 +5,10 @@
 \makeatletter
 \begin{document}
 \START
-\myabstract[abs]
+\myabstract
 \mytableofcontents[toc]
 \mylistoffigures[lof]
-\myintroduction[label=intro]
+\myintroduction
 \mypart{Part}[label=p]
 \mychapter{Chapter}[label=c]
 \mysection{Section}[label=s]
@@ -36,7 +36,7 @@
     \def\ref*##1{\getrefnumber{##1}}%
     \protected@edef\x{#2}\TYPE{\detokenize\expandafter{\x}}\endgroup}%
   \def\do#1{\TYPE{#1 ->}\myref{#1}\myseeref{#1}}%
-  \do{abst:abs}\do{toc:toc}\do{lof:lof}\do{intro:intro}\do{part:p}%
+  \do{abst}\do{toc:toc}\do{lof:lof}\do{intro}\do{part:p}%
   \do{chap:c}\do{sec:s}\do{subsec:ss}\do{subsubsec:sss}\do{fig:wide}%
   \do{tab:t}\do{eq:e}\do{code:py:prog}\do{ann:part:ap}\do{ann:chap:ac}%
   \myref[(prefix) ]{fig:wide}%

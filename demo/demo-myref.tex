@@ -14,8 +14,8 @@ the document language, as a single hyperlink.}
 The kind is taken from the beginning of the label:
 \begin{mytable*}[firstrow=2]{ll}{prefixes}{Label prefixes.}[H]
   \textbf{Prefix} & \textbf{Object} \\
-  \texttt{abst:} & abstract (\verb|\myabstract[<label>]|) \\
-  \texttt{intro:} & introduction \\
+  \texttt{abst} & abstract (the whole label) \\
+  \texttt{intro} & introduction (the whole label) \\
   \texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},
   \texttt{subsubsec:} & sectioning levels (key \texttt{label=}) \\
   \texttt{ann:} & anything inside \texttt{myannex} (\texttt{ann:chap:...}) \\
@@ -23,7 +23,8 @@ The kind is taken from the beginning of the label:
   \texttt{loe:}, \texttt{bib:} & table of contents, lists, bibliography \\
   \texttt{fig:} & figures (\texttt{fig:<file name>}), sub-figures
   (\texttt{fig:<label>:a}) \\
-  \texttt{tab:}, \texttt{eq:} & tables, equations \\
+  \texttt{tab:} & tables, sub-tables (\texttt{tab:<label>:a}) \\
+  \texttt{eq:} & equations \\
   \texttt{code:} & programs (\texttt{code:<ext>:<label>}) and pseudocode
   (\texttt{code:pseudo:<label>}) \\
 \end{mytable*}

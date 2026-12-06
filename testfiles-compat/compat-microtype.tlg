@@ -10,8 +10,6 @@ File: mt-msa.cfg ....-..-.. v... microtype config. file: AMS symbols (a) (RS)
 File: mt-msb.cfg ....-..-.. v... microtype config. file: AMS symbols (b) (RS)
 ))
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 <images/wide.png, id=18, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)

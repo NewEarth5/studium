@@ -7,8 +7,6 @@ cls-structure-aux-inc.aux: \mypackage@structure {chapter}
 cls-structure-aux-inc.aux: \mypackage@structure {section}
 cls-structure-aux-inc.aux: \mypackage@structure {subsection}
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ] [2
 ]
 (cls-structure-aux-inc.tex)

@@ -14,10 +14,10 @@
 \begin{myequation}[e]{An equation}
   a = b
 \end{myequation}
-\begin{mysub}{grp}{Group.}
+\begin{mysubfig}{grp}{Group.}
   \mysubfigure{wide.png}[A]{0.4}
   \mysubfigure{tall.png}[B]{0.4}
-\end{mysub}
+\end{mysubfig}
 \SHOWTHE
 \SHOWFLAGS
 \SHOWREF{fig:wide}\SHOWREF{tab:t}\SHOWREF{eq:e}\SHOWREF{fig:grp:b}

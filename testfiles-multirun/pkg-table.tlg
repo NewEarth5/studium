@@ -12,8 +12,6 @@ Don't change this file in any respect.
 -------- pkg-table.mylot (end) -----------
 (pkg-table.mylot
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 rowcolors: first=1 odd=[gray!25] even=[]
 rowcolors: first=2 odd=[] even=[gray!25]

@@ -25,7 +25,7 @@
 \mysection*{Unnumbered section}
 \mychapter{Second chapter}[label=c2]
 \SHOWTHE
-\myfigure{tall.png}{Figure numbering restarts in each chapter.}
+\myfigure{tall.png}{With parts, figures are numbered in the part.}
 \mychapter{Forced number}[number=7, label=c7]
 \mychapter*{Unnumbered chapter}
 \mypart{Second part}[name=Book, label=p2]
