@@ -70,7 +70,9 @@ end
 ------------------------------------------------------------------------ 4
 if os.type == "windows" and not os.getenv("diffexe") then
   if os.execute("git --version >NUL 2>&1") then
-    os_diffexe = "git diff --no-index --no-color --text"
+    -- core.safecrlf=false: no "CRLF will be replaced by LF" warning for each
+    -- log (MiKTeX writes CRLF, .gitattributes asks for LF).
+    os_diffexe = "git -c core.safecrlf=false diff --no-index --no-color --text"
     os_diffext = ".diff"
   end
 end
