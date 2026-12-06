@@ -12,7 +12,7 @@ VAR l__myreport_sectioning_chapter_tl=[break]
 VAR l__myreport_sectioning_section_tl=[nobreak]
 VAR l__myreport_sectioning_subsection_tl=[nobreak]
 VAR l__myreport_sectioning_subsubsection_tl=[nobreak]
-VAR l__myreport_sectioning_annex_tl=[break]
+VAR l__myreport_sectioning_annex_chapter_tl=[]
 VAR l__myreport_sectioning_bib_tl=[break]
 ============================================================
 ============================================================

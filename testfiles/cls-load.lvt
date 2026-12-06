@@ -15,7 +15,7 @@
   \SHOWVAR{l__myreport_sectioning_section_tl}
   \SHOWVAR{l__myreport_sectioning_subsection_tl}
   \SHOWVAR{l__myreport_sectioning_subsubsection_tl}
-  \SHOWVAR{l__myreport_sectioning_annex_tl}
+  \SHOWVAR{l__myreport_sectioning_annex_chapter_tl}
   \SHOWVAR{l__myreport_sectioning_bib_tl}
 }
 \TEST{Values received by mypackage}{%

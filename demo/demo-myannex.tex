@@ -17,7 +17,9 @@ and labels take the prefix \texttt{ann:}.}
 environment and restored at the end; a second \texttt{myannex} block
 continues the lettering. Annex pages are numbered a, \dots, z, aa, ab,
 \dots\ (no limit). The class options \texttt{sectioning=\{annex=...\}}
-and \texttt{toc=\{annexdepth=...\}} control page breaks and TOC depth.}
+(one value for every level, or per level:
+\texttt{annex=\{chapter=nobreak, section=break\}}) and
+\texttt{toc=\{annexdepth=...\}} control page breaks and TOC depth.}
 
 \mytableofcontents*
 \mychapter{Main matter}

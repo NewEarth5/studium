@@ -81,7 +81,11 @@
 %   section=<break|nobreak>,                       % - nobreak                      %
 %   subsection=<break|nobreak>,                    % - nobreak                      %
 %   subsubsection=<break|nobreak>,                 % - nobreak                      %
-%   annex=<break|nobreak>,                         % - break                        %
+%   annex=<break|nobreak>,                         % - as the main matter; or per   %
+%   annex={                                        %   level:                       %
+%     part=<break|nobreak>, ...,                   %   part, chapter, section,      %
+%     subsubsection=<break|nobreak>                %   subsection, subsubsection    %
+%   },                                             %                                %
 %   bib=<break|nobreak>                            % - break                        %
 % }                                                %                                %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -99,11 +103,22 @@
   section,
   subsection,
   subsubsection,
-  annex,
   bib
 }
 \clist_map_inline:Nn \c__myreport_sectioning_clist {
   \tl_new:c { l__myreport_sectioning_ #1 _tl }
+}
+% In an annex: one value per level, empty = the value of the main matter.
+\clist_const:Nn \c__myreport_sectioning_annex_clist {
+  part, chapter, section, subsection, subsubsection
+}
+\clist_map_inline:Nn \c__myreport_sectioning_annex_clist {
+  \tl_new:c { l__myreport_sectioning_annex_ #1 _tl }
+  \keys_define:nn { myreport / sectioning / annex } {
+    #1 .choices:nn = { break , nobreak } {
+      \tl_set_eq:cN { l__myreport_sectioning_annex_ #1 _tl } \l_keys_choice_tl
+    } ,
+  }
 }
 \keys_define:nn { myreport } {
   text.code:n = { \keys_set:no { myreport / text } {#1} },
@@ -144,10 +159,7 @@
     \tl_set_eq:NN \l__myreport_sectioning_subsubsection_tl \l_keys_choice_tl
   },
   subsubsection.initial:n = nobreak,
-  annex.choices:nn = { break , nobreak } {
-    \tl_set_eq:NN \l__myreport_sectioning_annex_tl \l_keys_choice_tl
-  },
-  annex.initial:n = break,
+  annex.code:n = { \__myreport_sectioning_annex_set:n {#1} },
   bib.choices:nn = { break , nobreak } {
     \tl_set_eq:NN \l__myreport_sectioning_bib_tl \l_keys_choice_tl
   },
@@ -156,6 +168,23 @@
 \msg_new:nnn { myreport } { sectioning-invalid } {
   Invalid~value~'#1'~for~sectioning:~use~break~or~nobreak~(or~
   sectioning={<level>=<break|nobreak>,~...}).~The~values~are~unchanged.
+}
+% annex=<break|nobreak> sets every level of the annexes; annex={<level>=
+% <break|nobreak>, ...} the levels given (the others keep their value).
+\cs_new_protected:Npn \__myreport_sectioning_annex_set:n #1 {
+  \tl_if_blank:nF {#1} {
+    \tl_if_in:nnTF {#1} { = } {
+      \keys_set:nn { myreport / sectioning / annex } {#1}
+    } {
+      \str_case:nnTF {#1} { { break } { } { nobreak } { } } {
+        \clist_map_inline:Nn \c__myreport_sectioning_annex_clist {
+          \tl_set:cn { l__myreport_sectioning_annex_ ##1 _tl } {#1}
+        }
+      } {
+        \msg_error:nnn { myreport } { sectioning-invalid } { annex = #1 }
+      }
+    }
+  }
 }
 \cs_new_protected:Npn \__myreport_sectioning_set:n #1 {
   \tl_if_blank:nF {#1} {
@@ -166,6 +195,7 @@
         \clist_map_inline:Nn \c__myreport_sectioning_clist {
           \tl_set:cn { l__myreport_sectioning_ ##1 _tl } {#1}
         }
+        \__myreport_sectioning_annex_set:n {#1}
       } {
         \msg_error:nnn { myreport } { sectioning-invalid } {#1}
       }
@@ -294,8 +324,9 @@
 % \__myreport_clearpage:n {<level>}: what comes before a                            %
 % heading. nobreak: a new paragraph (in an annex the highest level still starts     %
 % a new page). break: a new page; a right-hand page (\cleardoublepage) for the      %
-% highest level used. In an annex or in the bibliography, sectioning={annex=        %
-% nobreak} or {bib=nobreak} turns every break into nobreak.                         %
+% highest level used. In an annex, sectioning={annex={<level>=...}} replaces the    %
+% value of that level (annex=<value>: every level; not given: the main matter's);   %
+% in the bibliography, sectioning={bib=nobreak} turns every break into nobreak.     %
 %                                                                                   %
 % \__myreport_heading:nnn {<level>} {<number>} {<title>} typesets the heading       %
 % (<number> empty: unnumbered); \__myreport_part_heading:nn {<label>} {<title>}     %
@@ -305,8 +336,8 @@
 \cs_new_protected:Npn \__myreport_clearpage:n #1 {
   \tl_set:Nv \l__myreport_break_tl { l__myreport_sectioning_ #1 _tl }
   \bool_if:NT \l_mypackage_annex_bool {
-    \str_if_eq:VnT \l__myreport_sectioning_annex_tl { nobreak } {
-      \tl_set:Nn \l__myreport_break_tl { nobreak }
+    \tl_if_empty:cF { l__myreport_sectioning_annex_ #1 _tl } {
+      \tl_set:Nv \l__myreport_break_tl { l__myreport_sectioning_annex_ #1 _tl }
     }
   }
   \bool_if:NT \l_mypackage_bibliography_bool {

@@ -114,9 +114,9 @@ page, structure and look**, with its own rules and features.
   - [x] Same place for mandatory and optional arguments across all commands
   - [x] `*` for no toc/lof/lot/lol on all relevant commands
 
-- [ ] Class options
+- [x] Class options
   - [x] Change every package's default options with `<package>={<options>}`
-  - [ ] Annex sectioning per level: `sectioning={..., annex={part=..., ...}}`
+  - [x] Annex sectioning per level: `sectioning={..., annex={part=..., ...}}`
 
 - [ ] Layout options
   - [ ] Interline spacing (default, double, or a dimension)

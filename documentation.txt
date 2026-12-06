@@ -145,6 +145,12 @@
 %     The sectioning commands inside the environment create annexes:                %
 %     numbered A, B, ..., labelled ann:<prefix>:<label>, with their own page        %
 %     numbering. The counters of the main matter are restored at the end.           %
+%     Page breaks in the annexes: class option sectioning={annex=...}:              %
+%       - annex=<break|nobreak>: every level of the annexes;                        %
+%       - annex={part=..., chapter=..., section=..., subsection=...,                %
+%         subsubsection=...}: those levels only;                                    %
+%       - a level not given breaks as in the main matter.                           %
+%     The highest level of an annex always starts a new page.                      %
 %                                                                                   %
 % \mytableofcontents                                                                %
 % \mylistoffigures                                                                  %

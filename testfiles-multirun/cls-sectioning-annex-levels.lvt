@@ -1,0 +1,37 @@
+% cls-sectioning-annex-levels: sectioning={annex={<level>=...}} gives the
+% levels of the annexes their own page breaks; a level not given follows the
+% main matter, and the highest level of an annex always starts a new page.
+% Main: chapter=break, section=nobreak; annexes: chapter=nobreak,
+% section=break.  The pages of the headings show the breaks.
+\input{regression-test}
+\documentclass[sectioning={chapter=break, section=nobreak,
+  annex={chapter=nobreak, section=break}}]{myreport}
+\input{mytest-helpers}
+\begin{document}
+\START
+\mypart[label=p]{P}
+\mychapter[label=c1]{C1}
+Text.
+\mysection[label=s1]{S1}
+Text.
+\mychapter[label=c2]{C2}
+Text.
+\begin{myannex}
+\mypart[label=ap]{AP}
+\mychapter[label=ac1]{AC1}
+Text.
+\mychapter[label=ac2]{AC2}
+Text.
+\mysection[label=as]{AS}
+Text.
+\end{myannex}
+\SHOWREF{part:p}\SHOWREF{chap:c1}\SHOWREF{sec:s1}\SHOWREF{chap:c2}
+\SHOWREF{ann:part:ap}\SHOWREF{ann:chap:ac1}\SHOWREF{ann:chap:ac2}
+\SHOWREF{ann:sec:as}
+\ExplSyntaxOn
+\TEST{Invalid~annex~value}{
+  \keys_set:nn { myreport } { sectioning = { annex = maybe } }
+  \keys_set:nn { myreport } { sectioning = { annex = { part = maybe } } }
+}
+\ExplSyntaxOff
+\end{document}

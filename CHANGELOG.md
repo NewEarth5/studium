@@ -227,6 +227,16 @@ working name studium, rename and module split planned for 0.8.0; the
 ### myreport.cls
 
 #### Added
+- **Annex sectioning per level** (roadmap 0.7.5, class options):
+  `sectioning={annex={part=..., chapter=..., section=..., subsection=...,
+  subsubsection=...}}` gives each level of the annexes its own page break
+  (`break` or `nobreak`); a level not given breaks as in the main matter.
+  `annex=<break|nobreak>` still sets every level at once, and
+  `sectioning=<value>` sets the annexes too. The highest level of an
+  annex still always starts a new page.
+  Changed on the way: `annex=break` now makes every annex level break
+  (before, it meant "as the main matter", which is now the default when
+  `annex` is not given).
 - The keys `<package>={...}` of mypackage are class options too (passed on).
 - PDF properties: the title (`\mytitle`) and the authors (`\myaddauthor`,
   "First Last") fill `pdftitle` and `pdfauthor` before the first page is
@@ -277,6 +287,9 @@ working name studium, rename and module split planned for 0.8.0; the
   subsubsections moved into mypackage (see above).
 
 ### Tests
+- Annex sectioning: new `cls-sectioning-annex-levels` (multirun);
+  `cls-options-sectioning` and `cls-options-sectioning-keys` show the
+  annex levels.
 - Robustness: new `pkg-robustness`, `cls-robustness`; `pkg-load` lists
   amsmath, bookmark, csquotes; `pkg-options-packages` also checks
   `amsmath={fleqn}`.
