@@ -252,9 +252,10 @@ page, structure and look**, with its own rules and features.
   - [ ] Add languages
   - [ ] Change words
 
-- [ ] Organisation profiles
+- [ ] Organisation profiles (every class)
   - [ ] `profile=<name>` loads `studium-<name>.cfg`
   - [ ] Logo, unit or company name, colours, words, title page defaults
+  - [ ] A `.cfg` can override any setting of the class it is loaded with
   - [ ] A template `.cfg`
   - [ ] ULiege as its own profile, without logo files that cannot be relicensed
 
@@ -312,7 +313,7 @@ page, structure and look**, with its own rules and features.
   - [ ] Objects inside keep number, caption, label, list entry
   - [ ] Box mode (one page, the default): `widths={60,40}`, `widths=auto` (natural width, varwidth), mixed; `height=` optional with an overflow warning; objects placed `t`/`b`/`h` within their own column
   - [ ] Page mode (`mode=page`, paracol): columns continue over several pages; objects inside are real floats of their column (`h`, `t`, `b`, `p`, `H`); fixed width ratios only
-  - [ ] Nesting (box mode)
+  - [ ] Nesting: box-mode columns inside any column (box or page mode); page mode only at the top level (paracol cannot be nested)
   - [ ] Subfigures and sub-tables work inside columns (a subfigure group is one object of its column; columns do not replace subfigures)
 
 - [ ] Tables and plots from data files
@@ -382,12 +383,13 @@ page, structure and look**, with its own rules and features.
   - [ ] Revisions `\sturevision{<version>}{<date>}{<changes>}[author=]`; latest version in `\stuversion`, `\stuversiondate` and the PDF metadata; `\sturevisiontable` with order and columns as keys
 
 - [ ] Contributions (`studium-contrib`, every class)
-  - [ ] On sectioning commands: `\chapter[contrib={main=JD, second=AL}]{...}`
-  - [ ] As tasks: `\stucontribution{<task>}{main=..., second=..., check=...}`
+  - [ ] On sectioning commands: `\chapter[contrib={lead=JD, support=AL}]{...}`
+  - [ ] As tasks: `\stucontribution{<task>}{lead=..., equal=..., support=..., review=...}`
   - [ ] `\stucontributiontable` prints sections and tasks (`rows=sections|tasks|both`), tasks after a rule
   - [ ] Depth of the table set once (`contrib={depth=part|chapter|section|subsection}`) with a per-table `depth=` override
   - [ ] People from the title data (initials typed once)
-  - [ ] Roles `\stunewrole{<role>}{name=, symbol=}`; defaults main (filled dot), second (empty dot), check (dashed dot); legend under the table
+  - [ ] Roles `\stunewrole{<role>}{name=, symbol=}`; defaults lead (filled dot), equal (half-filled dot), support (empty dot), review (dashed dot); legend under the table
+  - [ ] CRediT roles in the same table: `\stucredit{software={lead=MK}, ...}` (or `credit={...}` on sections), printed as a second block of rows after a `\midrule`, only the CRediT roles in use, names translated; `contrib={credit=false}` hides them
   - [ ] Symbols drawn with TikZ (class colours in kreport)
   - [ ] Summary per person `\stucontributionsummary{<person>}{<text>}`, under the table or as a last column
   - [ ] Works anywhere, including in `stuannex`
@@ -413,7 +415,10 @@ page, structure and look**, with its own rules and features.
 
 - [ ] `studium-kreport.cls`: presentation report, "to sell", on scrreprt + the same modules
 - [ ] `\RedeclareSectionCommand`, scrlayer-scrpage, tocbasic
-- [ ] Main and secondary colours, profile colours, logos
+- [ ] Colour scheme: main, accent and contrast colours (optional second accent), set by hand or derived from the main colour with `method=complementary|split-complementary|analogous|triadic|monochrome`; text colour on each one picked from its luminance (readable contrast)
+- [ ] Profile colours, logos
+- [ ] Themes: `theme=<name>` sets fonts (serif or sans), colour scheme and heading style; profiles can pick a theme
+- [ ] Document status in the header: DRAFT, FOR REVIEW, FINAL, CONFIDENTIAL, with version and date from the revisions
 - [ ] Header and footer on every page with part/chapter name and number, page number, logo
 - [ ] Title page background image `\stubgimage{}`, fancy title page styles, back cover
 - [ ] Chapter heading styles
@@ -434,6 +439,7 @@ page, structure and look**, with its own rules and features.
   - [ ] Values whose `symbol=` is missing from the nomenclature; `\tnote` without a note
   - [ ] `symbol-unit`: the same symbol used with two different units (on by default)
   - [ ] `symbol-description`: the same symbol used with two different descriptions (off by default)
+  - [ ] Limits (every class): `limits={abstract-words=300, main-pages=80, keywords=6}` warn when a limit is exceeded, using the word and page counts
 
 - [ ] Draft mode
   - [ ] Label names in the margin
@@ -471,11 +477,14 @@ page, structure and look**, with its own rules and features.
 ### Beamer class (new)
 
 - [ ] `studium-beamer.cls`: beamer + core, title, refs, code, math, units, glossary
-- [ ] Objects as non-floating blocks, numbered like the report
+- [ ] Same commands as in the reports (`\stufigure`, `\stutable`, `\val`, units, `\sturef`), objects as non-floating blocks numbered like the report, values from the same values file
+- [ ] Columns on slides with `stucolumns` (box mode)
 - [ ] Title slide from the title data, section slides
 - [ ] Profile colours, footline with progress
 - [ ] Callouts and boxed theorems in the profile colours
-- [ ] Appendix slides not counted in the total
+- [ ] Slide numbers "n / total" not counting appendix and backup slides; `\stubackup` starts a backup section
+- [ ] Short citations on slides (author-year footnotes) with a final references slide; document option `citations=footnote|inline`
+- [ ] Aspect ratio 16:9 by default, 4:3 option; object sizes in % of the slide
 - [ ] Handout mode and notes
 
 ### All classes
