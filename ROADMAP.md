@@ -64,7 +64,7 @@ page, structure and look**, with its own rules and features.
 | Version | Theme |
 |---|---|
 | 0.7.5 | Sizes, consistent commands, options, robustness, values and units, page numbering (in progress) |
-| 0.8.0 | Rename and split into modules |
+| 0.8.0 | Rename and split into modules; faster commands and clearer messages |
 | 0.8.1 | Standard floats and references |
 | 0.8.2 | Standard sectioning in the report class; dependencies only when needed |
 | 0.8.3 | Named styles, conventions, localisation, profiles; thesis class created |
@@ -176,7 +176,25 @@ page, structure and look**, with its own rules and features.
   - [x] Commands of a module that is not loaded give an error naming the module
   - [x] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
   - [ ] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
+  - [ ] Class `modules=` key: each class declares the modules it needs, and class options stop reaching every module (loading only floats, math, refs, bib, units: about -15% per run)
   - [x] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
+  - [ ] Fix: placement `H` without the code module (only minted loaded the float package, so `[H]` gave "Unknown float option `H'"): `studium-floatbase` loads float; l3build test with `[H]` for each float module loaded alone (figure, table, code)
+
+- [ ] Faster commands (patch ready in the optimisation proposal, about -24% on the document body)
+  - [ ] No regular expression compiled per call: `\sturef` type prefix, `\stucleanline`/`\stucleanfirstline`, significant figures; the regexes still needed are compiled once
+  - [ ] `\sturef` exact label lookup first, prefix scan only when needed
+
+- [ ] Clearer messages (patch ready in the optimisation proposal; test `pkg-ux-messages`)
+  - [ ] Unknown option in any key family: error naming the command, "Did you mean ...?" and the list of valid options
+  - [ ] Empty mandatory argument: error instead of empty output
+  - [ ] Missing image or program file: error and a framed placeholder, so compilation goes on
+  - [ ] Invalid size or placement: error naming the value and what is accepted
+  - [ ] Decimal comma accepted in `\stuvalue` and `\stuqty` (`3,14`)
+  - [ ] `\sturef`: warning for an unknown type prefix (lists the known ones), "Did you mean ...?" for a near label
+  - [ ] Fix: the 17 "Options ignored" warnings on every document (empty option list taken as unknown options)
+  - [ ] Fix: `\stucleanline` crash on robust commands (`\textbf`)
+  - [ ] Fix: `\stuprogram` reports an unknown option twice
+  - [ ] List the new messages in documentation.txt
 
 ### Report class
 
@@ -220,6 +238,9 @@ page, structure and look**, with its own rules and features.
 - [ ] Dependencies only when needed
   - [ ] `code=minted|listings|auto` (auto: minted when shell-escape is on, otherwise listings)
   - [ ] svg, chemmacros, mhchem, bbm, upgreek only with their module or option
+  - [ ] svg with `inkscapeversion` set, so `inkscape -V` is not run at every compile when Inkscape is missing
+  - [ ] Listing boxes without tcolorbox `skins`/TikZ (plain `colback`/border design), and the listing stack (tcolorbox, minted, fvextra) only with the code module
+  - [ ] biblatex only when a bibliography is used (`bibliography=false` or the bib module not loaded)
   - [ ] babel not loaded when babel or polyglossia already is; language from the class options
   - [ ] biblatex style as an option; `\addbibresource` left to the user or a key
   - [ ] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
@@ -490,6 +511,7 @@ page, structure and look**, with its own rules and features.
 ### All classes
 
 - [ ] Every package module tested in every class (l3build tests per class and module group)
+- [ ] Faster test suite (7.5-8 min now, mostly the 3-run multirun configuration): `checkruns = 2` where the third run never changes the log, fewer duplicated font tests
 
 ---
 
@@ -502,6 +524,7 @@ page, structure and look**, with its own rules and features.
 - [ ] Template files (`template-report.tex`, `template-thesis.tex`, `template-kreport.tex`, `template-beamer.tex`) in the CTAN zip
 - [ ] Remove documentation.txt (replaced by the manual)
 - [ ] Engine support list
+- [ ] Faster compiles guide: precompiled preamble with `mylatexformat` (about -1 s per run), with a latexmk rule and a LaTeX Workshop recipe; loading only the modules a document needs
 
 ## 0.9.5 Accessibility
 
