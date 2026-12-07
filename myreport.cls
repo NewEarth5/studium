@@ -74,6 +74,21 @@
 %                                                  % or by the class (amsmath (for  %
 %                                                  % mypackage), amsfonts, amssymb, %
 %                                                  % the font packages)             %
+% layout={                                         % defaults:                      %
+%   paper=<a4|a5|b5|letter|legal|executive>,       % - a4                           %
+%   margins=<length> or margins={top=, bottom=,    % - 2.5cm (geometry key wins)    %
+%     left=, right=, inner=, outer=, binding=},    %                                %
+%   sides=<one|two>,                               % - one (two with mode=print)    %
+%   spacing=<single|onehalf|double|<factor>|       % - single                       %
+%     <length>>,                                   %                                %
+%   mode=<print|screen>                            % - none (black links)           %
+% }                                                %                                %
+% pagenumbering={                                  % defaults:                      %
+%   front=<roman|Roman|arabic|alph|Alph>,          % - roman (title page = i)       %
+%   main=<arabic|roman|Roman|alph|Alph>,           % - arabic                       %
+%   annex=<per-annex|continue|alph>,               % - per-annex (A-1, A-2, ...)    %
+%   bib=<continue|roman|Roman|arabic|alph|Alph>    % - continue (main numbering)    %
+% }                                                %                                %
 % sectioning=<break|nobreak>                       % page break for every level     %
 % sectioning={                                     % per level; defaults:           %
 %   part=<break|nobreak>,                          % - break                        %
@@ -228,16 +243,155 @@
     #1 .code:n = { \tl_if_blank:nF {##1} { \PassOptionsToPackage {##1} {#1} } } ,
   }
 }
+% layout={paper=..., margins=..., sides=..., spacing=..., mode=...}: the page.
+% paper and margins go to geometry, mode to hyperref, before the keys
+% geometry={...} and hyperref={...} of the document (which win).
+\tl_new:N \l__myreport_layout_paper_tl
+\tl_new:N \l__myreport_layout_sides_tl
+\tl_new:N \l__myreport_layout_spacing_tl
+\tl_new:N \l__myreport_layout_mode_tl
+\tl_new:N \l__myreport_layout_margins_tl
+\msg_new:nnn { myreport } { spacing-invalid } {
+  Invalid~line~spacing~'#1'~(layout={spacing=...}):~use~single,~onehalf,~
+  double,~a~factor~(1.5)~or~a~length~(14pt).~Single~spacing~is~used.
+}
+\keys_define:nn { myreport } {
+  layout.code:n = { \keys_set:nn { myreport / layout } {#1} },
+}
+\keys_define:nn { myreport / layout } {
+  paper.choices:nn = { a4 , a5 , b5 , letter , legal , executive } {
+    \tl_set_eq:NN \l__myreport_layout_paper_tl \l_keys_choice_tl
+  },
+  paper.initial:n = a4,
+  margins.code:n = {
+    \tl_if_in:nnTF {#1} { = } {
+      \keys_set:nn { myreport / layout / margins } {#1}
+    } {
+      \tl_put_right:Nn \l__myreport_layout_margins_tl { margin = {#1} , }
+    }
+  },
+  sides.choices:nn = { one , two } {
+    \tl_set_eq:NN \l__myreport_layout_sides_tl \l_keys_choice_tl
+  },
+  spacing.tl_set:N = \l__myreport_layout_spacing_tl,
+  spacing.initial:n = single,
+  mode.choices:nn = { print , screen } {
+    \tl_set_eq:NN \l__myreport_layout_mode_tl \l_keys_choice_tl
+  },
+}
+\clist_map_inline:nn { top , bottom , left , right , inner , outer } {
+  \keys_define:nn { myreport / layout / margins } {
+    #1 .code:n = { \tl_put_right:Nn \l__myreport_layout_margins_tl { #1 = {##1} , } } ,
+  }
+}
+\keys_define:nn { myreport / layout / margins } {
+  binding.code:n = {
+    \tl_put_right:Nn \l__myreport_layout_margins_tl { bindingoffset = {#1} , }
+  },
+}
+% pagenumbering={front=..., main=..., annex=..., bib=...}: the numbering of
+% each part of the document (see PAGE NUMBERING below).
+\tl_new:N \l__myreport_pagenumbering_front_tl
+\tl_new:N \l__myreport_pagenumbering_main_tl
+\tl_new:N \l__myreport_pagenumbering_annex_tl
+\tl_new:N \l__myreport_pagenumbering_bib_tl
+\keys_define:nn { myreport } {
+  pagenumbering.code:n = { \keys_set:nn { myreport / pagenumbering } {#1} },
+}
+\keys_define:nn { myreport / pagenumbering } {
+  front.choices:nn = { roman , Roman , arabic , alph , Alph } {
+    \tl_set_eq:NN \l__myreport_pagenumbering_front_tl \l_keys_choice_tl
+  },
+  front.initial:n = roman,
+  main.choices:nn = { arabic , roman , Roman , alph , Alph } {
+    \tl_set_eq:NN \l__myreport_pagenumbering_main_tl \l_keys_choice_tl
+  },
+  main.initial:n = arabic,
+  annex.choices:nn = { per-annex , continue , alph } {
+    \tl_set_eq:NN \l__myreport_pagenumbering_annex_tl \l_keys_choice_tl
+  },
+  annex.initial:n = per-annex,
+  bib.choices:nn = { continue , roman , Roman , arabic , alph , Alph } {
+    \tl_set_eq:NN \l__myreport_pagenumbering_bib_tl \l_keys_choice_tl
+  },
+  bib.initial:n = continue,
+}
 \ProcessKeyOptions [ myreport ]
+% mode=print: two-sided (unless sides= is given), black links; mode=screen:
+% one-sided, coloured links.
+\exp_args:NV \str_case:nn \l__myreport_layout_mode_tl {
+  { print } {
+    \tl_if_empty:NT \l__myreport_layout_sides_tl { \tl_set:Nn \l__myreport_layout_sides_tl { two } }
+    \tl_put_left:Nn \l__myreport_packages_tl {
+      hyperref = { colorlinks = true , linkcolor = black , urlcolor = black ,
+        citecolor = black } ,
+    }
+  }
+  { screen } {
+    \tl_if_empty:NT \l__myreport_layout_sides_tl { \tl_set:Nn \l__myreport_layout_sides_tl { one } }
+    \tl_put_left:Nn \l__myreport_packages_tl {
+      hyperref = { colorlinks = true , linkcolor = blue!60!black ,
+        urlcolor = blue!60!black , citecolor = green!40!black } ,
+    }
+  }
+}
+\tl_if_empty:NT \l__myreport_layout_sides_tl { \tl_set:Nn \l__myreport_layout_sides_tl { one } }
+\tl_put_left:Ne \l__myreport_packages_tl {
+  geometry = {
+    paper = \l__myreport_layout_paper_tl paper ,
+    \exp_not:V \l__myreport_layout_margins_tl
+  } ,
+}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% LOAD CLASS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \use:e {                                           %                                %
   \exp_not:N \LoadClass [                          % Base class                     %
-    a4paper,                                       % - Page size                    %
+    \l__myreport_layout_paper_tl paper,             % - Page size                    %
+    \l__myreport_layout_sides_tl side,              % - One- or two-sided            %
     \l__myreport_text_fontsize_tl                  % - Font size                    %
   ] { report }                                     %                                %
 }                                                  %                                %
+% Line spacing (layout={spacing=...}): single, onehalf and double use the
+% factors of the setspace package for the font size; a number is the factor
+% itself; a length is the distance between two baselines of normal text.
+\prop_const_from_keyval:Nn \c__myreport_spacing_prop {
+  onehalf / 10pt = 1.25 , onehalf / 11pt = 1.213 , onehalf / 12pt = 1.241 ,
+  double / 10pt = 1.667 , double / 11pt = 1.618 , double / 12pt = 1.655 ,
+  base / 10pt = 12pt , base / 11pt = 13.6pt , base / 12pt = 14.5pt ,
+}
+\tl_new:N \l__myreport_spacing_factor_tl
+\cs_new_protected:Npn \__myreport_spacing:n #1 {
+  \str_case:nnF {#1} {
+    { single } { \tl_set:Nn \l__myreport_spacing_factor_tl { 1 } }
+    { onehalf } {
+      \tl_set:Ne \l__myreport_spacing_factor_tl
+        { \prop_item:Ne \c__myreport_spacing_prop { onehalf / \l__myreport_text_fontsize_tl } }
+    }
+    { double } {
+      \tl_set:Ne \l__myreport_spacing_factor_tl
+        { \prop_item:Ne \c__myreport_spacing_prop { double / \l__myreport_text_fontsize_tl } }
+    }
+  } {
+    \regex_match:nnTF { \A \d* \.? \d+ \Z } {#1} {
+      \tl_set:Nn \l__myreport_spacing_factor_tl {#1}
+    } {
+      \regex_match:nnTF { \A \d* \.? \d+ \s* (pt|mm|cm|in|bp|pc|dd|cc) \Z } {#1} {
+        \tl_set:Ne \l__myreport_spacing_factor_tl {
+          \fp_eval:n { round ( \dim_to_fp:n {#1} / \dim_to_fp:n
+            { \prop_item:Ne \c__myreport_spacing_prop { base / \l__myreport_text_fontsize_tl } } , 4 ) }
+        }
+      } {
+        \msg_error:nnn { myreport } { spacing-invalid } {#1}
+        \tl_set:Nn \l__myreport_spacing_factor_tl { 1 }
+      }
+    }
+  }
+  \exp_args:NV \linespread \l__myreport_spacing_factor_tl
+  \selectfont
+}
+\cs_generate_variant:Nn \prop_item:Nn { Ne }
+\exp_args:NV \__myreport_spacing:n \l__myreport_layout_spacing_tl
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% REQUIRED PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -430,16 +584,81 @@
 \cs_new_protected:Npn \__myreport_front_heading:n #1 {
   \__myreport_heading_any:enn { \__myreport_front_level: } { } {#1}
 }
-\cs_new_protected:Npn \__myreport_set_pagenumbering:n #1 {
-  \mypackage_if_pagenumbering:nF {#1} {
-    \newpage \pagenumbering {#1}
+% PAGE NUMBERING.  The document is made of regions: front (title page,
+% abstract, lists), main, annex and bib.  Each region numbers its pages in a
+% stream: front and main have their own, the bibliography and the annexes
+% continue the main stream (pagenumbering={bib=continue}, {annex=continue})
+% or have their own.  A stream left and entered again continues where it
+% stopped.  annex=per-annex numbers the pages <letter>-<n> (A-1, A-2, ...),
+% from 1 at the start of each annex; annex=alph a, b, ..., z, aa, ...
+\tl_new:N \g__myreport_region_tl
+\tl_new:N \g__myreport_stream_tl
+\tl_new:N \g__myreport_annex_letter_tl
+\cs_new:cpn { @myannexpage } #1 { \g__myreport_annex_letter_tl - \int_to_arabic:n {#1} }
+\cs_new:Npn \__myreport_region_stream:n #1 {
+  \str_case:nnF {#1} {
+    { bib } {
+      \str_if_eq:VnTF \l__myreport_pagenumbering_bib_tl { continue } { main } { bib }
+    }
+    { annex } {
+      \str_if_eq:VnTF \l__myreport_pagenumbering_annex_tl { continue } { main } { annex }
+    }
+  } {#1}
+}
+\cs_new:Npn \__myreport_stream_style:n #1 {
+  \str_case:nn {#1} {
+    { front } { \l__myreport_pagenumbering_front_tl }
+    { main } { \l__myreport_pagenumbering_main_tl }
+    { bib } { \l__myreport_pagenumbering_bib_tl }
+    { annex } {
+      \str_if_eq:VnTF \l__myreport_pagenumbering_annex_tl { alph } { myalph } { myannexpage }
+    }
+  }
+}
+\clist_map_inline:nn { front , main , annex , bib } {
+  \int_new:c { g__myreport_stream_ #1 _int }
+  \bool_new:c { g__myreport_stream_ #1 _bool }
+}
+\cs_new_protected:Npn \__myreport_region:n #1 {
+  \str_if_eq:VnF \g__myreport_region_tl {#1} {
+    \tl_gset:Nn \g__myreport_region_tl {#1}
+    \__myreport_stream:e { \__myreport_region_stream:n {#1} }
+  }
+}
+\cs_new_protected:Npn \__myreport_stream:n #1 {
+  \str_if_eq:VnF \g__myreport_stream_tl {#1} {
+    \newpage
+    \tl_if_empty:NF \g__myreport_stream_tl {
+      \int_gset:cn { g__myreport_stream_ \g__myreport_stream_tl _int } { \value { page } }
+    }
+    \tl_gset:Nn \g__myreport_stream_tl {#1}
+    \use:e { \exp_not:N \pagenumbering { \__myreport_stream_style:n {#1} } }
+    \bool_if:cTF { g__myreport_stream_ #1 _bool } {
+      \setcounter { page } { \int_use:c { g__myreport_stream_ #1 _int } }
+    } {
+      \bool_gset_true:c { g__myreport_stream_ #1 _bool }
+    }
+  }
+}
+\cs_generate_variant:Nn \__myreport_stream:n { e }
+% A new annex (the highest level, numbered): its letter, and its pages from 1
+% (per-annex numbering).
+\cs_new_protected:Npn \__myreport_annex_start:n #1 {
+  \bool_lazy_and:nnT
+    { \l_mypackage_annex_bool }
+    { \str_if_eq_p:ee {#1} { \mypackage_highest_level: } }
+  {
+    \tl_gset:Ne \g__myreport_annex_letter_tl { \use:c { themy #1 } }
+    \str_if_eq:VnT \l__myreport_pagenumbering_annex_tl { per-annex } {
+      \setcounter { page } { 1 }
+    }
   }
 }
 \cs_new_protected:Npn \__myreport_main_pagenumbering: {
   \bool_if:NTF \l_mypackage_annex_bool {
-    \__myreport_set_pagenumbering:n { myalph }
+    \__myreport_region:n { annex }
   } {
-    \__myreport_set_pagenumbering:n { arabic }
+    \__myreport_region:n { main }
   }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -798,6 +1017,7 @@
   \tl_set:Nn \l__myreport_maketitle_style_tl { 1 }
   \bool_set_true:N \l__myreport_maketitle_margins_bool
   \keys_set:nn { myreport / maketitle } {#1}
+  \__myreport_region:n { front }
   \hypersetup { pageanchor = false }
   \bool_if:NT \l__myreport_maketitle_margins_bool { \newgeometry { margin = 1cm } }
   \cs_if_exist:cT { __myreport_titlepage_ \l__myreport_maketitle_style_tl : } {
@@ -805,6 +1025,9 @@
       \setlength { \parindent } { 0cm }
       \use:c { __myreport_titlepage_ \l__myreport_maketitle_style_tl : }
     \end { titlepage }
+    % The title page counts as the first page of the front matter (i), but
+    % shows no number.
+    \setcounter { page } { 2 }
   }
   \bool_if:NT \l__myreport_maketitle_margins_bool { \restoregeometry }
   \hypersetup { pageanchor = true }
@@ -817,7 +1040,7 @@
 %     [number=<n>, label=<label>, short=<TOC text>]{<title>}                        %
 % *: unnumbered and not in the TOC. Labels: part:, chap:, sec:, subsec:,            %
 % subsubsec: (ann:<prefix>: in an annex). Inside a myannex environment the          %
-% parts are named \myannexname and the pages are numbered a, b, ...                 %
+% parts are named \myannexname and the pages are numbered A-1, A-2, ...            %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \tl_new:N \l__myreport_section_number_tl
 \tl_new:N \l__myreport_section_label_tl
@@ -891,6 +1114,7 @@
     \stepcounter { my #1 }
     \__myreport_section_numtext:n {#1}
     \__myreport_heading_any:nVn {#1} \l__myreport_section_numtext_tl {#3}
+    \__myreport_annex_start:n {#1}
   }
   \mypackage_anchor:n { my #1 }
   \bool_if:NT \l__myreport_section_label_bool {
@@ -940,7 +1164,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% FRONT MATTER %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \myabstract(*) abstract (pages I, II, ...), label abst                            %
+% \myabstract(*) abstract (front matter pages i, ii, ...), label abst               %
 % \myintroduction(*) unnumbered introduction, at the highest level used, starts     %
 %     the arabic page numbering; label intro                                        %
 % (the labels abst and intro are given at the first use only)                       %
@@ -950,7 +1174,7 @@
 % *: no line in the table of contents.                                              %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_new_protected:Npn \__myreport_front_pagenumbering: {
-  \__myreport_set_pagenumbering:n { Roman }
+  \__myreport_region:n { front }
 }
 % \__myreport_front_label:nn {<anchor>} {<label>}: the anchor, and the fixed label
 % at the first use only (a second abstract or introduction is not labelled).
@@ -974,7 +1198,7 @@
   }
 }
 \NewDocumentCommand \myintroduction { s } {
-  \__myreport_set_pagenumbering:n { arabic }
+  \__myreport_region:n { main }
   \__myreport_heading_any:enn { \mypackage_highest_level: } { } { \myintroductionname }
   \__myreport_front_label:nn { myintroduction } { intro }
   \IfBooleanF {#1} {
@@ -1130,7 +1354,7 @@
 \NewDocumentCommand \mybibliography { s } {
   \bool_set_true:N \l_mypackage_bibliography_bool
   \clearpage
-  \__myreport_set_pagenumbering:n { roman }
+  \__myreport_region:n { bib }
   \__myreport_front_label:nn { mybib } { bib }
   \tl_set:Ne \l__myreport_bib_level_tl { \__myreport_front_level: }
   \IfBooleanTF {#1} {

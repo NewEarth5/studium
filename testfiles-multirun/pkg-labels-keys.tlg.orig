@@ -42,14 +42,6 @@ File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
-LaTeX Warning: `h' float specifier changed to `ht'.
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=4, subfigure=2, table=3, program=4, equation=0, annex=0, page=1 (1)
 REF fig:wide: number=[1.1] page=[1] anchor=[myfigure.1.1]
 REF fig:again: number=[1.2] page=[1] anchor=[myfigure.1.2]

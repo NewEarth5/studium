@@ -2,7 +2,7 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 -------- cls-structure-parts.mytoc (start) ---------
 (cls-structure-parts.mytoc)
-\contentsline {mypart}{Contents}{I}{mycontents}%[nl]
+\contentsline {mypart}{Contents}{i}{mycontents}%[nl]
 \contentsline {mypart}{\mypartbox [l]{Part 1}\hspace {1em}First part}{1}{mypart.1}%[nl]
 \contentsline {mychapter}{\mychapterbox [l]{1.1}\hspace {1em}First chapter}{2}{mychapter.1.1}%[nl]
 \contentsline {mysection}{\mysectionbox [l]{1.1.1}\hspace {1em}First section}{2}{mysection.1.1.1}%[nl]

@@ -2,29 +2,25 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 -------- cls-bib-parts.mytoc (start) ---------
 (cls-bib-parts.mytoc)
-\contentsline {mypart}{Contents}{I}{mycontents}%[nl]
+\contentsline {mypart}{Contents}{i}{mycontents}%[nl]
 \contentsline {mypart}{\mypartbox [l]{Part 1}\hspace {1em}Part}{1}{mypart.1}%[nl]
 \contentsline {mychapter}{\mychapterbox [l]{1.1}\hspace {1em}Chapter}{2}{mychapter.1.1}%[nl]
-\contentsline {mypart}{Bibliography}{i}{Bibliography}%[nl]
-\contentsline {mychapter}{Articles}{ii}{Articles}%[nl]
-\contentsline {mychapter}{Books}{iii}{Books}%[nl]
-\contentsline {mychapter}{Collections}{iv}{Collections}%[nl]
-\contentsline {mychapter}{Manuals}{v}{Manuals}%[nl]
-\contentsline {mychapter}{Theses}{vi}{Theses}%[nl]
-\contentsline {mychapter}{References}{vii}{References}%[nl]
-\contentsline {mychapter}{Reports}{viii}{Reports}%[nl]
-\contentsline {mychapter}{Websites}{ix}{Websites}%[nl]
-\contentsline {mychapter}{Patents}{x}{Patents}%[nl]
+\contentsline {mypart}{Bibliography}{3}{Bibliography}%[nl]
+\contentsline {mychapter}{Articles}{4}{Articles}%[nl]
+\contentsline {mychapter}{Books}{5}{Books}%[nl]
+\contentsline {mychapter}{Collections}{6}{Collections}%[nl]
+\contentsline {mychapter}{Manuals}{7}{Manuals}%[nl]
+\contentsline {mychapter}{Theses}{8}{Theses}%[nl]
+\contentsline {mychapter}{References}{9}{References}%[nl]
+\contentsline {mychapter}{Reports}{10}{Reports}%[nl]
+\contentsline {mychapter}{Websites}{11}{Websites}%[nl]
+\contentsline {mychapter}{Patents}{12}{Patents}%[nl]
 -------- cls-bib-parts.mytoc (end) -----------
 (cls-bib-parts.mytoc
 [1
 ] [1
 ]
 COUNTERS: part=1, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=2 (2)
-[2
-]
-[1
-]
 [2
 ]
 [3
@@ -41,9 +37,13 @@ COUNTERS: part=1, chapter=1, section=0, subsection=0, subsubsection=0, figure=0,
 ]
 [9
 ]
-COUNTERS: part=1, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=10 (x)
+[10
+]
+[11
+]
+COUNTERS: part=1, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=12 (12)
 FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=mypart
-REF bib: number=[Bibliography] page=[i] anchor=[mybib]
+REF bib: number=[Bibliography] page=[3] anchor=[mybib]
 ============================================================
 TEST 1: Citation numbers
 ============================================================
@@ -75,6 +75,6 @@ TEST 1: Citation numbers
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 ============================================================
-[10
+[12
 ]
 (cls-bib-parts.aux)

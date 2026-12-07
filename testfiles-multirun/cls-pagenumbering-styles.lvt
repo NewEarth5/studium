@@ -1,0 +1,22 @@
+% cls-pagenumbering-styles: pagenumbering={front=Roman, main=arabic,
+% annex=alph, bib=roman}: the bibliography and the annexes have numbers of
+% their own; annex=continue is in cls-pagenumbering-continue.
+\input{regression-test}
+\documentclass[pagenumbering={front=Roman, annex=alph, bib=roman}]{myreport}
+\input{mytest-helpers}
+\begin{document}
+\START
+\myabstract
+Abstract.
+\mychapter[label=one]{One}
+Text.
+\mybibliography
+\begin{myannex}
+\mychapter[label=a]{A}
+Text.
+\mychapter[label=b]{B}
+Text.
+\end{myannex}
+\SHOWREF{abst}\SHOWREF{chap:one}\SHOWREF{bib}
+\SHOWREF{ann:chap:a}\SHOWREF{ann:chap:b}
+\end{document}

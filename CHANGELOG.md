@@ -227,6 +227,16 @@ working name studium, rename and module split planned for 0.8.0; the
 ### myreport.cls
 
 #### Added
+- **Layout options** (roadmap 0.7.5): `layout={paper=..., margins=...,
+  sides=one|two, spacing=..., mode=print|screen}`. paper and margins go to
+  geometry (`margins=<length>` or `{top, bottom, left, right, inner, outer,
+  binding}`), sides to the report class (`oneside`/`twoside`), spacing
+  (`single`, `onehalf`, `double`, a factor or a length) to `\linespread`;
+  `mode=print` is two-sided with black links, `mode=screen` one-sided with
+  coloured links. The keys `geometry=`, `hyperref=` and `sides=` win.
+- **Page numbering** (roadmap 0.7.5): `pagenumbering={front=..., main=...,
+  annex=per-annex|continue|alph, bib=continue|<style>}`. A part of the
+  document left and resumed continues its numbers.
 - **Annex sectioning per level** (roadmap 0.7.5, class options):
   `sectioning={annex={part=..., chapter=..., section=..., subsection=...,
   subsubsection=...}}` gives each level of the annexes its own page break
@@ -260,6 +270,11 @@ working name studium, rename and module split planned for 0.8.0; the
   `amsmath=` still works).
 
 #### Changed
+- **Page numbers** (new defaults, see `pagenumbering`): front matter in
+  lowercase roman (was uppercase), the title page counting as i (not
+  printed); the bibliography continues the arabic numbers of the main
+  matter (it restarted at i); annex pages are A-1, A-2, ..., B-1 (were a,
+  b, ...).
 - **Consistent commands** (see mypackage):
   - `\mypart` ... `\mysubsubsection`: `{<title>}[<keys>]` becomes
     `[<keys>]{<title>}`; new key `short=` (text in the table of

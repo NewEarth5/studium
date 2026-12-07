@@ -1,0 +1,32 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Layout
+============================================================
+paperwidth: 614.295pt
+left margin: 85.35826pt
+binding offset: 14.22636pt
+two-sided: true
+baselinestretch: 1.25
+linkcolor: blue!60!black
+============================================================
+============================================================
+TEST 2: Spacing values
+============================================================
+double: 1.667
+factor: 1.3
+length 18pt: 1.5
+! Package myreport Error: Invalid line spacing 'wide' (layout={spacing=...}): use single, onehalf, double, a factor (1.5) or a length (14pt). Single spacing is used.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+invalid: 1
+============================================================
+(cls-layout.aux)
+LaTeX Warning: There were undefined references.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                cls-layout
+(biblatex)                and rerun LaTeX afterwards.

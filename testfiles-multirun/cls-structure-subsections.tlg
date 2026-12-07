@@ -2,7 +2,7 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 -------- cls-structure-subsections.mytoc (start) ---------
 (cls-structure-subsections.mytoc)
-\contentsline {mysubsection}{Contents}{I}{mycontents}%[nl]
+\contentsline {mysubsection}{Contents}{i}{mycontents}%[nl]
 \contentsline {mysubsection}{\mysubsectionbox [l]{1}\hspace {1em}First}{1}{mysubsection.1}%[nl]
 \contentsline {mysubsubsection}{\mysubsubsectionbox [l]{1.1}\hspace {1em}First a}{1}{mysubsubsection.1.1}%[nl]
 \contentsline {mysubsection}{\mysubsectionbox [l]{2}\hspace {1em}Second}{1}{mysubsection.2}%[nl]

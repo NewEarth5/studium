@@ -12,10 +12,10 @@ REF part:p: number=[1] page=[1] anchor=[mypart.1]
 REF chap:c1: number=[1.1] page=[2] anchor=[mychapter.1.1]
 REF sec:s1: number=[1.1.1] page=[2] anchor=[mysection.1.1.1]
 REF chap:c2: number=[1.2] page=[3] anchor=[mychapter.1.2]
-REF ann:part:ap: number=[A] page=[a] anchor=[mypart.A]
-REF ann:chap:ac1: number=[A.1] page=[a] anchor=[mychapter.A.1]
-REF ann:chap:ac2: number=[A.2] page=[a] anchor=[mychapter.A.2]
-REF ann:sec:as: number=[A.2.1] page=[b] anchor=[mysection.A.2.1]
+REF ann:part:ap: number=[A] page=[A-1] anchor=[mypart.A]
+REF ann:chap:ac1: number=[A.1] page=[A-1] anchor=[mychapter.A.1]
+REF ann:chap:ac2: number=[A.2] page=[A-1] anchor=[mychapter.A.2]
+REF ann:sec:as: number=[A.2.1] page=[A-2] anchor=[mysection.A.2.1]
 ============================================================
 TEST 1: Invalid annex value
 ============================================================

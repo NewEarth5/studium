@@ -25,8 +25,8 @@ REF subsec:ss1: number=[1.1.1.1] page=[4] anchor=[mysubsection.1.1.1.1]
 REF subsubsec:sss1: number=[1.1.1.1.1] page=[5] anchor=[mysubsubsection.1.1.1.1.1]
 REF sec:s2: number=[1.1.2] page=[6] anchor=[mysection.1.1.2]
 REF chap:c2: number=[1.2] page=[7] anchor=[mychapter.1.2]
-REF ann:part:a: number=[A] page=[a] anchor=[mypart.A]
-REF ann:chap:ac: number=[A.1] page=[b] anchor=[mychapter.A.1]
+REF ann:part:a: number=[A] page=[A-1] anchor=[mypart.A]
+REF ann:chap:ac: number=[A.1] page=[A-2] anchor=[mychapter.A.1]
 [2
 ]
 (cls-sectioning-break.aux)

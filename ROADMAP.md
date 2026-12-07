@@ -138,16 +138,16 @@ page, structure and look**, with its own rules and features.
   - [x] Change every package's default options with `<package>={<options>}`
   - [x] Annex sectioning per level: `sectioning={..., annex={part=..., ...}}`
 
-- [ ] Layout options
-  - [ ] Interline spacing (default, double, or a dimension)
-  - [ ] Paper size
-  - [ ] Margins
-  - [ ] One-sided or two-sided
-  - [ ] Print or screen mode
-  - [ ] Page numbering: `pagenumbering={front=roman, main=arabic, annex=per-annex|continue|alph, bib=continue}`
-    - [ ] Front matter in lowercase roman (title page counts as i, not printed)
-    - [ ] Annexes as `A-1`, `A-2` (annex letter, dash, arabic page)
-    - [ ] Bibliography continues the main matter numbering
+- [x] Layout options
+  - [x] Interline spacing (default, double, or a dimension)
+  - [x] Paper size
+  - [x] Margins
+  - [x] One-sided or two-sided
+  - [x] Print or screen mode
+  - [x] Page numbering: `pagenumbering={front=roman, main=arabic, annex=per-annex|continue|alph, bib=continue}`
+    - [x] Front matter in lowercase roman (title page counts as i, not printed)
+    - [x] Annexes as `A-1`, `A-2` (annex letter, dash, arabic page)
+    - [x] Bibliography continues the main matter numbering
 
 - [x] Improve robustness
   - [x] Self-sustaining class

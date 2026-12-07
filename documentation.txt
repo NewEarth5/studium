@@ -100,6 +100,31 @@
 %     The starred form does not add a line in the table of contents.                %
 %     The first abstract has the label 'abst' (\myref{abst}).                       %
 %                                                                                   %
+% Layout and page numbering (class options)                                         %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     layout={...}:                                                                 %
+%       - paper=a4|a5|b5|letter|legal|executive (default a4);                       %
+%       - margins=<length> (every margin) or margins={top=..., bottom=...,          %
+%         left=..., right=..., inner=..., outer=..., binding=...} (binding:         %
+%         offset for the binding); default 2.5cm;                                   %
+%       - sides=one|two: one- or two-sided (two: chapters open on the right);       %
+%       - spacing=single|onehalf|double|<factor>|<length> (onehalf and double       %
+%         as the setspace package; a length is the distance between lines);         %
+%       - mode=print: two-sided, black links; mode=screen: one-sided,               %
+%         coloured links. sides=, geometry={...} and hyperref={...} win.            %
+%     pagenumbering={...}:                                                          %
+%       - front=roman (default): the title page is i (not printed), then            %
+%         the abstract and the lists ii, iii, ...;                                  %
+%       - main=arabic (default): from 1 at the introduction or the first            %
+%         heading;                                                                  %
+%       - annex=per-annex (default): A-1, A-2, ..., B-1, ...; continue: the         %
+%         numbers of the main matter go on; alph: a, b, ..., z, aa, ...;            %
+%       - bib=continue (default): the numbers of the main matter go on; or          %
+%         a style of its own (roman, arabic, ...), from 1.                          %
+%       A part of the document left and resumed (main matter after the              %
+%       annexes, ...) continues its numbers.                                        %
+%                                                                                   %
 % \myintroduction                                                                   %
 % \myintroduction*                                                                  %
 %   Description:                                                                    %
@@ -144,7 +169,8 @@
 %   ------------                                                                    %
 %     The sectioning commands inside the environment create annexes:                %
 %     numbered A, B, ..., labelled ann:<prefix>:<label>, with their own page        %
-%     numbering. The counters of the main matter are restored at the end.           %
+%     numbering (A-1, A-2, ...; class option pagenumbering={annex=...}). The        %
+%     counters of the main matter are restored at the end.                          %
 %     Page breaks in the annexes: class option sectioning={annex=...}:              %
 %       - annex=<break|nobreak>: every level of the annexes;                        %
 %       - annex={part=..., chapter=..., section=..., subsection=...,                %

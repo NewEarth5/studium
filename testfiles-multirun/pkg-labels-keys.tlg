@@ -56,11 +56,11 @@ REF tab:t1: number=[1.3] page=[2] anchor=[mytable.1.3]
 REF code:py:hello: number=[1.1] page=[1] anchor=[myprogram.1.1]
 REF code:py:other: number=[1.2] page=[1] anchor=[myprogram.1.2]
 REF code:pseudo:ps: number=[1.4] page=[2] anchor=[myprogram.1.4]
-REF toc: number=[Contents] page=[I] anchor=[mycontents]
-REF lof: number=[List of Figures] page=[II] anchor=[mylistfigure]
-REF lot: number=[List of Tables] page=[III] anchor=[mylisttable]
-REF lop: number=[List of Programs] page=[IV] anchor=[mylistprogram]
-REF loe: number=[List of Equations] page=[V] anchor=[mylistequation]
+REF toc: number=[Contents] page=[i] anchor=[mycontents]
+REF lof: number=[List of Figures] page=[ii] anchor=[mylistfigure]
+REF lot: number=[List of Tables] page=[iii] anchor=[mylisttable]
+REF lop: number=[List of Programs] page=[iv] anchor=[mylistprogram]
+REF loe: number=[List of Equations] page=[v] anchor=[mylistequation]
 ============================================================
 TEST 1: Labels of the lists as word references (\hyperref is spied on)
 ============================================================

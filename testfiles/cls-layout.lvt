@@ -1,0 +1,30 @@
+% cls-layout: layout={paper, margins, sides, spacing, mode} (0.7.5, "Layout
+% options").  paper and margins reach geometry, sides the report class,
+% spacing \linespread, mode=screen the link colours.  The values of the
+% preamble are shown after \START.
+\input{regression-test}
+\documentclass[layout={paper=letter, margins={left=3cm, binding=5mm},
+  sides=two, spacing=onehalf, mode=screen}]{myreport}
+\input{mytest-helpers}
+\makeatletter
+\begin{document}
+\START
+\TEST{Layout}{%
+  \TYPE{paperwidth: \the\paperwidth}%
+  \TYPE{left margin: \Gm@lmargin}%
+  \TYPE{binding offset: \the\Gm@bindingoffset}%
+  \TYPE{two-sided: \if@twoside true\else false\fi}%
+  \TYPE{baselinestretch: \baselinestretch}%
+  \TYPE{linkcolor: \@linkcolor}%
+}
+\ExplSyntaxOn
+\TEST{Spacing~values}{
+  \group_begin:
+  \__myreport_spacing:n { double }  \TYPE{double:~\baselinestretch}
+  \__myreport_spacing:n { 1.3 }     \TYPE{factor:~\baselinestretch}
+  \__myreport_spacing:n { 18pt }    \TYPE{length~18pt:~\baselinestretch}
+  \__myreport_spacing:n { wide }    \TYPE{invalid:~\baselinestretch}
+  \group_end:
+}
+\ExplSyntaxOff
+\end{document}

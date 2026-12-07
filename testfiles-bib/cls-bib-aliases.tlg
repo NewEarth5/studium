@@ -58,6 +58,6 @@ TEST 1: Numbers, in printed order
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 ============================================================
-[1
+[2
 ]
 (cls-bib-aliases.aux)
