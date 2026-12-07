@@ -1780,6 +1780,22 @@
 \tl_set:Nn \l__mypackage_sub_prefix_tl { fig }
 \tl_new:N \l__mypackage_float_position_tl
 \cs_generate_variant:Nn \msg_error:nnnnn { nnV }
+% HOOKS.  Code added with \AddToHook{<hook>}{<code>} runs inside the object
+% (its group): mypackage/<object>/before before its content, .../after after
+% its caption, for the objects figure, subfig (the mysubfig group), subfigure,
+% table, subtab, subtable, program, pseudocode and equation (before and after
+% the equation, inside the environment's group).  mypackage/caption runs at
+% the start of every caption (font changes, ...), mypackage/subcaption at the
+% start of the captions of sub-figures and sub-tables.
+\clist_map_inline:nn {
+  figure , subfig , subfigure , table , subtab , subtable , program ,
+  pseudocode , equation
+} {
+  \NewHook { mypackage / #1 / before }
+  \NewHook { mypackage / #1 / after }
+}
+\NewHook { mypackage / caption }
+\NewHook { mypackage / subcaption }
 \NewDocumentEnvironment { __mypackage_float } { m m } {
   \tl_set:Ne \l__mypackage_float_position_tl {#2}
   \regex_match:NVTF \c__mypackage_position_regex \l__mypackage_float_position_tl {
@@ -1937,6 +1953,7 @@
 \NewDocumentCommand \myfigure { s O{} m O{#5} +m !O{\l__mypackage_position_figure_tl} } {
   \filename@parse {#3}
   \begin { __mypackage_float } { figure } {#6}
+    \UseHook { mypackage/figure/before }
     \__mypackage_object_keys:n {#2}
     \centering
     \sbox \l__mypackage_content_box {
@@ -1947,11 +1964,12 @@
       \centering
       \__mypackage_object_start:nnn { myfigure } { fig } { \filename@base }
       \usebox \l__mypackage_content_box
-      \caption* { \__mypackage_caption_label:n { myfigure } #5 }
+      \caption* { \UseHook { mypackage/caption } \__mypackage_caption_label:n { myfigure } #5 }
       \IfBooleanF {#1} {
         \__mypackage_list_add:ne { myfigure } { \__mypackage_object_short:nn {#4} {#5} }
       }
     \end { minipage }
+    \UseHook { mypackage/figure/after }
   \end { __mypackage_float }
 }
 % __mypackage_sub {<figure|table>} {<fig|tab>} {<keys>} {<listed: true|false>}
@@ -1966,13 +1984,15 @@
   \tl_set_eq:NN \l__mypackage_sub_label_tl \l__mypackage_object_label_tl
   \tl_set:Ne \l__mypackage_sub_short_tl { \__mypackage_object_short:nn {#5} {#5} }
   \begin { __mypackage_float } {#1} {#6}
+    \UseHook { mypackage/sub #2 /before }
     \centering
     \__mypackage_object_start:nnn { my #1 } {#2} { }
 } {
-    \caption* { \__mypackage_caption_label:n { my #1 } #5 }
+    \caption* { \UseHook { mypackage/caption } \__mypackage_caption_label:n { my #1 } #5 }
     \bool_if:nT {#4} {
       \__mypackage_list_add:nV { my #1 } \l__mypackage_sub_short_tl
     }
+    \UseHook { mypackage/sub #2 /after }
   \end { __mypackage_float }
 }
 \NewDocumentEnvironment { mysubfig } { O{} +m !O{\l__mypackage_position_figure_tl} +b } {
@@ -2142,6 +2162,7 @@
 \cs_new_protected:Npn \__mypackage_subfigure:nnnnn #1#2#3#4#5 {
   \__mypackage_sub_start:nn {#1} {#4}
   \begin { subfigure } [#5] { \l__mypackage_sub_width_dim }
+    \UseHook { mypackage/subfigure/before }
     \__mypackage_object_keys:n {#1}
     \centering
     \sbox \l__mypackage_content_box {
@@ -2158,9 +2179,10 @@
       }
       \usebox \l__mypackage_content_box
       \IfNoValueF {#3} {
-        \caption* { \textbf { ( \alph { mysubfigure } ) } \hspace { 0.75em } #3 }
+        \caption* { \UseHook { mypackage/subcaption } \textbf { ( \alph { mysubfigure } ) } \hspace { 0.75em } #3 }
       }
     \end { minipage }
+    \UseHook { mypackage/subfigure/after }
   \end { subfigure }
 }
 \NewDocumentCommand \mysubfigure { O{} m +o m !O{t} } {
@@ -2185,6 +2207,7 @@
 \cs_new_protected:Npn \__mypackage_subtable:nnnnnn #1#2#3#4#5#6 {
   \__mypackage_sub_start:nn {#1} {#4}
   \begin { subtable } [#5] { \l__mypackage_sub_width_dim }
+    \UseHook { mypackage/subtable/before }
     \__mypackage_object_keys:n {#1}
     \keys_set:nV { mypackage / subtable } \l__mypackage_object_rest_clist
     \centering
@@ -2202,9 +2225,10 @@
       }
       \usebox \l__mypackage_content_box
       \IfNoValueF {#3} {
-        \caption* { \textbf { ( \alph { mysubtable } ) } \hspace { 0.75em } #3 }
+        \caption* { \UseHook { mypackage/subcaption } \textbf { ( \alph { mysubtable } ) } \hspace { 0.75em } #3 }
       }
     \end { minipage }
+    \UseHook { mypackage/subtable/after }
   \end { subtable }
 }
 \NewDocumentEnvironment { mysubtable } { O{} m +o m !O{t} +b } {
@@ -2460,6 +2484,7 @@
 \tl_new:N \l__mypackage_program_short_tl
 \cs_new_protected:Npn \__mypackage_program_caption:n #1 {
   \captionof* { listing } {
+    \UseHook { mypackage/caption }
     \__mypackage_caption_label:n { myprogram } #1
   }
 }
@@ -2503,16 +2528,20 @@
         \end { minipage }
       }
       \begin { __mypackage_float } { listing } {#8}
+        \UseHook { mypackage/program/before }
         \centering
         \mode_leave_vertical:
         \box_use:N \l__mypackage_content_box
         \par
+        \UseHook { mypackage/program/after }
       \end { __mypackage_float }
     } {
       \group_begin:
+        \UseHook { mypackage/program/before }
         \IfBooleanF {#1} { \__mypackage_list_add:nV { myprogram } \l__mypackage_program_short_tl }
         \use:e { \exp_not:N \myincludeprogram [ \exp_not:V \l__mypackage_object_rest_clist ] } {#4} {#5}
         \__mypackage_program_caption:n {#7}
+        \UseHook { mypackage/program/after }
       \group_end:
     }
   \group_end:
@@ -2547,6 +2576,7 @@
   } {
     \keys_set:nn { mypackage / equation* } {#2}
   }
+  \UseHook { mypackage/equation/before }
   \begin { equation* }
     \bool_if:nT {#1} { \__mypackage_object_start:nnn { myequation } { eq } { } }
     \begin { aligned }
@@ -2563,6 +2593,7 @@
       }
     }
   \end { equation* }
+  \UseHook { mypackage/equation/after }
 }
 \NewDocumentEnvironment { myequation } { O{} } {
   \begin { __mypackage_equation } { \c_true_bool } {#1}
@@ -2645,16 +2676,18 @@
     \begin { tabular } {#2} #6 \end { tabular }
   }
   \begin { __mypackage_float } { table } {#5}
+    \UseHook { mypackage/table/before }
     \centering
     \begin { minipage } { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
       \centering
       \__mypackage_object_start:nnn { mytable } { tab } { }
       \usebox \l__mypackage_content_box
-      \caption* { \__mypackage_caption_label:n { mytable } #4 }
+      \caption* { \UseHook { mypackage/caption } \__mypackage_caption_label:n { mytable } #4 }
       \IfNoValueF {#3} {
         \__mypackage_list_add:ne { mytable } { \__mypackage_object_short:nn {#3} {#4} }
       }
     \end { minipage }
+    \UseHook { mypackage/table/after }
   \end { __mypackage_float }
   \group_end:
 }
@@ -2692,14 +2725,16 @@
   \keys_set:nV { mypackage / pseudocode } \l__mypackage_object_rest_clist
   \tl_set:Ne \l__mypackage_pseudocode_short_tl { \__mypackage_object_short:nn {#3} {#3} }
   \begin { __mypackage_float } { figure } {#4}
+    \UseHook { mypackage/pseudocode/before }
     \__mypackage_object_start:nnn { myprogram } { code:pseudo } { }
     \begin { codebox }
 } {
     \end { codebox }
-    \caption* { \__mypackage_caption_label:n { myprogram } #3 }
+    \caption* { \UseHook { mypackage/caption } \__mypackage_caption_label:n { myprogram } #3 }
     \bool_if:nT {#2} {
       \__mypackage_list_add:nV { myprogram } \l__mypackage_pseudocode_short_tl
     }
+    \UseHook { mypackage/pseudocode/after }
   \end { __mypackage_float }
 }
 \tl_new:N \l__mypackage_pseudocode_short_tl

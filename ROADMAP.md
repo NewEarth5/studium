@@ -120,9 +120,9 @@ page, structure and look**, with its own rules and features.
   - [ ] `display=converted|original|both`; rounding to the input's significant figures, `precision=` override
   - [ ] Simplified siunitx interface
 
-- [ ] Hooks for overrides
-  - [ ] Hook names fixed once: `stu/<object>/before`, `stu/<object>/after`, `stu/caption`, `stu/titlepage`, ...
-  - [ ] Listed in the manual and tested
+- [x] Hooks for overrides
+  - [x] Hook names fixed once: `stu/<object>/before`, `stu/<object>/after`, `stu/caption`, `stu/titlepage`, ... (`mypackage/...` and `myreport/...` until the 0.8.0 rename)
+  - [x] Listed in the manual and tested
 
 - [x] LPPL 1.3c notice ("or any later version") and copyright line at the top of every source file
 
@@ -154,7 +154,7 @@ page, structure and look**, with its own rules and features.
   - [x] Error and warning messages
   - [x] Every command key validated
 
-- [ ] Hooks for overrides
+- [x] Hooks for overrides
 
 - [x] LPPL 1.3c notice
 

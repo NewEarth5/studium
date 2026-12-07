@@ -25,6 +25,11 @@ working name studium, rename and module split planned for 0.8.0; the
 ### mypackage.sty
 
 #### Added
+- **Hooks for overrides** (roadmap 0.7.5): `mypackage/<object>/before` and
+  `.../after` for figure, subfig, subfigure, table, subtab, subtable,
+  program, pseudocode and equation; `mypackage/caption` and
+  `mypackage/subcaption` at the start of the captions. Listed in
+  `documentation.txt`; the names become `stu/...` with the 0.8.0 rename.
 - **Options of the loaded packages** (roadmap 0.7.5, "Package options"):
   one key per package loaded by mypackage, `<package>={<options>}`
   (adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,
@@ -227,6 +232,9 @@ working name studium, rename and module split planned for 0.8.0; the
 ### myreport.cls
 
 #### Added
+- **Hooks for overrides**: `myreport/<level>/before` and `.../after` for
+  every heading level, `myreport/titlepage/...` and
+  `myreport/bibliography/...`.
 - **Layout options** (roadmap 0.7.5): `layout={paper=..., margins=...,
   sides=one|two, spacing=..., mode=print|screen}`. paper and margins go to
   geometry (`margins=<length>` or `{top, bottom, left, right, inner, outer,
@@ -302,6 +310,10 @@ working name studium, rename and module split planned for 0.8.0; the
   subsubsections moved into mypackage (see above).
 
 ### Tests
+- Hooks: new `pkg-hooks`, `cls-hooks` (order of the hooks).
+- Layout: new `cls-layout`, `cls-pagenumbering`, `cls-pagenumbering-styles`,
+  `cls-pagenumbering-continue` (multirun); about 30 `.tlg` files with the
+  new page numbers.
 - Annex sectioning: new `cls-sectioning-annex-levels` (multirun);
   `cls-options-sectioning` and `cls-options-sectioning-keys` show the
   annex levels.

@@ -539,6 +539,7 @@
   \group_begin:
     \vspace { 4em }
     \__myreport_clearpage:n {#1}
+    \UseHook { myreport/#1/before }
     \setlength { \parindent } { 0cm }
     \vspace { -3em }
     \prop_item:Nn \c__myreport_heading_font_prop {#1}
@@ -552,6 +553,7 @@
   \group_begin:
     \vspace { 3em }
     \__myreport_clearpage:n { part }
+    \UseHook { myreport/part/before }
     \setlength { \parindent } { 0cm }
     \vspace { -2em }
     \prop_item:Nn \c__myreport_heading_font_prop { part }
@@ -565,12 +567,24 @@
     \par
   \group_end:
 }
+% HOOKS.  myreport/<level>/before (part, chapter, section, subsection,
+% subsubsection) runs after the page break, inside the group of the heading,
+% before it is typeset; myreport/<level>/after after the heading (outside its
+% group).  They run for every heading of that level, the front-matter ones
+% (abstract, lists, introduction) included.  myreport/titlepage/before and
+% .../after run inside the titlepage environment, myreport/bibliography/before
+% and .../after around the bibliography (after its page break).
+\clist_map_inline:nn { part , chapter , section , subsection , subsubsection , titlepage , bibliography } {
+  \NewHook { myreport / #1 / before }
+  \NewHook { myreport / #1 / after }
+}
 \cs_new_protected:Npn \__myreport_heading_any:nnn #1#2#3 {
   \str_if_eq:nnTF {#1} { part } {
     \__myreport_part_heading:nn {#2} {#3}
   } {
     \__myreport_heading:nnn {#1} {#2} {#3}
   }
+  \UseHook { myreport/#1/after }
 }
 \cs_generate_variant:Nn \__myreport_heading_any:nnn { e }
 \cs_generate_variant:Nn \__myreport_heading_any:nnn { nV }
@@ -1023,7 +1037,9 @@
   \cs_if_exist:cT { __myreport_titlepage_ \l__myreport_maketitle_style_tl : } {
     \begin { titlepage }
       \setlength { \parindent } { 0cm }
+      \UseHook { myreport/titlepage/before }
       \use:c { __myreport_titlepage_ \l__myreport_maketitle_style_tl : }
+      \UseHook { myreport/titlepage/after }
     \end { titlepage }
     % The title page counts as the first page of the front matter (i), but
     % shows no number.
@@ -1355,6 +1371,7 @@
   \bool_set_true:N \l_mypackage_bibliography_bool
   \clearpage
   \__myreport_region:n { bib }
+  \UseHook { myreport/bibliography/before }
   \__myreport_front_label:nn { mybib } { bib }
   \tl_set:Ne \l__myreport_bib_level_tl { \__myreport_front_level: }
   \IfBooleanTF {#1} {
@@ -1374,6 +1391,7 @@
       ]
     }
   }
+  \UseHook { myreport/bibliography/after }
   \bool_set_false:N \l_mypackage_bibliography_bool
 }
 \ExplSyntaxOff

@@ -76,6 +76,28 @@
 %     (\ExecuteQuoteOptions), bookmark (\bookmarksetup).                           %
 %     lang and the other packages can only be set when loading (error).             %
 %                                                                                   %
+% Hooks                                                                             %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Code given with \AddToHook{<hook>}{<code>} in the preamble runs at fixed      %
+%     places (names fixed until the 0.8.0 rename, where mypackage/ and myreport/    %
+%     become stu/):                                                                 %
+%     - mypackage/<object>/before: inside the object, before its content;           %
+%       mypackage/<object>/after: after its caption, still inside. Objects:         %
+%       figure, subfig (the mysubfig group), subfigure, table, subtab,              %
+%       subtable, program, pseudocode, equation (around the equation).              %
+%     - mypackage/caption: at the start of every caption; mypackage/subcaption:     %
+%       at the start of the captions of sub-figures and sub-tables. A caption       %
+%       may be typeset more than once (it is measured first): put settings          %
+%       there (\itshape, \small), not text.                                         %
+%     - myreport/<level>/before (part, chapter, section, subsection,                %
+%       subsubsection): after the page break, before the heading;                   %
+%       myreport/<level>/after: after the heading. Also for the abstract, the       %
+%       lists, the introduction and the bibliography heading (at their level).      %
+%     - myreport/titlepage/before, .../after: inside the title page.                %
+%     - myreport/bibliography/before, .../after: around the bibliography.           %
+%     Example: \AddToHook{mypackage/caption}{\small}                                %
+%                                                                                   %
 % Checks (errors and warnings)                                                      %
 %   Description:                                                                    %
 %   ------------                                                                    %

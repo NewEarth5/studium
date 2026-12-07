@@ -1,0 +1,88 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Title page
+============================================================
+*geometry* verbose mode - [ newgeometry ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(28.45274pt, 540.60239pt, 28.45274pt)
+* v-part:(T,H,B)=(28.45274pt, 788.14136pt, 28.45274pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=540.60239pt
+* \textheight=788.14136pt
+* \oddsidemargin=-43.81725pt
+* \evensidemargin=-43.81725pt
+* \topmargin=-80.81725pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=57.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+HOOK titlepage/before
+(../umsa.fd)
+(../umsb.fd)
+HOOK titlepage/after
+[1
+]
+============================================================
+============================================================
+TEST 2: Headings
+============================================================
+HOOK part/before
+HOOK part/after
+[1
+]
+HOOK chapter/before
+HOOK chapter/after
+HOOK section/before
+HOOK section/after
+HOOK subsection/before
+HOOK subsection/after
+HOOK subsubsection/before
+HOOK subsubsection/after
+============================================================
+============================================================
+TEST 3: Bibliography
+============================================================
+[2
+]
+HOOK bibliography/before
+HOOK part/before
+HOOK part/after
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+LaTeX Warning: Empty bibliography on input line ....
+HOOK bibliography/after
+============================================================
+[3
+]
+Package mypackage Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
+(cls-hooks.aux)
+LaTeX Warning: There were undefined references.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                cls-hooks
+(biblatex)                and rerun LaTeX afterwards.
