@@ -32,7 +32,7 @@ directly.
 | `studium-floats.sty` | group | figure + table | the two leaves below |
 | `studium-figure.sty` | leaf | figures, subfigures, image include | floatbase, graphicx, subcaption (svg on demand) |
 | `studium-table.sty` | leaf | tables, table notes | floatbase, array, tabularx, booktabs, xcolor[table], multirow, threeparttable |
-| `studium-columns.sty` | leaf | independent and flowing columns | floatbase, varwidth, multicol |
+| `studium-columns.sty` | leaf | independent columns | floatbase, varwidth, paracol |
 | `studium-data.sty` | leaf | tables and plots from CSV files | table, figure, pgfplots, csvsimple-l3 |
 | `studium-code.sty` | leaf | listings, pseudocode, inline code | floatbase, minted or listings |
 | `studium-math.sty` | leaf | equations, notation commands, "where" lists | core, amsmath, mathtools |
@@ -45,9 +45,10 @@ directly.
 | `studium-callout.sty` | leaf | callout boxes | core, tcolorbox |
 | `studium-check.sty` | leaf | document checks | core |
 | `studium-title.sty` | leaf | title data, revisions, PDF metadata | core |
+| `studium-contrib.sty` | leaf | contributions table | core, title, tikz |
 | `studium-report.cls` | class | standard scientific report | `studium` |
-| `studium-kreport.cls` | class | presentation report (scrreprt) | `studium` |
 | `studium-thesis.cls` | class | thesis | `studium` |
+| `studium-kreport.cls` | class | presentation report (scrreprt) | `studium` |
 | `studium-beamer.cls` | class | beamer theme | core, title, refs, code, math, units, glossary |
 
 Rule for further splits: split where the dependencies differ. Code that has
@@ -57,6 +58,25 @@ internal base file, not into a public module.
 Rule for classes: **package = content** (objects, references, units,
 values, glossary, theorems, checks), available in every class. **Class =
 page, structure and look**, with its own rules and features.
+
+## Version plan
+
+| Version | Theme |
+|---|---|
+| 0.7.5 | Sizes, consistent commands, options, robustness, values and units, page numbering (in progress) |
+| 0.8.0 | Rename and split into modules |
+| 0.8.1 | Standard floats and references |
+| 0.8.2 | Standard sectioning in the report class; dependencies only when needed |
+| 0.8.3 | Named styles, conventions, localisation, profiles; thesis class created |
+| 0.8.4 | Tables, figures and code |
+| 0.8.5 | Independent columns, data files and plots |
+| 0.8.6 | Mathematics, theorems, glossary and nomenclature |
+| 0.8.7 | Bibliography, title data, contributions, front matter; kreport class created |
+| 0.8.8 | Checks, draft mode, counts, large documents, callouts |
+| 0.8.9 | Beamer class; every class tested with every module |
+| 0.9.0 | User manual, README, editor support |
+| 0.9.5 | Tagged PDF and accessibility |
+| 1.0.0 | CTAN |
 
 ---
 
@@ -140,58 +160,62 @@ page, structure and look**, with its own rules and features.
 
 ---
 
-## 0.8.0 Foundations (breaking, done once before 1.0)
+## 0.8.0 Rename and split (breaking, done once before 1.0)
 
 ### Package
 
 - [ ] Naming
   - [ ] Confirm the name (CTAN package id and file search) and the prefix
-  - [ ] Rename files, `\stu...` commands, keys, messages, colours (`studium-...`), internals (`\__studium_...`), counters
+  - [ ] Rename files, `\stu...` commands, keys, messages, hooks, colours (`studium-...`), internals (`\__studium_...`), counters
   - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix
   - [ ] Update tests, demos, `.cwl` files, README and CHANGELOG
 
-- [ ] Create the files of [Bundle layout](#bundle-layout-after-080)
+- [ ] Create the files of [Bundle layout](#bundle-layout-after-080) (each module is filled in the version that brings its features)
   - [ ] Every leaf loads alone (`\usepackage{studium-table}` works without `studium.sty`), with one l3build test per leaf loaded alone
   - [ ] Groups (`studium-floats`) only load their leaves; no groups of groups
   - [ ] Commands of a module that is not loaded give an error naming the module
   - [ ] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
   - [ ] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
-
-- [ ] Named styles
-  - [ ] `\stunewstyle{<name>}{<keys>}`, used with `style=<name>` on every command
-  - [ ] Order: object default style, then `style=`, then the command's own keys
-  - [ ] Default styles per object type replace scattered defaults (`\stusetup{figure={...}}` edits the `figure` style)
-
-- [ ] Standard LaTeX underneath
-  - [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
-  - [ ] Standard `\listoffigures`, `\listoftables`, list of listings
-  - [ ] Reference names from the counter (`\@currentcounter`), labels kept as typed
-  - [ ] Equations on the standard `equation` counter (`\eqref` and `align` work)
-  - [ ] Labels compatible with cleveref
-
-- [ ] Conventions as document-wide defaults
-  - [ ] Caption position by type: `caption={position={table=above, figure=below, program=above}}`, per command `caption-position=`
-  - [ ] References: `ref={name=full|abbrev, capitalise=true|false|start}` ("Figure 3", "Fig. 3"), non-breaking space, per command override
-  - [ ] Decimal separator and digit grouping from the document language (siunitx `locale`)
-  - [ ] Upright units and constants, italic variables
-  - [ ] Units in table headers and axis labels in one form: `units-label=slash|parens|brackets` ("Time / s", "Time (s)", "Time [s]"), default slash (ISO 80000-1)
-
-- [ ] Table engine
-  - [ ] booktabs required; `\toprule`, `\midrule`, `\bottomrule`, `\cmidrule` keep their names and take thickness and colour from the table style
-
-- [ ] `alt=` key on figures, stored for tagging
+  - [ ] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
 
 ### Report class
 
-- [ ] Sectioning on the standard commands (class)
+- [ ] Renamed `studium-report.cls`; loads `studium`
+
+---
+
+## 0.8.1 Standard floats and references
+
+### Package
+
+- [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
+- [ ] Standard `\listoffigures`, `\listoftables`, list of listings
+- [ ] Equations on the standard `equation` counter (`\eqref` and `align` work)
+- [ ] Reference names from the counter (`\@currentcounter`), labels kept as typed, compatible with cleveref
+- [ ] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content
+- [ ] Multiple references and ranges for every reference type: `\sturef{a,b,c}` gives "Figures 2, 4 and 5", consecutive ones "Figures 2 to 4", mixed types grouped ("Figure 2 and Table 1")
+- [ ] Reference names set once: `ref={name=full|abbrev, capitalise=true|false|start}` ("Figure 3", "Fig. 3"), non-breaking space, per-command override
+- [ ] Equation groups: sub-equations (2a, 2b) as a key on equation environments
+
+---
+
+## 0.8.2 Standard sectioning and dependencies
+
+### Report class
+
+- [ ] Sectioning on the standard commands
   - [ ] `\part`, `\chapter`, `\section`, ... keep their syntax (`*`, `[short]`, `{title}`); an optional argument containing `=` is read as keys: `\chapter[label=intro, toc={Short}]{Title}`
   - [ ] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working
   - [ ] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings
   - [ ] Numbering from the highest level used: `structure=auto|part|chapter|section` (default auto); the source scan only for auto
   - [ ] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
-  - [ ] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line, `label=`)
-  - [ ] Annexes on `\appendix`: letters, page numbering as chosen in 0.7.5
-  - [ ] `\frontmatter`, `\mainmatter`, `\backmatter` (book names); automatic switch when the user does not write them
+  - [ ] Keep headings off the bottom of a page with a minimum of lines after them
+- [ ] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line, `label=`)
+- [ ] `\frontmatter`, `\mainmatter`, `\backmatter` (book names); automatic switch when the user does not write them
+- [ ] Annexes on `\appendix` and `stuannex`: letters, page numbering as chosen in 0.7.5; numbering continues across annexes inserted in the middle
+- [ ] `\markboth` in headings so `\leftmark`/`\rightmark` work
+
+### Package and class
 
 - [ ] Dependencies only when needed
   - [ ] `code=minted|listings|auto` (auto: minted when shell-escape is on, otherwise listings)
@@ -203,23 +227,63 @@ page, structure and look**, with its own rules and features.
 
 ---
 
-## 0.8.5 Features
+## 0.8.3 Styles, conventions and localisation
 
 ### Package
 
-- [ ] Program include works as intended
-  - [ ] Colours
-  - [ ] Line numbers
-  - [ ] Inline code `\stucode[<language>]{...}`
+- [ ] Named styles
+  - [ ] `\stunewstyle{<name>}{<keys>}`, used with `style=<name>` on every command
+  - [ ] Order: object default style, then `style=`, then the command's own keys
+  - [ ] Default styles per object type replace scattered defaults (`\stusetup{figure={...}}` edits the `figure` style)
+
+- [ ] Conventions as document-wide defaults
+  - [ ] Caption position by type: `caption={position={table=above, figure=below, program=above}}`, per command `caption-position=`
+  - [ ] Decimal separator and digit grouping from the document language (siunitx `locale`)
+  - [ ] Upright units and constants, italic variables
+  - [ ] Units in labels in one form: `units-label=slash|parens|brackets` ("Time / s", "Time (s)", "Time [s]"), default slash (ISO 80000-1)
+
+- [ ] Dates: `date={style=iso|long|short}` for every date printed (title page, revisions, `\studate{2027-01-10}`), per language
+
+- [ ] Abbreviations `\eg`, `\ie`, `\etal`, `\cf` in one style (italic or not, comma after or not), translated
+
+- [ ] Quotes: csquotes `\enquote` set up per language
+
+- [ ] Public word interface `\stusetword[<language>]{<word>}{<text>}`
+  - [ ] Add languages
+  - [ ] Change words
+
+- [ ] Organisation profiles
+  - [ ] `profile=<name>` loads `studium-<name>.cfg`
+  - [ ] Logo, unit or company name, colours, words, title page defaults
+  - [ ] A template `.cfg`
+  - [ ] ULiege as its own profile, without logo files that cannot be relicensed
+
+### Report class
+
+- [ ] Localisation: indentation, decimal separator, SI defaults per language
+
+### Thesis class (new)
+
+- [ ] `studium-thesis.cls` created from the report class code (own file, own rules)
+- [ ] Two-sided by default, chapters open on the right, binding offset
+- [ ] Per-institution rules through profiles (margins, title page fields)
+
+---
+
+## 0.8.4 Tables, figures and code
+
+### Package
 
 - [ ] Tables easier to read and write
+  - [ ] Classic engine: array, tabularx, booktabs, colortbl, multirow, arydshln, xltabular
+  - [ ] booktabs required; `\toprule`, `\midrule`, `\bottomrule`, `\cmidrule` keep their names and take thickness and colour from the table style
   - [ ] Column type that always takes a percentage of the width
   - [ ] `siunitx` compatibility with the S column type
   - [ ] N and U column types (right and left aligned) wrapping `\num` and `\unit`
+  - [ ] Unit headers `\stuhead{Density}{\kilogram\per\cubic\metre}` following `units-label`; in tables, `units-label={table=row}` puts the units on the row below the header
   - [ ] Better colour controls, with no colours as the default
   - [ ] `firstrow` consistent with multicolumns and multirows (real row number, pattern kept)
   - [ ] Easy line styles between rows and columns (dotted, dashed, ...)
-  - [ ] Built with array, tabularx, booktabs, colortbl, multirow, arydshln, xltabular
   - [ ] Clearer overfull row warnings
   - [ ] Table notes: `note={...}` (general "Note.") and `notes={a=..., b=...}` with `\tnote{a}`; markers `alph|num|symbol`; threeparttable(x)
 
@@ -228,29 +292,63 @@ page, structure and look**, with its own rules and features.
   - [ ] Document keys `source={position=below|caption, font=, prefix=}`
   - [ ] Never in the list of figures; under the table after the notes
 
-- [ ] Tables and plots from data files
-  - [ ] `\stutable[file=<csv>, columns={...}]{<caption>}`
-  - [ ] `\stuplot[file=<csv>, x=, y=, xlabel=, ylabel=]{<caption>}` in the document's style (fonts, units labels from `units-label`)
-
-- [ ] Columns (replaces "page split into columns")
-  - [ ] Independent columns `stucolumns`, `\stunextcolumn` between columns
-    - [ ] Objects inside keep number, caption, label, list entry
-    - [ ] `position=t|b|h` moves the object to the top/bottom of its own column; `p` warns and falls back to `h`
-    - [ ] `widths={60,40}`, `widths=auto` (natural width, varwidth), mixed; `height=` optional with an overflow warning
-    - [ ] Nesting
-  - [ ] Flowing columns `stuflow` (multicol): text runs across columns
-    - [ ] Objects placed `h`, or `t`/`b` of the whole block
-    - [ ] `columns=n` or `widths={...}`, `width=` (default text width)
-  - [ ] Subfigures and sub-tables work inside both column types (a subfigure group is one object of its column; columns do not replace subfigures)
-
 - [ ] Figures of any content
   - [ ] TikZ, pgfplots, `\includepdf` pages, text
   - [ ] Make `\stuinclude` compatible with `\includepdf`
+  - [ ] `alt=` key on figures, stored for tagging
+
+- [ ] Program include works as intended
+  - [ ] Colours
+  - [ ] Line numbers
+  - [ ] Inline code `\stucode[<language>]{...}`
+
+---
+
+## 0.8.5 Independent columns, data files and plots
+
+### Package
+
+- [ ] Independent columns `stucolumns`, `\stunextcolumn` between columns
+  - [ ] Objects inside keep number, caption, label, list entry
+  - [ ] Box mode (one page, the default): `widths={60,40}`, `widths=auto` (natural width, varwidth), mixed; `height=` optional with an overflow warning; objects placed `t`/`b`/`h` within their own column
+  - [ ] Page mode (`mode=page`, paracol): columns continue over several pages; objects inside are real floats of their column (`h`, `t`, `b`, `p`, `H`); fixed width ratios only
+  - [ ] Nesting (box mode)
+  - [ ] Subfigures and sub-tables work inside columns (a subfigure group is one object of its column; columns do not replace subfigures)
+
+- [ ] Tables and plots from data files
+  - [ ] `\stutable[file=<csv>, columns={...}]{<caption>}`
+  - [ ] `\stuplot[file=<csv>, x=, y=, xlabel=, ylabel=]{<caption>}` in the document's style (fonts, unit labels from `units-label`)
+  - [ ] Colour-blind-safe palette that still reads in grayscale (markers and line styles differ per series), set once: `plot={palette=okabe-ito, print=grayscale}`
+  - [ ] Same series, same look in every plot: a series named `series=steel` gets a style the first time it appears and keeps it in later plots (stored in the aux file); `\stunewseries{steel}{colour=, marker=, line=}` fixes it by hand
+
+---
+
+## 0.8.6 Mathematics, theorems, glossary and nomenclature
+
+### Package
 
 - [ ] Notation commands
   - [ ] `\vect`, `\mat`, `\tensor`, `\unitvect` with one look setting (`vector=bold|arrow|underline`)
   - [ ] ISO 80000-2 upright `\diff`, `\e`, `\i`, `\j`, `\transp`, `\conj`
   - [ ] `\abs`, `\norm`, `\set`, `\eval` with auto-sized delimiters
+
+- [ ] Uncertainties
+  - [ ] One format `uncertainty=compact|separate`, used by `\val` and S columns
+  - [ ] Values from data: `\stuvalue{rho}[data={998, 997, 999}]{<unit>}` computes the mean and standard uncertainty
+
+- [ ] Theorem-like environments
+  - [ ] definition, theorem, lemma, corollary, example, remark, proof (amsthm)
+  - [ ] Localised names
+  - [ ] Numbered like other objects; `label=` and `title=` keys; `\sturef` names them
+  - [ ] `\stunewtheorem{<name>}{style=plain|definition|remark}` for user types
+
+- [ ] Glossary, acronyms and nomenclature (in every class)
+  - [ ] glossaries-extra underneath, `\printunsrtglossary` (no external tool); studium sorts entries itself (accent folding); optional `engine=bib2gls`
+  - [ ] Terms, acronyms, nomenclature (symbol, definition, unit)
+  - [ ] `\stusymbol{F}{force}{\newton}[group=latin]`, grouped lists (Latin, Greek, subscripts, constants)
+  - [ ] Acronyms expanded at first use
+  - [ ] Entries in a file, same idea as the values file
+  - [ ] Values link to nomenclature symbols (`symbol=`)
 
 - [ ] "where" lists after equations
   - [ ] `stuwhere` environment with `\sym{<symbol>}{<description>}{<unit>}`
@@ -260,9 +358,17 @@ page, structure and look**, with its own rules and features.
     - [ ] `show=none`: nothing printed, the symbols only go to the nomenclature
   - [ ] Every `\sym` adds its symbol to the nomenclature (`add=false` turns it off)
   - [ ] `\sym{F}` alone fetches description and unit from the nomenclature
-  - [ ] `\sym[key=<entry>]` uses an existing nomenclature entry by its key, when the key differs from the printed symbol (e.g. `key=f-res` for $F_\mathrm{res}$)
+  - [ ] `\sym[key=<entry>]` uses an existing nomenclature entry by its key, when the key differs from the printed symbol
 
-- [ ] Uncertainties: one format `uncertainty=compact|separate`, used by `\val` and S columns
+### Report and thesis classes
+
+- [ ] Nomenclature and list of abbreviations in the front matter
+
+---
+
+## 0.8.7 Bibliography, title data, contributions and front matter
+
+### Package
 
 - [ ] Bibliography
   - [ ] Remove empty bib warnings
@@ -271,26 +377,63 @@ page, structure and look**, with its own rules and features.
   - [ ] Several `.bib` files support
   - [ ] Style presets: IEEE, APA 7, Harvard, Vancouver, ISO 690
 
-- [ ] Glossary, acronyms and nomenclature
-  - [ ] glossaries-extra underneath, `\printunsrtglossary` (no external tool); studium sorts entries itself (accent folding); optional `engine=bib2gls`
-  - [ ] Terms, acronyms, nomenclature (symbol, definition, unit) in every class
-  - [ ] `\stusymbol{F}{force}{\newton}[group=latin]`, grouped lists (Latin, Greek, subscripts, constants)
-  - [ ] Acronyms expanded at first use
-  - [ ] Entries in a file, same idea as the values file
+- [ ] Title data (`studium-title`)
+  - [ ] One set of title data used by every class (also fills pdftitle/pdfauthor)
+  - [ ] Revisions `\sturevision{<version>}{<date>}{<changes>}[author=]`; latest version in `\stuversion`, `\stuversiondate` and the PDF metadata; `\sturevisiontable` with order and columns as keys
 
-- [ ] Theorem-like environments
-  - [ ] definition, theorem, lemma, corollary, example, remark, proof (amsthm)
-  - [ ] Localised names
-  - [ ] Numbered like other objects; `label=` and `title=` keys; `\sturef` names them
-  - [ ] `\stunewtheorem{<name>}{style=plain|definition|remark}` for user types
-  - [ ] Boxed look in kreport and beamer, plain in report
+- [ ] Contributions (`studium-contrib`, every class)
+  - [ ] On sectioning commands: `\chapter[contrib={main=JD, second=AL}]{...}`
+  - [ ] As tasks: `\stucontribution{<task>}{main=..., second=..., check=...}`
+  - [ ] `\stucontributiontable` prints sections and tasks (`rows=sections|tasks|both`), tasks after a rule
+  - [ ] Depth of the table set once (`contrib={depth=part|chapter|section|subsection}`) with a per-table `depth=` override
+  - [ ] People from the title data (initials typed once)
+  - [ ] Roles `\stunewrole{<role>}{name=, symbol=}`; defaults main (filled dot), second (empty dot), check (dashed dot); legend under the table
+  - [ ] Symbols drawn with TikZ (class colours in kreport)
+  - [ ] Summary per person `\stucontributionsummary{<person>}{<text>}`, under the table or as a last column
+  - [ ] Works anywhere, including in `stuannex`
+
+### Report class
+
+- [ ] Title page
+  - [ ] Uses the title data
+  - [ ] Custom role names (professor, assistant, supervisor, manager, ...), gender, etc.
+  - [ ] Spacing scales with paper size
+  - [ ] Style 1 cut-off for long lists ("et al.")
+- [ ] Front matter: acknowledgements, keywords
+
+### Thesis class
+
+- [ ] Declaration of authorship, dedication, acknowledgements
+- [ ] Jury/committee and supervisors page, custom role names
+- [ ] Abstract in two languages, keywords
+- [ ] Revision table
+- [ ] Bibliography per chapter as an option; publications list; CV page
+
+### Kreport class (new)
+
+- [ ] `studium-kreport.cls`: presentation report, "to sell", on scrreprt + the same modules
+- [ ] `\RedeclareSectionCommand`, scrlayer-scrpage, tocbasic
+- [ ] Main and secondary colours, profile colours, logos
+- [ ] Header and footer on every page with part/chapter name and number, page number, logo
+- [ ] Title page background image `\stubgimage{}`, fancy title page styles, back cover
+- [ ] Chapter heading styles
+- [ ] List-of separators between parts/chapters (spacing, names or rules)
+- [ ] Revision table, document control page (version, status, confidentiality)
+- [ ] Executive summary
+
+---
+
+## 0.8.8 Checks, draft mode, counts, callouts
+
+### Package
 
 - [ ] Checks (independent of draft mode)
   - [ ] `check=true|false|{<check>=false, ...}`; warnings in the log, on the recap page in draft mode
-  - [ ] `unreferenced`, `unused-labels`, `missing-refs`, `alt-text`, `lonely-child`, `unused-acronyms`, `caption-period`, `caption-position`, `float-distance`, `todo`
+  - [ ] `unreferenced`, `unused-labels`, `missing-refs`, `lonely-child`, `unused-acronyms`, `caption-period`, `caption-position`, `float-distance`, `todo`
+  - [ ] `alt-text` (off by default)
   - [ ] Values whose `symbol=` is missing from the nomenclature; `\tnote` without a note
   - [ ] `symbol-unit`: the same symbol used with two different units (on by default)
-  - [ ] `symbol-description`: the same symbol used with two different descriptions (off by default, can be noisy)
+  - [ ] `symbol-description`: the same symbol used with two different descriptions (off by default)
 
 - [ ] Draft mode
   - [ ] Label names in the margin
@@ -308,90 +451,53 @@ page, structure and look**, with its own rules and features.
 
 - [ ] Splitting large documents: `\stuinput{<file>}` that also compiles alone (subfiles-like)
 
-- [ ] Quotes: csquotes `\enquote` set up per language
+- [ ] Callout boxes (`studium-callout`)
+  - [ ] `stucallout` environment, types note, finding, warning, tip, summary; titles translated
+  - [ ] `\stunewcallout{<type>}{title=, colour=}` for new types
+  - [ ] Breakable across pages
 
-- [ ] Public word interface `\stusetword[<language>]{<word>}{<text>}`
-  - [ ] Add languages
-  - [ ] Change words
+### Report and thesis classes
 
-- [ ] Organisation profiles
-  - [ ] `profile=<name>` loads `studium-<name>.cfg`
-  - [ ] Logo, unit or company name, colours, words, title page defaults
-  - [ ] A template `.cfg`
-  - [ ] ULiege as its own profile, without logo files that cannot be relicensed
+- [ ] Plain callouts (black frame, no colour); plain theorems
 
-### Report class
+### Kreport class
 
-- [ ] Title page
-  - [ ] Uses the title data of `studium-title` (also fills pdftitle/pdfauthor)
-  - [ ] Custom role names (professor, assistant, supervisor, manager, ...), gender, etc.
-  - [ ] Spacing scales with paper size
-  - [ ] Style 1 cut-off for long lists ("et al.")
-
-- [ ] Front matter
-  - [ ] Acknowledgements
-  - [ ] Keywords
-  - [ ] Nomenclature and list of abbreviations
-
-- [ ] Localisation
-  - [ ] Indentation
-  - [ ] Decimal separator
-  - [ ] SI defaults
-
-- [ ] Sectioning
-  - [ ] Keep headings off the bottom of a page with a minimum of lines after them (mostly done by 0.8.0)
-
-- [ ] Page numbering continues across annexes inserted in the middle
-
-- [ ] `\markboth` in headings so `\leftmark`/`\rightmark` work (free from 0.8.0)
+- [ ] Callouts and boxed theorems in the class colours
 
 ---
 
-## 0.9.0 Documentation and metadata
+## 0.8.9 Beamer class; every class with every module
+
+### Beamer class (new)
+
+- [ ] `studium-beamer.cls`: beamer + core, title, refs, code, math, units, glossary
+- [ ] Objects as non-floating blocks, numbered like the report
+- [ ] Title slide from the title data, section slides
+- [ ] Profile colours, footline with progress
+- [ ] Callouts and boxed theorems in the profile colours
+- [ ] Appendix slides not counted in the total
+- [ ] Handout mode and notes
+
+### All classes
+
+- [ ] Every package module tested in every class (l3build tests per class and module group)
+
+---
+
+## 0.9.0 Documentation and editor support
 
 - [ ] User manual `studium-doc.tex` -> `studium-doc.pdf` (l3doc or a plain class), built by `l3build doc`
 - [ ] README.md for users: purpose, author and contact, licence, requirements, install
 - [ ] One `.cwl` per module
 - [ ] VS Code snippets for LaTeX Workshop next to the `.cwl` files
-- [ ] Template files (`template-report.tex`, `template-thesis.tex`, ...) in the CTAN zip
+- [ ] Template files (`template-report.tex`, `template-thesis.tex`, `template-kreport.tex`, `template-beamer.tex`) in the CTAN zip
 - [ ] Remove documentation.txt (replaced by the manual)
 - [ ] Engine support list
-- [ ] Tagged PDF (needs the standard sectioning and floats of 0.8.0), using the `alt=` texts
+
+## 0.9.5 Accessibility
+
+- [ ] Tagged PDF (needs the standard sectioning and floats of 0.8.x), using the `alt=` texts
 - [ ] Accessibility (PDF/UA-2)
-
-## 0.9.5 New classes
-
-Shared by every class: all package features (objects, values and units,
-nomenclature, glossary, theorems, checks, draft mode, counts).
-
-- [ ] `studium-kreport.cls`: presentation report, "to sell" (moved from the report class)
-  - [ ] scrreprt + the same modules; `\RedeclareSectionCommand`, scrlayer-scrpage, tocbasic
-  - [ ] Main and secondary colours, profile colours, logos
-  - [ ] Header and footer on every page with part/chapter name and number, page number, logo
-  - [ ] Title page background image `\stubgimage{}`, fancy title page styles, back cover
-  - [ ] Chapter heading styles
-  - [ ] List-of separators between parts/chapters (spacing, names or rules)
-  - [ ] Executive summary
-  - [ ] Callout boxes and boxed theorems in the class colours
-  - [ ] Revision table `\sturevision{<version>}{<date>}{<changes>}[author=]`, latest version on the title page, footer and PDF metadata
-  - [ ] Document control page (version, status, confidentiality)
-
-- [ ] `studium-thesis.cls`: bachelor, master and PhD theses
-  - [ ] Two-sided by default, chapters open on the right, binding offset
-  - [ ] Declaration of authorship, dedication, acknowledgements
-  - [ ] Jury/committee and supervisors page, custom role names
-  - [ ] Abstract in two languages, keywords
-  - [ ] Nomenclature and list of abbreviations
-  - [ ] Per-institution rules through profiles
-  - [ ] Revision table (shared with kreport)
-  - [ ] Bibliography per chapter as an option; publications list; CV page
-
-- [ ] `studium-beamer.cls`
-  - [ ] beamer + core, title, refs, code, math, units, glossary (objects as non-floating blocks)
-  - [ ] Title slide from the title data, section slides
-  - [ ] Profile colours, footline with progress
-  - [ ] Appendix slides not counted in the total
-  - [ ] Handout mode and notes
 
 ## 1.0.0 CTAN
 
