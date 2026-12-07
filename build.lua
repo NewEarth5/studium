@@ -12,7 +12,7 @@
   The Current Maintainer of this work is Alexandre Lindsey.
 
   This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
-  studium.cwl, studium-report.cwl and documentation.txt, and the derived files
+  studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
   (none).  The repository (demos, tests and build files) is under the same
   license.
 
@@ -24,7 +24,9 @@
     l3build check -c config-multirun pkg-figure     one test
     l3build save  -c <cfg> <name> (re)create the expected .tlg of a test
     l3build saveall [-c <cfg>]    (re)create the .tlg of every test
-    l3build doc                   typeset every demo document (demo/*.tex)
+    l3build doc                   typeset the user manual (studium-doc.tex) and
+                                  every demo document (demo/*.tex)
+    l3build doc studium-doc       only the user manual
     l3build install               copy the .sty/.cls into your TEXMFHOME
     l3build clean                 remove the build/ directory
 
@@ -139,18 +141,21 @@ function update_tag(file, content, tagname, tagdate)
   return content
 end
 
--- --------------------------------------------------------------- demos
--- "l3build doc" typesets the demo documents (one per command).
-docfiledir       = "demo"
-typesetfiles     = {"demo-*.tex"}
-docfiles         = {"mydemo.sty"}     -- copied, not typeset
-typesetsuppfiles = {"images", "code", "sources"}
-typesetexe       = "pdflatex"
-typesetopts      = "-interaction=nonstopmode -shell-escape"
-typesetruns      = 3
+-- --------------------------------------------------------------- docs
+-- "l3build doc" typesets the user manual studium-doc.tex (in the root, next
+-- to the sources: typesetsourcefiles copies it from there) and the demo
+-- documents (one per command).  Every PDF is copied back to demo/.
+docfiledir         = "demo"
+typesetsourcefiles = {"studium-doc.tex"}
+typesetfiles       = {"studium-doc.tex", "demo-*.tex"}
+docfiles           = {"mydemo.sty"}     -- copied, not typeset
+typesetsuppfiles   = {"images", "code", "sources"}
+typesetexe         = "pdflatex"
+typesetopts        = "-interaction=nonstopmode -shell-escape"
+typesetruns        = 3
 -- l3build runs biber by itself when a .bcf file is produced.
-biberexe         = "biber"
-forcedocepoch    = false
+biberexe           = "biber"
+forcedocepoch      = false
 
 -- --------------------------------------------------------------- packaging
 -- (used by "l3build ctan"; CTAN upload is planned for v1.0)

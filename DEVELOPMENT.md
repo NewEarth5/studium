@@ -12,7 +12,7 @@ LaTeX kernel itself, and used by most packages on CTAN. It is a Lua script
 | Command | Job |
 |---|---|
 | `l3build check` | run the regression tests |
-| `l3build doc` | typeset the documentation (here: the demos) |
+| `l3build doc` | typeset the documentation (the user manual `studium-doc.tex` and the demos) |
 | `l3build install` | copy the package into your personal TEXMF tree |
 | `l3build ctan` | build the zip file to upload to CTAN (for 1.0) |
 
@@ -262,10 +262,16 @@ short: document commands `\stu...`; programmer interface (expl3, public)
 which may change at any version. Tests may use private names, through the
 helpers when possible.
 
-## 4. Demos
+## 4. User manual and demos
 
-`l3build doc` typesets every `demo/demo-*.tex` into `build/doc/` (three
-runs, biber when needed). The `demo` environment of `demo/mydemo.sty`
+`l3build doc` typesets the user manual `studium-doc.tex` and every
+`demo/demo-*.tex` into `build/doc/` (three runs, biber when needed), and
+copies the PDFs into `demo/`; `l3build doc studium-doc` typesets the manual
+alone. The manual loads `studium` itself (without the modules code and bib,
+so it needs neither `-shell-escape` nor biber): its examples are typeset by
+the package. The test `cls-doc-interface` checks that every command,
+environment, word and key the manual documents exists; when you rename or
+remove one, update the manual and the list in that test together. The `demo` environment of `demo/mydemo.sty`
 prints its content as code and then executes it, so the code shown is
 always the code that produced the result.
 

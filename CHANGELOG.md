@@ -35,6 +35,19 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   `\RequirePackage{studium-...}[<date>]` warns on mixed versions;
   `l3build tag <version>` updates them all (`update_tag` in `build.lua`).
 
+### Documentation
+- **User manual** `studium-doc.tex` (typeset by `l3build doc`, or
+  `l3build doc studium-doc` alone, into `demo/studium-doc.pdf`): every
+  module, option, command, environment, key, hook and word of 0.8.0, with
+  the class, the error messages and the naming conventions. Its examples
+  are typeset by the package itself (it loads `studium` without the modules
+  code and bib: no `-shell-escape`, no biber).
+- `studium-doc.tex` is part of the work (LPPL "This work consists of" list
+  in every file and in the README).
+- New test `cls-doc-interface`: every command, environment, word and key
+  that the manual documents exists (fails when one is renamed or removed
+  without updating the manual).
+
 ### Tests (split)
 - New `mod-<module>` test for each module loaded alone (packages loaded,
   one of its commands, the error for a command of another module).
@@ -69,6 +82,12 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 - Every test, `.tlg` and demo renamed with the code; the test names
   (`pkg-...`, `cls-...`) and the helpers `mytest-helpers.tex`,
   `mydemo.sty` keep their names.
+
+### Known issues
+- The placement `H` needs the float package, which only minted (module
+  code) loads: with `modules={figure}` (or without studium-code), `[H]` is
+  LaTeX's error "Unknown float option `H'". The user manual says to load
+  float in that case; studium-floatbase should load it (0.8.x).
 
 ## [0.7.5] - unreleased (branch `v0.7.5`)
 

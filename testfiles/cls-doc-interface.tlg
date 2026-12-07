@@ -1,0 +1,264 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Package commands (manual sections 6 to 16)
+============================================================
+\stusetup: ok
+\stuinclude: ok
+\stufigure: ok
+\stusubfigure: ok
+\stuprogram: ok
+\stuincludeprogram: ok
+\sturef: ok
+\stuseeref: ok
+\stuqty: ok
+\stuvalue: ok
+\stuvalues: ok
+\val: ok
+\valnum: ok
+\valunit: ok
+\valname: ok
+\valsymbol: ok
+\stunewunitsystem: ok
+\stulenmax: ok
+\stulenmin: ok
+\stucleantext: ok
+\stucleanline: ok
+\stucleanfirstline: ok
+\stucurrentacyear: ok
+\stuhighestsec: ok
+============================================================
+============================================================
+TEST 2: Package environments
+============================================================
+stusubfig: ok
+stusubfig*: ok
+stutable: ok
+stutable*: ok
+stusubtab: ok
+stusubtab*: ok
+stusubtable: ok
+stupseudocode: ok
+stupseudocode*: ok
+stuequation: ok
+stuequation*: ok
+============================================================
+============================================================
+TEST 3: Class commands and environments (manual section 17)
+============================================================
+\stucourse: ok
+\stuaddprofessor: ok
+\stuaddassistant: ok
+\stuaddauthor: ok
+\stutitle: ok
+\stusubtitle: ok
+\stuacademicyear: ok
+\studate: ok
+\stuimage: ok
+\stulogo: ok
+\stumaketitle: ok
+\stupart: ok
+\stuchapter: ok
+\stusection: ok
+\stusubsection: ok
+\stusubsubsection: ok
+\stuabstract: ok
+\stuintroduction: ok
+\stutableofcontents: ok
+\stulistoffigures: ok
+\stulistoftables: ok
+\stulistofprograms: ok
+\stulistofequations: ok
+\stubibliography: ok
+stuannex: ok
+============================================================
+============================================================
+TEST 4: Words (manual section 15)
+============================================================
+\stucontentsname: ok
+\stulistfigurename: ok
+\stulisttablename: ok
+\stubibname: ok
+\stuabstractname: ok
+\stuchaptername: ok
+\stupartname: ok
+\stufigurename: ok
+\stutablename: ok
+\stuequationname: ok
+\stuprogramname: ok
+\stulistprogramname: ok
+\stulistequationname: ok
+\stuintroductionname: ok
+\stusectionname: ok
+\stusubsectionname: ok
+\stusubsubsectionname: ok
+\stuannexname: ok
+\stuacyearname: ok
+\stuarticlesname: ok
+\stubooksname: ok
+\stucollectionsname: ok
+\stumanualsname: ok
+\stuthesesname: ok
+\stureferencesname: ok
+\stureportsname: ok
+\stuwebsitesname: ok
+\stupatentsname: ok
+\stuprofessormname: ok
+\stuprofessorfname: ok
+\stuprofessormpname: ok
+\stuprofessorfpname: ok
+\stuassistantmname: ok
+\stuassistantfname: ok
+\stuassistantmpname: ok
+\stuassistantfpname: ok
+\stuauthormname: ok
+\stuauthorfname: ok
+\stuauthormpname: ok
+\stuauthorfpname: ok
+============================================================
+============================================================
+TEST 5: Package options (manual section 4)
+============================================================
+studium/modules: ok
+studium/lang: ok
+studium/paths: ok
+studium/position: ok
+studium/toc: ok
+studium/size: ok
+studium/units: ok
+studium/adjustbox: ok
+studium/amsmath: ok
+studium/babel: ok
+studium/bbm: ok
+studium/biblatex: ok
+studium/bookmark: ok
+studium/caption: ok
+studium/csquotes: ok
+studium/enumitem: ok
+studium/fontenc: ok
+studium/geometry: ok
+studium/graphicx: ok
+studium/hyperref: ok
+studium/mhchem: ok
+studium/minted: ok
+studium/multirow: ok
+studium/siunitx: ok
+studium/subcaption: ok
+studium/svg: ok
+studium/tabularx: ok
+studium/tcolorbox: ok
+studium/upgreek: ok
+studium/xurl: ok
+studium/xcolor: ok
+studium/paths/images: ok
+studium/paths/code: ok
+studium/paths/sources: ok
+studium/position/figure: ok
+studium/position/table: ok
+studium/position/program: ok
+studium/position/pseudocode: ok
+studium/toc/depth: ok
+studium/toc/annexdepth: ok
+studium/toc/bibdepth: ok
+studium/size/base: ok
+studium/size/gap: ok
+studium/size/figure: ok
+studium/size/subfigure: ok
+studium/size/program: ok
+============================================================
+============================================================
+TEST 6: Keys of the commands (manual sections 5 to 12)
+============================================================
+studium/object/label: ok
+studium/object/short: ok
+studium/include/width: ok
+studium/include/height: ok
+studium/include/base: ok
+studium/include/natural: ok
+studium/table/firstrow: ok
+studium/table/contrastcol: ok
+studium/table/defaultcol: ok
+studium/table/oddcol: ok
+studium/table/evencol: ok
+studium/subtable/base: ok
+studium/program/bgcol: ok
+studium/program/framecol: ok
+studium/program/numcol: ok
+studium/program/numbgcol: ok
+studium/program/numwidth: ok
+studium/program/width: ok
+studium/program/base: ok
+studium/program/minted: ok
+studium/equation/name: ok
+studium/equation*/name: ok
+studium/ref/prefix: ok
+studium/qty/system: ok
+studium/qty/display: ok
+studium/qty/precision: ok
+studium/qty/difference: ok
+studium/qty/uncertainty: ok
+studium/qty/siunitx: ok
+studium/value/uncertainty: ok
+studium/value/symbol: ok
+studium/value/name: ok
+studium/unitsystem/offset: ok
+============================================================
+============================================================
+TEST 7: Class options and keys (manual section 17)
+============================================================
+studium-report/text: ok
+studium-report/layout: ok
+studium-report/pagenumbering: ok
+studium-report/sectioning: ok
+studium-report/amsmath: ok
+studium-report/amsfonts: ok
+studium-report/amssymb: ok
+studium-report/newtxtext: ok
+studium-report/newtxmath: ok
+studium-report/lmodern: ok
+studium-report/text/fontsize: ok
+studium-report/text/fontfamily: ok
+studium-report/text/lang: ok
+studium-report/layout/paper: ok
+studium-report/layout/margins: ok
+studium-report/layout/sides: ok
+studium-report/layout/spacing: ok
+studium-report/layout/mode: ok
+studium-report/layout/margins/top: ok
+studium-report/layout/margins/bottom: ok
+studium-report/layout/margins/left: ok
+studium-report/layout/margins/right: ok
+studium-report/layout/margins/inner: ok
+studium-report/layout/margins/outer: ok
+studium-report/layout/margins/binding: ok
+studium-report/pagenumbering/front: ok
+studium-report/pagenumbering/main: ok
+studium-report/pagenumbering/annex: ok
+studium-report/pagenumbering/bib: ok
+studium-report/sectioning/part: ok
+studium-report/sectioning/chapter: ok
+studium-report/sectioning/section: ok
+studium-report/sectioning/subsection: ok
+studium-report/sectioning/subsubsection: ok
+studium-report/sectioning/annex: ok
+studium-report/sectioning/bib: ok
+studium-report/course/id: ok
+studium-report/person/gender: ok
+studium-report/author/gender: ok
+studium-report/author/id: ok
+studium-report/title/underline: ok
+studium-report/maketitle/style: ok
+studium-report/maketitle/margins: ok
+studium-report/section/number: ok
+studium-report/section/label: ok
+studium-report/section/short: ok
+studium-report/part/number: ok
+studium-report/part/label: ok
+studium-report/part/short: ok
+studium-report/part/name: ok
+============================================================
+(cls-doc-interface.aux)
+LaTeX Warning: There were undefined references.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                cls-doc-interface
+(biblatex)                and rerun LaTeX afterwards.

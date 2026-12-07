@@ -1,0 +1,1174 @@
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%
+% studium-doc.tex -- user manual of studium.sty and studium-report.cls.
+%
+% Typeset it with "l3build doc studium-doc" (the PDF goes to demo/), or by
+% hand next to the .sty files and the folder images/ of support/:
+%   pdflatex studium-doc  (three times, for the lists and references)
+% It loads studium itself, without the modules code and bib, so it needs
+% neither -shell-escape nor biber.
+\documentclass[a4paper,11pt]{article}
+
+% float: the placement H used by the examples (the module code loads it
+% through minted; here it is not loaded).
+\usepackage{float}
+\usepackage[
+  modules={floats, math, refs, units},
+  lang=british,
+  paths={images=images/},
+  geometry={margin=2.5cm, top=2.2cm, bottom=2.5cm},
+  hyperref={colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black,
+    citecolor=blue!50!black, bookmarksnumbered=true,
+    pdftitle={studium: user manual}, pdfauthor={Alexandre Lindsey}},
+]{studium}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings, skins, breakable}
+
+\newcommand*\studiumversion{0.8.0}
+\newcommand*\studiumdate{2026/12/07}
+
+% ------------------------------------------------------------------ markup
+\newcommand*\cs[1]{\texttt{\textbackslash #1}}
+\newcommand*\env[1]{\texttt{#1}}
+\newcommand*\pkg[1]{\textsf{#1}}
+\newcommand*\opt[1]{\texttt{#1}}
+\newcommand*\file[1]{\texttt{#1}}
+\newcommand*\meta[1]{\ensuremath{\langle}\textit{#1}\ensuremath{\rangle}}
+\newcommand*\marg[1]{\texttt{\{}\meta{#1}\texttt{\}}}
+\newcommand*\oarg[1]{\texttt{[}\meta{#1}\texttt{]}}
+\newcommand*\since[1]{\hfill\mbox{\footnotesize\itshape since #1}}
+
+% A syntax box: one command form per line.
+\newtcolorbox{syntax}{enhanced, breakable, colback=blue!3,
+  colframe=blue!40!black, boxrule=0.5pt, arc=1mm, left=2mm, right=2mm,
+  top=1mm, bottom=1mm, before skip=8pt, after skip=8pt,
+  fontupper=\ttfamily\small, parbox=false,
+  before upper={\setlength\parindent{0pt}\obeylines}}
+
+% Lists of keys: \begin{keys} \item[label=<label>] text \end{keys}
+\newenvironment{keys}
+  {\begin{description}\setlength\itemsep{2pt}%
+   \renewcommand*\descriptionlabel[1]{\hspace\labelsep\normalfont\ttfamily ##1}}
+  {\end{description}}
+
+% Examples: the code, then its result (typeset after the box, outside it,
+% so that floats and footnotes work).
+\tcbset{
+  doc/base/.style={
+    enhanced, breakable, listing only, listing engine=listings,
+    listing options={basicstyle=\ttfamily\small, columns=fullflexible,
+      keepspaces=true, breaklines=true, upquote=true},
+    colback=gray!4, colframe=gray!55, boxrule=0.5pt, arc=1mm,
+    left=2mm, right=2mm, top=1mm, bottom=1mm,
+    fonttitle=\bfseries\small, coltitle=black, colbacktitle=gray!18,
+    before skip=8pt, after skip=8pt,
+  },
+}
+\NewTCBListing{example}{ !O{} }{doc/base, title={Example},
+  after={\par\noindent\textbf{\small Result:}\par\nobreak\smallskip
+    \begingroup\tcbset{reset}\input{\jobname.listing}\endgroup\par\bigskip},
+  #1}
+\NewTCBListing{code}{ !O{} }{doc/base, #1}
+
+\setlength\parindent{0pt}
+% Long inline code: stretch the spaces rather than overflow the margin.
+\setlength\emergencystretch{3em}
+\tolerance=2000
+\setlength\parskip{0.5\baselineskip plus 2pt}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+
+% ====================================================================== title
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries studium\par}
+  \vspace{0.5cm}
+  {\Large A package and a report class for students\par}
+  \vspace{1.5cm}
+  {\large \pkg{studium.sty}, its modules \pkg{studium-*.sty}\\
+    and the class \pkg{studium-report.cls}\par}
+  \vspace{1.5cm}
+  {\large User manual\par}
+  \vspace{0.3cm}
+  {Version \studiumversion\ (\studiumdate)\par}
+  \vfill
+  {Alexandre Lindsey\par}
+  \url{https://github.com/NewEarth5/studium}\par
+  \vspace{1cm}
+  {\small Released under the \LaTeX\ Project Public License 1.3c or later.\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\clearpage
+
+% =============================================================== introduction
+\section{Introduction}
+
+\pkg{studium} helps students (and anyone who writes reports) produce
+documents whose figures, tables, programs and equations are numbered,
+labelled and listed automatically, and referred to with their type
+(``Figure~1.2'') in the language of the document. It has two parts:
+\begin{itemize}
+  \item the package \pkg{studium} (\file{studium.sty} and its modules
+    \file{studium-*.sty}), usable with any class: objects (figures, tables,
+    programs, pseudocode, equations), typed cross-references, sizes given as
+    fractions of the text, values and units, words in eight languages;
+  \item the class \pkg{studium-report} (\file{studium-report.cls}), built
+    on the package: title pages, sectioning that adapts to the levels used,
+    annexes, table of contents and lists, page numbering by part of the
+    document, and a bibliography split by category.
+\end{itemize}
+
+The package was written for the students of the University of Liège, but
+nothing in it is specific to one university: the words, the layout and the
+title page work for any school, company or research group.
+
+This manual describes version \studiumversion. The names of every
+document command start with \texttt{stu}; the package and the class have no
+other public names, except the words \cs{stu\meta{word}name}
+(section~\ref{sec:words}), the recall commands of values (\cs{val},
+\dots, section~\ref{sec:units}) and a few utilities
+(section~\ref{sec:utilities}).
+
+\paragraph{About this manual.} Every example shows its code, then its
+result as typeset by the package in this very document. The class commands
+cannot be shown that way (a document has only one class); the folder
+\file{demo/} of the repository holds one complete document per command
+(\texttt{l3build doc} typesets them).
+
+% ============================================================ installation
+\section{Installation and requirements}
+
+\subsection{Requirements}
+\begin{itemize}
+  \item \LaTeX\ 2023-11-01 or newer (TeX Live 2023 or a recent MiKTeX).
+    pdf\LaTeX, Lua\LaTeX\ and Xe\LaTeX\ are supported.
+  \item \texttt{-shell-escape}, only for the module \pkg{studium-code}
+    (\pkg{minted} runs Pygments) and for \file{.svg} images (the \pkg{svg}
+    package runs Inkscape). Pygments comes as \texttt{pygmentize} or, from
+    TeX Live 2024, as \texttt{latexminted}.
+  \item biber, only for the bibliography (module \pkg{studium-bib}).
+\end{itemize}
+
+\subsection{Installing}
+Either copy \file{studium.sty}, the \file{studium-*.sty} files and
+\file{studium-report.cls} next to your document, or install them once for
+every document of your computer: from the root of the repository, run
+\begin{code}
+l3build install
+\end{code}
+which copies them into your personal TEXMF tree (\texttt{TEXMFHOME}).
+
+\subsection{Compiling}
+A report with code listings and a bibliography is compiled with
+\begin{code}
+pdflatex -shell-escape report
+biber report
+pdflatex -shell-escape report
+\end{code}
+The document is usually final after these runs (one more \LaTeX\ run is
+needed when the bibliography categories are in the table of contents, or
+when a page number of the front matter changes). latexmk and the LaTeX
+Workshop extension of VS~Code rerun \LaTeX\ by themselves when needed.
+
+% =============================================================== quick start
+\section{Quick start}
+
+A complete report with the class:
+\begin{code}
+\documentclass[text={lang=french}]{studium-report}
+
+\stucourse[id=MECA0025]{Fluid mechanics}
+\stuaddprofessor{Dupont}{Marie}
+\stuaddauthor[id=s000001]{Martin}{Paul}
+\stutitle{Flow around a cylinder}
+
+\begin{document}
+\stumaketitle
+\stutableofcontents
+\stuintroduction
+This report studies ... (\sturef{fig:setup}).
+
+\stuchapter[label=method]{Method}
+\stufigure{setup.png}{The experimental set-up.}
+
+\stuchapter{Results}
+\begin{stutable}[label=results]{lc}{Measured drag coefficients.}
+  Re & $C_D$ \\
+  100 & 1.4 \\
+\end{stutable}
+
+\stubibliography
+\end{document}
+\end{code}
+The image \file{setup.png} is looked for in the folder \file{images/}, the
+bibliography in \file{sources/sources.bib} (option \opt{paths},
+section~\ref{sec:options}).
+
+With another class, load the package:
+\begin{code}
+\documentclass{article}
+\usepackage[lang=british]{studium}
+\end{code}
+
+% =============================================================== the package
+\section{The package \pkg{studium}}
+
+\subsection{Modules}\label{sec:modules}\since{0.8.0}
+
+\pkg{studium} is made of modules. \verb|\usepackage{studium}| loads all of
+them; the option \opt{modules} loads only some, and each module can also be
+loaded alone, without \file{studium.sty}:
+\begin{code}
+\usepackage[modules={figure, math}]{studium}
+\usepackage{studium-table}
+\end{code}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{6.2cm}p{4.3cm}@{}}
+  \toprule
+  Module & Contents & Packages loaded \\
+  \midrule
+  \pkg{studium-core} & options, messages, words, numbering, objects,
+    labels, lists, sizes, annexes, utilities (always loaded)
+    & fontenc, babel, hyperref, bookmark, xurl, xcolor \\
+  \pkg{studium-floats} & group: \pkg{figure} and \pkg{table} & \\
+  \pkg{studium-figure} & \cs{stuinclude}, \cs{stufigure}, \env{stusubfig},
+    \cs{stusubfigure} & adjustbox, graphicx, svg, caption, subcaption \\
+  \pkg{studium-table} & \env{stutable}, \env{stusubtab}, \env{stusubtable}
+    & multirow, tabularx, caption, subcaption \\
+  \pkg{studium-code} & \cs{stuincludeprogram}, \cs{stuprogram},
+    \env{stupseudocode} & tcolorbox, minted, clrscode3e \\
+  \pkg{studium-math} & \env{stuequation} & amsmath, bbm, upgreek \\
+  \pkg{studium-refs} & \cs{sturef}, \cs{stuseeref} & \\
+  \pkg{studium-bib} & bibliography by category & biblatex, csquotes \\
+  \pkg{studium-units} & values and units & siunitx \\
+  \pkg{studium-chem} & chemistry & mhchem \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\file{studium.sty} itself also loads \pkg{geometry} and \pkg{enumitem}
+(page layout and lists). The modules \pkg{studium-columns}, \pkg{-data},
+\pkg{-theorem}, \pkg{-glossary}, \pkg{-callout}, \pkg{-check}, \pkg{-title}
+and \pkg{-contrib} exist but are empty in this version: they are accepted
+by \opt{modules} and reserved for later versions.
+
+Rules:
+\begin{itemize}
+  \item The options go to the first module loaded (\file{studium.sty} or a
+    single module). A module loaded later warns and ignores its options: use
+    \cs{stusetup} for them.
+  \item A command of a module that is not loaded is an error that names the
+    module (for example \cs{stuprogram} with \verb|modules={figure}|).
+  \item \pkg{clrscode3e} (used by \env{stupseudocode}) is not loaded when a
+    package defining the same commands (\pkg{algpseudocode},
+    \pkg{algorithmic}, \pkg{algorithm2e}, \pkg{clrscode}) is.
+  \item The placement \texttt{H} needs the \pkg{float} package, which is
+    loaded by \pkg{minted} (module \pkg{studium-code}); without that module,
+    load \pkg{float} yourself to use \texttt{H}.
+\end{itemize}
+
+\subsection{Package options}\label{sec:options}
+
+The options are keys, given when loading the package (or as class options
+with \pkg{studium-report}), or later with \cs{stusetup}.
+
+\begin{syntax}
+\textbackslash usepackage[\meta{keys}]\{studium\}
+\textbackslash stusetup\marg{keys}
+\end{syntax}
+
+\begin{keys}
+  \item[modules=\marg{list}] the modules to load (section~\ref{sec:modules});
+    default \texttt{all}. Only when loading.
+  \item[lang=\meta{languages}] the \pkg{babel} languages of the document,
+    the last one being the main language; default \texttt{british}. Only
+    when loading. The words of studium exist in eight languages
+    (section~\ref{sec:words}).
+  \item[paths=\{images=\meta{dir/}, code=\meta{dir/}, sources=\meta{file.bib}\}]
+    where images, program files and the bibliography are; defaults
+    \file{images/}, \file{code/} and \file{sources/sources.bib}. The folders
+    end with a \texttt{/}.
+  \item[position=\meta{placement}] the default placement of every float
+    type, or \texttt{position=\{figure=..., table=..., program=...,
+    pseudocode=...\}} one by one; default \texttt{htbp}. A placement is made
+    of the letters \texttt{h}, \texttt{t}, \texttt{b}, \texttt{p},
+    \texttt{H} and \texttt{!}; anything else is an error and the previous
+    value is kept.
+  \item[toc=\{depth=\meta{n}, annexdepth=\meta{n}, bibdepth=\meta{n}\}]
+    how many levels the table of contents shows: in the main matter
+    (default 2), in the annexes (default 0) and in the bibliography
+    (default 1).
+  \item[size=\meta{base} \textrm{or} size=\marg{keys}] how sizes are read,
+    and the default sizes of figures and programs (section~\ref{sec:sizes}).
+  \item[units=\meta{system}] the unit system of \cs{stuqty} and \cs{val}:
+    \texttt{SI}, \texttt{imperial}, a system of your own, or \texttt{none}
+    (the default: as typed). See section~\ref{sec:units}.
+  \item[\meta{package}=\marg{options}] options of a package that studium
+    loads (section~\ref{sec:package-keys}).
+\end{keys}
+
+\cs{stusetup} accepts every key except \opt{modules}, \opt{lang} and the
+keys of packages that have no setup command (these can only be given when
+loading; giving them later is an error). An unknown key is an error.
+
+\subsection{Options of the loaded packages}\label{sec:package-keys}
+
+Every package loaded by studium has a key of the same name: \opt{adjustbox},
+\opt{amsmath}, \opt{babel}, \opt{bbm}, \opt{biblatex}, \opt{bookmark},
+\opt{caption}, \opt{csquotes}, \opt{enumitem}, \opt{fontenc},
+\opt{geometry}, \opt{graphicx}, \opt{hyperref}, \opt{mhchem},
+\opt{minted}, \opt{multirow}, \opt{siunitx}, \opt{subcaption}, \opt{svg},
+\opt{tabularx}, \opt{tcolorbox}, \opt{upgreek}, \opt{xurl}, \opt{xcolor}.
+\begin{code}
+\usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}
+\documentclass[geometry={margin=2cm}]{studium-report}
+\end{code}
+The options of a package, from the weakest to the strongest, are:
+\begin{enumerate}
+  \item the defaults of studium: \pkg{hyperref} black links; \pkg{geometry}
+    \texttt{a4paper, margin=2.5cm}; \pkg{biblatex} \texttt{backend=biber,
+    style=numeric}; \pkg{caption} \texttt{format=plain, labelfont=bf,
+    justification=justified}; \pkg{minted} \texttt{style=bw}; \pkg{xcolor}
+    \texttt{table, dvipsnames}; \pkg{tcolorbox} \texttt{breakable, skins,
+    minted}; \pkg{mhchem} \texttt{version=4};
+  \item the options given before with \verb|\PassOptionsToPackage|;
+  \item the key \meta{package}\texttt{=\{...\}}.
+\end{enumerate}
+A package loaded before studium keeps the options it was loaded with; the
+defaults and the key then go through its setup command. With \cs{stusetup},
+a package key goes through the setup command of the package: \cs{hypersetup}
+(hyperref), \cs{geometry}, \cs{captionsetup} (caption),
+\verb|\captionsetup[sub]| (subcaption), \cs{ExecuteBibliographyOptions}
+(biblatex), \cs{setminted} (minted), \cs{tcbset} (tcolorbox), \cs{setlist}
+(enumitem), \verb|\setkeys{Gin}| (graphicx), \cs{svgsetup} (svg),
+\cs{mhchemoptions} (mhchem), \cs{ExecuteQuoteOptions} (csquotes),
+\cs{bookmarksetup} (bookmark) and \cs{sisetup} (siunitx). The other
+packages can only be set when loading.
+
+A value that contains a command (\verb|fontsize=\small|) cannot be a class
+option (\LaTeX\ expands class options): give it with \cs{stusetup}.
+
+% ============================================================ general rules
+\section{General rules of the commands}\label{sec:rules}
+
+All commands follow the same rules, so that knowing one is knowing them all.
+\begin{itemize}
+  \item \textbf{Labels and settings are keys} in the first optional
+    argument: \verb|\stusection[label=method]{Method}|. No command has a
+    mandatory label.
+  \item An optional argument may sit between two mandatory ones, as in
+    \LaTeX: \verb|\stufigure{plot.png}[Short]{Long caption.}|.
+  \item \textbf{The float placement is the last optional argument}, as for
+    \verb|\begin{figure}[h]|. It is only read when it touches the closing
+    brace: a \texttt{[} on the next line is ordinary text.
+  \item An unknown key is an error.
+  \item An empty mandatory argument never means ``nothing''.
+  \item The starred form of an object (\cs{stufigure*}, \env{stutable*},
+    \dots) does not add a line to its list.
+\end{itemize}
+
+The keys common to every object (figures, tables, programs, pseudocode,
+equations):
+\begin{keys}
+  \item[label=\meta{label}] replaces the automatic label, or gives one when
+    the object has none. The prefix of the type (\texttt{fig:},
+    \texttt{tab:}, \dots) is added: \verb|label=mesh| gives \texttt{fig:mesh}.
+  \item[short=\meta{text}] the text of the line in the list (the same as
+    the \oarg{short} argument, which it overrides).
+\end{keys}
+Without \opt{short}, the list uses the caption. Its first sentence is
+shown in the list, without the final full stop.
+
+% ==================================================================== sizes
+\section{Sizes}\label{sec:sizes}
+
+Every size of a command (\opt{width}, \opt{height}, the \meta{width} of
+\cs{stusubfigure}, \opt{numwidth} of \cs{stuprogram}) is a number or a
+length. A length (\texttt{5cm}, \texttt{2em}, \verb|0.3\linewidth|) is used
+as it is. A number is read according to the \emph{base}:
+\begin{keys}
+  \item[text] (default) a fraction, between 0 and 1, of the text width (for
+    a width) or of the text height (for a height): \texttt{0.5} is half the
+    width. Inside a subfigure, the text width is the width of the subfigure.
+  \item[none] as in \LaTeX: every size needs a unit; a number is an error.
+  \item[\meta{unit}] (\texttt{em}, \texttt{ex}, \texttt{pt}, \texttt{pc},
+    \texttt{in}, \texttt{cm}, \texttt{mm}, \texttt{bp}, \texttt{dd},
+    \texttt{cc}, \texttt{sp}, \texttt{px}) the unit of the numbers: with
+    \texttt{base=cm}, \texttt{5} is \texttt{5cm}.
+\end{keys}
+The base of the document is the option \verb|size=<base>|; the key
+\opt{base} of a command changes it for that command only.
+
+The option \verb|size={<keys>}| also sets the default sizes:
+\begin{keys}
+  \item[base=\meta{base}] as above; default \texttt{text}.
+  \item[gap=\meta{size}] the space between two subfigures of a row; default
+    \texttt{1em}.
+  \item[figure=\marg{size keys}] the size of \cs{stufigure} and
+    \cs{stuinclude} when their options give none; default
+    \texttt{height=0.2}.
+  \item[subfigure=\marg{size keys}] the size of the image of
+    \cs{stusubfigure}; default \texttt{width=1} (the width of the subfigure).
+  \item[program=\marg{size keys}] the width of \cs{stuprogram} and
+    \cs{stuincludeprogram}; default the width of the line.
+\end{keys}
+A default keeps the base given with it: \verb|size={base=cm}| does not make
+\texttt{height=0.2} a height of 0.2\,cm, but
+\verb|size={base=cm, figure={height=5}}| gives a height of 5\,cm. A number above 1 with
+\texttt{base=text} is a warning.
+
+% ================================================================= figures
+\section{Figures}\label{sec:figures}
+
+\subsection{An image alone: \cs{stuinclude}}
+\begin{syntax}
+\textbackslash stuinclude\oarg{options}\marg{file}
+\end{syntax}
+Includes the image \meta{file} (with its extension: \file{.png},
+\file{.jpg}, \file{.pdf}, \file{.svg}, \dots) from the folder of
+\verb|paths={images=...}|, with the sizes of section~\ref{sec:sizes}. No
+float, no caption.
+
+\begin{keys}
+  \item[width=\meta{size}, height=\meta{size}] with both, the image keeps
+    its proportions and fits in the box. Default: \verb|size={figure=...}|,
+    \texttt{height=0.2}.
+  \item[base=\meta{base}] how these sizes are read.
+  \item[natural] the natural size of the image.
+\end{keys}
+
+\begin{example}
+Inline: \stuinclude[height=1.2em]{square.jpg} and
+\stuinclude[base=cm, width=3]{wide.png}.
+\end{example}
+
+\subsection{A figure: \cs{stufigure}}
+\begin{syntax}
+\textbackslash stufigure\oarg{options}\marg{file}\oarg{short}\marg{caption}\oarg{placement}
+\textbackslash stufigure*\oarg{options}\marg{file}\marg{caption}\oarg{placement}
+\end{syntax}
+A float with the image and its caption, numbered, labelled and listed in
+the list of figures.
+\begin{keys}
+  \item[label, short] see section~\ref{sec:rules}. The automatic label is
+    \texttt{fig:}\meta{file name without extension}.
+  \item[width, height, base, natural] as for \cs{stuinclude}.
+\end{keys}
+\meta{placement} defaults to \verb|position={figure=...}|, \texttt{htbp}.
+The caption is as wide as the image, but at least three quarters of the
+line.
+
+\begin{example}
+\stufigure[width=0.4]{wide.png}[A wide image]{A wide image. This second
+sentence is not in the list of figures.}[H]
+See \sturef{fig:wide}.
+\end{example}
+
+\subsection{Subfigures: \env{stusubfig} and \cs{stusubfigure}}
+\begin{syntax}
+\textbackslash begin\{stusubfig\}\oarg{keys}\marg{caption}\oarg{placement} ... \textbackslash end\{stusubfig\}
+\textbackslash begin\{stusubfig*\}\oarg{keys}\marg{caption}\oarg{placement} ... \textbackslash end\{stusubfig*\}
+\textbackslash stusubfigure\oarg{options}\marg{file}\oarg{caption}\marg{width}\oarg{alignment}
+\end{syntax}
+\env{stusubfig} is a figure made of subfigures (a), (b), \dots{} With
+\texttt{label=}\meta{label}, the figure is \texttt{fig:}\meta{label} and its
+subfigures \texttt{fig:}\meta{label}\texttt{:a}, \texttt{:b}, \dots;
+without a label they have none. \opt{short} works as for \cs{stufigure}.
+
+\cs{stusubfigure} has the options \opt{width}, \opt{height}, \opt{base} and
+\opt{natural} of \cs{stufigure}, relative to the subfigure (\texttt{width=1}
+is the width of the subfigure, the default of \verb|size={subfigure=...}|),
+and \texttt{label=}\meta{label}, which gives it the label
+\texttt{fig:}\meta{label} instead of \texttt{fig:}\meta{group}\texttt{:}\meta{letter}.
+\begin{keys}
+  \item[\meta{width}] the width of the subfigure. With \texttt{base=text}, a
+    fraction of the space that the gaps (\verb|size={gap=...}|) leave in its
+    row: widths that add up to 1 fill the row exactly. A row ends at
+    \verb|\\| or at a blank line. When the widths of a row add up to more
+    than 1, a warning is given (they are not scaled down). The spaces
+    between two subfigures are replaced by the gap; \cs{hfill} is kept.
+  \item[\meta{alignment}] how the subfigures of a row line up:
+    \texttt{t} (default) the bottoms of the images, so that the captions
+    start on the same line; \texttt{T} the tops of the images; \texttt{b}
+    the last lines of the captions; \texttt{c} centred.
+\end{keys}
+\cs{stusubfigure} outside a group or a float is an error, and is left out.
+
+\begin{example}
+\begin{stusubfig}[label=pair]{Two images side by side.}[H]
+  \stusubfigure[height=0.12]{wide.png}[A wide image]{0.6}
+  \stusubfigure[height=0.12]{square.jpg}[A square image]{0.4}
+\end{stusubfig}
+\sturef{fig:pair} is made of \sturef{fig:pair:a} and \sturef{fig:pair:b}.
+\end{example}
+
+% =================================================================== tables
+\section{Tables}\label{sec:tables}
+
+\subsection{A table: \env{stutable}}
+\begin{syntax}
+\textbackslash begin\{stutable\}\oarg{options}\marg{columns}\oarg{short}\marg{caption}\oarg{placement}
+\ \ \meta{rows}
+\textbackslash end\{stutable\}
+\textbackslash begin\{stutable*\}\oarg{options}\marg{columns}\marg{caption}\oarg{placement}
+\end{syntax}
+A float with a \env{tabular} with coloured rows and a caption. The columns
+are those of \env{tabular} (\texttt{l}, \texttt{c}, \texttt{r},
+\verb|p{<width>}|, \verb|m{...}|, \verb|b{...}|, \texttt{|}, \verb|>{...}|).
+The caption is as wide as the table (at least three quarters of the line).
+A table has no automatic label: give one with \opt{label}
+(\texttt{tab:}\meta{label}).
+\begin{keys}
+  \item[label, short] see section~\ref{sec:rules}.
+  \item[firstrow=\meta{n}] the row where the colours start; default 1.
+  \item[contrastcol=\meta{colour}] the colour of the contrast rows; default
+    \texttt{gray!25}.
+  \item[defaultcol=\meta{colour}] the colour of the other rows; default none.
+  \item[oddcol=\meta{colour}, evencol=\meta{colour}] explicit colours of the
+    odd and even rows, which override the two previous keys.
+\end{keys}
+
+\begin{example}
+\begin{stutable}[label=params, firstrow=2]{lcr}{Simulation parameters.}[H]
+  \textbf{Parameter} & \textbf{Value} & \textbf{Unit} \\
+  Velocity & 14.4 & m/s \\
+  CFL      & 4    & -- \\
+  Duration & 8    & s \\
+\end{stutable}
+\end{example}
+
+\subsection{Sub-tables: \env{stusubtab} and \env{stusubtable}}
+\begin{syntax}
+\textbackslash begin\{stusubtab\}\oarg{keys}\marg{caption}\oarg{placement} ... \textbackslash end\{stusubtab\}
+\textbackslash begin\{stusubtable\}\oarg{options}\marg{columns}\oarg{caption}\marg{width}\oarg{alignment}
+\ \ \meta{rows}
+\textbackslash end\{stusubtable\}
+\end{syntax}
+The same as \env{stusubfig} and \cs{stusubfigure}, for tables: labels
+\texttt{tab:}\meta{group}\texttt{:a}, \dots, the list of tables, the
+same rules for \meta{width} and \meta{alignment} (\texttt{t}, the default,
+lines up the bottom rows). The options of \env{stusubtable} are
+\opt{base} and \opt{label}.
+
+\begin{example}
+\begin{stusubtab}[label=both]{Two small tables.}[H]
+  \begin{stusubtable}{cc}[Inputs]{0.5}
+    x & y \\ 1 & 2 \\ 3 & 4 \\
+  \end{stusubtable}
+  \begin{stusubtable}{c}[Output]{0.5}
+    z \\ 3 \\ 7 \\
+  \end{stusubtable}
+\end{stusubtab}
+\end{example}
+
+% ================================================================= programs
+\section{Programs and pseudocode}\label{sec:code}
+
+These commands belong to the module \pkg{studium-code}, which uses
+\pkg{minted}: compile with \texttt{-shell-escape}. (This manual does not
+load the module, so the examples below are not typeset.)
+
+\subsection{A program: \cs{stuprogram} and \cs{stuincludeprogram}}
+\begin{syntax}
+\textbackslash stuprogram\oarg{options}\marg{file}\marg{language}\oarg{short}\marg{caption}\oarg{placement}
+\textbackslash stuprogram*\oarg{options}\marg{file}\marg{language}\marg{caption}\oarg{placement}
+\textbackslash stuincludeprogram\oarg{options}\marg{file}\marg{language}
+\end{syntax}
+\cs{stuprogram} typesets the file \meta{file} (from the folder of
+\verb|paths={code=...}|) with line numbers in a float with a caption,
+listed in the list of programs. Its label is
+\texttt{code:}\meta{extension}\texttt{:}\meta{file name without extension}
+(\texttt{code:py:hello} for \file{hello.py}), or
+\texttt{code:}\meta{extension}\texttt{:}\meta{label} with \opt{label}.
+\meta{language} is a Pygments language (\texttt{c}, \texttt{python},
+\texttt{java}, \dots). \cs{stuincludeprogram} gives the listing alone,
+without float or caption.
+\begin{keys}
+  \item[label, short] see section~\ref{sec:rules}.
+  \item[bgcol, framecol] the colours of the background and of the frame.
+  \item[numcol, numbgcol] the colours of the line numbers and of their
+    background.
+  \item[numwidth=\meta{size} \textrm{or} auto] the width of the column of
+    the line numbers.
+  \item[width=\meta{size}] the width of the listing, centred; default the
+    width of the line (\verb|size={program=...}|).
+  \item[base=\meta{base}] how the sizes are read.
+  \item[minted=\marg{options}] options of \pkg{minted} for this listing.
+\end{keys}
+
+\begin{code}
+\stuprogram[label=post]{hello.py}{python}{A post-processing script.}
+See \sturef{code:py:post}.
+\end{code}
+
+\subsection{Pseudocode: \env{stupseudocode}}
+\begin{syntax}
+\textbackslash begin\{stupseudocode\}\oarg{keys}\marg{caption}\oarg{placement} ... \textbackslash end\{stupseudocode\}
+\textbackslash begin\{stupseudocode*\}\oarg{keys}\marg{caption}\oarg{placement} ... \textbackslash end\{stupseudocode*\}
+\end{syntax}
+Pseudocode written with the commands of \pkg{clrscode3e} (\cs{li},
+\cs{For}, \cs{Return}, \dots), in a float listed with the programs. Label
+\texttt{code:pseudo:}\meta{label} with \opt{label}; none without it.
+\begin{code}
+\begin{stupseudocode}[label=search]{Searching for the best angle.}
+  \Procname{\proc{Optimise}($\theta_{min}, \theta_{max}$)}
+  \li \For $\theta \gets \theta_{min}$ \To $\theta_{max}$
+  \li   \Do run a simulation
+      \End
+  \li \Return the best angle
+\end{stupseudocode}
+\end{code}
+
+% ================================================================ equations
+\section{Equations}\label{sec:equations}
+\begin{syntax}
+\textbackslash begin\{stuequation\}[label=\meta{label}, name=\meta{name}] ... \textbackslash end\{stuequation\}
+\textbackslash begin\{stuequation*\}[name=\meta{name}] ... \textbackslash end\{stuequation*\}
+\end{syntax}
+An equation, possibly on several lines aligned with \texttt{\&} and
+separated by \verb|\\|. \env{stuequation} is numbered (one number for the
+whole block); \env{stuequation*} is not.
+\begin{keys}
+  \item[label=\meta{label}] the label \texttt{eq:}\meta{label}
+    (\env{stuequation} only).
+  \item[name=\meta{name}] adds a line to the list of equations (without a
+    number for \env{stuequation*}). Without it, the equation is not listed.
+\end{keys}
+
+\begin{example}
+\begin{stuequation}[label=cfl, name=Courant number]
+  CFL      &= \frac{U \Delta t}{\Delta x} \\
+  \Delta t &= \frac{CFL \cdot \Delta x}{U}
+\end{stuequation}
+\sturef{eq:cfl} gives the time step.
+\end{example}
+
+% ================================================================ references
+\section{Cross-references}\label{sec:refs}
+\begin{syntax}
+\textbackslash sturef[prefix=\meta{text}]\marg{label}
+\textbackslash stuseeref[prefix=\meta{text}]\marg{label}
+\end{syntax}
+\cs{sturef} writes the type of the object before its number
+(``Figure~1.2''), as one link; \cs{stuseeref} adds ``see'' before it.
+\texttt{prefix=}\meta{text} adds text at the beginning of the link (use
+braces to keep a final space: \verb|prefix={the }|).
+
+The label carries the prefix of its type:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+  \toprule
+  Prefix & Object & Prefix & Object \\
+  \midrule
+  \texttt{part:} & part & \texttt{fig:} & figure, subfigure \\
+  \texttt{chap:} & chapter & \texttt{tab:} & table, sub-table \\
+  \texttt{sec:} & section & \texttt{code:} & program, pseudocode \\
+  \texttt{subsec:} & subsection & \texttt{eq:} & equation \\
+  \texttt{subsubsec:} & subsubsection & \texttt{ann:} & annex (class) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+The class also gives fixed labels, which write a name instead of a number:
+\texttt{abst} (abstract), \texttt{intro} (introduction), \texttt{toc},
+\texttt{lof}, \texttt{lot}, \texttt{lop}, \texttt{loe} (table of contents
+and lists) and \texttt{bib} (bibliography).
+
+A label without a known prefix gives its number alone, and a label that
+does not exist gives \LaTeX's usual warning (and ``??'') until the next
+run.
+
+\begin{example}
+\sturef{fig:wide}, \stuseeref{tab:params},
+\sturef[prefix={the }]{eq:cfl}.
+\end{example}
+
+% ==================================================================== units
+\section{Values and units}\label{sec:units}\since{0.7.5}
+
+The module \pkg{studium-units} (built on \pkg{siunitx}) writes quantities
+in the unit system of the document, and stores named values that are typed
+once and recalled anywhere.
+
+\subsection{Quantities: \cs{stuqty}}
+\begin{syntax}
+\textbackslash stuqty\oarg{keys}\marg{number}\marg{unit}
+\end{syntax}
+A quantity, as \pkg{siunitx}'s \cs{qty}. The unit is a \pkg{siunitx} unit
+(\verb|\kilo\metre\per\hour|); it is converted into the system of the
+option \opt{units} of the document, or of the key \opt{system}.
+
+\subsection{Named values}
+\begin{syntax}
+\textbackslash stuvalue\oarg{keys}\marg{name}\marg{number or expression}\marg{unit}
+\textbackslash stuvalues\marg{file}
+\textbackslash val\oarg{keys}\marg{name} \ \textbackslash valnum\oarg{keys}\marg{name} \ \textbackslash valunit\oarg{keys}\marg{name}
+\textbackslash valname\marg{name} \ \textbackslash valsymbol\marg{name}
+\end{syntax}
+\cs{stuvalue} declares a value. Its keys are
+\texttt{uncertainty=}\meta{number}, \texttt{symbol=}\meta{math} and
+\texttt{name=}\meta{text}. An expression uses numbers, the names of values
+declared before (letters, digits and \texttt{\_}) and the functions of
+\cs{fpeval} (\texttt{sqrt}, \texttt{sin}, \dots): \verb|{m * g}|. A name
+that is not declared is an error, and so is any other character (values are
+numbers, not text). Declaring a name again warns and replaces it.
+\cs{stuvalues} reads a file of \cs{stuvalue} lines (a values file).
+
+\cs{val} recalls the number and the unit, \cs{valnum} the number,
+\cs{valunit} the unit, \cs{valname} the name and \cs{valsymbol} the symbol
+(in math). \verb|\val[uncertainty]{g}| shows the uncertainty.
+
+\subsection{Keys of \cs{stuqty} and \cs{val}}
+\begin{keys}
+  \item[system=\meta{system}] \texttt{SI}, \texttt{imperial}, a system of
+    your own, or \texttt{none}; overrides the option \opt{units}.
+  \item[display=converted|original|both] \texttt{both}: the converted
+    quantity, then the original in parentheses.
+  \item[precision=\meta{figures}] rounds to that many significant figures.
+  \item[difference] a temperature difference (converted without offset).
+  \item[uncertainty] (\cs{val}) or \texttt{uncertainty=}\meta{number}
+    (\cs{stuqty}): shows $\pm$ the uncertainty.
+  \item[siunitx=\marg{options}] options of \cs{qty}.
+\end{keys}
+
+\subsection{Conversion and rounding}
+\begin{itemize}
+  \item A converted or computed number keeps the significant figures of the
+    number typed (\texttt{5} gives one, \texttt{5.00} three); with an
+    uncertainty, it is rounded to the uncertainty. A number shown as typed
+    is not rounded.
+  \item Units are converted one by one: the prefixes are folded into the
+    number; \cs{per}, \cs{square}, \cs{cubic}, \cs{squared}, \cs{cubed} and
+    \verb|\tothe{n}| are understood. A unit missing from the system is kept;
+    a unit written as text (\verb|{m/s}|) is never converted.
+  \item Temperatures get their offset only as a lone unit without prefix.
+  \item \texttt{SI} converts imperial and US units into SI;
+    \texttt{imperial} converts SI into \cs{foot}, \cs{pound},
+    \cs{poundforce}, \cs{psi}, \cs{gallon}, \cs{degreeFahrenheit},
+    \cs{horsepower} and \cs{BTU}.
+  \item The units \cs{inch}, \cs{foot}, \cs{yard}, \cs{mile}, \cs{ounce},
+    \cs{pound}, \cs{poundforce}, \cs{psi}, \cs{gallon}, \cs{fluidounce},
+    \cs{acre}, \cs{degreeFahrenheit}, \cs{horsepower} and \cs{BTU} are
+    declared as \pkg{siunitx} units (they also work in \cs{qty}, \cs{unit}
+    and \texttt{S} columns).
+\end{itemize}
+
+\subsection{Unit systems of your own}
+\begin{syntax}
+\textbackslash stunewunitsystem\marg{name}\{\meta{unit} = \{\meta{target}, \meta{factor}[, offset=\meta{n}]\}, ...\}
+\end{syntax}
+In the new system, \meta{number in target} $=$ \meta{number} $\times$
+\meta{factor} $+$ \meta{offset}.
+
+\begin{example}
+\stuqty{5}{\mile} is \stuqty[system=SI]{5.00}{\mile};
+\stuqty[system=imperial, display=both]{20.0}{\degreeCelsius}.
+
+\stuvalue[symbol=g, name=gravitational acceleration, uncertainty=0.01]
+  {g}{9.81}{\metre\per\second\squared}
+\stuvalue[symbol=m]{m}{2.50}{\kilogram}
+\stuvalue[symbol=F]{F}{m * g}{\newton}
+The \valname{g} $\valsymbol{g} = \val[uncertainty]{g}$ gives
+$\valsymbol{F} = \val{F}$ (\val[system=imperial]{F}).
+
+\DeclareSIUnit\dyne{dyn}
+\stunewunitsystem{cgs}{\metre = {\centi\metre, 100},
+  \kilogram = {\gram, 1000}, \newton = {\dyne, 1e5}}
+In cgs units: \val[system=cgs]{F}.
+\end{example}
+
+% ============================================================= bibliography
+\section{Bibliography}\label{sec:bib}
+
+The module \pkg{studium-bib} loads \pkg{biblatex} (\texttt{backend=biber,
+style=numeric}; key \opt{biblatex}) and adds the file of
+\verb|paths={sources=...}|. The first \cs{printbibliography} warns when that
+file does not exist.
+
+It sorts the entries into categories, in this order: articles, books,
+collections, manuals, theses, references, reports, websites and patents
+(by \pkg{biblatex} entry type: \texttt{@book}, \texttt{@inbook} and
+\texttt{@booklet} are books, \texttt{@online} a website, \dots). Each
+category is a \pkg{biblatex} filter \texttt{studium/}\meta{category}
+(\texttt{studium/none} for the entries of no category), and the numbers of
+the entries follow that order. With the class, \cs{stubibliography} prints
+them all under their headings (section~\ref{sec:class-bib}); with another
+class:
+\begin{code}
+\printbibliography[filter=studium/books, title=Books]
+\end{code}
+
+% ===================================================================== hooks
+\section{Hooks}\label{sec:hooks}\since{0.7.5}
+
+Code given with \verb|\AddToHook{<hook>}{<code>}| in the preamble runs at
+fixed places. The names start with \texttt{stu/}.
+\begin{keys}
+  \item[stu/\meta{object}/before] inside the object, before its content;
+  \item[stu/\meta{object}/after] after its caption, still inside. The
+    objects are \texttt{figure}, \texttt{subfig} (the \env{stusubfig}
+    group), \texttt{subfigure}, \texttt{table}, \texttt{subtab},
+    \texttt{subtable}, \texttt{program}, \texttt{pseudocode} and
+    \texttt{equation} (around the equation).
+  \item[stu/caption] at the start of every caption;
+  \item[stu/subcaption] at the start of the captions of subfigures and
+    sub-tables. A caption may be typeset more than once (it is measured
+    first): put settings there (\cs{itshape}, \cs{small}), not text.
+\end{keys}
+With the class, also:
+\begin{keys}
+  \item[stu/\meta{level}/before] (\texttt{part}, \texttt{chapter},
+    \texttt{section}, \texttt{subsection}, \texttt{subsubsection}) after the
+    page break, before the heading;
+  \item[stu/\meta{level}/after] after the heading. They also run for the
+    abstract, the lists, the introduction and the bibliography heading (at
+    their level).
+  \item[stu/titlepage/before, stu/titlepage/after] inside the title page.
+  \item[stu/bibliography/before, stu/bibliography/after] around the
+    bibliography.
+\end{keys}
+\begin{code}
+\AddToHook{stu/caption}{\small}
+\AddToHook{stu/chapter/before}{\color{blue!50!black}}
+\end{code}
+
+% ===================================================================== words
+\section{Languages and words}\label{sec:words}
+
+The words written by studium (``Figure'', ``List of Programs'',
+``Professor'', \dots) follow the language of \pkg{babel}, including after
+\cs{selectlanguage}. They exist in English, German, French, Dutch, Spanish,
+Italian, Portuguese and Russian (with the \pkg{babel} variants: british,
+american, ngerman, austrian, swissgerman, acadian, brazilian, \dots). In
+another language, the words of studium that \pkg{babel} does not translate
+stay in English.
+
+Every word is a command \cs{stu\meta{word}name}. The words that \pkg{babel}
+already translates are \pkg{babel}'s: \cs{stucontentsname},
+\cs{stulistfigurename}, \cs{stulisttablename}, \cs{stubibname},
+\cs{stuabstractname}, \cs{stuchaptername}, \cs{stupartname},
+\cs{stufigurename} and \cs{stutablename}. The others are studium's:
+\cs{stuequationname}, \cs{stuprogramname}, \cs{stulistprogramname},
+\cs{stulistequationname}, \cs{stuintroductionname},
+\cs{stusectionname}, \cs{stusubsectionname}, \cs{stusubsubsectionname},
+\cs{stuannexname}, \cs{stuacyearname}, the bibliography categories
+(\cs{stuarticlesname}, \cs{stubooksname}, \cs{stucollectionsname},
+\cs{stumanualsname}, \cs{stuthesesname}, \cs{stureferencesname},
+\cs{stureportsname}, \cs{stuwebsitesname}, \cs{stupatentsname}) and the
+roles of the title page (\cs{stuprofessormname}, \cs{stuprofessorfname},
+\cs{stuprofessormpname}, \cs{stuprofessorfpname}, and the same for
+\texttt{assistant} and \texttt{author}: \texttt{m}/\texttt{f} for one man or
+woman, \texttt{mp}/\texttt{fp} for several).
+
+To change a word, redefine it for the language, as for \pkg{babel}'s words:
+\begin{code}
+\addto\captionsbritish{\renewcommand\stuannexname{Appendix}}
+\end{code}
+
+% ================================================================ utilities
+\section{Utilities}\label{sec:utilities}
+\begin{keys}
+  \item[\textbackslash stulenmax\marg{dim}\marg{dim}] the larger of two
+    lengths (\cs{stulenmin}: the smaller), usable in a length argument.
+  \item[\textbackslash stucleantext\marg{text}] the text without the spaces
+    around it.
+  \item[\textbackslash stucleanline\marg{text}] \dots{} and without its final
+    punctuation.
+  \item[\textbackslash stucleanfirstline\marg{text}] its first sentence,
+    without its final punctuation.
+  \item[\textbackslash stucurrentacyear] the academic year of today
+    (\stucurrentacyear); it changes on 1~September.
+  \item[\textbackslash stuhighestsec] \texttt{stu}\meta{level} for the
+    highest sectioning level used by the document (\texttt{stuchapter},
+    \dots), for example to read its counter:
+    \verb|\csname the\stuhighestsec\endcsname|.
+\end{keys}
+
+% ==================================================================== class
+\section{The class \pkg{studium-report}}\label{sec:class}
+
+\pkg{studium-report} is a report class built on \pkg{studium}: it loads the
+package with every module, and replaces the sectioning of \LaTeX\ with its
+own commands. Every option of the package (section~\ref{sec:options}) is
+also a class option.
+\begin{code}
+\documentclass[text={fontsize=11pt, lang=french},
+  layout={mode=print}, sectioning={section=break}]{studium-report}
+\end{code}
+
+\subsection{Class options}\label{sec:class-options}
+
+\paragraph{\texttt{text=\{...\}}}
+\begin{keys}
+  \item[fontsize=10pt|11pt|12pt] the size of the text; default 10pt.
+  \item[fontfamily=\meta{family}] the font of the text; default
+    \texttt{cmr} (\LaTeX's default, which leaves a main font chosen with
+    \pkg{fontspec} alone). Unknown families are an error (and \texttt{cmr}
+    is used).
+  \item[lang=\meta{languages}] the \pkg{babel} languages; default
+    \texttt{british}.
+\end{keys}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Kind & \texttt{fontfamily=} & Package loaded \\
+  \midrule
+  serif & \texttt{cmr}, \texttt{lmr}, \texttt{lmdh} & --, lmodern, lmodern \\
+        & \texttt{qtm}, \texttt{qpl}, \texttt{qbk}, \texttt{qcs} &
+          tgtermes, tgpagella, tgbonum, tgschola \\
+        & \texttt{ptm}, \texttt{put}, \texttt{ppl}, \texttt{pbk}, \texttt{bch} &
+          mathptmx, utopia, palatino, bookman, charter \\
+        & \texttt{newtx} & newtxtext and newtxmath \\
+  sans serif & \texttt{cmss}, \texttt{lmss} & --, lmodern \\
+        & \texttt{qag}, \texttt{qhv}, \texttt{phv} & tgadventor, tgheros, helvet \\
+  monospace & \texttt{cmtt}, \texttt{lmtt}, \texttt{qcr}, \texttt{pcr} &
+          --, lmodern, tgcursor, courier \\
+  \bottomrule
+\end{tabular}
+\end{center}
+These packages, and \pkg{amsmath}, \pkg{amsfonts} and \pkg{amssymb}, also
+have a key of their name (\texttt{newtxmath=\{...\}}, \dots), which can only
+be a class option.
+
+\paragraph{\texttt{layout=\{...\}}}\since{0.7.5}
+\begin{keys}
+  \item[paper=a4|a5|b5|letter|legal|executive] default \texttt{a4}.
+  \item[margins=\meta{length}] every margin, or
+    \texttt{margins=\{top=, bottom=, left=, right=, inner=, outer=,
+    binding=\}} one by one (\texttt{binding}: extra space for the binding);
+    default 2.5\,cm. The key \opt{geometry} wins.
+  \item[sides=one|two] one- or two-sided (two-sided: chapters open on a
+    right-hand page); default one.
+  \item[spacing=single|onehalf|double|\meta{factor}|\meta{length}] the line
+    spacing (\texttt{onehalf} and \texttt{double} as the \pkg{setspace}
+    package; a length is the distance between two lines); default single.
+  \item[mode=print|screen] \texttt{print}: two-sided, black links;
+    \texttt{screen}: one-sided, coloured links. \opt{sides},
+    \opt{geometry} and \opt{hyperref} win.
+\end{keys}
+
+\paragraph{\texttt{pagenumbering=\{...\}}}\since{0.7.5}
+\begin{keys}
+  \item[front=roman|Roman|arabic|alph|Alph] the front matter: the title page
+    is i (not printed), then the abstract and the lists ii, iii, \dots;
+    default \texttt{roman}.
+  \item[main=arabic|roman|Roman|alph|Alph] from 1 at the introduction or at
+    the first heading; default \texttt{arabic}.
+  \item[annex=per-annex|continue|alph] \texttt{per-annex} (default): A-1,
+    A-2, \dots, B-1, \dots; \texttt{continue}: the numbers of the main matter
+    go on; \texttt{alph}: a, b, \dots, z, aa, \dots
+  \item[bib=continue|roman|Roman|arabic|alph|Alph] \texttt{continue}
+    (default): the numbers of the main matter go on; otherwise a style of
+    its own, from 1.
+\end{keys}
+A part of the document that is left and resumed (main matter after the
+annexes, \dots) continues its numbers.
+
+\paragraph{\texttt{sectioning=\{...\}}}
+Whether each level starts a new page: \texttt{sectioning=break} or
+\texttt{nobreak} sets every level, or one by one:
+\begin{keys}
+  \item[part, chapter] default \texttt{break};
+  \item[section, subsection, subsubsection] default \texttt{nobreak};
+  \item[annex=break|nobreak] every level of the annexes, or
+    \texttt{annex=\{part=..., chapter=..., section=..., subsection=...,
+    subsubsection=...\}} some of them; a level not given breaks as in the
+    main matter. The highest level of an annex always starts a new page.
+  \item[bib=break|nobreak] the bibliography; default \texttt{break}.
+\end{keys}
+With \texttt{break}, the highest level used opens on a right-hand page in a
+two-sided document.
+
+\subsection{Title page}\label{sec:titlepage}
+\begin{syntax}
+\textbackslash stucourse[id=\meta{course ID}]\marg{course name}
+\textbackslash stuaddprofessor[gender=f|m]\marg{last name}\marg{first name}
+\textbackslash stuaddassistant[gender=f|m]\marg{last name}\marg{first name}
+\textbackslash stuaddauthor[gender=f|m, id=\meta{student ID}]\marg{last name}\marg{first name}
+\textbackslash stutitle[underline=true|false]\marg{title}
+\textbackslash stusubtitle\marg{subtitle}
+\textbackslash stuacademicyear\marg{text}
+\textbackslash studate\marg{date}
+\textbackslash stuimage\oarg{options}\marg{file}
+\textbackslash stulogo\oarg{options}\marg{file}
+\textbackslash stumaketitle[style=1|2, margins=title|page]
+\end{syntax}
+The commands of the preamble fill in the title page; \cs{stumaketitle}
+typesets it.
+\begin{itemize}
+  \item The \texttt{add} commands can be repeated. \opt{gender} (default
+    \texttt{m}) chooses the words: ``Professor'' or ``Professors'',
+    ``Professeure'', \dots
+  \item \texttt{id=} of \cs{stucourse} is shown after the course name;
+    \texttt{id=} of \cs{stuaddauthor} after the author's name.
+  \item \texttt{underline=} (default \texttt{true}) underlines the title.
+  \item \cs{stuacademicyear} defaults to \cs{stucurrentacyear}, \cs{studate}
+    to \cs{today}. An empty value (\verb|\studate{}|) is not shown.
+  \item \cs{stuimage} (an image on the title page) and \cs{stulogo} (a logo)
+    take the options of \cs{stuinclude}; defaults \texttt{width=1} and
+    \texttt{height=0.035}.
+  \item \texttt{style=} chooses one of the two layouts of the title page
+    (default 1). \texttt{margins=title} (default) uses margins of 1\,cm on
+    the title page; \texttt{margins=page} keeps those of the document.
+  \item The PDF properties Title and Author are filled from \cs{stutitle}
+    and the \cs{stuaddauthor} names (``First Last'', separated by commas),
+    unless the document sets them (\verb|hyperref={pdftitle=...}| or
+    \cs{hypersetup}).
+\end{itemize}
+
+\subsection{Sectioning}\label{sec:sectioning}
+\begin{syntax}
+\textbackslash stupart\oarg{keys}\marg{title} \ \textbackslash stuchapter\oarg{keys}\marg{title}
+\textbackslash stusection\oarg{keys}\marg{title} \ \textbackslash stusubsection\oarg{keys}\marg{title}
+\textbackslash stusubsubsection\oarg{keys}\marg{title}
+\textbackslash stupart*\marg{title} ... \textbackslash stusubsubsection*\marg{title}
+\end{syntax}
+A heading with a line in the table of contents. The numbering adapts to the
+levels the document uses: a report without parts numbers its chapters 1, 2,
+\dots; a report with sections only numbers them 1, 2, \dots{} (when the
+levels used change, a warning asks for one more run). The starred forms are
+not numbered and not in the table of contents.
+\begin{keys}
+  \item[label=\meta{label}] the label, with the prefix of the level
+    (\texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},
+    \texttt{subsubsec:}; \texttt{ann:}\meta{prefix} in an annex).
+  \item[number=\meta{n}] the number of this heading (the next ones follow).
+  \item[short=\meta{text}] the text of the table of contents.
+  \item[name=\meta{word}] (\cs{stupart} only) replaces the word ``Part''.
+\end{keys}
+
+\subsection{Front matter}\label{sec:front}
+\begin{keys}
+  \item[\textbackslash stuabstract] an abstract on a new page; label
+    \texttt{abst}.
+  \item[\textbackslash stuintroduction] an unnumbered introduction on a new
+    page, at the highest level used; starts the main page numbering; label
+    \texttt{intro}.
+  \item[\textbackslash stutableofcontents] the table of contents; label
+    \texttt{toc}.
+  \item[\textbackslash stulistoffigures, \textbackslash stulistoftables,
+    \textbackslash stulistofprograms, \textbackslash stulistofequations]
+    the lists; labels \texttt{lof}, \texttt{lot}, \texttt{lop},
+    \texttt{loe}.
+\end{keys}
+Each starts a new page and adds a line to the table of contents; the starred
+forms (\cs{stuabstract*}, \dots) do not. The fixed labels are given at the
+first use only. \verb|\sturef{lof}| writes ``List of Figures''.
+
+\subsection{Annexes}\label{sec:annexes}
+\begin{syntax}
+\textbackslash begin\{stuannex\} ... \textbackslash end\{stuannex\}
+\end{syntax}
+The sectioning commands inside the environment create annexes, numbered A,
+B, \dots, labelled \texttt{ann:}\meta{prefix}\texttt{:}\meta{label}
+(\verb|\stupart[label=details]| gives \texttt{ann:part:details}), with their
+own page numbering (option \texttt{pagenumbering=\{annex=...\}}) and page
+breaks (option \texttt{sectioning=\{annex=...\}}). The counters of the main
+matter are restored at the end. The depth of the annexes in the table of
+contents is \texttt{toc=\{annexdepth=...\}}.
+
+\subsection{Bibliography}\label{sec:class-bib}
+\begin{syntax}
+\textbackslash stubibliography \ \textbackslash stubibliography*
+\end{syntax}
+The bibliography on a new page (option \texttt{sectioning=\{bib=...\}}),
+at the level of the front matter, with the entries of no category first,
+then one heading per category (section~\ref{sec:bib}) one level below.
+Label \texttt{bib}. The starred form adds no line to the table of
+contents; \texttt{toc=\{bibdepth=...\}} chooses whether the categories are
+listed.
+
+% ================================================================= messages
+\section{Errors and warnings}\label{sec:messages}
+
+studium checks what it can, and explains the problem in the message:
+\begin{itemize}
+  \item an unknown key of any command or option is an error;
+  \item \opt{modules}, \opt{lang} or a package key that can only be given
+    when loading, given with \cs{stusetup}, is an error; so is an unknown
+    module;
+  \item an invalid placement is an error (a key keeps its previous value, a
+    float uses \LaTeX's default placement);
+  \item an unknown size base, or a number without a unit with
+    \texttt{base=none}, is an error; a fraction above 1 with
+    \texttt{base=text} is a warning, and so are the widths of a row of
+    subfigures or sub-tables that add up to more than 1;
+  \item \cs{stusubfigure} and \env{stusubtable} outside a group or a float
+    are an error, and are left out;
+  \item a command of a module that is not loaded is an error naming the
+    module;
+  \item values: an unknown or invalid unit system, an unknown value, a value
+    that is not a number, an invalid \opt{precision} and a missing values
+    file are errors; declaring a value again is a warning;
+  \item a missing bibliography file is a warning;
+  \item with the class: \texttt{sectioning} accepts \texttt{break} and
+    \texttt{nobreak}, \texttt{spacing} the values of
+    section~\ref{sec:class-options}, \texttt{fontsize} 10pt, 11pt and 12pt,
+    and \texttt{fontfamily} the families of section~\ref{sec:class-options};
+    anything else is an error;
+  \item when the sectioning levels used by the document change, a warning
+    asks for one more run.
+\end{itemize}
+
+% =============================================================== developers
+\section{For package and class writers}\label{sec:programmers}
+
+The names fall into three groups:
+\begin{enumerate}
+  \item \textbf{Document interface} (public, stable): the commands and
+    environments starting with \texttt{stu}, the words
+    \cs{stu\meta{word}name}, the counters \texttt{stu\meta{level}} and
+    \texttt{stu\meta{object}} with their \cs{thestu...}, the page-numbering
+    style \texttt{stualph}, and the utilities of
+    section~\ref{sec:utilities}.
+  \item \textbf{Programmer interface} (public, for \pkg{studium-report} and
+    other packages): the \pkg{expl3} functions and variables of the module
+    \texttt{studium} without a double underscore
+    (\cs{studium\_\meta{name}:\meta{arguments}},
+    \cs{l\_studium\_\meta{name}\_\meta{type}}).
+  \item \textbf{Private code}, which may change in any version:
+    \cs{\_\_studium\_...}, the keys under \texttt{studium/...} and the
+    internals \cs{studium@...}.
+\end{enumerate}
+
+The repository also holds the tests (\texttt{l3build check}, see
+\file{DEVELOPMENT.md}), one demo per command (\file{demo/}), and the
+completion files for TeXstudio (\file{studium.cwl},
+\file{studium-report.cwl}).
+
+% ================================================================== licence
+\section{Licence}
+Copyright \textcopyright{} 2026 Alexandre Lindsey.
+
+This work may be distributed and/or modified under the conditions of the
+\LaTeX\ Project Public License, either version 1.3c of this license or (at
+your option) any later version. The latest version of this license is in
+\url{https://www.latex-project.org/lppl.txt}. It has the LPPL maintenance
+status ``maintained''; the Current Maintainer is Alexandre Lindsey.
+
+\end{document}

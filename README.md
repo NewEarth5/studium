@@ -41,14 +41,16 @@ personal TEXMF tree). Then:
 \documentclass[text={lang=french}]{studium-report}
 ```
 
-Every command has a demo in `demo/` (`l3build doc` typesets them into
-`build/doc/`), and `documentation.txt` describes the interface. Only the
+The user manual is `studium-doc.tex` (`l3build doc studium-doc` typesets it
+into `demo/studium-doc.pdf`). Every command also has a demo in `demo/`
+(`l3build doc` typesets them all). `documentation.txt` is the older,
+plain-text reference. Only the
 commands starting with `stu` (and the words `\stu...name`) are meant for
 documents: see "Naming conventions" at the top of `studium-core.sty`.
 
 `\usepackage{studium}` loads every module (`modules={figure, math}` loads
 some); each module also works alone, for example `\usepackage{studium-table}`.
-See "Modules" in `documentation.txt`.
+See "Modules" in the user manual.
 
 ## Repository layout
 
@@ -59,6 +61,7 @@ See "Modules" in `documentation.txt`.
 | `build.lua`, `config-*.lua` | l3build configuration (tests, demos) |
 | `testfiles*/` | tests: `.lvt` = test input, `.tlg` = expected log |
 | `support/` | files copied next to every test (images, code, bibliography, helper macros) |
+| `studium-doc.tex` | the user manual (`l3build doc studium-doc`) |
 | `demo/` | one demo document per command (`mydemo.sty` formats them) |
 | `perf/` | compile-time / number-of-runs benchmark |
 | `l3build-normalise.lua` | makes the test logs independent of TeX Live/MiKTeX, the OS and minted's version |
@@ -69,11 +72,11 @@ See "Modules" in `documentation.txt`.
 See [DEVELOPMENT.md](DEVELOPMENT.md) for how l3build works. In short:
 
 ```
-l3build check                  # all 114 tests (about 7 minutes)
+l3build check                  # every test of every configuration
 l3build check -c build         # only the quick single-run tests
 l3build check -c config-multirun cls-annex-long   # one test (give its configuration)
 l3build saveall                # regenerate every expected result
-l3build doc                    # build the demos
+l3build doc                    # build the user manual and the demos
 python3 perf/perf.py .         # benchmark (needs perf/report.tex)
 ```
 
@@ -100,5 +103,5 @@ This work may be distributed and/or modified under the conditions of the
 either version 1.3c of this license or (at your option) any later version.
 It has the LPPL maintenance status "maintained"; the Current Maintainer is
 Alexandre Lindsey. The work consists of `studium.sty`, `studium-*.sty`, `studium-report.cls`,
-`studium.cwl`, `studium-report.cwl` and `documentation.txt`; the demos, tests
+`studium.cwl`, `studium-report.cwl`, `studium-doc.tex` and `documentation.txt`; the demos, tests
 and build files of the repository are under the same license.

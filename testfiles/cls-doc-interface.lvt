@@ -1,0 +1,114 @@
+% cls-doc-interface: every command, environment, word and key that the user
+% manual (studium-doc.tex) documents exists.  When a name is renamed or
+% removed, this test fails: update the manual together with the code (and
+% this list together with the manual).
+\input{regression-test}
+\documentclass{studium-report}
+\input{mytest-helpers}
+\ExplSyntaxOn
+% \DOCCOMMANDS{<names>}: "<name>: ok" or "<name>: MISSING" for each command.
+\NewDocumentCommand \DOCCOMMANDS { m } {
+  \clist_map_inline:nn {#1} {
+    \cs_if_exist:cTF {##1}
+      { \typeout { \iow_char:N \\ ##1 :~ok } }
+      { \typeout { \iow_char:N \\ ##1 :~MISSING } }
+  }
+}
+% \DOCENVIRONMENTS{<names>}: the same for environments (begin and end).
+\NewDocumentCommand \DOCENVIRONMENTS { m } {
+  \clist_map_inline:nn {#1} {
+    \bool_lazy_and:nnTF { \cs_if_exist_p:c {##1} } { \cs_if_exist_p:c { end##1 } }
+      { \typeout { ##1 :~ok } }
+      { \typeout { ##1 :~MISSING } }
+  }
+}
+% \DOCKEYS{<module>}{<keys>}: the same for the keys of an l3keys module.
+\NewDocumentCommand \DOCKEYS { m m } {
+  \clist_map_inline:nn {#2} {
+    \keys_if_exist:nnTF {#1} {##1}
+      { \typeout { #1 / ##1 :~ok } }
+      { \typeout { #1 / ##1 :~MISSING } }
+  }
+}
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{Package commands (manual sections 6 to 16)}{%
+  \DOCCOMMANDS{stusetup, stuinclude, stufigure, stusubfigure,
+    stuprogram, stuincludeprogram, sturef, stuseeref,
+    stuqty, stuvalue, stuvalues, val, valnum, valunit, valname, valsymbol,
+    stunewunitsystem, stulenmax, stulenmin, stucleantext, stucleanline,
+    stucleanfirstline, stucurrentacyear, stuhighestsec}%
+}
+\TEST{Package environments}{%
+  \DOCENVIRONMENTS{stusubfig, stusubfig*, stutable, stutable*, stusubtab,
+    stusubtab*, stusubtable, stupseudocode, stupseudocode*, stuequation,
+    stuequation*}%
+}
+\TEST{Class commands and environments (manual section 17)}{%
+  \DOCCOMMANDS{stucourse, stuaddprofessor, stuaddassistant, stuaddauthor,
+    stutitle, stusubtitle, stuacademicyear, studate, stuimage, stulogo,
+    stumaketitle, stupart, stuchapter, stusection, stusubsection,
+    stusubsubsection, stuabstract, stuintroduction, stutableofcontents,
+    stulistoffigures, stulistoftables, stulistofprograms, stulistofequations,
+    stubibliography}%
+  \DOCENVIRONMENTS{stuannex}%
+}
+\TEST{Words (manual section 15)}{%
+  \DOCCOMMANDS{stucontentsname, stulistfigurename, stulisttablename,
+    stubibname, stuabstractname, stuchaptername, stupartname, stufigurename,
+    stutablename, stuequationname, stuprogramname, stulistprogramname,
+    stulistequationname, stuintroductionname, stusectionname,
+    stusubsectionname, stusubsubsectionname, stuannexname, stuacyearname,
+    stuarticlesname, stubooksname, stucollectionsname, stumanualsname,
+    stuthesesname, stureferencesname, stureportsname, stuwebsitesname,
+    stupatentsname, stuprofessormname, stuprofessorfname,
+    stuprofessormpname, stuprofessorfpname, stuassistantmname,
+    stuassistantfname, stuassistantmpname, stuassistantfpname,
+    stuauthormname, stuauthorfname, stuauthormpname, stuauthorfpname}%
+}
+\TEST{Package options (manual section 4)}{%
+  \DOCKEYS{studium}{modules, lang, paths, position, toc, size, units,
+    adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,
+    enumitem, fontenc, geometry, graphicx, hyperref, mhchem, minted,
+    multirow, siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl,
+    xcolor}%
+  \DOCKEYS{studium/paths}{images, code, sources}%
+  \DOCKEYS{studium/position}{figure, table, program, pseudocode}%
+  \DOCKEYS{studium/toc}{depth, annexdepth, bibdepth}%
+  \DOCKEYS{studium/size}{base, gap, figure, subfigure, program}%
+}
+\TEST{Keys of the commands (manual sections 5 to 12)}{%
+  \DOCKEYS{studium/object}{label, short}%
+  \DOCKEYS{studium/include}{width, height, base, natural}%
+  \DOCKEYS{studium/table}{firstrow, contrastcol, defaultcol, oddcol, evencol}%
+  \DOCKEYS{studium/subtable}{base}%
+  \DOCKEYS{studium/program}{bgcol, framecol, numcol, numbgcol, numwidth,
+    width, base, minted}%
+  \DOCKEYS{studium/equation}{name}%
+  \DOCKEYS{studium/equation*}{name}%
+  \DOCKEYS{studium/ref}{prefix}%
+  \DOCKEYS{studium/qty}{system, display, precision, difference, uncertainty,
+    siunitx}%
+  \DOCKEYS{studium/value}{uncertainty, symbol, name}%
+  \DOCKEYS{studium/unitsystem}{offset}%
+}
+\TEST{Class options and keys (manual section 17)}{%
+  \DOCKEYS{studium-report}{text, layout, pagenumbering, sectioning, amsmath,
+    amsfonts, amssymb, newtxtext, newtxmath, lmodern}%
+  \DOCKEYS{studium-report/text}{fontsize, fontfamily, lang}%
+  \DOCKEYS{studium-report/layout}{paper, margins, sides, spacing, mode}%
+  \DOCKEYS{studium-report/layout/margins}{top, bottom, left, right, inner,
+    outer, binding}%
+  \DOCKEYS{studium-report/pagenumbering}{front, main, annex, bib}%
+  \DOCKEYS{studium-report/sectioning}{part, chapter, section, subsection,
+    subsubsection, annex, bib}%
+  \DOCKEYS{studium-report/course}{id}%
+  \DOCKEYS{studium-report/person}{gender}%
+  \DOCKEYS{studium-report/author}{gender, id}%
+  \DOCKEYS{studium-report/title}{underline}%
+  \DOCKEYS{studium-report/maketitle}{style, margins}%
+  \DOCKEYS{studium-report/section}{number, label, short}%
+  \DOCKEYS{studium-report/part}{number, label, short, name}%
+}
+\end{document}
