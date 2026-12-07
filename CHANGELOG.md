@@ -2,14 +2,373 @@
 
 All notable changes to `mypackage.sty` and `myreport.cls` are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-versions follow the roadmap in `TODO.txt`. Both files always carry the same
+versions follow the roadmap in `ROADMAP.md`. Both files always carry the same
 version number.
 
 Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
-## [0.7.0] - unreleased (branch `v0.7.0`)
+## [0.7.5] - unreleased (branch `v0.7.5`)
+
+The roadmap moved from `TODO.txt` to `ROADMAP.md` (adopted 2026-12-06:
+working name studium, rename and module split planned for 0.8.0; the
+0.7.5 items are unchanged).
+
+### Licence (all files)
+- Copyright line and LPPL 1.3c notice ("or any later version",
+  maintenance status "maintained", Current Maintainer Alexandre Lindsey)
+  at the top of `mypackage.sty`, `myreport.cls`, the `.cwl` files,
+  `documentation.txt`, `mydemo.sty`, the test helpers and the l3build
+  files; README "Licence" section (roadmap 0.7.5, "LPPL 1.3c notice").
+
+### mypackage.sty
+
+#### Added
+- **Values and units** (roadmap 0.7.5): siunitx is loaded (key
+  `siunitx={...}`, `\sisetup` in `\mypackagesetup`).
+  `\myqty[<keys>]{<number>}{<unit>}` converts a quantity into the unit
+  system of the document (option `units=SI|imperial|<system>|none`, default
+  none) or of the key `system=`, unit by unit (prefixes, `\per`, powers;
+  temperature offsets only for a lone unit, key `difference`), with
+  `display=converted|original|both`, rounding to the significant figures of
+  the number typed (`precision=` overrides it) and `siunitx={...}`.
+  `\myvalue[uncertainty=, symbol=, name=]{<name>}{<number or expression>}{<unit>}`
+  declares a value (expressions of numbers, earlier values and `\fpeval`
+  functions; text is an error), `\myvalues{<file>}` reads a values file,
+  `\val`, `\valnum`, `\valunit`, `\valname`, `\valsymbol` recall it.
+  `\mynewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=]}}`
+  declares a system; SI and imperial are shipped. Imperial and US units
+  (`\inch`, `\foot`, `\yard`, `\mile`, `\ounce`, `\pound`, `\poundforce`,
+  `\psi`, `\gallon`, `\fluidounce`, `\acre`, `\degreeFahrenheit`,
+  `\horsepower`, `\BTU`) are siunitx units. The roadmap's `expr={...}` key
+  became the third argument of `\myvalue` (consistent commands).
+- **Hooks for overrides** (roadmap 0.7.5): `mypackage/<object>/before` and
+  `.../after` for figure, subfig, subfigure, table, subtab, subtable,
+  program, pseudocode and equation; `mypackage/caption` and
+  `mypackage/subcaption` at the start of the captions. Listed in
+  `documentation.txt`; the names become `stu/...` with the 0.8.0 rename.
+- **Options of the loaded packages** (roadmap 0.7.5, "Package options"):
+  one key per package loaded by mypackage, `<package>={<options>}`
+  (adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,
+  enumitem, fontenc, geometry, graphicx, hyperref, mhchem, minted,
+  multirow, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor). Weakest first: the defaults of
+  mypackage, the options passed with `\PassOptionsToPackage`, the key. The
+  defaults are unchanged.
+- `\mypackagesetup{<keys>}`: the options of mypackage after loading
+  (`paths`, `position`, `toc`, `size` and the package keys, which go
+  through `\hypersetup`, `\geometry`, `\captionsetup`, `\setminted`,
+  `\ExecuteBibliographyOptions`, `\tcbset`, `\setlist`, `\setkeys{Gin}`,
+  `\svgsetup`, `\mhchemoptions`, `\ExecuteQuoteOptions`, `\bookmarksetup`). `lang` and the packages without a setup
+  command give the error "can only be given when mypackage is loaded".
+- **Sub-tables** (from the project variants): environments `mysubtab` /
+  `mysubtab*` (a table made of sub-tables, label `tab:<label>`) and
+  `mysubtable` (`[<options>]{<columns>}[<caption>]{<width>}[<position>]`,
+  label `tab:<label>:<letter>`, counter `mysubtable`, `\themysubtable`).
+  The widths follow the rules of `\mysubfigure` (shares of the row after
+  the gaps, rows, warning, `base=`).
+- `mypseudocode` loads nothing itself any more: mypackage loads `clrscode3e`
+  at the end of the preamble, unless `algpseudocode`, `algorithmic`,
+  `algorithm2e` or `clrscode` is loaded (they define the same commands).
+  `mypseudocode` without `codebox` gives the error "mypseudocode needs the
+  codebox environment of the package clrscode3e" (roadmap 0.7.5, "Error
+  message when mypseudocode is used without clrscode3e").
+- **Sizes** (roadmap 0.7.5, "Better and more consistent size controls").
+  Every size of a command is a number or a length; a number is read
+  according to a *base*:
+  - `text` (default): a fraction (0 to 1) of `\textwidth` for a width and
+    of `\textheight` for a height (inside a subfigure, `\textwidth` is the
+    width of the subfigure), as before;
+  - `none`: no base, every size needs a unit, as in LaTeX (a number is an
+    error and is then read as `text`);
+  - a unit (`em`, `ex`, `pt`, `pc`, `in`, `cm`, `mm`, `bp`, `dd`, `cc`,
+    `sp`, `px`): the unit of the numbers (`base=cm`: `5` is `5cm`).
+
+  A length (`5cm`, `0.3\linewidth`) is used as it is with every base.
+- Package option `size=<base>` or `size={base=..., gap=..., figure={...},
+  subfigure={...}, program={...}}` (also an option of `myreport`): the base
+  of the document, the space between two subfigures (`1em`) and the
+  default sizes of `\myfigure`/`\myinclude` (`height=0.2`), of the image of
+  `\mysubfigure` (`width=1`) and of `\myprogram`/`\myincludeprogram` (the
+  width of the line). A default keeps the base given with it, whatever the
+  order of the keys: `size={base=cm}` does not turn `height=0.2` into
+  0.2 cm.
+- Option `base=` of `\myinclude`, `\myfigure`, `\mysubfigure` (also for its
+  `<width>`), `\myincludeprogram` and `\myprogram`: the base for this
+  command only.
+- Option `natural` of `\myinclude`, `\myfigure`, `\mysubfigure`: the
+  natural size of the image.
+- Options `width=` (the listing is centred) and `base=` of
+  `\myincludeprogram` and `\myprogram`; `numwidth=` is a size too.
+- Messages: error "Unknown size base", error "The size '2' has no unit"
+  (`base=none`), warning "The size '1.5' is not between 0 and 1"
+  (`base=text`), warning "The subfigures of row <n> of figure '<label>'
+  are <length> wider than the line".
+- Programmer interface: `\mypackage_size_resolve:Nnnn <tl> {<base>}
+  {<size>} {<w|h>}` and `\l_mypackage_size_fraction_bool`.
+
+- **Robustness** (roadmap 0.7.5, "Improve robustness"):
+  - the package loads what it uses: `amsmath` (`myequation` is built on
+    `aligned`; it was only loaded by the class), `csquotes` (biblatex
+    asked for it), `bookmark` (hyperref asked for it);
+  - placements are checked: `position=...` and the trailing
+    `[<placement>]` of the floats accept only the letters `h t b p H !`
+    (error `position-invalid`; a key keeps its previous value, a float
+    gets LaTeX's default placement);
+  - `\mysubfigure` and `mysubtable` outside any float (`mysubfig`,
+    `mysubtab`, `figure`, `table`, ...) are an error (`sub-outside`) and
+    are left out (they used to make a stray sub-object in the text); alone
+    in a `figure` or `table` they still work;
+  - the first `\printbibliography` warns when the file of
+    `paths={sources=...}` does not exist (`bib-not-found`);
+  - `\NeedsTeXFormat{LaTeX2e}[2023-11-01]` (was 2022-06-01, which the
+    package did not work with: it uses e-type expl3 functions): the oldest
+    LaTeX tested, TeX Live 2023;
+  - the default placement of every float type is `htbp` (was `h`, which
+    LaTeX turned into `ht` with a warning for every float): floats may now
+    also go to the bottom of a page or to a page of floats;
+  - bbm, enumitem, mhchem, multirow and upgreek, which the package itself
+    does not use, stay loaded until 0.8.0 (they become opt-in with the
+    module split, see the roadmap).
+
+#### Changed
+- **Consistent commands** (roadmap 0.7.5, "Make commands consistent").
+  Rules: labels and other settings are keys of the first optional
+  argument; no command has a mandatory label; an empty mandatory argument
+  never means "nothing"; an optional argument may sit between two
+  mandatory ones (`[<short>]{<caption>}`); the float position stays the
+  last optional argument, read only when it touches the closing brace (a
+  `[` on the next line is text). Unknown keys are errors. Old documents
+  must be updated (breaking before 1.0 is accepted):
+  - common keys of the objects: `label=` (replaces the automatic label, or
+    gives one) and `short=` (the text in the list; overrides `[<short>]`);
+  - `\myfigure[label=..., short=..., <image options>]{<file>}...`: the
+    default label stays `fig:<file name>`;
+  - `mysubfig(*)` / `mysubtab(*)`: `{<label>}[<short>]{<caption>}` becomes
+    `[label=..., short=...]{<caption>}`. Without `label=` the group and its
+    sub-objects have no label; `label=` on a `\mysubfigure` /
+    `mysubtable` gives it `fig:<label>` / `tab:<label>` instead of
+    `<prefix>:<group>:<letter>`;
+  - `mytable(*)`: `{<columns>}{<label>}` becomes `[label=...]{<columns>}`
+    (no label without it);
+  - `\myprogram(*)`: `{<label>}{<file>}{<lang>}` becomes
+    `[label=...]{<file>}{<lang>}`; the default label is
+    `code:<extension>:<file name>`;
+  - `mypseudocode(*)`: `{<label>}` becomes `[label=..., short=...]` (no
+    label without it);
+  - `myequation[label=..., name=...]` is always numbered; `myequation*`
+    is never numbered and takes `[name=...]` only (listed without a
+    number when it has a name). Before: `myequation[<label>]{<name>}`,
+    numbered only with a label, and `myequation*[<label>]`;
+  - `\myref` / `\myseeref`: `[<prefix>]` becomes `[prefix=...]` (keep the
+    braces for a final space: `prefix={the }`).
+- `\mysubfigure`: with `base=text`, `<width>` is a fraction of the space
+  left in its row by the gaps between the subfigures (`size={gap=...}`),
+  not of `\textwidth`: widths that add up to 1 fill the row exactly
+  (before, `0.5` + `0.5` did not fit and the second subfigure went to the
+  next line). `mysub` reads its content twice to count the subfigures of
+  each row (a row ends at `\\`, `\newline` or a blank line; the first pass
+  typesets nothing). The space typed between two `\mysubfigure` is
+  replaced by the gap; `\hfill` is kept. Existing documents with widths
+  such as `0.48` + `\hfill` + `0.48` keep their layout, with slightly
+  narrower subfigures (the gap is taken out).
+- `\mysubfigure` and `mysubtable`: the default `<position>` is `t`, and
+  `t` now really lines up the bottoms of the images (of the tables), so the
+  captions of a row start on the same line (before, the label anchor made
+  `t` align the tops, like `T`). `T` aligns the tops.
+- `\mysubfigure`: the sub-caption is at least 3/4 of the width of the
+  subfigure, as the caption of `\myfigure` (before: as wide as the image,
+  a narrow image had a sub-caption of one word per line).
+- `\myinclude`, `\myfigure`, `\mysubfigure`: the default size is used when
+  the options give no `width=`, `height=` or `natural` (before: only when
+  the optional argument was absent; `\myinclude[]{...}` gave the natural
+  size, use `natural` for that now).
+- `\myprogram`: the listing and its caption are made before the float,
+  then centred in it (a narrower listing would otherwise get its caption at
+  the left of the line: the `listing` float of the `float` package places
+  captions itself).
+- `\mysub`, `mysub*`: the content is read as an argument (`+b`); it cannot
+  contain verbatim material (it could not before either, inside a float).
+- `mysub` / `mysub*` renamed `mysubfig` / `mysubfig*` (pairs with
+  `mysubtab`; no alias, breaking before 1.0 is accepted).
+- With parts, figures, tables, programs and equations are numbered
+  `<part>.<n>` (before `<part>.<chapter>.<n>`).  The numbered objects
+  restart at each new number of the level shown in their number (the
+  highest level used); this is now done by the package (`\counterwithin*`,
+  moved when the highest level changes), not by the class, so that every
+  class using mypackage gets it.
+- `mytable` / `mytable*`: the tabular is typeset in a box first and the
+  caption is as wide as the table (at least 0.75 `\linewidth`, as for
+  figures), instead of the whole line. The rows are read as an argument
+  (`+b`): no verbatim material inside. The row-colour options are kept.
+- `\myref`, `\myseeref`: a non-breaking space between the word and the
+  number ("Figure~1.2"), so that they are never split across lines.
+  `\myref` also accepts a label without `:` (`abst`, `intro`).
+- Programs: black and white by default: minted style `bw` (class/type and
+  imported names not in bold), white background and number column, black
+  frame of 0.5pt, grey line numbers, `\small` code. The former colours stay
+  available (`bgcol=mypackage-program-bg, numbgcol=mypackage-program-numbg,
+  numcol=mypackage-program-num`).
+- Message "The subfigures of row ..." is now `sub-row-too-wide`, shared by
+  sub-figures and sub-tables ("The subtables of row <n> of table ...").
+
+#### Fixed
+- minted 2 (TeX Live 2023 and older): the "keywords only in bold" setting
+  broke every style (`\minted@defstyle` takes an argument there); it now
+  uses the command hook `cmd/minted@defstyle/after`, which works with
+  minted 2 and 3.
+- csquotes is loaded after minted (fvextra warned when it came first).
+- Options given to hyperref, geometry or minted before mypackage
+  (`\PassOptionsToPackage{colorlinks=false}{hyperref}`, or loading the
+  package first) were overridden by the `\hypersetup`, `\geometry` and
+  `\setminted` of mypackage; they now win over its defaults (roadmap
+  0.7.5, "Make hyperref options actually affect the document").
+- The same image used twice in `\myfigure` no longer needs a duplicate
+  label: give the second one `label=`. Known issue of 0.7.0.
+- `\myfigure` in a subfolder of the images folder
+  (`\myfigure{diagrams/flow.png}`): the label is `fig:flow`; checked with a
+  new test (it already worked).
+- `\myinclude`/`\myfigure`/`\mysubfigure` with both `height=` and `width=`
+  no longer distort the image: it keeps its proportions and fits in the
+  box (`keepaspectratio`; `.svg` files already did). Known issue of 0.7.0.
+
+#### Checked, unchanged
+- `\myfigure` (`width=1`), `\myprogram`, `mypseudocode`: no padding is
+  added around the content, a size of 100 % fits the line. In a list,
+  `width=1` is still `\textwidth` (wider than the line of the list), as
+  before.
+- `mytable`: column widths do not include `\tabcolsep` and the rules, so
+  `p{}` columns adding up to `\textwidth` are overfull; left for 0.8.0
+  (percentage column type).
+
+#### Removed
+- `chemmacros` is no longer loaded (heavy, unused by the package; load it
+  in the document if needed). As a side effect, the `psfrag.pro` special
+  it brought into every PDF is gone.
+- `mysub`, `mysub*` (see `mysubfig`).
+
+### myreport.cls
+
+#### Added
+- **Unit system option**: `units=` is passed on to mypackage, like
+  `siunitx={...}`.
+- **Hooks for overrides**: `myreport/<level>/before` and `.../after` for
+  every heading level, `myreport/titlepage/...` and
+  `myreport/bibliography/...`.
+- **Layout options** (roadmap 0.7.5): `layout={paper=..., margins=...,
+  sides=one|two, spacing=..., mode=print|screen}`. paper and margins go to
+  geometry (`margins=<length>` or `{top, bottom, left, right, inner, outer,
+  binding}`), sides to the report class (`oneside`/`twoside`), spacing
+  (`single`, `onehalf`, `double`, a factor or a length) to `\linespread`;
+  `mode=print` is two-sided with black links, `mode=screen` one-sided with
+  coloured links. The keys `geometry=`, `hyperref=` and `sides=` win.
+- **Page numbering** (roadmap 0.7.5): `pagenumbering={front=..., main=...,
+  annex=per-annex|continue|alph, bib=continue|<style>}`. A part of the
+  document left and resumed continues its numbers.
+- **Annex sectioning per level** (roadmap 0.7.5, class options):
+  `sectioning={annex={part=..., chapter=..., section=..., subsection=...,
+  subsubsection=...}}` gives each level of the annexes its own page break
+  (`break` or `nobreak`); a level not given breaks as in the main matter.
+  `annex=<break|nobreak>` still sets every level at once, and
+  `sectioning=<value>` sets the annexes too. The highest level of an
+  annex still always starts a new page.
+  Changed on the way: `annex=break` now makes every annex level break
+  (before, it meant "as the main matter", which is now the default when
+  `annex` is not given).
+- The keys `<package>={...}` of mypackage are class options too (passed on).
+- PDF properties: the title (`\mytitle`) and the authors (`\myaddauthor`,
+  "First Last") fill `pdftitle` and `pdfauthor` before the first page is
+  shipped out, unless the document set them.
+- Keys for the packages the class loads itself: `amsmath`, `amsfonts`,
+  `amssymb` and the font packages (`lmodern`, `tgtermes`, ..., `newtxtext`,
+  `newtxmath`), stronger than `\PassOptionsToPackage` (roadmap 0.7.5, class
+  options, "Change every package's default options").
+- Class option `size` (passed on to mypackage, like `paths`, `position`
+  and `toc`).
+- `text={fontfamily=newtx}`: loads `newtxtext` and `newtxmath`
+  (Times-like text and maths); the default stays `cmr`.
+
+- **Robustness**: `sectioning` accepts only `break` or `nobreak` (one
+  error `sectioning-invalid` for `sectioning=<value>`, the l3keys error
+  for `sectioning={<level>=<value>}`; the values are unchanged);
+  `text={fontsize=...}` only `10pt`, `11pt`, `12pt`; an unknown
+  `text={fontfamily=...}` is an error (`font-unknown`, listing the known
+  families) and falls back to `cmr` (it used to set `\familydefault` to
+  an unknown family). `amsmath` is now loaded by mypackage (the class key
+  `amsmath=` still works).
+
+#### Changed
+- **Page numbers** (new defaults, see `pagenumbering`): front matter in
+  lowercase roman (was uppercase), the title page counting as i (not
+  printed); the bibliography continues the arabic numbers of the main
+  matter (it restarted at i); annex pages are A-1, A-2, ..., B-1 (were a,
+  b, ...).
+- **Consistent commands** (see mypackage):
+  - `\mypart` ... `\mysubsubsection`: `{<title>}[<keys>]` becomes
+    `[<keys>]{<title>}`; new key `short=` (text in the table of
+    contents);
+  - `\mytableofcontents`, `\mylistoffigures`, `\mylistoftables`,
+    `\mylistofprograms`, `\mylistofequations`, `\mybibliography`: the
+    optional `[<label>]` is removed; their labels are fixed: `toc`, `lof`,
+    `lot`, `lop`, `loe`, `bib` (first use only). `\myref{lof}` writes the
+    name of the list;
+  - `\mycourse{<name>}[<ID>]` becomes `\mycourse[id=<ID>]{<name>}`;
+  - `\myaddprofessor*`, `\myaddassistant*`, `\myaddauthor*` (female)
+    become `[gender=f]`; `\myaddauthor{..}{..}[<ID>]` becomes
+    `[id=<ID>]`;
+  - `\mytitle*` becomes `\mytitle[underline=false]`;
+  - `\mymaketitle[<n>]` / `\mymaketitle*` become
+    `\mymaketitle[style=<n>]` / `[margins=page]`.
+- `\myintroduction(*)`: always unnumbered, at the highest level used,
+  label `intro` (first introduction only); the options `number=` and
+  `label=` are removed. `*`: not in the table of contents.
+- `\myabstract(*)`: label `abst` (first abstract only); the optional
+  `<label>` is removed.
+- A sectioning command with `number=<n>` now steps the counter to `<n>`,
+  so that lower levels and numbered objects restart too.
+- The reset of the numbered objects at sections, subsections and
+  subsubsections moved into mypackage (see above).
+
+### Tests
+- Values and units: new `pkg-units` (`\qty`, `\num` and `\unit` replaced by
+  commands that write the options, number and unit given to siunitx;
+  values file `support/units-values.tex`); `cls-options-forwarded` shows
+  `units=`. New demo `demo-units.tex`.
+- Hooks: new `pkg-hooks`, `cls-hooks` (order of the hooks).
+- Layout: new `cls-layout`, `cls-pagenumbering`, `cls-pagenumbering-styles`,
+  `cls-pagenumbering-continue` (multirun); about 30 `.tlg` files with the
+  new page numbers.
+- Annex sectioning: new `cls-sectioning-annex-levels` (multirun);
+  `cls-options-sectioning` and `cls-options-sectioning-keys` show the
+  annex levels.
+- Robustness: new `pkg-robustness`, `cls-robustness`; `pkg-load` lists
+  amsmath, bookmark, csquotes; `pkg-options-packages` also checks
+  `amsmath={fleqn}`.
+- `cls-robustness` checks the unknown font family in the document (the
+  error at load time printed a line number of the class, which changed at
+  every edit).
+- CI: new job "Oldest LaTeX (TeX Live 2023)" in `tests.yml` (typesets
+  every demo with TeX Live 2023).
+- Package options: new `pkg-options-packages`, `pkg-options-preloaded`,
+  `cls-options-packages`, `cls-pdfinfo`, `cls-pdfinfo-user`.
+- Consistent commands: new `pkg-labels-keys` (multirun) and
+  `pkg-commands-syntax`.
+- Merge of the project variants: new `pkg-subtable` (multirun),
+  `pkg-subtable-size`, `cls-font-newtx`, `cls-numbering-parts` (multirun),
+  `pkg-figure-subfolder` (multirun); `compat-algorithms` checks the
+  `mypseudocode` error; `compat-chemistry` no longer expects `\ch`;
+  `pkg-load` (packages, `mysubfig`, `mysubtab`, `mysubtable`); the
+  front-matter and reference tests use the fixed labels `abst` / `intro`.
+- New: `pkg-options-size`, `pkg-options-size-keys`, `pkg-size`,
+  `pkg-subfigure-size`, `pkg-program-size` (`testfiles/`).
+- `pkg-include`: the empty option list now gives the default size, a new
+  line for `natural`; both sizes keep the proportions.
+- `cls-options-forwarded`: the `size` option.
+- `.tlg` changes of existing tests: the subfigure widths and sub-captions
+  (`pkg-subfigure`, ...), `\myfigure` with both sizes (`pkg-figure`), the
+  boxes of `\myprogram` floats.
+
+## [0.7.0] - 2026-11-03
 
 Refactoring release (roadmap 0.7.0). The commands, their arguments and the
 output are unchanged: the demo report gives a pixel-identical PDF and every

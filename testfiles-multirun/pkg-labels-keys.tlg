@@ -1,0 +1,81 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+-------- pkg-labels-keys.mylof (start) ---------
+(pkg-labels-keys.mylof)
+\contentsline {myfigure}{\makebox [3.5em][l]{1.1}\mycleanfirstline {Automatic label.}}{1}{myfigure.1.1}%[nl]
+\contentsline {myfigure}{\makebox [3.5em][l]{1.2}\mycleanfirstline {Short key}}{1}{myfigure.1.2}%[nl]
+\contentsline {myfigure}{\makebox [3.5em][l]{1.3}\mycleanfirstline {No label.}}{1}{myfigure.1.3}%[nl]
+\contentsline {myfigure}{\makebox [3.5em][l]{1.4}\mycleanfirstline {Group short}}{2}{myfigure.1.4}%[nl]
+-------- pkg-labels-keys.mylof (end) -----------
+-------- pkg-labels-keys.mylot (start) ---------
+(pkg-labels-keys.mylot)
+\contentsline {mytable}{\makebox [3.5em][l]{1.1}\mycleanfirstline {Sub-tables.}}{2}{mytable.1.1}%[nl]
+\contentsline {mytable}{\makebox [3.5em][l]{1.2}\mycleanfirstline {No label.}}{2}{mytable.1.2}%[nl]
+\contentsline {mytable}{\makebox [3.5em][l]{1.3}\mycleanfirstline {Table short}}{2}{mytable.1.3}%[nl]
+-------- pkg-labels-keys.mylot (end) -----------
+-------- pkg-labels-keys.mylop (start) ---------
+(pkg-labels-keys.mylop)
+\contentsline {myprogram}{\makebox [3.5em][l]{1.1}\mycleanfirstline {Automatic label.}}{2}{myprogram.1.1}%[nl]
+\contentsline {myprogram}{\makebox [3.5em][l]{1.2}\mycleanfirstline {Program short}}{2}{myprogram.1.2}%[nl]
+\contentsline {myprogram}{\makebox [3.5em][l]{1.3}\mycleanfirstline {No label.}}{2}{myprogram.1.3}%[nl]
+\contentsline {myprogram}{\makebox [3.5em][l]{1.4}\mycleanfirstline {Pseudocode.}}{2}{myprogram.1.4}%[nl]
+-------- pkg-labels-keys.mylop (end) -----------
+(pkg-labels-keys.mytoc)
+[1
+] (pkg-labels-keys.mylof
+[2
+] (pkg-labels-keys.mylot)
+[3
+] (pkg-labels-keys.mylop)
+[4
+] (pkg-labels-keys.myloe)
+[5
+]
+<images/wide.png, id=64, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=4, subfigure=2, table=3, program=4, equation=0, annex=0, page=1 (1)
+REF fig:wide: number=[1.1] page=[1] anchor=[myfigure.1.1]
+REF fig:again: number=[1.2] page=[1] anchor=[myfigure.1.2]
+REF fig:grp: number=[1.4] page=[2] anchor=[myfigure.1.4]
+REF fig:grp:a: number=[1.4.a] page=[2] anchor=[mysubfigure.1.4.a]
+REF fig:grp:b: number=[??] page=[??] anchor=[??]
+REF fig:special: number=[1.4.b] page=[2] anchor=[mysubfigure.1.4.b]
+REF tab:sgrp: number=[1.1] page=[2] anchor=[mytable.1.1]
+REF tab:sgrp:a: number=[1.1.a] page=[2] anchor=[mysubtable.1.1.a]
+REF tab:own: number=[1.1.b] page=[2] anchor=[mysubtable.1.1.b]
+REF tab:t1: number=[1.3] page=[2] anchor=[mytable.1.3]
+REF code:py:hello: number=[1.1] page=[1] anchor=[myprogram.1.1]
+REF code:py:other: number=[1.2] page=[1] anchor=[myprogram.1.2]
+REF code:pseudo:ps: number=[1.4] page=[2] anchor=[myprogram.1.4]
+REF toc: number=[Contents] page=[i] anchor=[mycontents]
+REF lof: number=[List of Figures] page=[ii] anchor=[mylistfigure]
+REF lot: number=[List of Tables] page=[iii] anchor=[mylisttable]
+REF lop: number=[List of Programs] page=[iv] anchor=[mylistprogram]
+REF loe: number=[List of Equations] page=[v] anchor=[mylistequation]
+============================================================
+TEST 1: Labels of the lists as word references (\hyperref is spied on)
+============================================================
+toc ->
+Contents
+lof ->
+List of Figures
+lot ->
+List of Tables
+lop ->
+List of Programs
+loe ->
+List of Equations
+(see\protect \nobreakspace  List of Figures
+============================================================
+[1
+ <./images/wide.png (PNG copy)>] [2]
+(pkg-labels-keys.aux)

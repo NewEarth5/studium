@@ -56,9 +56,6 @@ l. ...
 ============================================================
 (pkg-lang-dutch.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-lang-dutch.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-lang-dutch
 (biblatex)                and rerun LaTeX afterwards.

@@ -1,0 +1,34 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Reference: image heights
+============================================================
+0.04 textheight=28.1066pt, 0.08 textheight=56.22392pt
+============================================================
+============================================================
+TEST 2: Default t: the baseline is the bottom of the image
+============================================================
+<images/wide.png, id=6, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+BOX height=28.1066pt, depth=17.0pt
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+BOX height=56.22392pt, depth=28.0pt
+============================================================
+============================================================
+TEST 3: T: the baseline is the top
+============================================================
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+BOX height=0.0pt, depth=45.1066pt
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+BOX height=0.0pt, depth=73.22392pt
+============================================================
+============================================================
+TEST 4: mysubtable default t: the baseline is the bottom row
+============================================================
+BOX height=24.47987pt, depth=21.32002pt
+BOX height=53.27977pt, depth=21.32002pt
+============================================================

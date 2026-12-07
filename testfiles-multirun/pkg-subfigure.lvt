@@ -1,32 +1,33 @@
-% pkg-subfigure: the mysub / mysub* environments and \mysubfigure.
+% pkg-subfigure: the mysubfig / mysubfig* environments and \mysubfigure.
 \input{regression-test}
 \documentclass{myreport}
 \input{mytest-helpers}
-% A sub-caption is as wide as its image (see v0.7.5 in TODO.txt): the
-% second image is only 17.6pt wide.  Its sub-caption is a word that fits,
-% so that the result does not depend on the hyphenation patterns of the TeX
-% distribution (a longer word was hyphenated by TeX Live and overfull with
-% MiKTeX; caption's \sloppy prevents silencing it with \hfuzz).  The
-% (b) label alone on its line is an underfull box: not reported.
+% Since 0.7.5 a sub-caption is at least 3/4 of the width of its
+% subfigure (before: as wide as the image; the second image is only 17.6pt
+% wide) and the widths are fractions of the row without the gaps (see
+% pkg-subfigure-size).  The sub-captions stay words that fit, so that the
+% result does not depend on the hyphenation patterns of the TeX
+% distribution (caption's \sloppy prevents silencing it with \hfuzz).
+% Underfull boxes are not reported.
 \hbadness=10000
 \begin{document}
 \START
 \SHOWLIST{mylof}
 \mylistoffigures
 \mychapter{Subfigures}
-\begin{mysub}{two}{Two subfigures.}
+\begin{mysubfig}[label=two]{Two subfigures.}
   \mysubfigure{wide.png}[First]{0.48}
   \mysubfigure[height=0.1]{tall.png}[Two]{0.48}
-\end{mysub}
+\end{mysubfig}
 \SHOWCOUNTERS
-\begin{mysub}{three}[Short]{Three subfigures, the last without caption.}[t]
+\begin{mysubfig}[label=three, short=Short]{Three subfigures, the last without caption.}[t]
   \mysubfigure{wide.png}[A]{0.32}
   \mysubfigure{square.jpg}[B]{0.32}[b]
   \mysubfigure{tall.png}{0.32}
-\end{mysub}
-\begin{mysub*}{star}{Starred group.}
+\end{mysubfig}
+\begin{mysubfig*}[label=star]{Starred group.}
   \mysubfigure{wide.png}[Only]{0.5}
-\end{mysub*}
+\end{mysubfig*}
 \myfigure{sig.jpg}{A normal figure after the groups.}
 \SHOWCOUNTERS
 \SHOWREF{fig:two}\SHOWREF{fig:two:a}\SHOWREF{fig:two:b}

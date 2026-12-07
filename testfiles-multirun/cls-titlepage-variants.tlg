@@ -46,8 +46,6 @@ Empty title page, both styles, twice each
 (../umsa.fd)
 (../umsb.fd)
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex

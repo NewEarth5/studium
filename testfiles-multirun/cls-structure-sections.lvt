@@ -7,16 +7,16 @@
 \START
 \SHOWLIST{mytoc}
 \mytableofcontents
-\mysection{One}[label=one]
-\mysubsection{One A}[label=oneA]
+\mysection[label=one]{One}
+\mysubsection[label=oneA]{One A}
 \myfigure{wide.png}{In section one.}
-\begin{myequation}[e1]{An equation}
+\begin{myequation}[label=e1, name=An equation]
   a = b
 \end{myequation}
-\mysection{Two}[label=two]
+\mysection[label=two]{Two}
 \myfigure{tall.png}{In section two.}
 \mysubsection{Two A}
-\mysubsubsection{Two A i}[label=twoAi]
+\mysubsubsection[label=twoAi]{Two A i}
 \SHOWTHE
 \SHOWFLAGS
 \SHOWREF{sec:one}\SHOWREF{subsec:oneA}\SHOWREF{sec:two}\SHOWREF{subsubsec:twoAi}

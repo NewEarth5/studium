@@ -9,9 +9,9 @@
 \mychapter{Maths}
 \begin{theorem}\label{thm}
   A theorem with an equation:
-  \begin{myequation*}[th]
+  \begin{myequation}[label=th]
     a = b
-  \end{myequation*}
+  \end{myequation}
 \end{theorem}
 \begin{enumerate}[label=(\alph*)]
   \item One \item Two

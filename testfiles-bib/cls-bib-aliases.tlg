@@ -1,8 +1,6 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 LaTeX Warning: Empty bibliography on input line ....
 LaTeX Warning: Empty bibliography on input line ....
@@ -60,6 +58,6 @@ TEST 1: Numbers, in printed order
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 ============================================================
-[1
+[2
 ]
 (cls-bib-aliases.aux)

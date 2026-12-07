@@ -1,0 +1,18 @@
+% cls-pagenumbering-continue: pagenumbering={annex=continue}: the annexes
+% continue the arabic numbers of the main matter (and of the bibliography).
+\input{regression-test}
+\documentclass[pagenumbering={annex=continue}]{myreport}
+\input{mytest-helpers}
+\begin{document}
+\START
+\mychapter[label=one]{One}
+Text.
+\mybibliography
+\begin{myannex}
+\mychapter[label=a]{A}
+Text.
+\mychapter[label=b]{B}
+Text.
+\end{myannex}
+\SHOWREF{chap:one}\SHOWREF{bib}\SHOWREF{ann:chap:a}\SHOWREF{ann:chap:b}
+\end{document}

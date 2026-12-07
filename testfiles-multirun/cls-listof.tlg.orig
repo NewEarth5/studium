@@ -1,0 +1,63 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+-------- cls-listof.mytoc (start) ---------
+(cls-listof.mytoc)
+\contentsline {mychapter}{Contents}{I}{mycontents}%[nl]
+\contentsline {mychapter}{List of Figures}{II}{mylistfigure}%[nl]
+\contentsline {mychapter}{List of Programs}{IV}{mylistprogram}%[nl]
+\contentsline {mychapter}{\mychapterbox [l]{1}\hspace {1em}Content}{1}{mychapter.1}%[nl]
+-------- cls-listof.mytoc (end) -----------
+-------- cls-listof.mylof (start) ---------
+(cls-listof.mylof)
+\contentsline {myfigure}{\makebox [3.5em][l]{1.1}\mycleanfirstline {Short figure caption.}}{1}{myfigure.1.1}%[nl]
+\contentsline {myfigure}{\makebox [3.5em][l]{1.3}\mycleanfirstline {Short group caption}}{2}{myfigure.1.3}%[nl]
+-------- cls-listof.mylof (end) -----------
+-------- cls-listof.mylot (start) ---------
+(cls-listof.mylot)
+\contentsline {mytable}{\makebox [3.5em][l]{1.1}\mycleanfirstline {Short table caption}}{1}{mytable.1.1}%[nl]
+-------- cls-listof.mylot (end) -----------
+-------- cls-listof.mylop (start) ---------
+(cls-listof.mylop)
+\contentsline {myprogram}{\makebox [3.5em][l]{1.1}\mycleanfirstline {A Python program.}}{2}{myprogram.1.1}%[nl]
+\contentsline {myprogram}{\makebox [3.5em][l]{1.3}\mycleanfirstline {Pseudocode.}}{2}{myprogram.1.3}%[nl]
+-------- cls-listof.mylop (end) -----------
+-------- cls-listof.myloe (start) ---------
+(cls-listof.myloe)
+\contentsline {myequation}{\makebox [3.5em][l]{1.1}\mycleanfirstline {Named equation}}{1}{myequation.1.1}%[nl]
+-------- cls-listof.myloe (end) -----------
+(cls-listof.mytoc)
+[1
+] (cls-listof.mylof
+[2
+] (cls-listof.mylot)
+[3
+] (cls-listof.mylop)
+[4
+] (cls-listof.myloe)
+[5
+]
+COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=6 (VI)
+<images/wide.png, id=52, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+<images/tall.png, id=53, 100.375pt x 401.5pt>
+File: images/tall.png Graphic file (type png)
+<use images/tall.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+<images/square.jpg, id=54, 200.75pt x 200.75pt>
+File: images/square.jpg Graphic file (type jpg)
+<use images/square.jpg>
+LaTeX Warning: `h' float specifier changed to `ht'.
+LaTeX Warning: `h' float specifier changed to `ht'.
+LaTeX Warning: `h' float specifier changed to `ht'.
+LaTeX Warning: `h' float specifier changed to `ht'.
+LaTeX Warning: `h' float specifier changed to `ht'.
+REF toc: number=[Contents] page=[I] anchor=[mycontents]
+REF lof: number=[List of Figures] page=[II] anchor=[mylistfigure]
+REF lot: number=[List of Tables] page=[III] anchor=[mylisttable]
+REF lop: number=[List of Programs] page=[IV] anchor=[mylistprogram]
+REF loe: number=[List of Equations] page=[V] anchor=[mylistequation]
+[1
+ <./images/wide.png (PNG copy)> <./images/tall.png (PNG copy)>] [2 <./images/square.jpg>]
+(cls-listof.aux)

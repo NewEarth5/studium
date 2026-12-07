@@ -40,7 +40,7 @@ Completed box being shipped out [1]
 .....\pdfcolorstack 0 pop
 ...\glue 25.0
 ...\glue(\lineskip) 0.0
-...\vbox(702.78308+0.0)x455.24411, glue set 480.29fil
+...\vbox(702.78308+0.0)x455.24411, glue set 490.29fil
 ....\write1{\def\@LN@column{1}}
 ....\write-{}
 ....\write1{\noexpand \providecommand \noexpand \oddpage@label [2]{}}
@@ -267,9 +267,9 @@ Completed box being shipped out [1]
 ....\penalty 10000
 ....\penalty 0
 ....\glue 12.0 plus 2.0 minus 2.0
-....\vbox(47.19994+0.0)x455.24411
+....\vbox(37.19994+0.0)x455.24411
 .....\pdfcolorstack 0 push {0 g 0 G}
-.....\vbox(47.19994+0.0)x455.24411
+.....\vbox(37.19994+0.0)x455.24411
 ......\rule(0.0+0.0)x*
 ......\penalty 10000
 ......\glue -6.0
@@ -280,117 +280,118 @@ Completed box being shipped out [1]
 ......\penalty 10000
 ......\glue 6.0
 ......\glue 0.0
-......\pdfdest name{mytable.1.1} xyz
-......\penalty 10000
-......\write1{\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}}
-......\write1{\newlabel{tab:t}{{1.1}{\thepage }{}{mytable.1.1}{}}}
 ......\glue(\parskip) 0.0
 ......\glue(\parskip) 0.0
-......\hbox(10.09998+5.09996)x455.24411, glue set 209.75fil
+......\hbox(21.09998+16.09996)x455.24411, glue set 56.91fil
 .......\glue(\leftskip) 0.0 plus 1.0fil
 .......\hbox(0.0+0.0)x0.0
-........\glue 0.0
-........\glue 0.0
-........\glue -5.0
-........\hbox(0.0+0.0)x0.0
-.........\pdfcolorstack 0 push {0 g 0 G}
-.........\pdfcolorstack 0 pop
-........\glue 5.0
-.......\penalty 0
-.......\hbox(10.09998+5.09996)x35.75296
-........\vbox(10.09998+5.09996)x35.75296
-.........\rule(0.4+0.0)x35.75296
-.........\hbox(10.07993+4.32002)x35.75296
-..........\glue(\tabskip) 0.0
-..........\hbox(10.07993+4.32002)x17.79877
-...........\rule(10.07993+4.32002)x0.0
-...........\rule(*+*)x0.4
-...........\glue 6.0
-...........\pdfcolorstack 0 push {0.875 g 0.875 G}
-...........\kern -6.0
-...........\leaders 16.99878 plus 1.0fill
-............\rule(*+*)x0.4
-...........\kern -6.0
-...........\glue -4.99878 plus -1.0fill
-...........\pdfcolorstack 0 pop
-...........\rule(4.3045+*)x0.0
-...........\glue 0.0 plus 0.5fill
-...........\kern 0.0
-...........\T1/cmr/m/n/10 a
-...........\glue 0.0 plus 0.5fill
-...........\glue 6.0
-...........\rule(*+*)x0.4
-..........\glue(\tabskip) 0.0
-..........\hbox(10.07993+4.32002)x17.9542
-...........\glue 6.0
-...........\pdfcolorstack 0 push {0.875 g 0.875 G}
-...........\kern -6.0
-...........\leaders 17.5542 plus 1.0fill
-............\rule(*+*)x0.4
-...........\kern -6.0
-...........\glue -5.5542 plus -1.0fill
-...........\pdfcolorstack 0 pop
-...........\rule(6.8872+*)x0.0
-...........\glue 0.0 plus 0.5fill
-...........\kern 0.0
-...........\T1/cmr/m/n/10 b
-...........\glue 0.0 plus 0.5fill
-...........\glue 6.0
-...........\rule(*+*)x0.4
-..........\glue(\tabskip) 0.0
-.........\rule(0.4+0.0)x35.75296
-.......\penalty 10000
-.......\glue(\parfillskip) 0.0
-.......\glue(\rightskip) 0.0 plus 1.0fil
-......\penalty -51
-......\glue 10.0 plus 3.0 minus 5.0
-......\pdfcolorstack 0 push {0 g 0 G}
-......\rule(0.0+0.0)x*
-......\glue 10.0
-......\glue(\parskip) 0.0
-......\glue(\parskip) 0.0
-......\hbox(8.39996+3.60004)x455.24411
-.......\hbox(0.0+0.0)x0.0
-.......\glue 0.0
-.......\vbox(8.39996+3.60004)x455.24411
-........\hbox(8.39996+3.60004)x455.24411, glue set 181.64fil
+.......\vbox(21.09998+16.09996)x341.43307
+........\pdfdest name{mytable.1.1} xyz
+........\penalty 10000
+........\write1{\newlabel{tab:t}{{1.1}{\thepage }{}{mytable.1.1}{}}}
+........\glue(\parskip) 0.0
+........\glue(\parskip) 0.0
+........\hbox(10.09998+5.09996)x341.43307, glue set 152.84fil
 .........\glue(\leftskip) 0.0 plus 1.0fil
 .........\hbox(0.0+0.0)x0.0
-.........\rule(8.39996+*)x0.0
-.........\penalty 10000
-.........\glue 0.0
-.........\T1/cmr/bx/n/10 T
-.........\kern-0.9581
-.........\T1/cmr/bx/n/10 a
-.........\T1/cmr/bx/n/10 b
-.........\T1/cmr/bx/n/10 l
-.........\T1/cmr/bx/n/10 e
-.........\glue 3.8324 plus 1.9162 minus 1.27747
-.........\T1/cmr/bx/n/10 1
-.........\T1/cmr/bx/n/10 .
-.........\T1/cmr/bx/n/10 1
-.........\T1/cmr/bx/n/10 :
-.........\kern 0.0
-.........\glue 7.49817
-.........\T1/cmr/m/n/10 A
-.........\glue 3.33252 plus 1.66458 minus 1.11194
-.........\T1/cmr/m/n/10 t
-.........\T1/cmr/m/n/10 a
-.........\T1/cmr/m/n/10 b
-.........\T1/cmr/m/n/10 l
-.........\T1/cmr/m/n/10 e
-.........\T1/cmr/m/n/10 .
-.........\penalty 10000
-.........\rule(0.0+3.60004)x0.0
+.........\hbox(10.09998+5.09996)x35.75296
+..........\pdfcolorstack 0 push {0 g 0 G}
+..........\hbox(10.09998+5.09996)x35.75296
+...........\vbox(10.09998+5.09996)x35.75296
+............\rule(0.4+0.0)x35.75296
+............\hbox(10.07993+4.32002)x35.75296
+.............\glue(\tabskip) 0.0
+.............\hbox(10.07993+4.32002)x17.79877
+..............\rule(10.07993+4.32002)x0.0
+..............\rule(*+*)x0.4
+..............\glue 6.0
+..............\pdfcolorstack 0 push {0.875 g 0.875 G}
+..............\kern -6.0
+..............\leaders 16.99878 plus 1.0fill
+...............\rule(*+*)x0.4
+..............\kern -6.0
+..............\glue -4.99878 plus -1.0fill
+..............\pdfcolorstack 0 pop
+..............\rule(4.3045+*)x0.0
+..............\glue 0.0 plus 0.5fill
+..............\kern 0.0
+..............\T1/cmr/m/n/10 a
+..............\glue 0.0 plus 0.5fill
+..............\glue 6.0
+..............\rule(*+*)x0.4
+.............\glue(\tabskip) 0.0
+.............\hbox(10.07993+4.32002)x17.9542
+..............\glue 6.0
+..............\pdfcolorstack 0 push {0.875 g 0.875 G}
+..............\kern -6.0
+..............\leaders 17.5542 plus 1.0fill
+...............\rule(*+*)x0.4
+..............\kern -6.0
+..............\glue -5.5542 plus -1.0fill
+..............\pdfcolorstack 0 pop
+..............\rule(6.8872+*)x0.0
+..............\glue 0.0 plus 0.5fill
+..............\kern 0.0
+..............\T1/cmr/m/n/10 b
+..............\glue 0.0 plus 0.5fill
+..............\glue 6.0
+..............\rule(*+*)x0.4
+.............\glue(\tabskip) 0.0
+............\rule(0.4+0.0)x35.75296
+..........\pdfcolorstack 0 pop
 .........\penalty 10000
 .........\glue(\parfillskip) 0.0
 .........\glue(\rightskip) 0.0 plus 1.0fil
+........\pdfcolorstack 0 push {0 g 0 G}
+........\rule(0.0+0.0)x*
+........\glue 10.0
+........\glue(\parskip) 0.0
+........\glue(\parskip) 0.0
+........\hbox(8.39996+3.60004)x341.43307
+.........\hbox(0.0+0.0)x0.0
+.........\glue 0.0
+.........\vbox(8.39996+3.60004)x341.43307
+..........\hbox(8.39996+3.60004)x341.43307, glue set 124.73fil
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\hbox(0.0+0.0)x0.0
+...........\rule(8.39996+*)x0.0
+...........\penalty 10000
+...........\glue 0.0
+...........\T1/cmr/bx/n/10 T
+...........\kern-0.9581
+...........\T1/cmr/bx/n/10 a
+...........\T1/cmr/bx/n/10 b
+...........\T1/cmr/bx/n/10 l
+...........\T1/cmr/bx/n/10 e
+...........\glue 3.8324 plus 1.9162 minus 1.27747
+...........\T1/cmr/bx/n/10 1
+...........\T1/cmr/bx/n/10 .
+...........\T1/cmr/bx/n/10 1
+...........\T1/cmr/bx/n/10 :
+...........\kern 0.0
+...........\glue 7.49817
+...........\T1/cmr/m/n/10 A
+...........\glue 3.33252 plus 1.66458 minus 1.11194
+...........\T1/cmr/m/n/10 t
+...........\T1/cmr/m/n/10 a
+...........\T1/cmr/m/n/10 b
+...........\T1/cmr/m/n/10 l
+...........\T1/cmr/m/n/10 e
+...........\T1/cmr/m/n/10 .
+...........\penalty 10000
+...........\rule(0.0+3.60004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\penalty 10000
+.........\glue(\parfillskip) 0.0 plus 1.0fil
+.........\glue(\rightskip) 0.0
+........\glue 0.0
+........\pdfcolorstack 0 pop
+........\write1{\@writefile{mylot}{\protect \contentsline {mytable}{\protect \makebox  [3.5em][l]{1.1}\mycleanfirstline {A table.}}{\thepage }{mytable.1.1}\protected@file@percent }}
 .......\penalty 10000
-.......\glue(\parfillskip) 0.0 plus 1.0fil
-.......\glue(\rightskip) 0.0
-......\glue 0.0
-......\pdfcolorstack 0 pop
-......\write1{\@writefile{mylot}{\protect \contentsline {mytable}{\protect \makebox  [3.5em][l]{1.1}\mycleanfirstline {A table.}}{\thepage }{mytable.1.1}\protected@file@percent }}
+.......\glue(\parfillskip) 0.0
+.......\glue(\rightskip) 0.0 plus 1.0fil
 ......\glue 0.0
 .....\pdfcolorstack 0 pop
 ....\penalty 0
@@ -480,7 +481,5 @@ Completed box being shipped out [1]
 ....\pdfcolorstack 0 pop
 .\kern 0.0
 .\kern 0.0
-Non-PDF special ignored!
-<special> header=psfrag.pro
  <./images/wide.png (PNG copy)>
 (cls-rendering-floats.aux)

@@ -2,17 +2,15 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 -------- cls-toc-depth.mytoc (start) ---------
 (cls-toc-depth.mytoc)
-\contentsline {mypart}{Contents}{I}{mycontents}%[nl]
+\contentsline {mypart}{Contents}{i}{mycontents}%[nl]
 \contentsline {mypart}{\mypartbox [l]{Part 1}\hspace {1em}P}{1}{mypart.1}%[nl]
 \contentsline {mychapter}{\mychapterbox [l]{1.1}\hspace {1em}C (depth 1, listed)}{2}{mychapter.1.1}%[nl]
-\contentsline {mypart}{\mypartbox [l]{Annex A}\hspace {1em}AP}{a}{mypart.A}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{A.1}\hspace {1em}AC (depth 1, listed)}{b}{mychapter.A.1}%[nl]
-\contentsline {mysection}{\mysectionbox [l]{A.1.1}\hspace {1em}AS (depth 2, listed: annexdepth=2)}{b}{mysection.A.1.1}%[nl]
+\contentsline {mypart}{\mypartbox [l]{Annex A}\hspace {1em}AP}{A-1}{mypart.A}%[nl]
+\contentsline {mychapter}{\mychapterbox [l]{A.1}\hspace {1em}AC (depth 1, listed)}{A-2}{mychapter.A.1}%[nl]
+\contentsline {mysection}{\mysectionbox [l]{A.1.1}\hspace {1em}AS (depth 2, listed: annexdepth=2)}{A-2}{mysection.A.1.1}%[nl]
 -------- cls-toc-depth.mytoc (end) -----------
 (cls-toc-depth.mytoc
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ] [1
 ]
 [2

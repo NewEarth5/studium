@@ -2,49 +2,35 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 -------- cls-frontmatter-sections.mytoc (start) ---------
 (cls-frontmatter-sections.mytoc)
-\contentsline {mysection}{Abstract}{I}{myabstract}%[nl]
-\contentsline {mysection}{Contents}{II}{mycontents}%[nl]
-\contentsline {mysection}{\mysectionbox [l]{0}\hspace {1em}Introduction}{1}{myintroduction}%[nl]
+\contentsline {mysection}{Abstract}{i}{myabstract}%[nl]
+\contentsline {mysection}{Contents}{ii}{mycontents}%[nl]
+\contentsline {mysection}{Introduction}{1}{myintroduction}%[nl]
 \contentsline {mysection}{\mysectionbox [l]{1}\hspace {1em}Main section}{1}{mysection.1}%[nl]
-\contentsline {mysection}{\mysectionbox [l]{9}\hspace {1em}Introduction}{1}{myintroduction}%[nl]
 -------- cls-frontmatter-sections.mytoc (end) -----------
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
-COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (I)
+COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (i)
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ] (cls-frontmatter-sections.mytoc)
 [2
 ]
-COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=3 (III)
+COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=3 (iii)
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 THE: part=[] chapter=[] section=[0] subsection=[0] subsubsection=[0] figure=[0.0] subfigure=[0.0.] table=[0.0] program=[0.0] equation=[0.0]
 COUNTERS: part=0, chapter=0, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
-COUNTERS: part=0, chapter=0, section=9, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
+COUNTERS: part=0, chapter=0, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 [1
 pdfTeX warning (ext4): destination with the same identifier (name{myintroduction}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l. ...
-             {abst:abs}\SHOWREF{intro:intro}\SHOWREF{intro:intro9}
-pdfTeX warning (ext4): destination with the same identifier (name{myintroduction}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l. ...
-             {abst:abs}\SHOWREF{intro:intro}\SHOWREF{intro:intro9}]
+                 ]
 pdfTeX warning (ext4): destination with the same identifier (name{myabstract}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l. ...
-             {abst:abs}\SHOWREF{intro:intro}\SHOWREF{intro:intro9}
-REF abst:abs: number=[Abstract] page=[I] anchor=[myabstract]
-REF intro:intro: number=[Introduction] page=[1] anchor=[myintroduction]
-REF intro:intro9: number=[Introduction] page=[1] anchor=[myintroduction]
-REF toc:x: number=[Contents] page=[II] anchor=[mycontents]
+REF abst: number=[Abstract] page=[i] anchor=[myabstract]
+REF intro: number=[Introduction] page=[1] anchor=[myintroduction]
+REF toc: number=[Contents] page=[ii] anchor=[mycontents]
 FLAGS: part=F, chapter=F, section=T, subsection=F, subsubsection=F, annex=F, bib=F, highest=mysection
-pdfTeX warning (ext4): destination with the same identifier (name{page.I}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l. ...
-[1]
+[3]
 (cls-frontmatter-sections.aux)

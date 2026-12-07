@@ -28,14 +28,14 @@
 \begin{document}
 \START
 \RUN{Short listing (float)}{3cm}{%
-  \myprogram{hello}{hello.py}{python}{A short program.}}
+  \myprogram[label=hello]{hello.py}{python}{A short program.}}
 \RUN{Lines 1-90 (text flow, not measured)}{3cm}{%
-  \myprogram[minted={lastline=90}]{long}{long.c}{c}{A long program.}}
+  \myprogram[label=long, minted={lastline=90}]{long.c}{c}{A long program.}}
 \RUN{Larger font, does not fit (measured, text flow)}{0.95\textheight}{%
-  \myprogram[minted={lastline=56, fontsize=\large}]{mid}{long.c}{c}{Measured.}}
+  \myprogram[label=mid, minted={lastline=56, fontsize=\large}]{long.c}{c}{Measured.}}
 \RUN{Larger font, fits (measured, float)}{3cm}{%
-  \myprogram[minted={fontsize=\large}]{fits}{short.c}{c}{Measured, fits.}}
+  \myprogram[label=fits, minted={fontsize=\large}]{short.c}{c}{Measured, fits.}}
 \RUN{Starred, short (float)}{3cm}{%
-  \myprogram*{star}{short.c}{c}{Starred.}}
+  \myprogram*[label=star]{short.c}{c}{Starred.}}
 \SHOWCOUNTERS
 \end{document}

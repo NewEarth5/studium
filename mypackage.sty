@@ -1,10 +1,27 @@
 % LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files mypackage.sty, myreport.cls,
+% mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% PACKAGE INFORMATION %%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \NeedsTeXFormat{%                                  % TeX format need                %
   LaTeX2e%                                         % - Name                         %
 }[%                                                %                                %
-  2022-06-01%                                      % - Minimum version              %
+  2023-11-01%                                      % - Oldest tested (TeX Live 2023)%
 ]                                                  %                                %
 \ProvidesPackage{%                                 % Package information            %
   mypackage%                                       % - Name                         %
@@ -60,19 +77,161 @@
 % }                                                %                                %
 % position=<placement>                             % placement for every float type %
 % position={                                       % per float type; defaults:      %
-%   figure=<placement>,                            % - h                            %
-%   table=<placement>,                             % - h                            %
-%   program=<placement>,                           % - h                            %
-%   pseudocode=<placement>                         % - h                            %
+%   figure=<placement>,                            % - htbp                         %
+%   table=<placement>,                             % - htbp                         %
+%   program=<placement>,                           % - htbp                         %
+%   pseudocode=<placement>                         % - htbp                         %
 % }                                                %                                %
 % toc={                                            % defaults:                      %
 %   depth=<n>,                                     % - 2                            %
 %   annexdepth=<n>,                                % - 0                            %
 %   bibdepth=<n>                                   % - 1                            %
 % }                                                %                                %
+% size=<base>                                      % shorthand for size={base=...}  %
+% size={                                           % defaults:                      %
+%   base=<text|none|unit>,                         % - text                         %
+%   gap=<size>,                                    % - 1em                          %
+%   figure={<size options>},                       % - height=0.2                   %
+%   subfigure={<size options>},                    % - width=1                      %
+%   program={<size options>}                       % - (width of the line)          %
+% }                                                %                                %
+% units=<SI|imperial|<system>|none>                % unit system of \myqty, \val    %
+%                                                  % (default: none, as typed)      %
+% <package>={<options>}                            % options of a loaded package:   %
+%                                                  % adjustbox, amsmath, babel,     %
+%                                                  % bbm, biblatex, bookmark,       %
+%                                                  % caption, csquotes, enumitem,   %
+%                                                  % fontenc, geometry, graphicx,   %
+%                                                  % hyperref, mhchem, minted,      %
+%                                                  % multirow, siunitx, subcaption, %
+%                                                  % svg,                           %
+%                                                  % tabularx, tcolorbox, upgreek,  %
+%                                                  % xurl, xcolor                   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \mypackagesetup{<keys>} sets the same keys after loading.  A package key there    %
+% goes through the setup command of the package (\hypersetup, \geometry, ...);      %
+% lang and the packages without one give an error.  Options of a package,           %
+% weakest first: the defaults of mypackage, \PassOptionsToPackage, the key.         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Sizes (see the section SIZES below).  The base says how a size without a unit     %
+% is read: text = a fraction (0 to 1) of \textwidth (widths) or \textheight         %
+% (heights); none = no base, every size needs a unit (as in LaTeX); a unit (cm,     %
+% mm, pt, em, px, ...) = the unit given to the sizes that have none.  A size        %
+% with a unit is always taken as it is.  Every command with sizes also accepts      %
+% base=... in its options.  The defaults figure=, subfigure=, program= are used     %
+% when the options of a command give no size; they keep the base in effect when     %
+% they were set (so size={base=cm} does not turn height=0.2 into 0.2cm).            %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
+\msg_new:nnn { mypackage } { size-unknown-base } {
+  Unknown~size~base~'#1':~use~'text',~'none'~or~a~unit~
+  (em,~ex,~pt,~pc,~in,~cm,~mm,~bp,~dd,~cc,~sp,~px).~
+  The~base~'#2'~is~kept.
+}
+\msg_new:nnn { mypackage } { size-no-unit } {
+  The~size~'#1'~has~no~unit.~With~base=none~every~size~needs~one~
+  (for~example~'#1cm').~It~is~read~as~a~fraction~of~the~text~#2.
+}
+\msg_new:nnn { mypackage } { size-not-fraction } {
+  The~size~'#1'~is~not~between~0~and~1:~with~base=text~it~is~a~
+  fraction~of~the~text~#2~(1~=~the~whole~text~#2).
+}
+\msg_new:nnn { mypackage } { sub-row-too-wide } {
+  The~sub#4s~of~row~#1~of~#4~'#2'~are~#3~wider~than~the~line~
+  (their~widths~add~up~to~more~than~100~\c_percent_str \c_space_tl
+  of~the~space~left~by~the~gaps).~They~are~not~scaled~down.
+}
+\clist_const:Nn \c__mypackage_size_bases_clist {
+  text, none, em, ex, pt, pc, in, cm, mm, bp, dd, cc, nd, nc, sp, px
+}
+\tl_new:N \l__mypackage_size_tmp_tl
+% \__mypackage_size_base_set:Nn <tl> {<base>}: <tl> = <base> if it is valid.
+\cs_new_protected:Npn \__mypackage_size_base_set:Nn #1#2 {
+  \tl_set:Ne \l__mypackage_size_tmp_tl { \tl_trim_spaces:n {#2} }
+  \clist_if_in:NVTF \c__mypackage_size_bases_clist \l__mypackage_size_tmp_tl {
+    \tl_set_eq:NN #1 \l__mypackage_size_tmp_tl
+  } {
+    \bool_if:NF \l__mypackage_size_quiet_bool {
+      \msg_error:nnVV { mypackage } { size-unknown-base }
+        \l__mypackage_size_tmp_tl #1
+    }
+  }
+}
+\cs_generate_variant:Nn \msg_error:nnnn { nnVV }
+\bool_new:N \l__mypackage_size_quiet_bool
+\tl_new:N \l__mypackage_size_base_tl
+\tl_set:Nn \l__mypackage_size_base_tl { text }
+\tl_new:N \l__mypackage_size_gap_tl
+\tl_new:N \l__mypackage_size_gap_base_tl
+\tl_new:N \l__mypackage_size_figure_tl
+\tl_new:N \l__mypackage_size_subfigure_tl
+\tl_new:N \l__mypackage_size_program_tl
+\tl_set:Nn \l__mypackage_size_gap_tl { 1em }
+\tl_set:Nn \l__mypackage_size_gap_base_tl { text }
+\tl_set:Nn \l__mypackage_size_figure_tl { base = text , height = 0.2 }
+\tl_set:Nn \l__mypackage_size_subfigure_tl { base = text , width = 1 }
+\tl_set:Nn \l__mypackage_size_program_tl { }
+% The values given in one size={...} are first collected, then stored with
+% the base of the end of the list: the order of the keys does not matter.
+\clist_const:Nn \c__mypackage_size_defaults_clist { figure, subfigure, program }
+\clist_map_inline:Nn \c__mypackage_size_defaults_clist {
+  \tl_new:c { l__mypackage_size_ #1 _new_tl }
+  \bool_new:c { l__mypackage_size_ #1 _new_bool }
+}
+\tl_new:N \l__mypackage_size_gap_new_tl
+\bool_new:N \l__mypackage_size_gap_new_bool
+\keys_define:nn { mypackage / size } {
+  base.code:n = {
+    \__mypackage_size_base_set:Nn \l__mypackage_size_base_tl {#1}
+  },
+  gap.code:n = {
+    \tl_set:Nn \l__mypackage_size_gap_new_tl {#1}
+    \bool_set_true:N \l__mypackage_size_gap_new_bool
+  },
+  figure.code:n = {
+    \tl_set:Nn \l__mypackage_size_figure_new_tl {#1}
+    \bool_set_true:N \l__mypackage_size_figure_new_bool
+  },
+  subfigure.code:n = {
+    \tl_set:Nn \l__mypackage_size_subfigure_new_tl {#1}
+    \bool_set_true:N \l__mypackage_size_subfigure_new_bool
+  },
+  program.code:n = {
+    \tl_set:Nn \l__mypackage_size_program_new_tl {#1}
+    \bool_set_true:N \l__mypackage_size_program_new_bool
+  },
+}
+\cs_new_protected:Npn \__mypackage_size_option:n #1 {
+  \tl_if_blank:nF {#1} {
+    \tl_if_in:nnTF {#1} { = } {
+      \bool_set_false:N \l__mypackage_size_gap_new_bool
+      \clist_map_inline:Nn \c__mypackage_size_defaults_clist {
+        \bool_set_false:c { l__mypackage_size_ ##1 _new_bool }
+      }
+      \keys_set:nn { mypackage / size } {#1}
+      \bool_if:NT \l__mypackage_size_gap_new_bool {
+        \tl_set_eq:NN \l__mypackage_size_gap_tl \l__mypackage_size_gap_new_tl
+        \tl_set_eq:NN \l__mypackage_size_gap_base_tl \l__mypackage_size_base_tl
+      }
+      \clist_map_inline:Nn \c__mypackage_size_defaults_clist {
+        \bool_if:cT { l__mypackage_size_ ##1 _new_bool } {
+          \tl_set:ce { l__mypackage_size_ ##1 _tl } {
+            base = \exp_not:V \l__mypackage_size_base_tl ,
+            \exp_not:v { l__mypackage_size_ ##1 _new_tl }
+          }
+        }
+      }
+    } {
+      \__mypackage_size_base_set:Nn \l__mypackage_size_base_tl {#1}
+    }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_size_option:n { o }
+\cs_generate_variant:Nn \tl_set:Nn { ce }
+\ExplSyntaxOff
+\ExplSyntaxOn
 \tl_new:N  \l__mypackage_lang_tl
+\bool_new:N \g__mypackage_loaded_bool
 \tl_new:N  \l__mypackage_path_images_tl
 \tl_new:N  \l__mypackage_path_code_tl
 \tl_new:N  \l__mypackage_path_sources_tl
@@ -83,9 +242,15 @@
 \int_new:N \l__mypackage_toc_depth_int
 \int_new:N \l__mypackage_toc_annexdepth_int
 \int_new:N \l__mypackage_toc_bibdepth_int
+% The unit system of the document (units=): empty or none, no conversion.
+\tl_new:N \l__mypackage_units_tl
 \keys_define:nn { mypackage } {
   lang.code:n = {
-    \tl_set:Ne \l__mypackage_lang_tl {#1}
+    \bool_if:NTF \g__mypackage_loaded_bool {
+      \msg_error:nnnn { mypackage } { option-load-only } { lang } {#1}
+    } {
+      \tl_set:Ne \l__mypackage_lang_tl {#1}
+    }
   },
   lang.initial:n = british ,
   paths.code:n = {
@@ -97,6 +262,10 @@
   toc.code:n = {
     \keys_set:no { mypackage / toc } {#1}
   },
+  size.code:n = {
+    \__mypackage_size_option:o {#1}
+  },
+  units.tl_set:N = \l__mypackage_units_tl,
 }
 \keys_define:nn { mypackage / paths } {
   images.tl_set:N = \l__mypackage_path_images_tl,
@@ -106,15 +275,33 @@
   sources.tl_set:N = \l__mypackage_path_sources_tl,
   sources.initial:n = sources/sources.bib,
 }
+% A placement is made of the letters h, t, b, p, H (float package, loaded by
+% minted) and !, like the optional argument of \begin{figure}; any other value
+% is an error and the previous value is kept.
+\regex_const:Nn \c__mypackage_position_regex { \A [htbpH!]* \Z }
+\msg_new:nnn { mypackage } { position-invalid } {
+  Invalid~float~placement~'#1'~(#2):~a~placement~is~made~of~the~letters~
+  h,~t,~b,~p,~H~and~!.~#3
+}
+\cs_generate_variant:Nn \msg_error:nnnnn { nnnne }
+\cs_new_protected:Npn \__mypackage_position_store:nn #1#2 {
+  \regex_match:NnTF \c__mypackage_position_regex {#2} {
+    \tl_set:cn { l__mypackage_position_ #1 _tl } {#2}
+  } {
+    \msg_error:nnnne { mypackage } { position-invalid } {#2}
+      { position = { #1 = ... } }
+      { The~previous~value~'\tl_use:c { l__mypackage_position_ #1 _tl }'~is~kept. }
+  }
+}
 \keys_define:nn { mypackage / position } {
-  figure.tl_set:N = \l__mypackage_position_figure_tl,
-  figure.initial:n = h,
-  table.tl_set:N = \l__mypackage_position_table_tl,
-  table.initial:n = h,
-  program.tl_set:N = \l__mypackage_position_program_tl,
-  program.initial:n = h,
-  pseudocode.tl_set:N = \l__mypackage_position_pseudocode_tl,
-  pseudocode.initial:n = h,
+  figure.code:n = \__mypackage_position_store:nn { figure } {#1},
+  figure.initial:n = htbp,
+  table.code:n = \__mypackage_position_store:nn { table } {#1},
+  table.initial:n = htbp,
+  program.code:n = \__mypackage_position_store:nn { program } {#1},
+  program.initial:n = htbp,
+  pseudocode.code:n = \__mypackage_position_store:nn { pseudocode } {#1},
+  pseudocode.initial:n = htbp,
 }
 \keys_define:nn { mypackage / toc } {
   depth.int_set:N = \l__mypackage_toc_depth_int,
@@ -132,87 +319,253 @@
       \clist_map_inline:nn {
         figure , table , program , pseudocode
       } {
-        \tl_set:cn { l__mypackage_position_ ##1 _tl } {#1}
+        \__mypackage_position_store:nn {##1} {#1}
       }
     }
   }
 }
 \cs_generate_variant:Nn \__mypackage_position_set:n { o }
+% One key per package loaded by mypackage: <package>={<options>}.  When
+% loading, the options are stored and given to the package when it is loaded
+% (see REQUIRED PACKAGES); with \mypackagesetup, they go through the setup
+% command of the package (\hypersetup, ...), or give an error if it has none.
+\clist_new:N \l__mypackage_package_load_clist
+\clist_set:Nn \l__mypackage_package_load_clist {
+  fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
+  geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
+  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
+}
+\prop_const_from_keyval:Nn \c__mypackage_package_setup_prop {
+  biblatex = \ExecuteBibliographyOptions ,
+  bookmark = \bookmarksetup ,
+  caption = \captionsetup ,
+  csquotes = \ExecuteQuoteOptions ,
+  enumitem = \setlist ,
+  geometry = \geometry ,
+  graphicx = \setkeys { Gin } ,
+  hyperref = \hypersetup ,
+  mhchem = \mhchemoptions ,
+  minted = \setminted ,
+  siunitx = \sisetup ,
+  subcaption = \captionsetup [ sub ] ,
+  svg = \svgsetup ,
+  tcolorbox = \tcbset ,
+}
+\msg_new:nnn { mypackage } { package-load-only } {
+  The~options~of~the~package~'#1'~can~only~be~given~when~mypackage~is~
+  loaded~(\iow_char:N \\usepackage[#1={...}]{mypackage}~or~the~class~
+  options):~'#2'~is~ignored.
+}
+\msg_new:nnn { mypackage } { option-load-only } {
+  The~option~'#1'~can~only~be~given~when~mypackage~is~loaded:~
+  '#2'~is~ignored.
+}
+\cs_new_protected:Npn \__mypackage_package_key:nn #1#2 {
+  \bool_if:NTF \g__mypackage_loaded_bool {
+    \__mypackage_package_setup:nn {#1} {#2}
+  } {
+    \tl_if_blank:nF {#2} {
+      \tl_if_empty:cF { l__mypackage_package_ #1 _tl } {
+        \tl_put_right:cn { l__mypackage_package_ #1 _tl } { , }
+      }
+      \tl_put_right:cn { l__mypackage_package_ #1 _tl } {#2}
+    }
+  }
+}
+\clist_map_inline:nn {
+  fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
+  csquotes, enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+} {
+  \tl_new:c { l__mypackage_package_ #1 _tl }
+  \keys_define:nn { mypackage } {
+    #1 .code:n = { \__mypackage_package_key:nn {#1} {##1} } ,
+  }
+}
 \ProcessKeyOptions [ mypackage ]
+% \mypackagesetup{<keys>}: the options of mypackage after loading.
+\NewDocumentCommand \mypackagesetup { m } {
+  \keys_set:nn { mypackage } {#1}
+}
 \ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% REQUIRED PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\ExplSyntaxOn                                      % Font output encoding           %
-\bool_lazy_or:nnF {                                % - LuaTeX/XeTeX use TU          %
-  \sys_if_engine_luatex_p:                         %                                %
-} {                                                %                                %
+% Every package is loaded through \__mypackage_package_prepare:nn {<package>}     %
+% {<defaults>}: the options are, from the weakest to the strongest, the defaults    %
+% of mypackage, the options the document passed with \PassOptionsToPackage, and    %
+% the key <package>={...} of mypackage.  A package loaded before mypackage gets     %
+% the defaults and the key through its setup command (\hypersetup, ...), or, if    %
+% it has none, a second \RequirePackage (LaTeX's "Option clash" if they differ).    %
+% minted (loaded by tcolorbox) is set with \setminted after loading.                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\tl_new:N \l__mypackage_package_user_tl
+\tl_new:N \l__mypackage_package_tmp_tl
+\seq_new:N \l__mypackage_package_preloaded_seq
+\cs_new_protected:Npn \__mypackage_package_pass:nn #1#2 {
+  \tl_if_blank:nF {#2} { \PassOptionsToPackage {#2} {#1} }
+}
+\cs_generate_variant:Nn \__mypackage_package_pass:nn { nV , nv , ne }
+\cs_new_protected:Npn \__mypackage_package_prepare:nn #1#2 {
+  \IfPackageLoadedTF {#1} {
+    \seq_put_right:Nn \l__mypackage_package_preloaded_seq { {#1} {#2} }
+  } {
+    \cs_if_exist:cTF { @raw@opt@ #1 .sty } {
+      \tl_set_eq:Nc \l__mypackage_package_user_tl { @raw@opt@ #1 .sty }
+    } {
+      \cs_if_exist:cTF { opt@ #1 .sty } {
+        \tl_set_eq:Nc \l__mypackage_package_user_tl { opt@ #1 .sty }
+      } {
+        \tl_clear:N \l__mypackage_package_user_tl
+      }
+    }
+    \cs_undefine:c { opt@ #1 .sty }
+    \cs_undefine:c { @raw@opt@ #1 .sty }
+    \__mypackage_package_pass:nn {#1} {#2}
+    \__mypackage_package_pass:nV {#1} \l__mypackage_package_user_tl
+    \str_if_eq:nnF {#1} { minted } {
+      \__mypackage_package_pass:nv {#1} { l__mypackage_package_ #1 _tl }
+    }
+  }
+}
+% A package loaded before mypackage: defaults and key through its setup
+% command, or a second \RequirePackage with them.
+\cs_new_protected:Npn \__mypackage_package_preloaded:nn #1#2 {
+  \str_if_eq:nnF {#1} { minted } {
+    \tl_set:Ne \l__mypackage_package_tmp_tl {
+      \exp_not:n {#2} ,
+      \exp_not:v { l__mypackage_package_ #1 _tl }
+    }
+    \prop_if_in:NnTF \c__mypackage_package_setup_prop {#1} {
+      % The options the document loaded it with stay stronger than the defaults.
+      \tl_set:Ne \l__mypackage_package_tmp_tl {
+        \exp_not:n {#2} ,
+        \cs_if_exist:cT { @raw@opt@ #1 .sty } { \exp_not:v { @raw@opt@ #1 .sty } , }
+        \exp_not:v { l__mypackage_package_ #1 _tl }
+      }
+      \__mypackage_package_setup:nV {#1} \l__mypackage_package_tmp_tl
+    } {
+      \use:e {
+        \exp_not:N \RequirePackage [ \exp_not:V \l__mypackage_package_tmp_tl ] {#1}
+      }
+    }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_package_prepare:nn { ne }
+% \__mypackage_package_setup:nn {<package>} {<options>}: the options through the
+% setup command of the package, or the error package-load-only.
+\cs_new_protected:Npn \__mypackage_package_setup:nn #1#2 {
+  \tl_if_blank:nF {#2} {
+    \prop_get:NnNTF \c__mypackage_package_setup_prop {#1}
+      \l__mypackage_package_tmp_tl {
+        \use:e { \exp_not:V \l__mypackage_package_tmp_tl { \exp_not:n {#2} } }
+      } {
+        \msg_error:nnnn { mypackage } { package-load-only } {#1} {#2}
+      }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_package_setup:nn { nv , nV }
+\bool_lazy_or:nnTF {                               % Font output encoding:          %
+  \sys_if_engine_luatex_p:                         % - LuaTeX/XeTeX use TU, fontenc %
+} {                                                %   only with the key fontenc=   %
   \sys_if_engine_xetex_p:                          %                                %
-} {                                                % - pdfTeX only                  %
+} {                                                %                                %
+  \__mypackage_package_prepare:nn { fontenc } { }  %                                %
+} {                                                % - pdfTeX                       %
   \tl_if_in:NnTF \l__mypackage_lang_tl {russian} { %                                %
-    \RequirePackage [ T2A , T1 ] { fontenc }       % -- Cyrillic + Latin            %
+    \__mypackage_package_prepare:nn { fontenc } { T2A , T1 }
   } {                                              %                                %
-    \RequirePackage [ T1 ] { fontenc }             % -- Latin                       %
+    \__mypackage_package_prepare:nn { fontenc } { T1 }
   }                                                %                                %
 }                                                  %                                %
-\ExplSyntaxOff                                     %                                %
-\RequirePackage{adjustbox}                         % Create custom boxes            %
-\ExplSyntaxOn                                      %                                %
-\use:e {                                           %                                %
-  \exp_not:N \RequirePackage [                     % Multilingual text support      %
-    \l__mypackage_lang_tl,                         % - Language option              %
-  ]{babel}                                         %                                %
+\__mypackage_package_prepare:nn { adjustbox } { }  % Custom boxes                   %
+\__mypackage_package_prepare:nn { amsmath } { }    % Math environments (aligned)    %
+\__mypackage_package_prepare:ne { babel } {        % Multilingual text support      %
+  \l__mypackage_lang_tl                            % - the lang option              %
 }                                                  %                                %
-\ExplSyntaxOff                                     %                                %
-\RequirePackage{bbm}                               % Blackboard bold math fonts     %
-\RequirePackage[                                   % Bbliography management tool    %
-  backend=biber,                                   % - Backend                      %
-  style=numeric,                                   % - Citation style               %
-]{biblatex}                                        %                                %
-\RequirePackage[                                   % Customize figure captions      %
-    format=plain,                                  % - Caption text formatting      %
-    labelfont=bf,                                  % - Font style for label         %
-    justification=justified,                       % - Caption text alignment       %
-]{caption}                                         %                                %
-\RequirePackage{chemmacros}                        % Chemistry symbols and units    %
-\RequirePackage{enumitem}                          % Bullet symbol for itemize      %
-\RequirePackage{geometry}                          % Set page layout and margins    %
-\RequirePackage{graphicx}                          % Include and adjust graphics    %
-\RequirePackage{hyperref}                          % Add hyperlinks to document     %
-\RequirePackage[                                   % Typeset chemical equations     %
-    version=4,                                     % - Version number               %
-]{mhchem}                                          %                                %
-\RequirePackage{multirow}                          % Multirow cells in tabulars     %
-\RequirePackage{subcaption}                        % Subfigures with captions       %
-\RequirePackage{svg}                               % Include and scale SVG files    %
-\RequirePackage{tabularx}                          % More tabular customisation     %
-\RequirePackage[                                   % Colored boxes and frames       %
-  breakable,                                       % - Support for breakable boxes  %
-  skins,                                           % - Various box skins            %
-  minted,                                          % - Support for minted package   %
-]{tcolorbox}                                       %                                %
-\RequirePackage{upgreek}                           % Greek letters typesetting      %
-\RequirePackage{xurl}                              % Better URL line breaking       %
-\RequirePackage[                                   % Color management               %
-  table,                                           % - Make multicolored tables     %
-  dvipsnames,                                      % - Makes color names accessible %
-]{xcolor}                                          %                                %
+\__mypackage_package_prepare:nn { bbm } { }        % Blackboard bold math fonts     %
+\__mypackage_package_prepare:nn { biblatex } {     % Bibliography management tool   %
+  backend = biber ,                                % - Backend                      %
+  style = numeric ,                                % - Citation style               %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { bookmark } { }   % PDF bookmarks (after hyperref) %
+\__mypackage_package_prepare:nn { caption } {      % Figure captions                %
+  format = plain ,                                 % - Caption text formatting      %
+  labelfont = bf ,                                 % - Font style for label         %
+  justification = justified ,                      % - Caption text alignment       %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { csquotes } { }   % Quotes (biblatex; after minted)%
+\__mypackage_package_prepare:nn { enumitem } { }   % Lists                          %
+\__mypackage_package_prepare:nn { geometry } {     % Page layout and margins        %
+  a4paper ,                                        % - Paper size                   %
+  margin = 2.5cm ,                                 % - All margins size             %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { graphicx } { }   % Include and adjust graphics    %
+\__mypackage_package_prepare:nn { hyperref } {     % Hyperlinks                     %
+  linktoc = none ,                                 % - No link on TOC lines         %
+  colorlinks = true ,                              % - Coloured links, no boxes     %
+  linkcolor = black ,                              % - Color of links               %
+  urlcolor = black ,                               % - Color of URLs                %
+  citecolor = black ,                              % - Color of citations           %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { mhchem } {       % Chemical equations             %
+  version = 4 ,                                    % - Version number               %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { minted } { }     % Listings (loaded by tcolorbox) %
+\__mypackage_package_prepare:nn { multirow } { }   % Multirow cells in tabulars     %
+\__mypackage_package_prepare:nn { siunitx } { }    % Numbers and units              %
+\__mypackage_package_prepare:nn { subcaption } { } % Subfigures with captions       %
+\__mypackage_package_prepare:nn { svg } { }        % Include and scale SVG files    %
+\__mypackage_package_prepare:nn { tabularx } { }   % More tabular customisation     %
+\__mypackage_package_prepare:nn { tcolorbox } {    % Colored boxes and frames       %
+  breakable ,                                      % - Breakable boxes              %
+  skins ,                                          % - Box skins                    %
+  minted ,                                         % - Support for minted           %
+}                                                  %                                %
+\__mypackage_package_prepare:nn { upgreek } { }    % Upright Greek letters          %
+\__mypackage_package_prepare:nn { xurl } { }       % Better URL line breaking       %
+\__mypackage_package_prepare:nn { xcolor } {       % Colours                        %
+  table ,                                          % - Coloured table rows          %
+  dvipsnames ,                                     % - Color names                  %
+}                                                  %                                %
+\bool_lazy_and:nnT {                               % Load them, in this order       %
+  \bool_lazy_or_p:nn { \sys_if_engine_luatex_p: } { \sys_if_engine_xetex_p: }
+} {
+  \tl_if_empty_p:c { l__mypackage_package_fontenc_tl }
+} {
+  \clist_remove_all:Nn \l__mypackage_package_load_clist { fontenc }
+}
+\clist_map_inline:Nn \l__mypackage_package_load_clist {
+  \RequirePackage {#1}
+}
+\seq_map_inline:Nn \l__mypackage_package_preloaded_seq {
+  \__mypackage_package_preloaded:nn #1
+}
+\__mypackage_package_setup:nn { minted } {         % minted: black and white        %
+  style = bw ,                                     %                                %
+}                                                  %                                %
+\__mypackage_package_setup:nv { minted } { l__mypackage_package_minted_tl }
+\bool_gset_true:N \g__mypackage_loaded_bool
+\ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% SETUPS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\geometry{%                                        % Setup for "geometry" package   %
-  a4paper,%                                        % - Paper size                   %
-  margin=2.5cm,%                                   % - All margins size             %
-}                                                  %                                %
-\hypersetup{%                                      % Setup for "hyperref" package   %
-  linktoc=none,%                                   % - Add link to toc              %
-  colorlinks=true,%                                % - Make links colored           %
-  linkcolor=black,%                                % - Color of links               %
-  urlcolor=black,%                                 % - Color of URLs                %
-  citecolor=black,%                                % - Color of citations           %
-}                                                  %                                %
-\setminted{%                                       % Setup for "minted" package     %
-  style=lightbulb,%                                % - Visual Studio code style     %
+\ExplSyntaxOn                                      % Bold only for keywords: after  %
+\cs_if_exist:NT \minted@defstyle {                 % minted (2 or 3) defines the    %
+  \AddToHook { cmd/minted@defstyle/after } {      % style, the class/type names    %
+    \cs_set_eq:cN { PYG@tok@nc } \prg_do_nothing:  % (nc) and the names of the      %
+    \cs_set_eq:cN { PYG@tok@nn } \prg_do_nothing:  % imported packages (nn) are set %
+  }                                                % in the regular weight (command %
+}                                                  % hook: minted 2 takes 1 arg).   %
+\ExplSyntaxOff                                     %                                %
+\AddToHook{begindocument/before}{%                 % Pseudocode (codebox):          %
+  \IfPackageLoadedTF{algpseudocode}{}{%            % clrscode3e, unless a package   %
+  \IfPackageLoadedTF{algorithmic}{}{%              % that defines the same commands %
+  \IfPackageLoadedTF{algorithm2e}{}{%              % (\For, \If, ...) is loaded:     %
+  \IfPackageLoadedTF{clrscode}{}{%                 % then mypseudocode gives an     %
+    \RequirePackage{clrscode3e}%                   % error.                         %
+  }}}}%                                            %                                %
 }                                                  %                                %
 \definecolor{%                                     % Listing background             %
   mypackage-program-bg%                            % - Name                         %
@@ -620,6 +973,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
 \exp_args:NV \addbibresource \l__mypackage_path_sources_tl
+% The first \printbibliography (also \mybibliography of the class) warns when
+% the file of paths={sources=...} cannot be found.
+\msg_new:nnn { mypackage } { bib-not-found } {
+  The~bibliography~file~'#1'~was~not~found~(set~it~with~
+  paths={sources=<file>}):~the~bibliography~is~empty.
+}
+\bool_new:N \g__mypackage_bib_checked_bool
+\AddToHook { cmd/printbibliography/before } {
+  \bool_if:NF \g__mypackage_bib_checked_bool {
+    \bool_gset_true:N \g__mypackage_bib_checked_bool
+    \file_if_exist:VF \l__mypackage_path_sources_tl {
+      \msg_warning:nnV { mypackage } { bib-not-found } \l__mypackage_path_sources_tl
+    }
+  }
+}
 \seq_new:N \g_mypackage_bib_categories_seq
 \cs_new_protected:Npn \mypackage@bibcategory #1#2#3 {
   \seq_gput_right:Nn \g_mypackage_bib_categories_seq {#1}
@@ -771,11 +1139,12 @@
 \newcounter{mysection}[mychapter]                  %                                %
 \newcounter{mysubsection}[mysection]               %                                %
 \newcounter{mysubsubsection}[mysubsection]         %                                %
-\newcounter{myfigure}[mychapter]                   % Numbered objects               %
-\newcounter{mysubfigure}[myfigure]                 %                                %
-\newcounter{myprogram}[mychapter]                  %                                %
-\newcounter{myequation}[mychapter]                 %                                %
-\newcounter{mytable}[mychapter]                    %                                %
+\newcounter{myfigure}                              % Numbered objects (reset at the %
+\newcounter{mysubfigure}[myfigure]                 % level of their number, see     %
+\newcounter{myprogram}                             % Numbering below)               %
+\newcounter{myequation}                            %                                %
+\newcounter{mytable}                               %                                %
+\newcounter{mysubtable}[mytable]                   %                                %
 \newcounter{myannex}                               % Annex blocks                   %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% SECTIONING LEVELS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -847,6 +1216,7 @@
   \bool_gset_true:c { g__mypackage_ #1 _used_bool }
   \int_compare:nNnT { \mypackage_level_index:n {#1} } < \g__mypackage_highest_int {
     \int_gset:Nn \g__mypackage_highest_int { \mypackage_level_index:n {#1} }
+    \__mypackage_object_reset:
   }
 }
 \prg_new_conditional:Npnn \mypackage_if_level_used:n #1 { p , T , F , TF } {
@@ -1076,7 +1446,8 @@
 % followed by ".<n>" if this level is used; otherwise <n> (A, B, ... in an          %
 % annex) if this level is used, nothing if not.                                     %
 % \themy<object>: "<number of the reference level>.<n>", the reference level        %
-% being the highest level used (chapter when parts are used), or <n> alone.         %
+% being the highest level used (part, chapter, ...), or <n> alone; the counter      %
+% restarts at each new number of that level.                                        %
 % The definitions are generated below; they are expandable.                         %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_new:Npn \__mypackage_the_own:n #1 {
@@ -1100,7 +1471,7 @@
 }
 \cs_new:Npn \__mypackage_the_object:n #1 {
   \int_case:nnF \g__mypackage_highest_int {
-    {0} { \themychapter . }
+    {0} { \themypart . }
     {1} { \themychapter . }
     {2} { \themysection . }
     {3} { \themysubsection . }
@@ -1117,6 +1488,32 @@
   \cs_set:cpn { themy #1 } { \__mypackage_the_object:n {#1} }
 }
 \cs_set:Npn \themysubfigure { \themyfigure . \@alph \c@mysubfigure }
+\cs_set:Npn \themysubtable { \themytable . \@alph \c@mysubtable }
+% The numbered objects restart at each new number of the level their number
+% shows (the highest level used): \__mypackage_object_reset: moves them from
+% the previous level to the current highest one (when the highest level
+% changes: at \begin{document} or, without .aux information, during the run).
+\clist_const:Nn \c__mypackage_objects_clist { figure , table , program , equation }
+\tl_new:N \g__mypackage_object_reset_tl
+\cs_new_protected:Npn \__mypackage_object_reset: {
+  \tl_set:Ne \l__mypackage_object_reset_tl {
+    \int_compare:nNnT \g__mypackage_highest_int < { 5 } {
+      my \mypackage_highest_level:
+    }
+  }
+  \tl_if_eq:NNF \l__mypackage_object_reset_tl \g__mypackage_object_reset_tl {
+    \clist_map_inline:Nn \c__mypackage_objects_clist {
+      \tl_if_empty:NF \g__mypackage_object_reset_tl {
+        \use:e { \exp_not:N \counterwithout* { my ##1 } { \g__mypackage_object_reset_tl } }
+      }
+      \tl_if_empty:NF \l__mypackage_object_reset_tl {
+        \use:e { \exp_not:N \counterwithin* { my ##1 } { \l__mypackage_object_reset_tl } }
+      }
+    }
+    \tl_gset_eq:NN \g__mypackage_object_reset_tl \l__mypackage_object_reset_tl
+  }
+}
+\tl_new:N \l__mypackage_object_reset_tl
 \cs_set:Npn \themyannex { \@Alph \c@myannex }
 \cs_new:Npn \myhighestsec { my \mypackage_highest_level: }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1215,7 +1612,7 @@
   \protected@edef \@currentlabel { \use:c { the #1 } }
   \label {#2}
 }
-\cs_generate_variant:Nn \mypackage_label:nn { nV }
+\cs_generate_variant:Nn \mypackage_label:nn { nV , ne }
 \cs_new_protected:Npn \mypackage_label_name:nn #1#2 {
   \protected@edef \@currentlabel { \use:c { #1 name } }
   \label {#2}
@@ -1266,6 +1663,106 @@
   \leaders \hbox { $ \m@th \mkern \@dotsep mu \hbox { . } \mkern \@dotsep mu $ } \hfill \kern \z@
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% SIZES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% A size is a number or a length.  A number is read with the base of the command    %
+% (its base= option, or the base of the package option size): base=text gives       %
+% <number>\textwidth for a width and <number>\textheight for a height (inside a     %
+% subfigure \textwidth is the width of the subfigure); base=<unit> gives            %
+% <number><unit>; base=none refuses a number (error, then read as base=text).       %
+% A length (5cm, 0.3\linewidth, \mylength, ...) is used as it is with every base.   %
+%                                                                                   %
+% \mypackage_size_resolve:Nnnn <tl> {<base>} {<size>} {<w|h>}  sets <tl> to the     %
+%     length (unevaluated, so that \textwidth is the one of the place of use)       %
+%     and \l_mypackage_size_fraction_bool to true when the size was a fraction      %
+%     of the text (base=text and a number).                                         %
+% Options of the commands with sizes: base=<base>, width=<size>, height=<size>      %
+% (\myinclude, \myfigure, \mysubfigure), natural (no scaling, \myinclude,           %
+% \myfigure, \mysubfigure).  With no width= / height= / natural, the defaults of    %
+% the package option size are used.                                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\regex_const:Nn \c__mypackage_size_number_regex
+  { \A [\+\-]? (?: \d+ (?: \. \d* )? | \. \d+ ) \Z }
+\bool_new:N \l_mypackage_size_fraction_bool
+\cs_new_protected:Npn \mypackage_size_resolve:Nnnn #1#2#3#4 {
+  \bool_set_false:N \l_mypackage_size_fraction_bool
+  \tl_set:Nn #1 {#3}
+  \tl_trim_spaces:N #1
+  \regex_match:NVT \c__mypackage_size_number_regex #1 {
+    \str_case:nnF {#2} {
+      { text } { \__mypackage_size_fraction:Nn #1 {#4} }
+      { none } {
+        \bool_if:NF \l__mypackage_size_quiet_bool {
+          \msg_error:nnVe { mypackage } { size-no-unit } #1
+            { \__mypackage_size_axis:n {#4} }
+        }
+        \group_begin:
+          \bool_set_true:N \l__mypackage_size_quiet_bool
+          \__mypackage_size_fraction:Nn #1 {#4}
+        \exp_args:NNNV \group_end:
+        \tl_set:Nn #1 #1
+        \bool_set_true:N \l_mypackage_size_fraction_bool
+      }
+    } {
+      \tl_put_right:Nn #1 {#2}
+    }
+  }
+}
+\cs_generate_variant:Nn \mypackage_size_resolve:Nnnn { NVnn , NVVn }
+\cs_generate_variant:Nn \regex_match:NnT { NV }
+\cs_generate_variant:Nn \msg_error:nnnn { nnVe }
+\cs_generate_variant:Nn \msg_warning:nnnn { nnVe }
+\cs_new:Npn \__mypackage_size_axis:n #1 {
+  \str_if_eq:nnTF {#1} { h } { height } { width }
+}
+\cs_new_protected:Npn \__mypackage_size_fraction:Nn #1#2 {
+  \bool_set_true:N \l_mypackage_size_fraction_bool
+  \bool_lazy_or:nnT {
+    \fp_compare_p:nNn {#1} < { 0 }
+  } {
+    \fp_compare_p:nNn {#1} > { 1 }
+  } {
+    \bool_if:NF \l__mypackage_size_quiet_bool {
+      \msg_warning:nnVe { mypackage } { size-not-fraction } #1
+        { \__mypackage_size_axis:n {#2} }
+    }
+  }
+  \str_if_eq:nnTF {#2} { h } {
+    \tl_put_right:Nn #1 { \textheight }
+  } {
+    \tl_put_right:Nn #1 { \textwidth }
+  }
+}
+% The options of a command: its base, the raw width= and height= (resolved
+% only once every option is read, so that base= may come after them).
+\tl_new:N \l__mypackage_size_local_base_tl
+\tl_new:N \l__mypackage_size_width_tl
+\tl_new:N \l__mypackage_size_height_tl
+\bool_new:N \l__mypackage_size_natural_bool
+\cs_new_protected:Npn \__mypackage_size_init: {
+  \tl_set_eq:NN \l__mypackage_size_local_base_tl \l__mypackage_size_base_tl
+  \tl_clear:N \l__mypackage_size_width_tl
+  \tl_clear:N \l__mypackage_size_height_tl
+  \bool_set_false:N \l__mypackage_size_natural_bool
+}
+\prg_new_conditional:Npnn \__mypackage_size_if_given: { TF , F } {
+  \bool_lazy_any:nTF {
+    { \l__mypackage_size_natural_bool }
+    { ! \tl_if_empty_p:N \l__mypackage_size_width_tl }
+    { ! \tl_if_empty_p:N \l__mypackage_size_height_tl }
+  } { \prg_return_true: } { \prg_return_false: }
+}
+% \__mypackage_size_gap:N <dim>: the space between two subfigures.
+\cs_new_protected:Npn \__mypackage_size_gap:N #1 {
+  \group_begin:
+    \mypackage_size_resolve:NVVn \l__mypackage_size_tmp_tl
+      \l__mypackage_size_gap_base_tl \l__mypackage_size_gap_tl { w }
+    \dim_set:Nn \l__mypackage_size_gap_dim { \l__mypackage_size_tmp_tl }
+  \exp_args:NNNV \group_end:
+  \dim_set:Nn #1 \l__mypackage_size_gap_dim
+}
+\dim_new:N \l__mypackage_size_gap_dim
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% FLOATS: COMMON PARTS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Every numbered object is made of the same steps: begin the float with the       %
@@ -1273,10 +1770,50 @@
 % the content, the caption "<Word> <number>: <caption>" and a line in its list.   %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \box_new:N \l__mypackage_content_box
-\tl_new:N \l__mypackage_subfigure_label_tl
-\tl_set:Nn \l__mypackage_subfigure_label_tl { -NoValue- }
+\tl_new:N \l__mypackage_sub_label_tl
+\tl_new:N \l__mypackage_sub_short_tl
+\tl_new:N \l__mypackage_sub_type_tl
+\tl_set:Nn \l__mypackage_sub_type_tl { figure }
+\tl_new:N \l__mypackage_sub_prefix_tl
+% fig inside mysubfig, tab inside mysubtab, empty outside: \mysubfigure and
+% mysubtable outside their group and outside any float (\@captype is only
+% defined in a float) are an error (and are left out); alone in a figure or
+% table they keep working (a fraction of the text width).
+\tl_new:N \l__mypackage_sub_group_tl
+\cs_generate_variant:Nn \msg_error:nnnn { nnen }
+\msg_new:nnn { mypackage } { sub-outside } {
+  #1~can~only~be~used~inside~a~#2~environment~or~a~float~(figure,~
+  table):~it~is~left~out.
+}
+\tl_set:Nn \l__mypackage_sub_prefix_tl { fig }
+\tl_new:N \l__mypackage_float_position_tl
+\cs_generate_variant:Nn \msg_error:nnnnn { nnV }
+% HOOKS.  Code added with \AddToHook{<hook>}{<code>} runs inside the object
+% (its group): mypackage/<object>/before before its content, .../after after
+% its caption, for the objects figure, subfig (the mysubfig group), subfigure,
+% table, subtab, subtable, program, pseudocode and equation (before and after
+% the equation, inside the environment's group).  mypackage/caption runs at
+% the start of every caption (font changes, ...), mypackage/subcaption at the
+% start of the captions of sub-figures and sub-tables.
+\clist_map_inline:nn {
+  figure , subfig , subfigure , table , subtab , subtable , program ,
+  pseudocode , equation
+} {
+  \NewHook { mypackage / #1 / before }
+  \NewHook { mypackage / #1 / after }
+}
+\NewHook { mypackage / caption }
+\NewHook { mypackage / subcaption }
 \NewDocumentEnvironment { __mypackage_float } { m m } {
-  \use:e { \exp_not:N \begin {#1} [#2] }
+  \tl_set:Ne \l__mypackage_float_position_tl {#2}
+  \regex_match:NVTF \c__mypackage_position_regex \l__mypackage_float_position_tl {
+    \use:e { \exp_not:N \begin {#1} [ \l__mypackage_float_position_tl ] }
+  } {
+    \msg_error:nnVnn { mypackage } { position-invalid } \l__mypackage_float_position_tl
+      { trailing~[<placement>]~argument }
+      { LaTeX's~default~placement~is~used. }
+    \begin {#1}
+  }
 } {
   \end {#1}
 }
@@ -1284,6 +1821,51 @@
   \stepcounter {#1}
   \mypackage_anchor:n {#1}
   \mypackage_label:nn {#1} {#2}
+}
+% The keys common to every object: label=<label> (the label after the prefix
+% fig:, tab:, ...) and short=<text> (its line in the list).  The other keys are
+% left in \l__mypackage_object_rest_clist for the keys of the object itself.
+\tl_new:N \l__mypackage_object_label_tl
+\tl_new:N \l__mypackage_object_short_tl
+\tl_new:N \l__mypackage_object_default_tl
+\bool_new:N \l__mypackage_object_short_bool
+\clist_new:N \l__mypackage_object_rest_clist
+\keys_define:nn { mypackage / object } {
+  label.tl_set:N = \l__mypackage_object_label_tl,
+  short.code:n = {
+    \bool_set_true:N \l__mypackage_object_short_bool
+    \tl_set:Nn \l__mypackage_object_short_tl {#1}
+  },
+}
+\cs_new_protected:Npn \__mypackage_object_keys:n #1 {
+  \tl_clear:N \l__mypackage_object_label_tl
+  \tl_clear:N \l__mypackage_object_short_tl
+  \bool_set_false:N \l__mypackage_object_short_bool
+  \keys_set_known:nnN { mypackage / object } {#1} \l__mypackage_object_rest_clist
+}
+% \__mypackage_object_start:nnn {<counter>} {<prefix>} {<default label>}: the
+% counter, the anchor, and the label <prefix>:<label> (label= or the default);
+% no label when both are empty.
+\cs_new_protected:Npn \__mypackage_object_start:nnn #1#2#3 {
+  \stepcounter {#1}
+  \mypackage_anchor:n {#1}
+  \tl_if_empty:NTF \l__mypackage_object_label_tl {
+    \tl_set:Ne \l__mypackage_object_default_tl {#3}
+    \tl_if_blank:VF \l__mypackage_object_default_tl {
+      \mypackage_label:ne {#1} { #2 : \exp_not:V \l__mypackage_object_default_tl }
+    }
+  } {
+    \mypackage_label:ne {#1} { #2 : \exp_not:V \l__mypackage_object_label_tl }
+  }
+}
+% \__mypackage_object_short:nn {<short argument>} {<caption>}: the text of the
+% list line (short= wins over the [<short>] argument).
+\cs_new:Npn \__mypackage_object_short:nn #1#2 {
+  \bool_if:NTF \l__mypackage_object_short_bool {
+    \exp_not:V \l__mypackage_object_short_tl
+  } {
+    \exp_not:n {#1}
+  }
 }
 \cs_new:Npn \__mypackage_caption_label:n #1 {
   \textbf { \csname #1 name \endcsname \space \use:c { the #1 } \c_colon_str } \hspace { 0.75em }
@@ -1297,117 +1879,394 @@
 \cs_new_protected:Npn \__mypackage_list_add:nn #1#2 {
   \addcontentsline {\prop_item:Nn \c__mypackage_listof_prop {#1}} {#1} { \makebox [ 3.5em ] [l] { \use:c { the #1 } } \mycleanfirstline {#2} }
 }
+\cs_generate_variant:Nn \__mypackage_list_add:nn { ne , nV }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% IMAGES AND FIGURES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \myinclude[height=<f>, width=<f>]{<file>}  an image of the images folder,         %
-%     <f> as a fraction of \textheight / \textwidth (.svg: \includesvg).            %
+% \myinclude[<options>]{<file>}  an image of the images folder (.svg:               %
+%     \includesvg); options: width=, height= (sizes, see SIZES), base=, natural.    %
+%     With both width= and height=, the image keeps its proportions and fits in     %
+%     the box.  Without size, the default size={figure=...} (height=0.2).           %
 % \myfigure(*)[<options>]{<file>}[<short>]{<caption>}[<placement>]                  %
-% \begin{mysub}{<label>}[<short>]{<caption>}[<placement>] ... \end{mysub}           %
-% \begin{mysub*}{<label>}{<caption>}[<placement>] ... \end{mysub*}                  %
+%     options: label= (default: the file name), short=, and those of \myinclude.    %
+% \begin{mysubfig}[label=, short=]{<caption>}[<placement>] ... \end{mysubfig}       %
+% \begin{mysubfig*}[label=]{<caption>}[<placement>] ... \end{mysubfig*}             %
+%     no label without label=; subfigures fig:<label>:<a>.                          %
 % \mysubfigure[<options>]{<file>}[<caption>]{<width>}[<position>]                   %
+%     <width>: a size (with the base of <options>); with base=text it is a          %
+%     fraction of the space left in the row by the gaps between the subfigures      %
+%     (size={gap=...}, 1em): widths adding up to 1 fill the row exactly.  Rows      %
+%     end at \\, \newline or a blank line.  The image options are relative to the   %
+%     subfigure (default size={subfigure=...}: width=1).                            %
+%                                                                                   %
+% mysubfig reads its content twice: a first pass, where \mysubfigure only records   %
+% its <width> (nothing is typeset, the box is thrown away), counts the              %
+% subfigures of each row; the second pass typesets them with their widths.          %
+% mysubtab and the mysubtable environment (see TABLES) work the same way.           %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\tl_new:N \l__mypackage_include_height_tl
-\tl_new:N \l__mypackage_include_width_tl
-\bool_new:N \l__mypackage_include_height_bool
-\bool_new:N \l__mypackage_include_width_bool
 \clist_new:N \l__mypackage_include_clist
 \keys_define:nn { mypackage / include } {
-  height.code:n = {
-    \bool_set_true:N \l__mypackage_include_height_bool
-    \tl_set:Nn \l__mypackage_include_height_tl {#1}
+  base.code:n = {
+    \__mypackage_size_base_set:Nn \l__mypackage_size_local_base_tl {#1}
   },
-  width.code:n = {
-    \bool_set_true:N \l__mypackage_include_width_bool
-    \tl_set:Nn \l__mypackage_include_width_tl {#1}
-  },
+  height.tl_set:N = \l__mypackage_size_height_tl,
+  width.tl_set:N = \l__mypackage_size_width_tl,
+  natural.bool_set:N = \l__mypackage_size_natural_bool,
+  natural.default:n = true,
 }
-\NewDocumentCommand \myinclude { O{height=0.2} m } {
+% \__mypackage_include:Nnn <default options> {<options>} {<file>}
+\cs_new_protected:Npn \__mypackage_include:Nnn #1#2#3 {
   \group_begin:
-    \bool_set_false:N \l__mypackage_include_height_bool
-    \bool_set_false:N \l__mypackage_include_width_bool
-    \keys_set:nn { mypackage / include } {#1}
+    \__mypackage_size_init:
+    \keys_set:nn { mypackage / include } {#2}
+    \__mypackage_size_if_given:F {
+      \keys_set:nV { mypackage / include } #1
+    }
     \clist_clear:N \l__mypackage_include_clist
-    \bool_if:NT \l__mypackage_include_height_bool {
+    \tl_if_empty:NF \l__mypackage_size_height_tl {
+      \mypackage_size_resolve:NVVn \l__mypackage_size_tmp_tl
+        \l__mypackage_size_local_base_tl \l__mypackage_size_height_tl { h }
       \clist_put_right:Ne \l__mypackage_include_clist {
-        height = \l__mypackage_include_height_tl \exp_not:N \textheight
+        height = \exp_not:V \l__mypackage_size_tmp_tl
       }
     }
-    \bool_if:NT \l__mypackage_include_width_bool {
+    \tl_if_empty:NF \l__mypackage_size_width_tl {
+      \mypackage_size_resolve:NVVn \l__mypackage_size_tmp_tl
+        \l__mypackage_size_local_base_tl \l__mypackage_size_width_tl { w }
       \clist_put_right:Ne \l__mypackage_include_clist {
-        width = \l__mypackage_include_width_tl \exp_not:N \textwidth
+        width = \exp_not:V \l__mypackage_size_tmp_tl
       }
     }
-    \filename@parse {#2}
+    \filename@parse {#3}
+    \str_if_eq:eeTF { \filename@ext } { svg } {
+      % svg keeps the proportions by itself (its option distort=false).
+      \tl_set:Nn \l__mypackage_size_tmp_tl { \includesvg }
+    } {
+      \tl_set:Nn \l__mypackage_size_tmp_tl { \includegraphics }
+      \int_compare:nNnT { \clist_count:N \l__mypackage_include_clist } = { 2 } {
+        \clist_put_right:Nn \l__mypackage_include_clist { keepaspectratio }
+      }
+    }
     \use:e {
-      \str_if_eq:eeTF { \filename@ext } { svg } {
-        \exp_not:N \includesvg
-      } {
-        \exp_not:N \includegraphics
-      }
-      [ \clist_use:Nn \l__mypackage_include_clist { , } ] { \exp_not:V \l__mypackage_path_images_tl \exp_not:n {#2} }
+      \exp_not:V \l__mypackage_size_tmp_tl
+      [ \clist_use:Nn \l__mypackage_include_clist { , } ]
+      { \exp_not:V \l__mypackage_path_images_tl \exp_not:n {#3} }
     }
   \group_end:
 }
-\NewDocumentCommand \myfigure { s O{height=0.2} m O{#5} +m O{\l__mypackage_position_figure_tl} } {
+\NewDocumentCommand \myinclude { O{} m } {
+  \__mypackage_include:Nnn \l__mypackage_size_figure_tl {#1} {#2}
+}
+\cs_generate_variant:Nn \__mypackage_include:Nnn { NV }
+\NewDocumentCommand \myfigure { s O{} m O{#5} +m !O{\l__mypackage_position_figure_tl} } {
   \filename@parse {#3}
   \begin { __mypackage_float } { figure } {#6}
+    \UseHook { mypackage/figure/before }
+    \__mypackage_object_keys:n {#2}
     \centering
-    \sbox \l__mypackage_content_box { \myinclude [#2] {#3} }
+    \sbox \l__mypackage_content_box {
+      \__mypackage_include:NVn \l__mypackage_size_figure_tl
+        \l__mypackage_object_rest_clist {#3}
+    }
     \begin { minipage } { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
       \centering
-      \__mypackage_object_start:nn { myfigure } { fig: \filename@base }
+      \__mypackage_object_start:nnn { myfigure } { fig } { \filename@base }
       \usebox \l__mypackage_content_box
-      \caption* { \__mypackage_caption_label:n { myfigure } #5 }
-      \IfBooleanF {#1} { \__mypackage_list_add:nn { myfigure } {#4} }
+      \caption* { \UseHook { mypackage/caption } \__mypackage_caption_label:n { myfigure } #5 }
+      \IfBooleanF {#1} {
+        \__mypackage_list_add:ne { myfigure } { \__mypackage_object_short:nn {#4} {#5} }
+      }
     \end { minipage }
+    \UseHook { mypackage/figure/after }
   \end { __mypackage_float }
 }
-\NewDocumentEnvironment { __mypackage_sub } { m o m m } {
-  \tl_set:Nn \l__mypackage_subfigure_label_tl {#1}
-  \begin { __mypackage_float } { figure } {#4}
+% __mypackage_sub {<figure|table>} {<fig|tab>} {<keys>} {<listed: true|false>}
+%   {<caption>} {<placement>}: keys label= and short=; the sub-objects are
+%   labelled <prefix>:<label>:<letter> only when the group has a label.
+\NewDocumentEnvironment { __mypackage_sub } { m m m m m m } {
+  \tl_set:Nn \l__mypackage_sub_group_tl {#2}
+  \tl_set:Nn \l__mypackage_sub_type_tl {#1}
+  \tl_set:Nn \l__mypackage_sub_prefix_tl {#2}
+  \__mypackage_object_keys:n {#3}
+  \keys_set:nV { mypackage / sub #2 } \l__mypackage_object_rest_clist
+  \tl_set_eq:NN \l__mypackage_sub_label_tl \l__mypackage_object_label_tl
+  \tl_set:Ne \l__mypackage_sub_short_tl { \__mypackage_object_short:nn {#5} {#5} }
+  \begin { __mypackage_float } {#1} {#6}
+    \UseHook { mypackage/sub #2 /before }
     \centering
-    \__mypackage_object_start:nn { myfigure } { fig: #1 }
+    \__mypackage_object_start:nnn { my #1 } {#2} { }
 } {
-    \caption* { \__mypackage_caption_label:n { myfigure } #3 }
-    \IfNoValueF {#2} { \__mypackage_list_add:nn { myfigure } {#2} }
+    \caption* { \UseHook { mypackage/caption } \__mypackage_caption_label:n { my #1 } #5 }
+    \bool_if:nT {#4} {
+      \__mypackage_list_add:nV { my #1 } \l__mypackage_sub_short_tl
+    }
+    \UseHook { mypackage/sub #2 /after }
   \end { __mypackage_float }
 }
-\NewDocumentEnvironment { mysub } { m O{#3} +m O{\l__mypackage_position_figure_tl} } {
-  \begin { __mypackage_sub } {#1} [#2] {#3} {#4}
-} {
+\NewDocumentEnvironment { mysubfig } { O{} +m !O{\l__mypackage_position_figure_tl} +b } {
+  \begin { __mypackage_sub } { figure } { fig } {#1} { \c_true_bool } {#2} {#3}
+    \__mypackage_sub_body:n {#4}
   \end { __mypackage_sub }
-}
-\NewDocumentEnvironment { mysub* } { m +m O{\l__mypackage_position_figure_tl} } {
-  \begin { __mypackage_sub } {#1} {#2} {#3}
-} {
+} { }
+\NewDocumentEnvironment { mysubfig* } { O{} +m !O{\l__mypackage_position_figure_tl} +b } {
+  \begin { __mypackage_sub } { figure } { fig } {#1} { \c_false_bool } {#2} {#3}
+    \__mypackage_sub_body:n {#4}
   \end { __mypackage_sub }
+} { }
+\NewDocumentEnvironment { mysubtab } { O{} +m !O{\l__mypackage_position_table_tl} +b } {
+  \begin { __mypackage_sub } { table } { tab } {#1} { \c_true_bool } {#2} {#3}
+    \__mypackage_sub_body:n {#4}
+  \end { __mypackage_sub }
+} { }
+\NewDocumentEnvironment { mysubtab* } { O{} +m !O{\l__mypackage_position_table_tl} +b } {
+  \begin { __mypackage_sub } { table } { tab } {#1} { \c_false_bool } {#2} {#3}
+    \__mypackage_sub_body:n {#4}
+  \end { __mypackage_sub }
+} { }
+% Objects without keys of their own (only label= and short=, read by
+% \__mypackage_object_keys:n): empty modules, so that any other key is an
+% error naming the object.
+\keys_define:nn { mypackage / subfig } { }
+\keys_define:nn { mypackage / subtab } { }
+\keys_define:nn { mypackage / pseudocode } { }
+% mysubtable: base= (read when the widths are recorded).
+\keys_define:nn { mypackage / subtable } { base.code:n = { } }
+% Pass 1 (the row list and its number are global: the content is typeset in
+% a box, whose group would forget them).  The queue receives one item per subfigure, in order:
+% {<subfigures in its row>} {<1: first of its row, 0: not>} {<base>} {<width>}.
+\seq_new:N \g__mypackage_sub_queue_seq
+\seq_new:N \g__mypackage_sub_row_seq
+\int_new:N \g__mypackage_sub_row_int
+\int_new:N \l__mypackage_sub_count_int
+\bool_new:N \l__mypackage_sub_scan_bool
+\bool_new:N \l__mypackage_sub_first_bool
+\box_new:N \l__mypackage_sub_scan_box
+\tl_new:N \l__mypackage_sub_base_tl
+\tl_new:N \l__mypackage_sub_item_tl
+\dim_new:N \l__mypackage_sub_width_dim
+\dim_new:N \l__mypackage_sub_total_dim
+\dim_new:N \l__mypackage_sub_gap_dim
+\cs_new_protected:Npn \__mypackage_sub_body:n #1 {
+  \__mypackage_sub_scan:n {#1}
+  #1
+  \seq_gclear:N \g__mypackage_sub_queue_seq
 }
-\NewDocumentCommand \mysubfigure { O{width=1} m +o m O{T} } {
-  \begin { subfigure } [#5] { #4 \textwidth }
+\cs_new_protected:Npn \__mypackage_sub_scan:n #1 {
+  \seq_gclear:N \g__mypackage_sub_queue_seq
+  \group_begin:
+    \bool_set_true:N \l__mypackage_sub_scan_bool
+    \bool_set_true:N \l__mypackage_size_quiet_bool
+    \int_gzero:N \g__mypackage_sub_row_int
+    \seq_gclear:N \g__mypackage_sub_row_seq
+    \cs_set_protected:Npn \\ { \__mypackage_sub_row_end: }
+    \cs_set_eq:NN \newline \\
+    \cs_set_eq:NN \par \__mypackage_sub_row_end:
+    \hbox_set:Nn \l__mypackage_sub_scan_box {#1}
+    \__mypackage_sub_row_end:
+  \group_end:
+}
+% The base of the options of a subfigure (quietly: the messages are given
+% once, when the image is included).
+\cs_new_protected:Npn \__mypackage_sub_base:n #1 {
+  \group_begin:
+    \bool_set_true:N \l__mypackage_size_quiet_bool
+    \__mypackage_size_init:
+    \keys_set_known:nn { mypackage / include } {#1}
+  \exp_args:NNNV \group_end:
+  \tl_set:Nn \l__mypackage_sub_base_tl \l__mypackage_size_local_base_tl
+}
+\cs_new_protected:Npn \__mypackage_sub_record:nn #1#2 {
+  \__mypackage_sub_base:n {#1}
+  \seq_gput_right:Ne \g__mypackage_sub_row_seq {
+    { \exp_not:V \l__mypackage_sub_base_tl } { \exp_not:n {#2} }
+  }
+}
+\cs_new_protected:Npn \__mypackage_sub_row_end: {
+  \seq_if_empty:NF \g__mypackage_sub_row_seq {
+    \int_gincr:N \g__mypackage_sub_row_int
+    \int_set:Nn \l__mypackage_sub_count_int { \seq_count:N \g__mypackage_sub_row_seq }
+    \dim_zero:N \l__mypackage_sub_total_dim
+    \bool_set_true:N \l__mypackage_sub_first_bool
+    \seq_map_inline:Nn \g__mypackage_sub_row_seq {
+      \__mypackage_sub_row_item:nn ##1
+    }
+    \__mypackage_size_gap:N \l__mypackage_sub_gap_dim
+    \dim_add:Nn \l__mypackage_sub_total_dim {
+      \l__mypackage_sub_gap_dim * ( \l__mypackage_sub_count_int - 1 ) - \textwidth
+    }
+    \dim_compare:nNnT \l__mypackage_sub_total_dim > { 0.1pt } {
+      \msg_warning:nneeee { mypackage } { sub-row-too-wide }
+        { \int_use:N \g__mypackage_sub_row_int }
+        { \l__mypackage_sub_prefix_tl : \l__mypackage_sub_label_tl }
+        { \dim_use:N \l__mypackage_sub_total_dim }
+        { \l__mypackage_sub_type_tl }
+    }
+    \seq_gclear:N \g__mypackage_sub_row_seq
+  }
+}
+\cs_generate_variant:Nn \msg_warning:nnnnnn { nneeee }
+\cs_new_protected:Npn \__mypackage_sub_row_item:nn #1#2 {
+  \seq_gput_right:Ne \g__mypackage_sub_queue_seq {
+    { \int_use:N \l__mypackage_sub_count_int }
+    { \bool_if:NTF \l__mypackage_sub_first_bool { 1 } { 0 } }
+    { \exp_not:n {#1} } { \exp_not:n {#2} }
+  }
+  \__mypackage_sub_slot:Nnnn \l__mypackage_sub_width_dim
+    { \l__mypackage_sub_count_int } {#1} {#2}
+  \dim_add:Nn \l__mypackage_sub_total_dim { \l__mypackage_sub_width_dim }
+  \bool_set_false:N \l__mypackage_sub_first_bool
+}
+% \__mypackage_sub_slot:Nnnn <dim> {<subfigures in the row>} {<base>} {<width>}
+\cs_new_protected:Npn \__mypackage_sub_slot:Nnnn #1#2#3#4 {
+  \mypackage_size_resolve:Nnnn \l__mypackage_size_tmp_tl {#3} {#4} { w }
+  \bool_if:NTF \l_mypackage_size_fraction_bool {
+    \__mypackage_size_gap:N \l__mypackage_sub_gap_dim
+    \dim_set:Nn #1 {
+      \fp_to_dim:n {
+        ( \tl_trim_spaces:n {#4} )
+        * ( \textwidth - ( #2 - 1 ) * \l__mypackage_sub_gap_dim )
+      }
+    }
+  } {
+    \dim_set:Nn #1 { \l__mypackage_size_tmp_tl }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_sub_slot:Nnnn { NnVn }
+% Pass 2.  A space typed between two subfigures is replaced by the gap
+% (\hfill and other explicit spaces are kept).
+\cs_new_protected:Npn \__mypackage_sub_unspace: {
+  \mode_if_horizontal:T {
+    \skip_if_eq:nnT { \lastskip } {
+      \fontdimen 2 \font plus \fontdimen 3 \font minus \fontdimen 4 \font
+    } { \unskip }
+  }
+}
+\cs_new_protected:Npn \__mypackage_sub_item:nnnn #1#2#3#4 {
+  \__mypackage_sub_slot:Nnnn \l__mypackage_sub_width_dim {#1} {#3} {#4}
+  \int_compare:nNnTF {#2} = { 1 } {
+    \bool_set_true:N \l__mypackage_sub_first_bool
+  } {
+    \bool_set_false:N \l__mypackage_sub_first_bool
+  }
+}
+% \__mypackage_sub_start:nn {<options>} {<width>}: the width of the next
+% sub-object (from the first pass; alone on its row outside a group) and the
+% gap before it.
+\cs_new_protected:Npn \__mypackage_sub_start:nn #1#2 {
+  \seq_gpop_left:NNTF \g__mypackage_sub_queue_seq \l__mypackage_sub_item_tl {
+    \exp_after:wN \__mypackage_sub_item:nnnn \l__mypackage_sub_item_tl
+  } {
+    \__mypackage_sub_base:n {#1}
+    \__mypackage_sub_slot:NnVn \l__mypackage_sub_width_dim { 1 }
+      \l__mypackage_sub_base_tl {#2}
+    \bool_set_true:N \l__mypackage_sub_first_bool
+  }
+  \bool_if:NF \l__mypackage_sub_first_bool {
+    \__mypackage_sub_unspace:
+    \__mypackage_size_gap:N \l__mypackage_sub_gap_dim
+    \skip_horizontal:N \l__mypackage_sub_gap_dim
+  }
+}
+\cs_new_protected:Npn \__mypackage_subfigure:nnnnn #1#2#3#4#5 {
+  \__mypackage_sub_start:nn {#1} {#4}
+  \begin { subfigure } [#5] { \l__mypackage_sub_width_dim }
+    \UseHook { mypackage/subfigure/before }
+    \__mypackage_object_keys:n {#1}
     \centering
-    \sbox \l__mypackage_content_box { \myinclude [#1] {#2} }
-    \begin { minipage } { \box_wd:N \l__mypackage_content_box }
-      \__mypackage_object_start:nn { mysubfigure } {
-        fig: \l__mypackage_subfigure_label_tl : \alph { mysubfigure }
+    \sbox \l__mypackage_content_box {
+      \__mypackage_include:NVn \l__mypackage_size_subfigure_tl
+        \l__mypackage_object_rest_clist {#2}
+    }
+    \begin { minipage } [t] { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
+      \centering
+      \mode_leave_vertical:
+      \__mypackage_object_start:nnn { mysubfigure } { fig } {
+        \tl_if_empty:NF \l__mypackage_sub_label_tl {
+          \l__mypackage_sub_label_tl : \alph { mysubfigure }
+        }
       }
       \usebox \l__mypackage_content_box
       \IfNoValueF {#3} {
-        \caption* { \textbf { ( \alph { mysubfigure } ) } \hspace { 0.75em } #3 }
+        \caption* { \UseHook { mypackage/subcaption } \textbf { ( \alph { mysubfigure } ) } \hspace { 0.75em } #3 }
       }
     \end { minipage }
+    \UseHook { mypackage/subfigure/after }
   \end { subfigure }
 }
+\NewDocumentCommand \mysubfigure { O{} m +o m !O{t} } {
+  \bool_lazy_or:nnTF
+    { \str_if_eq_p:Vn \l__mypackage_sub_group_tl { fig } }
+    { \cs_if_exist_p:c { @captype } }
+  {
+    \bool_if:NTF \l__mypackage_sub_scan_bool {
+      \__mypackage_sub_record:nn {#1} {#4}
+    } {
+      \__mypackage_subfigure:nnnnn {#1} {#2} {#3} {#4} {#5}
+    }
+  } {
+    \bool_if:NF \l__mypackage_sub_scan_bool {
+      \msg_error:nnen { mypackage } { sub-outside }
+        { \c_backslash_str mysubfigure } { mysubfig }
+    }
+  }
+}
+% \__mypackage_subtable:nnnnnn {<options>} {<columns>} {<caption>} {<width>}
+%   {<position>} {<rows>}
+\cs_new_protected:Npn \__mypackage_subtable:nnnnnn #1#2#3#4#5#6 {
+  \__mypackage_sub_start:nn {#1} {#4}
+  \begin { subtable } [#5] { \l__mypackage_sub_width_dim }
+    \UseHook { mypackage/subtable/before }
+    \__mypackage_object_keys:n {#1}
+    \keys_set:nV { mypackage / subtable } \l__mypackage_object_rest_clist
+    \centering
+    \sbox \l__mypackage_content_box {
+      \cs_set:Npn \arraystretch { 1.2 }
+      \begin { tabular } [b] {#2} #6 \end { tabular }
+    }
+    \begin { minipage } [t] { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
+      \centering
+      \mode_leave_vertical:
+      \__mypackage_object_start:nnn { mysubtable } { tab } {
+        \tl_if_empty:NF \l__mypackage_sub_label_tl {
+          \l__mypackage_sub_label_tl : \alph { mysubtable }
+        }
+      }
+      \usebox \l__mypackage_content_box
+      \IfNoValueF {#3} {
+        \caption* { \UseHook { mypackage/subcaption } \textbf { ( \alph { mysubtable } ) } \hspace { 0.75em } #3 }
+      }
+    \end { minipage }
+    \UseHook { mypackage/subtable/after }
+  \end { subtable }
+}
+\NewDocumentEnvironment { mysubtable } { O{} m +o m !O{t} +b } {
+  \bool_lazy_or:nnTF
+    { \str_if_eq_p:Vn \l__mypackage_sub_group_tl { tab } }
+    { \cs_if_exist_p:c { @captype } }
+  {
+    \bool_if:NTF \l__mypackage_sub_scan_bool {
+      \__mypackage_sub_record:nn {#1} {#4}
+    } {
+      \__mypackage_subtable:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+    }
+  } {
+    \bool_if:NF \l__mypackage_sub_scan_bool {
+      \msg_error:nnnn { mypackage } { sub-outside } { mysubtable } { mysubtab }
+    }
+  }
+} { }
 \ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% PROGRAMS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \myincludeprogram[<options>]{<file>}{<language>} a listing of the code            %
 %     folder; options: bgcol, framecol, numcol, numbgcol, numwidth (auto: two       %
-%     millimetres per digit of the last line number), minted={...}.                 %
-% \myprogram(*)[<options>]{<label>}{<file>}{<language>}[<short>]{<caption>}         %
-%     [<placement>] the same with a caption and the label                           %
-%     code:<extension>:<label>.                                                     %
+%     millimetres per digit of the last line number, or a size), width (a size,     %
+%     default size={program=...}: the width of the line; a narrower listing is      %
+%     centred), base, minted={...}.                                                 %
+% \myprogram(*)[<options>]{<file>}{<language>}[<short>]{<caption>}[<placement>]     %
+%     the same with a caption; label code:<extension>:<file name>, or               %
+%     code:<extension>:<label> with label=; short= as [<short>].                    %
 %                                                                                   %
 % \myprogram typesets the listing once in a box: if the box and its caption are     %
 % shorter than \textheight - 1cm, the box goes into a float; if not, the            %
@@ -1418,12 +2277,13 @@
 % (0.6.5 typeset each listing three times.)                                         %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % The tcolorbox listing: [<minted options>]{<file>}{<language>}{<background>}  %
-% {<frame>}{<width of the numbers>}{<background of the numbers>}              %
-\newtcbinputlisting{\mypackage@listing}[7][]{%
+% {<frame>}{<width of the numbers>}{<background of the numbers>}{<options>}    %
+\newtcbinputlisting{\mypackage@listing}[8][]{%
   before skip=7pt,%
   breakable,%
   enhanced,%
   listing only,%
+  boxrule=0.5pt,%
   listing file={\mypackage@codepath #2},%
   minted language=#3,%
   colback=#4,%
@@ -1434,8 +2294,9 @@
       \fill[#7] (frame.south west) rectangle ([xshift=#6]frame.north west);%
     \end{tcbclipinterior}%
   },%
+  #8,%
   minted options={%
-    fontsize=\normalsize,%
+    fontsize=\small,%
     linenos=true,%
     numbersep=1mm,%
     breaklines=true,%
@@ -1465,17 +2326,34 @@
 \box_new:N \l__mypackage_program_box
 \keys_define:nn { mypackage / program } {
   bgcol.tl_set:N = \l__mypackage_program_bgcol_tl,
-  bgcol.initial:n = mypackage-program-bg,
+  bgcol.initial:n = white,
   framecol.tl_set:N = \l__mypackage_program_framecol_tl,
-  framecol.initial:n = black!70,
+  framecol.initial:n = black,
   numcol.tl_set:N = \l__mypackage_program_numcol_tl,
-  numcol.initial:n = mypackage-program-num,
+  numcol.initial:n = black!50,
   numbgcol.tl_set:N = \l__mypackage_program_numbgcol_tl,
-  numbgcol.initial:n = mypackage-program-numbg,
+  numbgcol.initial:n = white,
   numwidth.tl_set:N = \l__mypackage_program_numwidth_tl,
   numwidth.initial:n = auto,
   minted.tl_set:N = \l__mypackage_program_minted_tl,
   minted.initial:n = { },
+  width.tl_set:N = \l__mypackage_size_width_tl,
+  base.code:n = {
+    \__mypackage_size_base_set:Nn \l__mypackage_size_local_base_tl {#1}
+  },
+}
+\tl_new:N \l__mypackage_program_tcb_tl
+% true while \myprogram puts the listing in a box (a float is centred by
+% itself; tcolorbox's "center" would make the box as wide as the line).
+\bool_new:N \l__mypackage_program_boxed_bool
+% The options of \myincludeprogram (in its group): every key, then the
+% default size when no width= is given.
+\cs_new_protected:Npn \__mypackage_program_keys:n #1 {
+  \__mypackage_size_init:
+  \keys_set:nn { mypackage / program } {#1}
+  \tl_if_empty:NT \l__mypackage_size_width_tl {
+    \keys_set:nV { mypackage / program } \l__mypackage_size_program_tl
+  }
 }
 \keys_define:nn { mypackage / program / minted } {
   firstline.int_set:N = \l__mypackage_program_firstline_int ,
@@ -1528,8 +2406,22 @@
 }
 \NewDocumentCommand \myincludeprogram { O{} m m } {
   \group_begin:
-    \keys_set:nn { mypackage / program } {#1}
+    \__mypackage_program_keys:n {#1}
     \__mypackage_program_options:
+    \tl_clear:N \l__mypackage_program_tcb_tl
+    \tl_if_empty:NF \l__mypackage_size_width_tl {
+      \mypackage_size_resolve:NVVn \l__mypackage_size_tmp_tl
+        \l__mypackage_size_local_base_tl \l__mypackage_size_width_tl { w }
+      \tl_set:Ne \l__mypackage_program_tcb_tl {
+        width = \exp_not:V \l__mypackage_size_tmp_tl
+        \bool_if:NF \l__mypackage_program_boxed_bool { , center }
+      }
+    }
+    \tl_if_eq:NnF \l__mypackage_program_numwidth_tl { auto } {
+      \mypackage_size_resolve:NVVn \l__mypackage_size_tmp_tl
+        \l__mypackage_size_local_base_tl \l__mypackage_program_numwidth_tl { w }
+      \tl_set_eq:NN \l__mypackage_program_numwidth_tl \l__mypackage_size_tmp_tl
+    }
     \tl_if_eq:NnT \l__mypackage_program_numwidth_tl { auto } {
       \int_compare:nNnTF \l__mypackage_program_lastline_int < { 0 } {
         \__mypackage_program_scan_code:n {#2}
@@ -1572,6 +2464,8 @@
         \exp_not:V \l__mypackage_program_numwidth_tl + 1mm
       } {
         \exp_not:V \l__mypackage_program_numbgcol_tl
+      } {
+        \exp_not:V \l__mypackage_program_tcb_tl
       }
     }
   \group_end:
@@ -1581,11 +2475,11 @@
 \cs_new_protected:Npn \__mypackage_program_need_box:nn #1#2 {
   \bool_gset_true:N \g__mypackage_program_measure_bool
   \group_begin:
-    \keys_set:nn { mypackage / program } {#1}
+    \__mypackage_program_keys:n {#1}
     \__mypackage_program_options:
     \bool_if:NT \l__mypackage_program_exact_bool {
       \__mypackage_program_scan_code:n {#2}
-      \normalsize
+      \small
       \dim_set:Nn \l__mypackage_program_line_dim {
         \int_max:nn { \l__mypackage_program_nonblank_int - 1 } { 0 } \baselineskip
       }
@@ -1595,19 +2489,31 @@
     }
   \group_end:
 }
+\tl_new:N \l__mypackage_program_short_tl
 \cs_new_protected:Npn \__mypackage_program_caption:n #1 {
   \captionof* { listing } {
+    \UseHook { mypackage/caption }
     \__mypackage_caption_label:n { myprogram } #1
   }
 }
-\NewDocumentCommand \myprogram { s O{} m m m O{#7} +m O{\l__mypackage_position_program_tl} } {
+% \myprogram(*)[<options>]{<file>}{<language>}[<short>]{<caption>}[<placement>]
+\cs_generate_variant:Nn \__mypackage_program_need_box:nn { V }
+\NewDocumentCommand \myprogram { s O{} m m O{#6} +m !O{\l__mypackage_position_program_tl} } {
+  \__mypackage_program:nnnnnnnn {#1} {#2} {} {#3} {#4} {#5} {#6} {#7}
+}
+\cs_new_protected:Npn \__mypackage_program:nnnnnnnn #1#2#3#4#5#6#7#8 {
   \group_begin:
+    \__mypackage_object_keys:n {#2}
+    \tl_set:Ne \l__mypackage_program_short_tl { \__mypackage_object_short:nn {#6} {#7} }
     \filename@parse {#4}
-    \__mypackage_program_need_box:nn {#2} {#4}
+    \__mypackage_program_need_box:Vn \l__mypackage_object_rest_clist {#4}
     \centering
-    \__mypackage_object_start:nn { myprogram } { code: \filename@ext : #3 }
+    \__mypackage_object_start:nnn { myprogram } { code: \filename@ext } { \filename@base }
     \bool_if:NT \g__mypackage_program_measure_bool {
-      \sbox \l__mypackage_program_box { \myincludeprogram [#2] {#4} {#5} }
+      \sbox \l__mypackage_program_box {
+        \bool_set_true:N \l__mypackage_program_boxed_bool
+        \use:e { \exp_not:N \myincludeprogram [ \exp_not:V \l__mypackage_object_rest_clist ] } {#4} {#5}
+      }
       \hbox_set:Nn \l__mypackage_content_box {
         \begin { minipage } [b] { \textwidth }
           \usebox \l__mypackage_program_box
@@ -1619,18 +2525,31 @@
       }
     }
     \bool_if:NTF \g__mypackage_program_measure_bool {
-      \begin { __mypackage_float } { listing } {#8}
+      % The caption is made outside the float: inside a "listing" float (float
+      % package) it would be placed at the left of the line, not under a
+      % listing narrower than the line.
+      \hbox_set:Nn \l__mypackage_content_box {
         \begin { minipage } { \box_wd:N \l__mypackage_program_box }
           \usebox \l__mypackage_program_box
           \__mypackage_program_caption:n {#7}
-          \IfBooleanF {#1} { \__mypackage_list_add:nn { myprogram } {#6} }
+          \IfBooleanF {#1} { \__mypackage_list_add:nV { myprogram } \l__mypackage_program_short_tl }
         \end { minipage }
+      }
+      \begin { __mypackage_float } { listing } {#8}
+        \UseHook { mypackage/program/before }
+        \centering
+        \mode_leave_vertical:
+        \box_use:N \l__mypackage_content_box
+        \par
+        \UseHook { mypackage/program/after }
       \end { __mypackage_float }
     } {
       \group_begin:
-        \IfBooleanF {#1} { \__mypackage_list_add:nn { myprogram } {#6} }
-        \myincludeprogram [#2] {#4} {#5}
+        \UseHook { mypackage/program/before }
+        \IfBooleanF {#1} { \__mypackage_list_add:nV { myprogram } \l__mypackage_program_short_tl }
+        \use:e { \exp_not:N \myincludeprogram [ \exp_not:V \l__mypackage_object_rest_clist ] } {#4} {#5}
         \__mypackage_program_caption:n {#7}
+        \UseHook { mypackage/program/after }
       \group_end:
     }
   \group_end:
@@ -1638,45 +2557,78 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% EQUATIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{myequation}[<label>]{<name>} ... \end{myequation} numbered when it         %
-%     has a label (eq:<label>), listed under <name> in the list of equations.       %
-% \begin{myequation*}[<label>] ... \end{myequation*}          not listed.           %
+% \begin{myequation}[label=<label>, name=<name>] ... \end{myequation} numbered;     %
+%     label eq:<label>; listed under <name> when name= is given.                    %
+% \begin{myequation*}[name=<name>] ... \end{myequation*} not numbered; listed       %
+%     (without a number) when name= is given.                                       %
 % The content is set in an "aligned" environment (& aligns).                        %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\NewDocumentEnvironment { __mypackage_equation } { m o } {
+% __mypackage_equation {<numbered: true|false>} {<keys>}: keys label= (numbered
+% equations only) and name= (the line in the list of equations).
+\tl_new:N \l__mypackage_equation_name_tl
+\bool_new:N \l__mypackage_equation_name_bool
+\keys_define:nn { mypackage / equation } {
+  name.code:n = {
+    \bool_set_true:N \l__mypackage_equation_name_bool
+    \tl_set:Nn \l__mypackage_equation_name_tl {#1}
+  },
+}
+\keys_define:nn { mypackage / equation* } {
+  name.meta:nn = { mypackage / equation } { name = {#1} },
+}
+\NewDocumentEnvironment { __mypackage_equation } { m m } {
+  \bool_set_false:N \l__mypackage_equation_name_bool
+  \bool_if:nTF {#1} {
+    \__mypackage_object_keys:n {#2}
+    \keys_set:nV { mypackage / equation } \l__mypackage_object_rest_clist
+  } {
+    \keys_set:nn { mypackage / equation* } {#2}
+  }
+  \UseHook { mypackage/equation/before }
   \begin { equation* }
-    \IfNoValueF {#1} { \__mypackage_object_start:nn { myequation } { eq: #1 } }
+    \bool_if:nT {#1} { \__mypackage_object_start:nnn { myequation } { eq } { } }
     \begin { aligned }
 } {
     \end { aligned }
-    \IfNoValueF {#1} { \tag { \themyequation } }
-    \IfNoValueF {#2} {
-      \IfNoValueTF {#1} {
-        \addcontentsline { myloe } { myequation } { \makebox [ 3.5em ] [l] { } \mycleanfirstline {#2} }
+    \bool_if:nT {#1} { \tag { \themyequation } }
+    \bool_if:NT \l__mypackage_equation_name_bool {
+      \bool_if:nTF {#1} {
+        \__mypackage_list_add:nV { myequation } \l__mypackage_equation_name_tl
       } {
-        \__mypackage_list_add:nn { myequation } {#2}
+        \addcontentsline { myloe } { myequation } {
+          \makebox [ 3.5em ] [l] { } \mycleanfirstline { \l__mypackage_equation_name_tl }
+        }
       }
     }
   \end { equation* }
+  \UseHook { mypackage/equation/after }
 }
-\NewDocumentEnvironment { myequation } { o m } {
-  \begin { __mypackage_equation } {#1} [#2]
+\NewDocumentEnvironment { myequation } { O{} } {
+  \begin { __mypackage_equation } { \c_true_bool } {#1}
 } {
   \end { __mypackage_equation }
 }
-\NewDocumentEnvironment { myequation* } { o } {
-  \begin { __mypackage_equation } {#1}
+\NewDocumentEnvironment { myequation* } { O{} } {
+  \begin { __mypackage_equation } { \c_false_bool } {#1}
 } {
   \end { __mypackage_equation }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% TABLES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{mytable}[<options>]{<columns>}{<label>}[<short>]{<caption>}[<place>]       %
-% \begin{mytable*}[<options>]{<columns>}{<label>}{<caption>}[<place>]               %
-%     options: firstrow (first coloured row), contrastcol (colour of the rows       %
+% \begin{mytable}[<options>]{<columns>}[<short>]{<caption>}[<place>]                %
+% \begin{mytable*}[<options>]{<columns>}{<caption>}[<place>]                        %
+%     options: label= (tab:<label>, none without it), short=,                       %
+%     firstrow (first coloured row), contrastcol (colour of the rows                %
 %     of the same parity as firstrow), defaultcol (the other rows), oddcol and      %
-%     evencol (override the colour of the odd / even rows).                         %
+%     evencol (override the colour of the odd / even rows).  The caption is as     %
+%     wide as the table (at least 0.75 \linewidth).                                %
+% \begin{mysubtab}[label=, short=]{<caption>}[<placement>] ... \end{mysubtab}       %
+% \begin{mysubtab*}[label=]{<caption>}[<placement>] ... \end{mysubtab*}             %
+% \begin{mysubtable}[<options>]{<columns>}[<caption>]{<width>}[<position>]          %
+%   <rows> \end{mysubtable}  a sub-table of a mysubtab group, label                 %
+%     tab:<label>:<a> (label= in <options>: tab:<label>); <width> and the           %
+%     rows of sub-tables as for \mysubfigure.                                       %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \tl_new:N \l__mypackage_table_firstrow_tl
 \tl_new:N \l__mypackage_table_contrastcol_tl
@@ -1695,8 +2647,14 @@
   evencol.tl_set:N = \l__mypackage_table_evencol_tl,
   evencol.initial:n = { },
 }
-\NewDocumentEnvironment { __mypackage_table } { m m m o m m } {
-  \keys_set:nn { mypackage / table } {#1}
+% \__mypackage_table:nnnnnn {<options>} {<columns>} {<short>|no value}
+%   {<caption>} {<placement>} {<rows>}: the tabular is typeset in a box first,
+%   so that the caption is as wide as the table (at least 0.75 \linewidth, as
+%   for figures).
+\cs_new_protected:Npn \__mypackage_table:nnnnnn #1#2#3#4#5#6 {
+  \group_begin:
+  \__mypackage_object_keys:n {#1}
+  \keys_set:nV { mypackage / table } \l__mypackage_object_rest_clist
   \int_if_odd:nTF { \l__mypackage_table_firstrow_tl } {
     \tl_if_empty:NT \l__mypackage_table_oddcol_tl {
       \tl_set_eq:NN \l__mypackage_table_oddcol_tl \l__mypackage_table_contrastcol_tl
@@ -1713,65 +2671,714 @@
     }
   }
   \cs_set:Npn \arraystretch { 1.2 }
-  \begin { __mypackage_float } { table } {#6}
-    \__mypackage_object_start:nn { mytable } { tab: #3 }
-    \begin { center }
-      \group_begin:
-        \use:e {
-          \exp_not:N \rowcolors {
-            \exp_not:V \l__mypackage_table_firstrow_tl
-          } {
-            \exp_not:V \l__mypackage_table_oddcol_tl
-          } {
-            \exp_not:V \l__mypackage_table_evencol_tl
-          }
-        }
-        \begin { tabular } {#2}
-} {
-        \end { tabular }
-      \group_end:
-    \end { center }
-    \caption* { \__mypackage_caption_label:n { mytable } #5 }
-    \IfNoValueF {#4} { \__mypackage_list_add:nn { mytable } {#4} }
+  \sbox \l__mypackage_content_box {
+    \use:e {
+      \exp_not:N \rowcolors {
+        \exp_not:V \l__mypackage_table_firstrow_tl
+      } {
+        \exp_not:V \l__mypackage_table_oddcol_tl
+      } {
+        \exp_not:V \l__mypackage_table_evencol_tl
+      }
+    }
+    \begin { tabular } {#2} #6 \end { tabular }
+  }
+  \begin { __mypackage_float } { table } {#5}
+    \UseHook { mypackage/table/before }
+    \centering
+    \begin { minipage } { \mylenmax { \box_wd:N \l__mypackage_content_box } { 0.75 \linewidth } }
+      \centering
+      \__mypackage_object_start:nnn { mytable } { tab } { }
+      \usebox \l__mypackage_content_box
+      \caption* { \UseHook { mypackage/caption } \__mypackage_caption_label:n { mytable } #4 }
+      \IfNoValueF {#3} {
+        \__mypackage_list_add:ne { mytable } { \__mypackage_object_short:nn {#3} {#4} }
+      }
+    \end { minipage }
+    \UseHook { mypackage/table/after }
   \end { __mypackage_float }
+  \group_end:
 }
-\NewDocumentEnvironment { mytable } { O{} m m O{#5} +m O{\l__mypackage_position_table_tl} } {
-  \begin { __mypackage_table } {#1} {#2} {#3} [#4] {#5} {#6}
-} {
-  \end { __mypackage_table }
-}
-\NewDocumentEnvironment { mytable* } { O{} m m +m O{\l__mypackage_position_table_tl} } {
-  \begin { __mypackage_table } {#1} {#2} {#3} {#4} {#5}
-} {
-  \end { __mypackage_table }
-}
+\cs_generate_variant:Nn \__mypackage_table:nnnnnn { nno }
+\NewDocumentEnvironment { mytable } { O{} m O{#4} +m !O{\l__mypackage_position_table_tl} +b } {
+  \__mypackage_table:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+} { }
+\NewDocumentEnvironment { mytable* } { O{} m +m !O{\l__mypackage_position_table_tl} +b } {
+  \__mypackage_table:nnonnn {#1} {#2} { \c_novalue_tl } {#3} {#4} {#5}
+} { }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% PSEUDOCODE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{mypseudocode}{<label>}[<short>]{<caption>}[<placement>]                    %
-% \begin{mypseudocode*}{<label>}{<caption>}[<placement>]                            %
-%     a "codebox" (package clrscode3e, loaded by the user) numbered as a            %
-%     program; label code:pseudo:<label>.                                           %
+% \begin{mypseudocode}[label=, short=]{<caption>}[<placement>]                      %
+% \begin{mypseudocode*}[label=]{<caption>}[<placement>]                             %
+%     a "codebox" (package clrscode3e, loaded by mypackage) numbered as a           %
+%     program; label code:pseudo:<label> with label=, none without.                 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\NewDocumentEnvironment { __mypackage_pseudocode } { m o m m } {
+\msg_new:nnnn { mypackage } { no-codebox } {
+  mypseudocode~needs~the~codebox~environment~of~the~package~clrscode3e.
+} {
+  mypackage~loads~clrscode3e~itself,~except~when~a~package~defining~the~
+  same~commands~(algpseudocode,~algorithmic,~algorithm2e~or~clrscode)~is~
+  loaded:~the~two~cannot~be~used~together.~The~content~is~typeset~in~a~
+  plain~box.
+}
+% __mypackage_pseudocode {<keys>} {<listed: true|false>} {<caption>} {<placement>}
+\NewDocumentEnvironment { __mypackage_pseudocode } { m m m m } {
+  \cs_if_exist:NF \codebox {
+    \msg_error:nn { mypackage } { no-codebox }
+    \cs_set_eq:NN \endcodebox \endminipage
+    \cs_set:Npn \codebox { \minipage { \linewidth } }
+  }
+  \__mypackage_object_keys:n {#1}
+  \keys_set:nV { mypackage / pseudocode } \l__mypackage_object_rest_clist
+  \tl_set:Ne \l__mypackage_pseudocode_short_tl { \__mypackage_object_short:nn {#3} {#3} }
   \begin { __mypackage_float } { figure } {#4}
-    \__mypackage_object_start:nn { myprogram } { code:pseudo: #1 }
+    \UseHook { mypackage/pseudocode/before }
+    \__mypackage_object_start:nnn { myprogram } { code:pseudo } { }
     \begin { codebox }
 } {
     \end { codebox }
-    \caption* { \__mypackage_caption_label:n { myprogram } #3 }
-    \IfNoValueF {#2} { \__mypackage_list_add:nn { myprogram } {#2} }
+    \caption* { \UseHook { mypackage/caption } \__mypackage_caption_label:n { myprogram } #3 }
+    \bool_if:nT {#2} {
+      \__mypackage_list_add:nV { myprogram } \l__mypackage_pseudocode_short_tl
+    }
+    \UseHook { mypackage/pseudocode/after }
   \end { __mypackage_float }
 }
-\NewDocumentEnvironment { mypseudocode } { m O{#3} +m O{\l__mypackage_position_pseudocode_tl} } {
-  \begin { __mypackage_pseudocode } {#1} [#2] {#3} {#4}
+\tl_new:N \l__mypackage_pseudocode_short_tl
+\NewDocumentEnvironment { mypseudocode } { O{} +m !O{\l__mypackage_position_pseudocode_tl} } {
+  \begin { __mypackage_pseudocode } {#1} { \c_true_bool } {#2} {#3}
 } {
   \end { __mypackage_pseudocode }
 }
-\NewDocumentEnvironment { mypseudocode* } { m +m O{\l__mypackage_position_pseudocode_tl} } {
-  \begin { __mypackage_pseudocode } {#1} {#2} {#3}
+\NewDocumentEnvironment { mypseudocode* } { O{} +m !O{\l__mypackage_position_pseudocode_tl} } {
+  \begin { __mypackage_pseudocode } {#1} { \c_false_bool } {#2} {#3}
 } {
   \end { __mypackage_pseudocode }
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% VALUES AND UNITS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \myqty[<keys>]{<number>}{<unit>}: a quantity (siunitx \qty), converted into the   %
+%     unit system of the document (option units=) or of the key system=.           %
+% \myvalue[<keys>]{<name>}{<number or expression>}{<unit>}: declares a value       %
+%     (keys uncertainty=, symbol=, name=).  An expression uses numbers, the names   %
+%     of values declared before and the functions of \fpeval; it keeps the fewest  %
+%     significant figures of the values it uses.                                    %
+% \myvalues{<file>}: reads a file of \myvalue (the values file).                    %
+% \val[<keys>]{<name>}, \valnum, \valunit, \valname, \valsymbol: recall a value.   %
+% \mynewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}:       %
+%     a unit system: the units converted into it, unit by unit.                     %
+% Keys of \myqty and \val: system=<name|none>, display=converted|original|both,    %
+%     precision=<figures>, difference (temperature difference: no offset),         %
+%     uncertainty (\val: show it; \myqty: uncertainty=<number>),                  %
+%     siunitx={<options of \qty>}.                                                  %
+% A converted or computed number is rounded to the significant figures of the      %
+% number typed; a number shown as typed is not rounded (unless precision=).        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Imperial and US customary units, usable in \qty, \unit and S columns.
+\DeclareSIUnit \inch { in }
+\DeclareSIUnit \foot { ft }
+\DeclareSIUnit \yard { yd }
+\DeclareSIUnit \mile { mi }
+\DeclareSIUnit \ounce { oz }
+\DeclareSIUnit \pound { lb }
+\DeclareSIUnit \poundforce { lbf }
+\DeclareSIUnit \psi { psi }
+\DeclareSIUnit \gallon { gal }
+\DeclareSIUnit \fluidounce { fl \, oz }
+\DeclareSIUnit \acre { ac }
+\DeclareSIUnit \degreeFahrenheit { \SIUnitSymbolDegree F }
+\DeclareSIUnit \horsepower { hp }
+\DeclareSIUnit \BTU { BTU }
+\msg_new:nnn { mypackage } { unit-system-unknown } {
+  Unknown~unit~system~'#1'~(declare~it~with~\iow_char:N\\mynewunitsystem):~
+  the~quantity~is~not~converted.
+}
+\msg_new:nnn { mypackage } { unit-system-invalid } {
+  Invalid~conversion~'#2'~in~the~unit~system~'#1':~it~must~be~
+  <unit>~=~\{<target~unit>,~<factor>[,~offset=<number>]\}.
+}
+\msg_new:nnn { mypackage } { value-unknown } {
+  Unknown~value~'#1'~(declare~it~with~\iow_char:N\\myvalue~or~
+  \iow_char:N\\myvalues).
+}
+\msg_new:nnn { mypackage } { value-not-number } {
+  The~value~'#1'~is~not~a~number~or~an~expression~of~numbers~and~values:~
+  '#2'~(#3).
+}
+\msg_new:nnn { mypackage } { value-exists } {
+  The~value~'#1'~is~declared~again:~the~new~one~is~used.
+}
+\msg_new:nnn { mypackage } { precision-invalid } {
+  Invalid~precision~'#1':~it~must~be~a~number~of~significant~figures~
+  (1,~2,~...).
+}
+\msg_new:nnn { mypackage } { value-file-missing } {
+  The~values~file~'#1'~does~not~exist.
+}
+\tl_new:N \l__mypackage_units_tmpa_tl
+\tl_new:N \l__mypackage_units_tmpb_tl
+%%%%%% Unit systems %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \g__mypackage_unitsystem_<name>_prop: <unit name> -> {<target>}{<factor>}{<offset>}.
+\prop_const_from_keyval:Nn \c__mypackage_unit_prefix_prop {
+  quecto = -30 , ronto = -27 , yocto = -24 , zepto = -21 , atto = -18 ,
+  femto = -15 , pico = -12 , nano = -9 , micro = -6 , milli = -3 ,
+  centi = -2 , deci = -1 , deca = 1 , deka = 1 , hecto = 2 , kilo = 3 ,
+  mega = 6 , giga = 9 , tera = 12 , peta = 15 , exa = 18 , zetta = 21 ,
+  yotta = 24 , ronna = 27 , quetta = 30 ,
+}
+\tl_new:N \l__mypackage_unitsys_offset_tl
+\keys_define:nn { mypackage / unitsystem } {
+  offset .tl_set:N = \l__mypackage_unitsys_offset_tl ,
+}
+\cs_new_protected:Npn \mynewunitsystem #1#2 {
+  \prop_gclear_new:c { g__mypackage_unitsystem_ #1 _prop }
+  \keyval_parse:nnn
+    { \msg_error:nnnn { mypackage } { unit-system-invalid } {#1} }
+    { \__mypackage_unitsystem_add:nnn {#1} }
+    {#2}
+}
+\cs_new_protected:Npn \__mypackage_unitsystem_add:nnn #1#2#3 {
+  \tl_clear:N \l__mypackage_unitsys_offset_tl
+  \__mypackage_unitsystem_split:nnw {#1} {#2} #3 , , \q_stop
+}
+\cs_new_protected:Npn \__mypackage_unitsystem_split:nnw #1#2#3 , #4 , #5 \q_stop {
+  \bool_lazy_or:nnTF
+    { \tl_if_blank_p:n {#3} }
+    { \bool_lazy_or_p:nn { \tl_if_blank_p:n {#4} } { ! \__mypackage_unit_is_cs_p:n {#2} } }
+    { \msg_error:nnnn { mypackage } { unit-system-invalid } {#1} { #2 = {#3,#4} } }
+    {
+      \tl_if_blank:nF {#5} { \keys_set:nn { mypackage / unitsystem } {#5} }
+      \tl_set:Ne \l__mypackage_units_tmpa_tl { \tl_trim_spaces:n {#2} }
+      \tl_set:Ne \l__mypackage_units_tmpa_tl
+        { \exp_after:wN \cs_to_str:N \l__mypackage_units_tmpa_tl }
+      % \kilogram is read as \kilo \gram: stored as \gram.
+      \tl_set:Nn \l__mypackage_units_tmpb_tl { #4 }
+      \str_if_eq:VnT \l__mypackage_units_tmpa_tl { kilogram } {
+        \tl_set:Nn \l__mypackage_units_tmpa_tl { gram }
+        \tl_set:Nn \l__mypackage_units_tmpb_tl { ( #4 ) / 1000 }
+      }
+      \prop_gput:cee { g__mypackage_unitsystem_ #1 _prop }
+        { \l__mypackage_units_tmpa_tl }
+        {
+          { \exp_not:n {#3} } { \fp_eval:n { \l__mypackage_units_tmpb_tl } }
+          { \tl_if_blank:VTF \l__mypackage_unitsys_offset_tl { 0 }
+            { \fp_eval:n { \l__mypackage_unitsys_offset_tl } } }
+        }
+    }
+}
+\cs_generate_variant:Nn \prop_gput:Nnn { cee }
+% True if #1 is one control sequence (\metre).
+\prg_new_conditional:Npnn \__mypackage_unit_is_cs:n #1 { p , TF } {
+  \bool_lazy_and:nnTF
+    { \int_compare_p:nNn { \tl_count:n {#1} } = { 1 } }
+    { \exp_args:Ne \tl_if_single_token_p:n { \tl_trim_spaces:n {#1} } }
+    {
+      \exp_last_unbraced:Ne \token_if_cs:NTF { \tl_trim_spaces:n {#1} }
+        { \prg_return_true: } { \prg_return_false: }
+    }
+    { \prg_return_false: }
+}
+\mynewunitsystem { SI } {
+  \inch = { \metre , 0.0254 } ,
+  \foot = { \metre , 0.3048 } ,
+  \yard = { \metre , 0.9144 } ,
+  \mile = { \metre , 1609.344 } ,
+  \ounce = { \gram , 28.349523125 } ,
+  \pound = { \kilo \gram , 0.45359237 } ,
+  \poundforce = { \newton , 4.4482216152605 } ,
+  \psi = { \kilo \pascal , 6.894757293168361 } ,
+  \gallon = { \litre , 3.785411784 } ,
+  \fluidounce = { \milli \litre , 29.5735295625 } ,
+  \acre = { \square \metre , 4046.8564224 } ,
+  \degreeFahrenheit = { \degreeCelsius , 5/9 , offset = -160/9 } ,
+  \horsepower = { \watt , 745.6998715822702 } ,
+  \BTU = { \joule , 1055.05585262 } ,
+}
+\mynewunitsystem { imperial } {
+  \metre = { \foot , 1/0.3048 } ,
+  \meter = { \foot , 1/0.3048 } ,
+  \gram = { \pound , 1/453.59237 } ,
+  \newton = { \poundforce , 1/4.4482216152605 } ,
+  \pascal = { \psi , 1/6894.757293168361 } ,
+  \litre = { \gallon , 1/3.785411784 } ,
+  \liter = { \gallon , 1/3.785411784 } ,
+  \degreeCelsius = { \degreeFahrenheit , 1.8 , offset = 32 } ,
+  \kelvin = { \degreeFahrenheit , 1.8 , offset = -459.67 } ,
+  \watt = { \horsepower , 1/745.6998715822702 } ,
+  \joule = { \BTU , 1/1055.05585262 } ,
+}
+%%%%%% Conversion %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \__mypackage_conv:nn {<system>} {<unit>}: the factor, offset and unit of the
+% unit in the system.  The unit is read token by token: prefixes (\kilo),
+% \per, \square, \cubic, \squared, \cubed, \tothe{<n>} and units.  A unit
+% written as text ({m/s}) is never converted.
+\fp_new:N \l__mypackage_conv_factor_fp
+\tl_new:N \l__mypackage_conv_offset_tl
+\tl_new:N \l__mypackage_conv_unit_tl
+\bool_new:N \l__mypackage_conv_bool
+\bool_new:N \l__mypackage_conv_text_bool
+\int_new:N \l__mypackage_conv_count_int
+\tl_new:N \l__mypackage_conv_prefix_tl
+\int_new:N \l__mypackage_conv_exp_int
+\int_new:N \l__mypackage_conv_power_int
+\bool_new:N \l__mypackage_conv_per_bool
+\bool_new:N \l__mypackage_conv_tothe_bool
+\seq_new:N \l__mypackage_conv_units_seq
+\cs_new_protected:Npn \__mypackage_conv_reset: {
+  \tl_clear:N \l__mypackage_conv_prefix_tl
+  \int_zero:N \l__mypackage_conv_exp_int
+  \int_set:Nn \l__mypackage_conv_power_int { 1 }
+  \bool_set_false:N \l__mypackage_conv_per_bool
+}
+\cs_new_protected:Npn \__mypackage_conv:nn #1#2 {
+  \fp_set:Nn \l__mypackage_conv_factor_fp { 1 }
+  \tl_set:Nn \l__mypackage_conv_offset_tl { 0 }
+  \tl_clear:N \l__mypackage_conv_unit_tl
+  \bool_set_false:N \l__mypackage_conv_bool
+  \bool_set_false:N \l__mypackage_conv_text_bool
+  \bool_set_false:N \l__mypackage_conv_tothe_bool
+  \seq_clear:N \l__mypackage_conv_units_seq
+  \__mypackage_conv_reset:
+  \tl_map_inline:nn {#2} { \__mypackage_conv_item:n {##1} }
+  \bool_if:NF \l__mypackage_conv_text_bool {
+    \int_set:Nn \l__mypackage_conv_count_int
+      { \seq_count:N \l__mypackage_conv_units_seq }
+    \seq_map_inline:Nn \l__mypackage_conv_units_seq {
+      \__mypackage_conv_unit:nnnnnn {#1} ##1
+    }
+  }
+  \bool_if:NF \l__mypackage_conv_bool {
+    \tl_set:Nn \l__mypackage_conv_unit_tl {#2}
+  }
+}
+\cs_generate_variant:Nn \__mypackage_conv:nn { V }
+\cs_new_protected:Npn \__mypackage_conv_item:n #1 {
+  \bool_if:NTF \l__mypackage_conv_tothe_bool {
+    \bool_set_false:N \l__mypackage_conv_tothe_bool
+    \__mypackage_conv_power:n {#1}
+  } {
+    \__mypackage_unit_is_cs:nTF {#1} {
+      \__mypackage_conv_token:Ne #1 { \cs_to_str:N #1 }
+    } {
+      \tl_if_blank:nF {#1} { \bool_set_true:N \l__mypackage_conv_text_bool }
+    }
+  }
+}
+\cs_new_protected:Npn \__mypackage_conv_token:Nn #1#2 {
+  \prop_get:NnNTF \c__mypackage_unit_prefix_prop {#2} \l__mypackage_units_tmpa_tl {
+    \tl_put_right:Nn \l__mypackage_conv_prefix_tl {#1}
+    \int_add:Nn \l__mypackage_conv_exp_int { \l__mypackage_units_tmpa_tl }
+  } {
+    \str_case:nnF {#2} {
+      { per } { \bool_set_true:N \l__mypackage_conv_per_bool }
+      { square } { \int_set:Nn \l__mypackage_conv_power_int { 2 } }
+      { cubic } { \int_set:Nn \l__mypackage_conv_power_int { 3 } }
+      { squared } { \__mypackage_conv_power:n { 2 } }
+      { cubed } { \__mypackage_conv_power:n { 3 } }
+      { tothe } { \bool_set_true:N \l__mypackage_conv_tothe_bool }
+      { kilogram } {
+        \int_add:Nn \l__mypackage_conv_exp_int { 3 }
+        \tl_put_right:Nn \l__mypackage_conv_prefix_tl { \kilo }
+        \__mypackage_conv_store:nn { \gram } { gram }
+      }
+    } {
+      \__mypackage_conv_store:nn {#1} {#2}
+    }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_conv_token:Nn { Ne }
+% A unit: {<prefix tokens>}{<prefix exponent>}{<unit>}{<name>}{<power>}.
+\cs_new_protected:Npn \__mypackage_conv_store:nn #1#2 {
+  \seq_put_right:Ne \l__mypackage_conv_units_seq {
+    { \exp_not:V \l__mypackage_conv_prefix_tl }
+    { \int_use:N \l__mypackage_conv_exp_int }
+    { \exp_not:n {#1} } {#2}
+    { \bool_if:NT \l__mypackage_conv_per_bool { - } \int_use:N \l__mypackage_conv_power_int }
+  }
+  \__mypackage_conv_reset:
+}
+% \squared, \cubed, \tothe{<n>}: the power of the last unit.
+\cs_new_protected:Npn \__mypackage_conv_power:n #1 {
+  \seq_pop_right:NNTF \l__mypackage_conv_units_seq \l__mypackage_units_tmpa_tl {
+    \seq_put_right:Ne \l__mypackage_conv_units_seq {
+      \exp_after:wN \__mypackage_conv_repower:nnnnnn \l__mypackage_units_tmpa_tl {#1}
+    }
+  } {
+    \bool_set_true:N \l__mypackage_conv_text_bool
+  }
+}
+\cs_new:Npn \__mypackage_conv_repower:nnnnnn #1#2#3#4#5#6 {
+  { \exp_not:n {#1} } {#2} { \exp_not:n {#3} } {#4}
+  { \int_eval:n { \int_sign:n {#5} * (#6) } }
+}
+% One unit #2-#6 into the system #1.
+\cs_new_protected:Npn \__mypackage_conv_unit:nnnnnn #1#2#3#4#5#6 {
+  \prop_get:cnNTF { g__mypackage_unitsystem_ #1 _prop } {#5}
+    \l__mypackage_units_tmpa_tl
+    {
+      \bool_set_true:N \l__mypackage_conv_bool
+      \exp_after:wN \__mypackage_conv_apply:nnnnn \l__mypackage_units_tmpa_tl
+        {#3} {#6}
+    }
+    {
+      \int_compare:nNnT {#6} < { 0 }
+        { \tl_put_right:Nn \l__mypackage_conv_unit_tl { \per } }
+      \tl_put_right:Nn \l__mypackage_conv_unit_tl { #2 #4 }
+      \__mypackage_conv_unit_power:n {#6}
+    }
+}
+% {<target>}{<factor>}{<offset>}{<prefix exponent>}{<power>}.  The offset
+% (temperatures) only for a lone unit, power 1, without prefix and not a
+% difference.
+\cs_new_protected:Npn \__mypackage_conv_apply:nnnnn #1#2#3#4#5 {
+  \fp_set:Nn \l__mypackage_conv_factor_fp
+    { \l__mypackage_conv_factor_fp * ( 10 ^ (#4) * (#2) ) ^ (#5) }
+  \bool_lazy_all:nT {
+    { \int_compare_p:nNn { \l__mypackage_conv_count_int } = { 1 } }
+    { \int_compare_p:nNn {#5} = { 1 } }
+    { \int_compare_p:nNn {#4} = { 0 } }
+    { ! \l__mypackage_qty_difference_bool }
+  } {
+    \tl_set:Nn \l__mypackage_conv_offset_tl {#3}
+  }
+  \int_compare:nNnT {#5} < { 0 }
+    { \tl_put_right:Nn \l__mypackage_conv_unit_tl { \per } }
+  \tl_put_right:Nn \l__mypackage_conv_unit_tl {#1}
+  \__mypackage_conv_unit_power:n {#5}
+}
+\cs_new_protected:Npn \__mypackage_conv_unit_power:n #1 {
+  \int_case:nnF { \int_abs:n {#1} } {
+    { 1 } { }
+    { 2 } { \tl_put_right:Nn \l__mypackage_conv_unit_tl { \squared } }
+    { 3 } { \tl_put_right:Nn \l__mypackage_conv_unit_tl { \cubed } }
+  } {
+    \tl_put_right:Ne \l__mypackage_conv_unit_tl
+      { \exp_not:N \tothe { \int_abs:n {#1} } }
+  }
+}
+%%%%%% Quantities %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tl_new:N \l__mypackage_qty_system_tl
+\tl_new:N \l__mypackage_qty_display_tl
+\tl_new:N \l__mypackage_qty_precision_tl
+\tl_new:N \l__mypackage_qty_siunitx_tl
+\tl_new:N \l__mypackage_qty_uncertainty_tl
+\bool_new:N \l__mypackage_qty_difference_bool
+\bool_new:N \l__mypackage_qty_showunc_bool
+\keys_define:nn { mypackage / qty } {
+  system .tl_set:N = \l__mypackage_qty_system_tl ,
+  display .choices:nn = { converted , original , both }
+    { \tl_set_eq:NN \l__mypackage_qty_display_tl \l_keys_choice_tl } ,
+  precision .code:n = {
+    \regex_match:nnTF { \A \s* [1-9] [0-9]* \s* \Z } {#1}
+      { \tl_set:Nn \l__mypackage_qty_precision_tl {#1} }
+      {
+        \msg_error:nnn { mypackage } { precision-invalid } {#1}
+      }
+  } ,
+  difference .bool_set:N = \l__mypackage_qty_difference_bool ,
+  difference .default:n = true ,
+  siunitx .tl_set:N = \l__mypackage_qty_siunitx_tl ,
+  uncertainty .code:n = {
+    \tl_if_blank:nTF {#1}
+      { \bool_set_true:N \l__mypackage_qty_showunc_bool }
+      {
+        \bool_set_true:N \l__mypackage_qty_showunc_bool
+        \tl_set:Nn \l__mypackage_qty_uncertainty_tl {#1}
+      }
+  } ,
+  uncertainty .default:n = { } ,
+}
+\cs_new_protected:Npn \__mypackage_qty_keys:n #1 {
+  \tl_set_eq:NN \l__mypackage_qty_system_tl \l__mypackage_units_tl
+  \tl_set:Nn \l__mypackage_qty_display_tl { converted }
+  \tl_clear:N \l__mypackage_qty_precision_tl
+  \tl_clear:N \l__mypackage_qty_siunitx_tl
+  \tl_clear:N \l__mypackage_qty_uncertainty_tl
+  \bool_set_false:N \l__mypackage_qty_difference_bool
+  \bool_set_false:N \l__mypackage_qty_showunc_bool
+  \keys_set:nn { mypackage / qty } {#1}
+}
+% Significant figures of a number as typed: 5 -> 1, 5.00 -> 3, 0.0120 -> 3.
+\tl_new:N \l__mypackage_sigfig_tl
+\cs_new_protected:Npn \__mypackage_sigfigs:nN #1#2 {
+  \tl_set:Ne \l__mypackage_sigfig_tl {#1}
+  \regex_replace_once:nnN { [eE] .* } { } \l__mypackage_sigfig_tl
+  \regex_replace_all:nnN { [^0-9] } { } \l__mypackage_sigfig_tl
+  \regex_replace_once:nnN { \A 0+ } { } \l__mypackage_sigfig_tl
+  \tl_set:Ne #2 { \int_max:nn { 1 } { \tl_count:N \l__mypackage_sigfig_tl } }
+}
+% \__mypackage_qty:nnnnN {<number>} {<unit>} {<uncertainty>} {<figures>} <cmd>:
+% the quantity with the keys already set; <figures>: empty for a number as
+% typed; <cmd>: \qty, \num or \unit.
+\tl_new:N \l__mypackage_qty_fig_tl
+\tl_new:N \l__mypackage_qty_num_tl
+\tl_new:N \l__mypackage_qty_unc_tl
+\tl_new:N \l__mypackage_qty_uncfig_tl
+\cs_new_protected:Npn \__mypackage_qty:nnnnN #1#2#3#4#5 {
+  \__mypackage_sigfigs:nN {#3} \l__mypackage_qty_uncfig_tl
+  \bool_set_false:N \l__mypackage_conv_bool
+  \bool_lazy_or:nnF
+    { \tl_if_blank_p:V \l__mypackage_qty_system_tl }
+    { \str_if_eq_p:Vn \l__mypackage_qty_system_tl { none } }
+    {
+      \prop_if_exist:cTF
+        { g__mypackage_unitsystem_ \l__mypackage_qty_system_tl _prop }
+        { \__mypackage_conv:Vn \l__mypackage_qty_system_tl {#2} }
+        {
+          \msg_error:nnV { mypackage } { unit-system-unknown }
+            \l__mypackage_qty_system_tl
+        }
+    }
+  \bool_if:NTF \l__mypackage_conv_bool {
+    \tl_if_blank:nTF {#4}
+      { \__mypackage_sigfigs:nN {#1} \l__mypackage_qty_fig_tl }
+      { \tl_set:Nn \l__mypackage_qty_fig_tl {#4} }
+    \str_case:Vn \l__mypackage_qty_display_tl {
+      { converted } { \__mypackage_qty_converted:nnN {#1} {#3} #5 }
+      { original } { \__mypackage_qty_out:nnnnN {#1} {#2} {#3} {#4} #5 }
+      { both } {
+        \__mypackage_qty_converted:nnN {#1} {#3} #5
+        \c_space_tl ( \__mypackage_qty_out:nnnnN {#1} {#2} {#3} {#4} #5 )
+      }
+    }
+  } {
+    \__mypackage_qty_out:nnnnN {#1} {#2} {#3} {#4} #5
+  }
+}
+\cs_generate_variant:Nn \str_case:nn { V }
+\cs_new_protected:Npn \__mypackage_qty_converted:nnN #1#2#3 {
+  \tl_set:Ne \l__mypackage_qty_num_tl
+    { \fp_eval:n { (#1) * \l__mypackage_conv_factor_fp + \l__mypackage_conv_offset_tl } }
+  \tl_set:Ne \l__mypackage_qty_unc_tl
+    { \tl_if_blank:nF {#2} { \fp_eval:n { abs ( (#2) * \l__mypackage_conv_factor_fp ) } } }
+  \__mypackage_qty_out:VVVVN \l__mypackage_qty_num_tl \l__mypackage_conv_unit_tl
+    \l__mypackage_qty_unc_tl \l__mypackage_qty_fig_tl #3
+}
+% The siunitx command: rounded to <figures> (#4) or to precision=, with the
+% uncertainty #3 if any.
+\cs_new_protected:Npn \__mypackage_qty_out:nnnnN #1#2#3#4#5 {
+  \bool_lazy_and:nnTF
+    { ! \tl_if_blank_p:n {#3} }
+    { \l__mypackage_qty_showunc_bool }
+    { \tl_set:Nn \l__mypackage_units_tmpb_tl { uncertainty-mode = separate , } }
+    { \tl_clear:N \l__mypackage_units_tmpb_tl }
+  \tl_if_blank:VTF \l__mypackage_qty_precision_tl {
+    \tl_if_blank:nF {#4} {
+      % Converted or computed: to the uncertainty (its figures as typed) if
+      % shown, else to the figures of the number.
+      \bool_lazy_and:nnTF
+        { ! \tl_if_blank_p:n {#3} }
+        { \l__mypackage_qty_showunc_bool }
+        {
+          \tl_put_right:Ne \l__mypackage_units_tmpb_tl {
+            round-mode = uncertainty ,
+            round-precision = \l__mypackage_qty_uncfig_tl ,
+          }
+        }
+        {
+          \tl_put_right:Nn \l__mypackage_units_tmpb_tl
+            { round-mode = figures , round-precision = #4 , }
+        }
+    }
+  } {
+    \tl_put_right:Ne \l__mypackage_units_tmpb_tl {
+      round-mode = figures ,
+      round-precision = \l__mypackage_qty_precision_tl ,
+    }
+  }
+  \tl_put_right:NV \l__mypackage_units_tmpb_tl \l__mypackage_qty_siunitx_tl
+  \use:e {
+    \exp_not:N #5 [ \exp_not:V \l__mypackage_units_tmpb_tl ]
+    \str_if_eq:nnF {#5} { \unit }
+      {
+        {
+          \exp_not:n {#1}
+          \bool_lazy_and:nnT
+            { ! \tl_if_blank_p:n {#3} }
+            { \l__mypackage_qty_showunc_bool }
+            { \c_space_tl \exp_not:N \pm \c_space_tl \exp_not:n {#3} }
+        }
+      }
+    \str_if_eq:nnF {#5} { \num } { { \exp_not:n {#2} } }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_qty_out:nnnnN { VVVVN }
+\NewDocumentCommand \myqty { O{} m m } {
+  \group_begin:
+    \__mypackage_qty_keys:n {#1}
+    \exp_args:NnnV \__mypackage_qty:nnnnN {#2} {#3}
+      \l__mypackage_qty_uncertainty_tl { } \qty
+  \group_end:
+}
+%%%%%% Values %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \g__mypackage_value_<name>_prop: number, figures (empty: as typed), unit,
+% uncertainty, symbol, name.
+\tl_new:N \l__mypackage_value_number_tl
+\tl_new:N \l__mypackage_value_figures_tl
+\tl_new:N \l__mypackage_value_uncertainty_tl
+\tl_new:N \l__mypackage_value_symbol_tl
+\tl_new:N \l__mypackage_value_name_tl
+\bool_new:N \l__mypackage_value_ok_bool
+\seq_new:N \l__mypackage_value_tokens_seq
+\keys_define:nn { mypackage / value } {
+  uncertainty .tl_set:N = \l__mypackage_value_uncertainty_tl ,
+  symbol .tl_set:N = \l__mypackage_value_symbol_tl ,
+  name .tl_set:N = \l__mypackage_value_name_tl ,
+}
+\regex_const:Nn \c__mypackage_value_number_regex
+  { \A \s* [+\-]? ( [0-9]+ \.? [0-9]* | \. [0-9]+ ) ( [eE] [+\-]? [0-9]+ )? \s* \Z }
+\regex_const:Nn \c__mypackage_value_name_regex { \A [A-Za-z\_] [A-Za-z0-9\_]* \Z }
+% Functions and constants of \fpeval allowed in an expression.
+\clist_const:Nn \c__mypackage_value_functions_clist {
+  abs , exp , ln , sqrt , sin , cos , tan , cot , sec , csc , asin , acos ,
+  atan , acot , asec , acsc , sind , cosd , tand , asind , acosd , atand ,
+  max , min , round , trunc , ceil , floor , pi , deg , e , inf , nan
+}
+\NewDocumentCommand \myvalue { O{} m m m } {
+  \group_begin:
+    \tl_clear:N \l__mypackage_value_uncertainty_tl
+    \tl_clear:N \l__mypackage_value_symbol_tl
+    \tl_clear:N \l__mypackage_value_name_tl
+    \keys_set:nn { mypackage / value } {#1}
+    \__mypackage_value_number:nn {#2} {#3}
+    \bool_if:NT \l__mypackage_value_ok_bool {
+      \prop_if_exist:cT { g__mypackage_value_ #2 _prop }
+        { \msg_warning:nnn { mypackage } { value-exists } {#2} }
+      \prop_gclear_new:c { g__mypackage_value_ #2 _prop }
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { number }
+        \l__mypackage_value_number_tl
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { figures }
+        \l__mypackage_value_figures_tl
+      \prop_gput:cnn { g__mypackage_value_ #2 _prop } { unit } {#4}
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { uncertainty }
+        \l__mypackage_value_uncertainty_tl
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { symbol }
+        \l__mypackage_value_symbol_tl
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { name }
+        \l__mypackage_value_name_tl
+    }
+  \group_end:
+}
+% The number of the value #1 from #2: a number as typed, or an expression
+% evaluated with \fp_eval:n.
+\cs_new_protected:Npn \__mypackage_value_number:nn #1#2 {
+  \bool_set_true:N \l__mypackage_value_ok_bool
+  \tl_clear:N \l__mypackage_value_figures_tl
+  \regex_match:NnTF \c__mypackage_value_number_regex {#2} {
+    \tl_set:Ne \l__mypackage_value_number_tl { \tl_trim_spaces:n {#2} }
+  } {
+    \regex_extract_all:nnN
+      { [0-9]* \.? [0-9]+ (?: [eE] [+\-]? [0-9]+ )? | [A-Za-z\_] [A-Za-z0-9\_]* | \S }
+      {#2} \l__mypackage_value_tokens_seq
+    \tl_clear:N \l__mypackage_value_number_tl
+    \seq_map_inline:Nn \l__mypackage_value_tokens_seq {
+      \__mypackage_value_token:nnn {#1} {#2} {##1}
+    }
+    \bool_if:NT \l__mypackage_value_ok_bool {
+      \tl_set:Ne \l__mypackage_value_number_tl
+        { \fp_eval:n { \l__mypackage_value_number_tl } }
+    }
+  }
+}
+\cs_new_protected:Npn \__mypackage_value_token:nnn #1#2#3 {
+  \bool_if:NT \l__mypackage_value_ok_bool {
+    \regex_match:nnTF { \A [0-9.] } {#3} {
+      \tl_put_right:Nn \l__mypackage_value_number_tl {#3}
+    } {
+      \regex_match:NnTF \c__mypackage_value_name_regex {#3} {
+        \prop_if_exist:cTF { g__mypackage_value_ #3 _prop } {
+          \prop_get:cnN { g__mypackage_value_ #3 _prop } { number }
+            \l__mypackage_units_tmpa_tl
+          \tl_put_right:Ne \l__mypackage_value_number_tl
+            { ( \exp_not:V \l__mypackage_units_tmpa_tl ) }
+          \prop_get:cnN { g__mypackage_value_ #3 _prop } { figures }
+            \l__mypackage_units_tmpa_tl
+          \tl_if_blank:VT \l__mypackage_units_tmpa_tl {
+            \__mypackage_sigfigs:nN
+              { \prop_item:cn { g__mypackage_value_ #3 _prop } { number } }
+              \l__mypackage_units_tmpa_tl
+          }
+          \tl_set:Ne \l__mypackage_value_figures_tl {
+            \tl_if_blank:VTF \l__mypackage_value_figures_tl
+              { \l__mypackage_units_tmpa_tl }
+              {
+                \int_min:nn
+                  { \l__mypackage_value_figures_tl }
+                  { \l__mypackage_units_tmpa_tl }
+              }
+          }
+        } {
+          \clist_if_in:NnTF \c__mypackage_value_functions_clist {#3} {
+            \tl_put_right:Nn \l__mypackage_value_number_tl {#3}
+          } {
+            \bool_set_false:N \l__mypackage_value_ok_bool
+            \msg_error:nnn { mypackage } { value-unknown } {#3}
+          }
+        }
+      } {
+        \regex_match:nnTF { \A [\+\-\*\/\^\(\)\,\.\<\>\=\!\?\:\|\&] \Z } {#3} {
+          \tl_put_right:Ne \l__mypackage_value_number_tl { \tl_to_str:n {#3} }
+        } {
+          \tl_if_blank:nF {#3} {
+            \bool_set_false:N \l__mypackage_value_ok_bool
+            \msg_error:nnnnn { mypackage } { value-not-number } {#1} {#2}
+              { '#3'~is~not~allowed }
+          }
+        }
+      }
+    }
+  }
+}
+% \myvalues{<file>}: the values file.
+\NewDocumentCommand \myvalues { m } {
+  \file_if_exist:nTF {#1}
+    { \file_input:n {#1} }
+    { \msg_error:nnn { mypackage } { value-file-missing } {#1} }
+}
+% \__mypackage_value_get:nnTF {<name>} {<key>}: the item in
+% \l__mypackage_units_tmpa_tl, or the error value-unknown.
+\prg_new_protected_conditional:Npnn \__mypackage_value_get:nn #1#2 { T , F , TF } {
+  \prop_if_exist:cTF { g__mypackage_value_ #1 _prop } {
+    \prop_get:cnN { g__mypackage_value_ #1 _prop } {#2} \l__mypackage_units_tmpa_tl
+    \prg_return_true:
+  } {
+    \msg_error:nnn { mypackage } { value-unknown } {#1}
+    \prg_return_false:
+  }
+}
+% \val[<keys>]{<name>} (\qty), \valnum (\num), \valunit (\unit).
+\cs_new_protected:Npn \__mypackage_val:nnN #1#2#3 {
+  \prop_if_exist:cTF { g__mypackage_value_ #2 _prop } {
+    \group_begin:
+      \__mypackage_qty_keys:n {#1}
+      \tl_if_blank:VT \l__mypackage_qty_uncertainty_tl {
+        \tl_set:Ne \l__mypackage_qty_uncertainty_tl
+          { \prop_item:cn { g__mypackage_value_ #2 _prop } { uncertainty } }
+      }
+      \use:e {
+        \exp_not:N \__mypackage_qty:nnnnN
+          { \prop_item:cn { g__mypackage_value_ #2 _prop } { number } }
+          { \prop_item:cn { g__mypackage_value_ #2 _prop } { unit } }
+          { \exp_not:V \l__mypackage_qty_uncertainty_tl }
+          { \prop_item:cn { g__mypackage_value_ #2 _prop } { figures } }
+          \exp_not:N #3
+      }
+    \group_end:
+  } {
+    \msg_error:nnn { mypackage } { value-unknown } {#2}
+  }
+}
+\NewDocumentCommand \val { O{} m } { \__mypackage_val:nnN {#1} {#2} \qty }
+\NewDocumentCommand \valnum { O{} m } { \__mypackage_val:nnN {#1} {#2} \num }
+\NewDocumentCommand \valunit { O{} m } { \__mypackage_val:nnN {#1} {#2} \unit }
+\NewDocumentCommand \valname { m } {
+  \__mypackage_value_get:nnT {#1} { name } { \tl_use:N \l__mypackage_units_tmpa_tl }
+}
+\NewDocumentCommand \valsymbol { m } {
+  \__mypackage_value_get:nnT {#1} { symbol }
+    { \ensuremath { \tl_use:N \l__mypackage_units_tmpa_tl } }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% ANNEXES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1799,10 +3406,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% REFERENCES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \myref[<prefix>]{<type>:<label>}: "<prefix><Word> <number>" (or the word          %
-% alone for the abstract and the introduction), linked to the label. The            %
-% word is chosen from the beginning of <type> (fig..., eq..., tab..., ...).         %
-% \myseeref[<prefix>]{<label>}: the same, preceded by babel's \seename.             %
+% \myref[prefix=<text>]{<type>:<label>}: "<text><Word> <number>" (or the word       %
+% alone for abst, intro, toc, lof, lot, lop, loe and bib), linked to the label.     %
+% The word is chosen from the beginning of <type> (fig..., eq..., tab..., ...).     %
+% \myseeref[prefix=<text>]{<label>}: the same, preceded by babel's \seename.        %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_generate_variant:Nn \regex_extract_once:NnNTF { NV }
 \seq_const_from_clist:Nn \c__mypackage_ref_types_seq {
@@ -1818,12 +3425,29 @@
   { subsubsec } { \mysubsubsectionname } { n },
   { code } { \myprogramname } { n },
   { ann } { \myannexname } { n },
+  { toc } { \mycontentsname } { w },
+  { lof } { \mylistfigurename } { w },
+  { lot } { \mylisttablename } { w },
+  { lop } { \mylistprogramname } { w },
+  { loe } { \mylistequationname } { w },
+  { bib } { \mybibname } { w },
 }
-\regex_const:Nn \c__mypackage_ref_type_regex { \A ([^:]*) : }
+\regex_const:Nn \c__mypackage_ref_type_regex { \A ([^:]*) }
 \str_new:N \l__mypackage_ref_type_str
 \seq_new:N \l__mypackage_ref_seq
 \tl_new:N  \l__mypackage_ref_text_tl
+\tl_new:N \l__mypackage_ref_prefix_tl
+\keys_define:nn { mypackage / ref } {
+  prefix.tl_set:N = \l__mypackage_ref_prefix_tl,
+}
 \NewDocumentCommand \myref { O{} m } {
+  \group_begin:
+    \tl_clear:N \l__mypackage_ref_prefix_tl
+    \keys_set:nn { mypackage / ref } {#1}
+    \exp_args:NV \__mypackage_ref:nn \l__mypackage_ref_prefix_tl {#2}
+  \group_end:
+}
+\cs_new_protected:Npn \__mypackage_ref:nn #1#2 {
   \str_set:Nn \l__mypackage_ref_type_str {#2}
   \regex_extract_once:NVNTF \c__mypackage_ref_type_regex \l__mypackage_ref_type_str \l__mypackage_ref_seq {
     \str_set:Ne \l__mypackage_ref_type_str { \seq_item:Nn \l__mypackage_ref_seq { 2 } }
@@ -1845,7 +3469,7 @@
     \tl_to_str:n {#3}
   } {
     \str_if_eq:nnTF {#5} { n } {
-      \tl_set:Nn \l__mypackage_ref_text_tl { #1 #4 \space \ref* {#2} }
+      \tl_set:Nn \l__mypackage_ref_text_tl { #1 #4 \nobreakspace \ref* {#2} }
     } {
       \tl_set:Nn \l__mypackage_ref_text_tl { #1 #4 }
     }
@@ -1853,7 +3477,12 @@
   }
 }
 \NewDocumentCommand \myseeref { O{} m } {
-  \myref [ #1 \seename \space ] {#2}
+  \group_begin:
+    \tl_clear:N \l__mypackage_ref_prefix_tl
+    \keys_set:nn { mypackage / ref } {#1}
+    \tl_put_right:Nn \l__mypackage_ref_prefix_tl { \seename \nobreakspace }
+    \exp_args:NV \__mypackage_ref:nn \l__mypackage_ref_prefix_tl {#2}
+  \group_end:
 }
 \ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

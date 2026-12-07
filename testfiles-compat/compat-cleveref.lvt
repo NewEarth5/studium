@@ -7,9 +7,9 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\mychapter{Chapter}[label=c]
+\mychapter[label=c]{Chapter}
 \myfigure{wide.png}{Figure.}
-\begin{mytable}{c}{t}{Table.}
+\begin{mytable}[label=t]{c}{Table.}
   x \\
 \end{mytable}
 \TEST{\cref on package labels}{%

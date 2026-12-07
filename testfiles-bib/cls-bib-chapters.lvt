@@ -13,10 +13,10 @@
 \mysection{Section}
 Citations: \cite{art1,book1,coll1,man1,thesis1,ref1,rep1,web1,pat1,misc1,proc1}.
 \SHOWCOUNTERS
-\mybibliography[bib]
+\mybibliography
 \SHOWCOUNTERS
 \SHOWFLAGS
-\SHOWREF{bib:bib}
+\SHOWREF{bib}
 \TEST{Citation numbers}{%
   \SHOWTEXT{\cite{art1}\cite{misc1}\cite{pat1}}%
 }

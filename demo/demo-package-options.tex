@@ -5,8 +5,11 @@
   paths={images=images/, code=code/, sources=sources/sources.bib},
   position={figure=H, table=H, program=h, pseudocode=h},
   toc={depth=2, annexdepth=0, bibdepth=1},
+  size={base=text, gap=1em, figure={height=0.2}, subfigure={width=1}},
+  hyperref={linkcolor=blue},
 ]{mypackage}
 \usepackage{mydemo}
+\mypackagesetup{position=h}
 % The values are private variables of the package (they may be renamed at
 % any version): shown here for the demonstration only.
 \ExplSyntaxOn
@@ -26,11 +29,27 @@ the myreport class, give the same options to \string\documentclass.}
   paths={images=<dir/>, code=<dir/>, sources=<file.bib>},
   position=<placement>  or  position={figure=..., table=..., program=..., pseudocode=...},
   toc={depth=<n>, annexdepth=<n>, bibdepth=<n>},
+  size=<base>  or  size={base=<text|none|unit>, gap=<size>,
+                         figure={...}, subfigure={...}, program={...}},
+  <package>={<options of that package>},          % hyperref, geometry, biblatex, ...
 ]{mypackage}
+\mypackagesetup{<the same keys>}                  % after loading
 \end{democode}
+\demonote{Every package that mypackage loads has a key with its name
+(\texttt{hyperref=\{colorlinks=false\}}, \texttt{biblatex=\{style=apa\}},
+\dots). Its options are stronger than those passed with
+\texttt{\string\PassOptionsToPackage}, which are stronger than the
+defaults of mypackage. \texttt{\string\mypackagesetup} takes the same keys
+after loading; a package key there goes through the setup command of the
+package (\texttt{\string\hypersetup}, \texttt{\string\geometry},
+\texttt{\string\captionsetup}, \texttt{\string\setminted}, \dots).
+\texttt{lang}, \texttt{babel}, \texttt{xcolor} and the other packages
+without a setup command can only be set when loading. A value containing a
+command (\texttt{fontsize=\string\small}) cannot be a class option: use
+\texttt{\string\mypackagesetup}.}
 
 \section*{Values in this document}
-\begin{mytable*}[firstrow=2]{ll}{values}{Values seen by the package.}
+\begin{mytable*}[label=values, firstrow=2]{ll}{Values seen by the package.}
   \textbf{Option} & \textbf{Value} \\
   \showopt{lang}{l__mypackage_lang_tl}
   \showopt{paths/images}{l__mypackage_path_images_tl}
@@ -43,15 +62,32 @@ the myreport class, give the same options to \string\documentclass.}
   \showint{toc/depth}{l__mypackage_toc_depth_int}
   \showint{toc/annexdepth}{l__mypackage_toc_annexdepth_int}
   \showint{toc/bibdepth}{l__mypackage_toc_bibdepth_int}
+  \showopt{size/base}{l__mypackage_size_base_tl}
+  \showopt{size/gap}{l__mypackage_size_gap_tl}
+  \showopt{size/figure}{l__mypackage_size_figure_tl}
+  \showopt{size/subfigure}{l__mypackage_size_subfigure_tl}
+  \showopt{size/program}{l__mypackage_size_program_tl}
 \end{mytable*}
 
 \section*{Defaults}
+\sloppy
 \texttt{lang=british}, \texttt{images=images/}, \texttt{code=code/},
 \texttt{sources=sources/sources.bib}, all positions \texttt{h},
-\texttt{depth=2}, \texttt{annexdepth=0}, \texttt{bibdepth=1}.
+\texttt{depth=2}, \texttt{annexdepth=0}, \texttt{bibdepth=1},
+and for \texttt{size}: \texttt{base=text}, \texttt{gap=1em},
+\texttt{figure=\{height=0.2\}}, \texttt{subfigure=\{width=1\}} and, for
+programs, the width of the line. With
+\texttt{base=text} a size without unit is a fraction (0 to 1) of the text
+width or height; \texttt{base=none} requires a unit; \texttt{base=cm} (or
+any unit) gives that unit to the numbers. A default keeps the base given
+with it.
 The TOC depths count from the highest level used in the document (0).
 
-\demonote{The package loads, among others, babel, biblatex (biber),
-hyperref, geometry (A4, 2.5\,cm margins), xcolor, tcolorbox and minted:
-compile with \texttt{-shell-escape}.}
+\demonote{The package loads adjustbox, amsmath, babel, bbm, biblatex (biber,
+numeric), bookmark, caption, csquotes, enumitem, fontenc (pdf\TeX), geometry
+(A4, 2.5\,cm margins), graphicx, hyperref (black coloured links), mhchem,
+minted (black and white), multirow, subcaption, svg, tabularx, tcolorbox,
+upgreek, xurl and xcolor
+(table, dvipsnames): compile with \texttt{-shell-escape}. Here the links
+are blue (\texttt{hyperref=\{linkcolor=blue\}}): \myref{tab:values}.}
 \end{document}

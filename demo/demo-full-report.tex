@@ -10,19 +10,19 @@
 \usepackage{clrscode3e}
 \usepackage[locale=UK]{siunitx}
 
-\mycourse{Fluid mechanics}[MECA0025]
+\mycourse[id=MECA0025]{Fluid mechanics}
 \myaddprofessor{Professor}{Paul}
-\myaddassistant*{Assistant}{Alice}
+\myaddassistant[gender=f]{Assistant}{Alice}
 \mytitle{Demonstration report}
 \mysubtitle{Every command of myreport in one document}
 \mylogo{square.jpg}
-\myaddauthor{Author}{First}[s000001]
-\myaddauthor*{Author}{Second}[s000002]
+\myaddauthor[id=s000001]{Author}{First}
+\myaddauthor[gender=f, id=s000002]{Author}{Second}
 
 \begin{document}
-\mymaketitle[2]
+\mymaketitle[style=2]
 
-\myabstract[abstract]
+\myabstract
 This document uses every command of the class once, so that a change in
 any of them is visible at a glance.
 
@@ -32,40 +32,40 @@ any of them is visible at a glance.
 \mylistofprograms
 \mylistofequations
 
-\myintroduction[number=1, label=intro]
-The introduction is numbered as the first part; see \myref{part:theory}.
+\myintroduction
+The introduction is not numbered; see \myref{part:theory}.
 
-\mypart{Theory}[label=theory]
-\mychapter{Definitions}[label=defs]
-\mysection{Dimensionless numbers}[label=numbers]
-\begin{myequation}[re]{Reynolds number}
+\mypart[label=theory]{Theory}
+\mychapter[label=defs]{Definitions}
+\mysection[label=numbers]{Dimensionless numbers}
+\begin{myequation}[label=re, name=Reynolds number]
   Re = \frac{\rho U L}{\mu} = \frac{\num{1.2} \cdot \num{14.4} \cdot \num{2.41}}{\num{1.9e-5}}
 \end{myequation}
-\mysubsection{Courant number}[label=cfl]
-\begin{myequation}[cfl]{Courant number}
+\mysubsection[label=cfl]{Courant number}
+\begin{myequation}[label=cfl, name=Courant number]
   CFL &= \frac{U \Delta t}{\Delta x} \\
   \Delta t &= \frac{CFL \cdot \Delta x}{U}
 \end{myequation}
 \mysubsubsection{Remark}
 See \myseeref{eq:re} and \myref{subsec:cfl}.
 
-\mypart{Simulations}[label=sims]
-\mychapter{Set-up}[label=setup]
+\mypart[label=sims]{Simulations}
+\mychapter[label=setup]{Set-up}
 \myfigure{wide.png}[Domain]{The simulation domain. A second sentence that
 does not go to the list of figures.}
-\begin{mysub}{mesh}{The mesh and a zoom on it.}
+\begin{mysubfig}[label=mesh]{The mesh and a zoom on it.}
   \mysubfigure{wide.png}[Mesh]{0.55}\hfill
   \mysubfigure{square.jpg}[Zoom]{0.35}
-\end{mysub}
-\begin{mytable}[firstrow=2]{|l|c|}{params}{Simulation parameters.}
+\end{mysubfig}
+\begin{mytable}[label=params, firstrow=2]{|l|c|}{Simulation parameters.}
   \hline \textbf{Parameter} & \textbf{Value} \\ \hline
   Velocity & \qty{14.4}{\meter\per\second} \\
   CFL & \num{4} \\
   Duration & \num{8} FTT \\ \hline
 \end{mytable}
-\mychapter{Code}[label=code]
-\myprogram{hello}{hello.py}{python}{A post-processing script.}
-\begin{mypseudocode}{search}{Searching for the optimal angle.}
+\mychapter[label=code]{Code}
+\myprogram[label=hello]{hello.py}{python}{A post-processing script.}
+\begin{mypseudocode}[label=search]{Searching for the optimal angle.}
   \Procname{\proc{Optimise}($\theta_{min}, \theta_{max}$)}
   \li \For $\theta \gets \theta_{min}$ \To $\theta_{max}$
   \li   \Do run a simulation
@@ -80,7 +80,7 @@ Results: \myref{fig:wide}, \myref{fig:mesh:b}, \myref{tab:params},
 The conclusion. See also \myref{ann:part:details}.
 
 \begin{myannex}
-  \mypart{Details}[label=details]
+  \mypart[label=details]{Details}
   \mychapter{Long derivation}
   Text of the annex.
 \end{myannex}

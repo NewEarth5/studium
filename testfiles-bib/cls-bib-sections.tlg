@@ -2,30 +2,28 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 -------- cls-bib-sections.mytoc (start) ---------
 (cls-bib-sections.mytoc)
-\contentsline {mysection}{Contents}{I}{mycontents}%[nl]
+\contentsline {mysection}{Contents}{i}{mycontents}%[nl]
 \contentsline {mysection}{\mysectionbox [l]{1}\hspace {1em}Section}{1}{mysection.1}%[nl]
-\contentsline {mysection}{Bibliography}{i}{Bibliography}%[nl]
-\contentsline {mysubsection}{Articles}{i}{Articles}%[nl]
-\contentsline {mysubsection}{Books}{i}{Books}%[nl]
-\contentsline {mysubsection}{Collections}{i}{Collections}%[nl]
-\contentsline {mysubsection}{Manuals}{i}{Manuals}%[nl]
-\contentsline {mysubsection}{Theses}{i}{Theses}%[nl]
-\contentsline {mysubsection}{References}{i}{References}%[nl]
-\contentsline {mysubsection}{Reports}{i}{Reports}%[nl]
-\contentsline {mysubsection}{Websites}{i}{Websites}%[nl]
-\contentsline {mysubsection}{Patents}{i}{Patents}%[nl]
+\contentsline {mysection}{Bibliography}{2}{Bibliography}%[nl]
+\contentsline {mysubsection}{Articles}{2}{Articles}%[nl]
+\contentsline {mysubsection}{Books}{2}{Books}%[nl]
+\contentsline {mysubsection}{Collections}{2}{Collections}%[nl]
+\contentsline {mysubsection}{Manuals}{2}{Manuals}%[nl]
+\contentsline {mysubsection}{Theses}{2}{Theses}%[nl]
+\contentsline {mysubsection}{References}{2}{References}%[nl]
+\contentsline {mysubsection}{Reports}{2}{Reports}%[nl]
+\contentsline {mysubsection}{Websites}{2}{Websites}%[nl]
+\contentsline {mysubsection}{Patents}{2}{Patents}%[nl]
 -------- cls-bib-sections.mytoc (end) -----------
 (cls-bib-sections.mytoc
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 COUNTERS: part=0, chapter=0, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 [1
 ]
-COUNTERS: part=0, chapter=0, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (i)
+COUNTERS: part=0, chapter=0, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=2 (2)
 FLAGS: part=F, chapter=F, section=T, subsection=F, subsubsection=F, annex=F, bib=F, highest=mysection
-REF bib:bib: number=[Bibliography] page=[i] anchor=[mybib]
+REF bib: number=[Bibliography] page=[2] anchor=[mybib]
 ============================================================
 TEST 1: Citation numbers
 ============================================================
@@ -57,6 +55,6 @@ TEST 1: Citation numbers
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 ============================================================
-[1
+[2
 ]
 (cls-bib-sections.aux)

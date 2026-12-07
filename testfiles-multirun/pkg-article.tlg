@@ -1,14 +1,14 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
-<images/wide.png, id=10, 301.125pt x 100.375pt>
+<images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-<images/tall.png, id=11, 100.375pt x 401.5pt>
+<images/tall.png, id=7, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
-LaTeX Warning: Float too large for page by 64.7058pt on input line ....
+LaTeX Warning: Float too large for page by 48.71591pt on input line ....
 THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[] figure=[2] subfigure=[2.b] table=[1] program=[0] equation=[1]
 FLAGS: part=F, chapter=F, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=mysubsubsection
 REF fig:wide: number=[1] page=[1] anchor=[myfigure.1]
@@ -28,6 +28,7 @@ TEST 1: References
 .\T1/cmr/m/n/10 u
 .\T1/cmr/m/n/10 r
 .\T1/cmr/m/n/10 e
+.\penalty 10000
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 1
 .\hbox(0.0+0.0)x0.0
@@ -43,6 +44,7 @@ l. ...
 .\T1/cmr/m/n/10 s
 .\T1/cmr/m/n/10 e
 .\T1/cmr/m/n/10 e
+.\penalty 10000
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 T
 .\kern-0.83313
@@ -50,6 +52,7 @@ l. ...
 .\T1/cmr/m/n/10 b
 .\T1/cmr/m/n/10 l
 .\T1/cmr/m/n/10 e
+.\penalty 10000
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 1
 .\hbox(0.0+0.0)x0.0
@@ -59,9 +62,6 @@ l. ...
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 ============================================================
-LaTeX Warning: `h' float specifier changed to `ht'.
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
  <./images/wide.png (PNG copy)>] [2 <./images/tall.png (PNG copy)>]
 (pkg-article.aux)

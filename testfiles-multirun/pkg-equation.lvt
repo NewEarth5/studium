@@ -1,4 +1,4 @@
-% pkg-equation: myequation / myequation*: numbered only with a label,
+% pkg-equation: myequation (always numbered) / myequation* (never numbered),
 % aligned with &, listed in the list of equations.
 \input{regression-test}
 \documentclass{myreport}
@@ -8,19 +8,19 @@
 \SHOWLIST{myloe}
 \mylistofequations
 \mychapter{Equations}
-\begin{myequation}[first]{First equation}
+\begin{myequation}[label=first, name=First equation]
   E = mc^2
 \end{myequation}
-\begin{myequation}{Equation without label. Second sentence.}
+\begin{myequation*}[name=Equation without label. Second sentence.]
   a = b
-\end{myequation}
-\begin{myequation}[aligned]{Aligned equation}
+\end{myequation*}
+\begin{myequation}[label=aligned, name=Aligned equation]
   x &= 1 \\
   y &= 2
 \end{myequation}
-\begin{myequation*}[star]
+\begin{myequation}[label=star]
   c = d
-\end{myequation*}
+\end{myequation}
 \begin{myequation*}
   e = f
 \end{myequation*}

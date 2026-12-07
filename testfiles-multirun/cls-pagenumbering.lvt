@@ -1,0 +1,32 @@
+% cls-pagenumbering: the default page numbers (0.7.5, "Page numbering"):
+% title page i (not printed), front matter ii, iii, ...; main matter from 1;
+% the bibliography continues the main numbers; annexes A-1, A-2, B-1; the
+% main matter after the annexes continues its numbers.
+\input{regression-test}
+\documentclass{myreport}
+\input{mytest-helpers}
+\mytitle{Title}
+\begin{document}
+\START
+\mymaketitle
+\myabstract
+Abstract.
+\mytableofcontents
+\mychapter[label=one]{One}
+Text.\label{t1}
+\newpage
+Text.\label{t2}
+\mybibliography
+\begin{myannex}
+\mychapter[label=a]{A}
+Text.\label{ta}
+\newpage
+Text.\label{ta2}
+\mychapter[label=b]{B}
+Text.\label{tb}
+\end{myannex}
+\mychapter[label=two]{Two}
+Text.\label{t3}
+\SHOWREF{abst}\SHOWREF{toc}\SHOWREF{chap:one}\SHOWREF{t2}\SHOWREF{bib}
+\SHOWREF{ann:chap:a}\SHOWREF{ta2}\SHOWREF{ann:chap:b}\SHOWREF{chap:two}
+\end{document}

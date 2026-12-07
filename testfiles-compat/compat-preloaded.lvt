@@ -12,7 +12,7 @@
 \begin{document}
 \START
 \myfigure{wide.png}{A figure.}
-\begin{mytable}{cc}{t}{Row colours need xcolor's table option.}
+\begin{mytable}[label=t]{cc}{Row colours need xcolor's table option.}
   a & b \\ c & d \\
 \end{mytable}
 \makeatletter

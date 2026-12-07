@@ -12,21 +12,15 @@ Don't change this file in any respect.
 -------- pkg-table.mylot (end) -----------
 (pkg-table.mylot
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 rowcolors: first=1 odd=[gray!25] even=[]
 rowcolors: first=2 odd=[] even=[gray!25]
 rowcolors: first=1 odd=[blue!10] even=[]
 rowcolors: first=3 odd=[gray!25] even=[yellow]
-LaTeX Warning: `h' float specifier changed to `ht'.
 rowcolors: first=1 odd=[red] even=[]
-LaTeX Warning: `h' float specifier changed to `ht'.
 rowcolors: first=1 odd=[gray!25] even=[green]
-LaTeX Warning: `h' float specifier changed to `ht'.
 rowcolors: first=2 odd=[red] even=[green]
 rowcolors: first=2 odd=[] even=[gray!25]
-LaTeX Warning: `h' float specifier changed to `ht'.
 arraystretch after the tables: 1
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=8, program=0, equation=0, annex=0, page=1 (1)
 REF tab:default: number=[1.1] page=[1] anchor=[mytable.1.1]

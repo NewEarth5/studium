@@ -7,14 +7,14 @@
 \START
 \mychapter{Main}
 \begin{myannex}
-\mychapter{Long annex}[label=long]
+\mychapter[label=long]{Long annex}
 \SHOWCOUNTERS
 \count255=0
 \loop\advance\count255 by 1
   Page \the\count255.\newpage
 \ifnum\count255<30 \repeat
 \SHOWCOUNTERS
-\mychapter{After the long annex}[label=after]
+\mychapter[label=after]{After the long annex}
 \end{myannex}
 \SHOWREF{ann:chap:long}\SHOWREF{ann:chap:after}
 \end{document}

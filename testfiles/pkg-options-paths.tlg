@@ -9,9 +9,6 @@ VAR l__mypackage_path_sources_tl=[refs/main.bib]
 ============================================================
 (pkg-options-paths.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-options-paths.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-options-paths
 (biblatex)                and rerun LaTeX afterwards.

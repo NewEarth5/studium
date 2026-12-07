@@ -1,0 +1,73 @@
+% pkg-labels-keys: the label= and short= keys of the objects (0.7.5,
+% "Make commands consistent"): automatic labels, label= replacing them,
+% objects without a label, short= in the lists, and the fixed labels
+% of the lists (toc, lof, lot, lop, loe) used as word references.
+\input{regression-test}
+\documentclass[paths={code=code/}]{myreport}
+\input{mytest-helpers}
+\makeatletter
+\hbadness=10000
+\begin{document}
+\START
+\SHOWLIST{mylof}
+\SHOWLIST{mylot}
+\SHOWLIST{mylop}
+\mytableofcontents
+\mylistoffigures
+\mylistoftables
+\mylistofprograms
+\mylistofequations
+\mychapter{Objects}
+% Figures: automatic label, the same image again with label=, short=.
+\myfigure{wide.png}{Automatic label.}
+\myfigure[label=again, short=Short key, height=0.05]{wide.png}[Short arg]{Same image, label key.}
+% Groups: without a label, with one, and a sub-object with its own label.
+\begin{mysubfig}{No label.}
+  \mysubfigure{wide.png}[A]{0.5}
+\end{mysubfig}
+\begin{mysubfig}[label=grp, short=Group short]{Group.}
+  \mysubfigure{wide.png}[A]{0.5}
+  \mysubfigure[label=special]{wide.png}[B]{0.5}
+\end{mysubfig}
+\begin{mysubtab}[label=sgrp]{Sub-tables.}
+  \begin{mysubtable}{c}[A]{0.5}
+    x \\
+  \end{mysubtable}
+  \begin{mysubtable}[label=own]{c}[B]{0.5}
+    y \\
+  \end{mysubtable}
+\end{mysubtab}
+% Tables: without a label, with label= and short=.
+\begin{mytable}{c}{No label.}
+  x \\
+\end{mytable}
+\begin{mytable}[label=t1, short=Table short]{c}{Table one.}
+  x \\
+\end{mytable}
+% Programs: automatic label, label=, short=.
+\myprogram{hello.py}{python}{Automatic label.}
+\myprogram[label=other, short=Program short]{hello.py}{python}{Label key.}
+% Pseudocode: without a label, with one.
+\begin{mypseudocode}{No label.}
+\proc{A}(x)
+\li \Return $x$
+\end{mypseudocode}
+\begin{mypseudocode}[label=ps]{Pseudocode.}
+\proc{B}(x)
+\li \Return $x$
+\end{mypseudocode}
+\SHOWCOUNTERS
+\SHOWREF{fig:wide}\SHOWREF{fig:again}
+\SHOWREF{fig:grp}\SHOWREF{fig:grp:a}\SHOWREF{fig:grp:b}\SHOWREF{fig:special}
+\SHOWREF{tab:sgrp}\SHOWREF{tab:sgrp:a}\SHOWREF{tab:own}\SHOWREF{tab:t1}
+\SHOWREF{code:py:hello}\SHOWREF{code:py:other}\SHOWREF{code:pseudo:ps}
+\SHOWREF{toc}\SHOWREF{lof}\SHOWREF{lot}\SHOWREF{lop}\SHOWREF{loe}
+\TEST{Labels of the lists as word references (\hyperref is spied on)}{%
+  \def\hyperref[#1]#2{\begingroup
+    \def\ref*##1{\getrefnumber{##1}}%
+    \protected@edef\x{#2}\TYPE{\detokenize\expandafter{\x}}\endgroup}%
+  \def\do#1{\TYPE{#1 ->}\myref{#1}}%
+  \do{toc}\do{lof}\do{lot}\do{lop}\do{loe}%
+  \myseeref[prefix={(}]{lof}%
+}
+\end{document}

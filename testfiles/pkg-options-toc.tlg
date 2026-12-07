@@ -9,9 +9,6 @@ VAR l__mypackage_toc_bibdepth_int=[2]
 ============================================================
 (pkg-options-toc.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-options-toc.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-options-toc
 (biblatex)                and rerun LaTeX afterwards.

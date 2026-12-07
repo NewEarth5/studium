@@ -1,0 +1,50 @@
+% pkg-subtable: the mysubtab / mysubtab* environments and the mysubtable
+% environment (0.7.5).  Sub-tables are numbered (a), (b), ... inside their
+% table, labelled tab:<label>:<letter>, and only the group goes into the
+% list of tables.  Their widths follow the rules of the subfigures (see
+% pkg-subtable-size).
+\input{regression-test}
+\documentclass{myreport}
+\input{mytest-helpers}
+\hbadness=10000
+\makeatletter
+\newcommand\SHOWSUB{\typeout{SUBTABLE: table=\the\c@mytable, subtable=\the\c@mysubtable}}
+\begin{document}
+\START
+\SHOWLIST{mylot}
+\mylistoftables
+\mychapter{Subtables}
+\begin{mysubtab}[label=two]{Two sub-tables.}
+  \begin{mysubtable}{cc}[First]{0.5}
+    a & b \\ c & d \\
+  \end{mysubtable}
+  \begin{mysubtable}{ccc}[Second]{0.5}
+    1 & 2 & 3 \\
+  \end{mysubtable}
+\end{mysubtab}
+\SHOWSUB
+\begin{mysubtab}[label=rows, short=Short]{Two rows, the last sub-table without caption.}[t]
+  \begin{mysubtable}{c}[Alone]{1}
+    x \\
+  \end{mysubtable}\\
+  \begin{mysubtable}{c}[Left]{0.5}
+    y \\
+  \end{mysubtable}
+  \begin{mysubtable}{c}{0.5}
+    z \\
+  \end{mysubtable}
+\end{mysubtab}
+\SHOWSUB
+\begin{mysubtab*}[label=star]{Starred group.}
+  \begin{mysubtable}{c}[Only]{0.5}
+    s \\
+  \end{mysubtable}
+\end{mysubtab*}
+\begin{mytable}[label=after]{cc}{A normal table after the groups.}
+  a & b \\
+\end{mytable}
+\SHOWSUB
+\SHOWREF{tab:two}\SHOWREF{tab:two:a}\SHOWREF{tab:two:b}
+\SHOWREF{tab:rows}\SHOWREF{tab:rows:a}\SHOWREF{tab:rows:b}\SHOWREF{tab:rows:c}
+\SHOWREF{tab:star}\SHOWREF{tab:star:a}\SHOWREF{tab:after}
+\end{document}

@@ -1,261 +1,264 @@
-
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files mypackage.sty, myreport.cls,
+% mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% DOCUMENTATION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \myabstract[<label>]                                                              %
+% General rules                                                                     %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     - Labels and other settings are given as keys in the first optional           %
+%       argument: \mysection[label=method]{Method}. No command has a mandatory      %
+%       label, and an empty mandatory argument never means "nothing".               %
+%     - An optional argument may sit between two mandatory ones, as in LaTeX        %
+%       (\myfigure{<file>}[<short>]{<caption>}).                                    %
+%     - The float position is the last optional argument, as for                    %
+%       \begin{figure}[h]. It is only read when it touches the closing brace:       %
+%       a '[' on the next line is ordinary text.                                    %
+%     - An unknown key is an error.                                                 %
+%     - The common keys of the objects (figures, tables, programs, pseudocode,      %
+%       equations) are:                                                             %
+%       - label=<label>: replaces the automatic label (or gives one when there      %
+%                        is none); the prefix (fig:, tab:, ...) is added.           %
+%       - short=<text>: name used in the list (same as the [<short>] argument,      %
+%                       which it overrides).                                        %
+%                                                                                   %
+% Options of the packages loaded by mypackage                                       %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Every package loaded by mypackage has a package (and class) option with its   %
+%     name: adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,  %
+%     enumitem, fontenc, geometry, graphicx, hyperref, mhchem, minted, multirow,    %
+%     siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor.         %
+%       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{mypackage}   %
+%       \documentclass[geometry={margin=2cm}]{myreport}                             %
+%     The options of a package, from the weakest to the strongest:                  %
+%       - the defaults of mypackage (hyperref: black coloured links; geometry:      %
+%         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
+%         caption: format=plain, labelfont=bf, justification=justified;             %
+%         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
+%         skins, minted; mhchem: version=4);                                        %
+%       - the options passed with \PassOptionsToPackage{...}{<package>} before;     %
+%       - the key <package>={...}.                                                  %
+%     myreport also has keys for the packages it loads itself: amsmath, amsfonts,   %
+%     amssymb and the font packages (lmodern, tgtermes, tgpagella, tgbonum,         %
+%     tgschola, mathptmx, utopia, palatino, bookman, charter, tgadventor,           %
+%     tgheros, helvet, tgcursor, courier, newtxtext, newtxmath); these can          %
+%     only be class options.                                                        %
+%     A package loaded before mypackage keeps the options it was loaded with;       %
+%     the defaults and the key are then given to its setup command.                 %
+%     A value containing a command (fontsize=\small) cannot be a class option:      %
+%     use \mypackagesetup.                                                          %
+%                                                                                   %
+% \mypackagesetup{<keys>}                                                           %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Sets the options of mypackage after loading: paths, position, toc, size,      %
+%     units,                                                                        %
+%     and the package keys, which go through the setup command of the package:      %
+%     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
+%     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
+%     minted (\setminted), tcolorbox (\tcbset), enumitem (\setlist), graphicx       %
+%     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
+%     (\ExecuteQuoteOptions), bookmark (\bookmarksetup), siunitx (\sisetup).        %
+%     lang and the other packages can only be set when loading (error).             %
+%                                                                                   %
+% Hooks                                                                             %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Code given with \AddToHook{<hook>}{<code>} in the preamble runs at fixed      %
+%     places (names fixed until the 0.8.0 rename, where mypackage/ and myreport/    %
+%     become stu/):                                                                 %
+%     - mypackage/<object>/before: inside the object, before its content;           %
+%       mypackage/<object>/after: after its caption, still inside. Objects:         %
+%       figure, subfig (the mysubfig group), subfigure, table, subtab,              %
+%       subtable, program, pseudocode, equation (around the equation).              %
+%     - mypackage/caption: at the start of every caption; mypackage/subcaption:     %
+%       at the start of the captions of sub-figures and sub-tables. A caption       %
+%       may be typeset more than once (it is measured first): put settings          %
+%       there (\itshape, \small), not text.                                         %
+%     - myreport/<level>/before (part, chapter, section, subsection,                %
+%       subsubsection): after the page break, before the heading;                   %
+%       myreport/<level>/after: after the heading. Also for the abstract, the       %
+%       lists, the introduction and the bibliography heading (at their level).      %
+%     - myreport/titlepage/before, .../after: inside the title page.                %
+%     - myreport/bibliography/before, .../after: around the bibliography.           %
+%     Example: \AddToHook{mypackage/caption}{\small}                                %
+%                                                                                   %
+% Values and units                                                                  %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     \myqty[<keys>]{<number>}{<unit>}: a quantity (siunitx \qty). The unit is a    %
+%     siunitx unit (\kilo\metre\per\hour); it is converted into the unit system     %
+%     of the document (option units=) or of the key system=.                        %
+%     \myvalue[<keys>]{<name>}{<number or expression>}{<unit>}: declares a value;   %
+%       keys uncertainty=<number>, symbol=<math>, name=<text>. An expression uses   %
+%       numbers, the names of values declared before (letters, digits, _) and       %
+%       the functions of \fpeval (sqrt, sin, ...): {m * g}. A name that is not      %
+%       declared is an error, and so is any other character (text values are        %
+%       not allowed). Declaring a name again warns and replaces it.                 %
+%     \myvalues{<file>}: reads a file of \myvalue lines (the values file).          %
+%     \val[<keys>]{<name>} (number and unit), \valnum, \valunit, \valname,          %
+%       \valsymbol (in math): recall a value; \val[uncertainty]{g} shows its        %
+%       uncertainty.                                                                %
+%     Keys of \myqty and \val:                                                      %
+%     - system=<SI|imperial|<system>|none>: overrides the option units=;            %
+%     - display=converted|original|both (both: converted, then the original in      %
+%       parentheses);                                                               %
+%     - precision=<figures>: rounds to that many significant figures;               %
+%     - difference: a temperature difference (no offset);                           %
+%     - uncertainty (\val) or uncertainty=<number> (\myqty): shows +-;              %
+%     - siunitx={<options>}: options of \qty.                                       %
+%     Rounding: a converted or computed number keeps the significant figures of     %
+%     the number typed (5 -> 1, 5.00 -> 3); with an uncertainty, it is rounded      %
+%     to the uncertainty. A number shown as typed is not rounded.                   %
+%     Conversion: unit by unit (prefixes folded into the number, \per,              %
+%     \square, \cubic, \squared, \cubed, \tothe{n}); a unit missing from the        %
+%     system is kept; a unit written as text ({m/s}) is never converted.            %
+%     Temperatures get their offset only as a lone unit without prefix.             %
+%     Systems: SI (imperial and US units into SI) and imperial (SI into             %
+%     imperial: foot, pound, poundforce, psi, gallon, degreeFahrenheit,             %
+%     horsepower, BTU). The units \inch, \foot, \yard, \mile, \ounce,               %
+%     \pound, \poundforce, \psi, \gallon, \fluidounce, \acre,                       %
+%     \degreeFahrenheit, \horsepower and \BTU are siunitx units (they work in       %
+%     \qty, \unit and S columns).                                                   %
+%     \mynewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}:   %
+%     a new system: <number in target> = <number> * <factor> + <offset>.            %
+%       \mynewunitsystem{cgs}{\metre = {\centi\metre, 100},                         %
+%         \kilogram = {\gram, 1000}}                                                %
+%     siunitx is loaded by mypackage (key siunitx={...}, \sisetup).                 %
+%                                                                                   %
+% Checks (errors and warnings)                                                      %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     - A placement (position=..., the trailing [<placement>] of a float) is made   %
+%       of the letters h, t, b, p, H and !; any other value is an error (a key      %
+%       keeps its previous value, a float uses LaTeX's default placement).          %
+%     - \mysubfigure and mysubtable outside a float (mysubfig, mysubtab, figure,    %
+%       table, ...) are an error and are left out.                                  %
+%     - The first \printbibliography (or \mybibliography) warns when the file of   %
+%       paths={sources=...} does not exist.                                         %
+%     - myreport: sectioning accepts break or nobreak, text={fontsize=...} 10pt,    %
+%       11pt or 12pt, text={fontfamily=...} a known family (otherwise an error and  %
+%       cmr).                                                                       %
+%     - Unknown keys of every command are errors (since 0.7.5).                     %
+%     - The oldest LaTeX tested is 2023-11-01 (TeX Live 2023).                      %
+%                                                                                   %
+% \myabstract                                                                       %
+% \myabstract*                                                                      %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an abstract on a new blank page.                                      %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
+%     The starred form does not add a line in the table of contents.                %
+%     The first abstract has the label 'abst' (\myref{abst}).                       %
 %                                                                                   %
-% \myabstract*[<label>]                                                             %
+% Layout and page numbering (class options)                                         %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates an abstract on a new blank page.                                      %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
+%     layout={...}:                                                                 %
+%       - paper=a4|a5|b5|letter|legal|executive (default a4);                       %
+%       - margins=<length> (every margin) or margins={top=..., bottom=...,          %
+%         left=..., right=..., inner=..., outer=..., binding=...} (binding:         %
+%         offset for the binding); default 2.5cm;                                   %
+%       - sides=one|two: one- or two-sided (two: chapters open on the right);       %
+%       - spacing=single|onehalf|double|<factor>|<length> (onehalf and double       %
+%         as the setspace package; a length is the distance between lines);         %
+%       - mode=print: two-sided, black links; mode=screen: one-sided,               %
+%         coloured links. sides=, geometry={...} and hyperref={...} win.            %
+%     pagenumbering={...}:                                                          %
+%       - front=roman (default): the title page is i (not printed), then            %
+%         the abstract and the lists ii, iii, ...;                                  %
+%       - main=arabic (default): from 1 at the introduction or the first            %
+%         heading;                                                                  %
+%       - annex=per-annex (default): A-1, A-2, ..., B-1, ...; continue: the         %
+%         numbers of the main matter go on; alph: a, b, ..., z, aa, ...;            %
+%       - bib=continue (default): the numbers of the main matter go on; or          %
+%         a style of its own (roman, arabic, ...), from 1.                          %
+%       A part of the document left and resumed (main matter after the              %
+%       annexes, ...) continues its numbers.                                        %
 %                                                                                   %
-% \myintroduction[<label>]                                                          %
+% \myintroduction                                                                   %
+% \myintroduction*                                                                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates an introduction on a new blank page.                                  %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
+%     Creates an unnumbered introduction on a new blank page, at the highest        %
+%     sectioning level used, and starts the arabic page numbering.                  %
+%     The starred form does not add a line in the table of contents.                %
+%     The first introduction has the label 'intro' (\myref{intro}).                 %
 %                                                                                   %
-% \myintroduction*[<label>]                                                         %
+% \mypart[<keys>]{<title>}                                                          %
+% \mychapter[<keys>]{<title>}                                                       %
+% \mysection[<keys>]{<title>}                                                       %
+% \mysubsection[<keys>]{<title>}                                                    %
+% \mysubsubsection[<keys>]{<title>}                                                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates an introduction on a new blank page.                                  %
-%     Does not add a line in the table of contents.                                 %
+%     Creates a sectioning title and adds a line in the table of contents.          %
+%     Parts and chapters start on a new page (class option 'sectioning').           %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mypart{<title>}[<label>]                                                         %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a part title on a new blank page.                                     %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
+%     - <keys> (optional):                                                          %
+%       - label=<label>: label to be able to reference, with the prefix of the      %
+%                        level: part:, chap:, sec:, subsec:, subsubsec:             %
+%                        (ann:<prefix> inside myannex).                             %
+%       - number=<n>: sets the number of this title (the next ones follow).         %
+%       - short=<text>: text used in the table of contents.                         %
+%       - name=<word> (\mypart only): replaces the word "Part".                     %
 %     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
 %                                                                                   %
-% \mypart*{<title>}[<label>]                                                        %
+% \mypart*{<title>}                                                                 %
+% \mychapter*{<title>}                                                              %
+% \mysection*{<title>}                                                              %
+% \mysubsection*{<title>}                                                           %
+% \mysubsubsection*{<title>}                                                        %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a part title on a new blank page.                                     %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
+%     Creates an unnumbered title that is not in the table of contents.             %
 %                                                                                   %
-% \mychapter{<title>}[<label>]                                                      %
+% \begin{myannex}                                                                   %
+% \end{myannex}                                                                     %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a chapter title on a new blank page.                                  %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
+%     The sectioning commands inside the environment create annexes:                %
+%     numbered A, B, ..., labelled ann:<prefix>:<label>, with their own page        %
+%     numbering (A-1, A-2, ...; class option pagenumbering={annex=...}). The        %
+%     counters of the main matter are restored at the end.                          %
+%     Page breaks in the annexes: class option sectioning={annex=...}:              %
+%       - annex=<break|nobreak>: every level of the annexes;                        %
+%       - annex={part=..., chapter=..., section=..., subsection=...,                %
+%         subsubsection=...}: those levels only;                                    %
+%       - a level not given breaks as in the main matter.                           %
+%     The highest level of an annex always starts a new page.                      %
 %                                                                                   %
-% \mychapter*{<title>}[<label>]                                                     %
+% \mytableofcontents                                                                %
+% \mylistoffigures                                                                  %
+% \mylistoftables                                                                   %
+% \mylistofprograms                                                                 %
+% \mylistofequations                                                                %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a chapter title on a new blank page.                                  %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
+%     Creates the table of contents or a list on a new blank page, with a line      %
+%     in the table of contents. The starred forms (\mytableofcontents*, ...)        %
+%     do not add that line.                                                         %
+%     Their labels are fixed: 'toc', 'lof', 'lot', 'lop' and 'loe' (the first       %
+%     one of each kind). \myref{lof} writes "List of Figures".                      %
 %                                                                                   %
-% \mysection{<title>}[<label>]                                                      %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a section title on the same page as before.                           %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mysection*{<title>}[<label>]                                                     %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a section title on the same page as before.                           %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mysubsection{<title>}[<label>]                                                   %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a subsection title on the same page as before.                        %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mysubsection*{<title>}[<label>]                                                  %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a subsection title on the same page as before.                        %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mysubsubsection{<title>}[<label>]                                                %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a subsubsection title on the same page as before.                     %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mysubsubsection*{<title>}[<label>]                                               %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a subsubsection title on the same page as before.                     %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <title>: text containing the title.                                         %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \myannex[<label>]                                                                 %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates an annex on a new blank page.                                         %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \myannex*[<label>]                                                                %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates an annex on a new blank page.                                         %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mytableofcontents[<label>]                                                       %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a table of contents on a new blank page.                              %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mytableofcontents*[<label>]                                                      %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a table of contents on a new blank page.                              %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mylistoffigures[<label>]                                                         %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a list of figures on a new blank page.                                %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mylistoffigures*[<label>]                                                        %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a list of figures on a new blank page.                                %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mylistoftables[<label>]                                                          %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a list of tables on a new blank page.                                 %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mylistoftables*[<label>]                                                         %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a list of tables on a new blank page.                                 %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mylistofprograms[<label>]                                                        %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a list of programs on a new blank page.                               %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mylistofprograms*[<label>]                                                       %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a list of programs on a new blank page.                               %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mylistofequations[<label>]                                                       %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a list of equations on a new blank page.                              %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mylistofequations*[<label>]                                                      %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a list of equations on a new blank page.                              %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mybibliography[<label>]                                                          %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a bibliography on a new blank page.                                   %
-%     Adds a line in the table of contents.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
-%                                                                                   %
-% \mybibliography*[<label>]                                                         %
+% \mybibliography                                                                   %
+% \mybibliography*                                                                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a bibliography on a new blank page.                                   %
@@ -269,213 +272,263 @@
 %       - reports                                                                   %
 %       - websites                                                                  %
 %       - patents                                                                   %
-%     Does not add a line in the table of contents.                                 %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference.                          %
+%     The starred form does not add a line in the table of contents.                %
+%     Its label is fixed: 'bib'.                                                    %
 %                                                                                   %
-% \myfigure[<options>]{<file>}[<short>]{<caption>}[<positon>]                       %
+% \mycourse[id=<course ID>]{<course name>}                                          %
+% \myaddprofessor[gender=f|m]{<last name>}{<first name>}                            %
+% \myaddassistant[gender=f|m]{<last name>}{<first name>}                            %
+% \myaddauthor[gender=f|m, id=<student ID>]{<last name>}{<first name>}              %
+% \myacademicyear{<text>}                                                           %
+% \mytitle[underline=true|false]{<title>}                                           %
+% \mysubtitle{<subtitle>}                                                           %
+% \myimage[<options>]{<file>}                                                       %
+% \mylogo[<options>]{<file>}                                                        %
+% \mydate{<date>}                                                                   %
+% \mymaketitle[style=1|2, margins=title|page]                                       %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a figure that can be referenced with an image and a caption.          %
-%     Adds a line in the list of figures.                                           %
+%     Fill in and create the title page.                                            %
+%     - gender= (default m) chooses the words: "Professor" or "Professors",         %
+%       "Professeure", ... The 'add' commands can be repeated.                      %
+%     - id= of \mycourse is shown after the course name; id= of \myaddauthor        %
+%       is shown after the author's name.                                           %
+%     - underline= (default true): underlines the title.                            %
+%     - \myacademicyear default: \mycurrentacyear. \mydate default: \today.         %
+%       An empty value (\mydate{}) is not shown.                                    %
+%     - \myimage default: width=1. \mylogo default: height=0.035.                   %
+%     - The PDF properties Title and Author are filled from \mytitle and the        %
+%       \myaddauthor names ("First Last", separated by commas), unless the          %
+%       document sets them (hyperref={pdftitle=..., pdfauthor=...} or               %
+%       \hypersetup).                                                               %
+%     - style= (default 1): the layout of the title page. margins=title             %
+%       (default) uses the title-page margins, margins=page keeps the current       %
+%       ones.                                                                       %
+%                                                                                   %
+% Sizes                                                                             %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Every size of a command (width=, height=, the <width> of \mysubfigure,        %
+%     numwidth= of \myprogram) is a number or a length. A number is read            %
+%     according to the base, set for the document with the package (or class)       %
+%     option size=<base> and for one command with its option base=<base>:           %
+%     - text (default): a fraction, between 0 and 1, of the text width (for a       %
+%       width) or of the text height (for a height): 0.5 is half the width.         %
+%       Inside a subfigure, the text width is the width of the subfigure.           %
+%     - none: as in LaTeX, every size needs a unit (5cm); a number is an error.     %
+%     - a unit (em, ex, pt, pc, in, cm, mm, bp, dd, cc, sp, px): the unit of        %
+%       the numbers (with base=cm, 5 is 5cm).                                       %
+%     A length (5cm, 2em, 0.3\linewidth, ...) is always used as it is.              %
+%   Package option:                                                                 %
+%   ---------------                                                                 %
+%     size=<base> or size={<keys>}, with the keys:                                  %
+%     - base: see above. By default, 'text'.                                        %
+%     - gap: the space between two subfigures of a row (a size).                    %
+%            By default, '1em'.                                                     %
+%     - figure: the size of \myfigure and \myinclude when their options give        %
+%               none. By default, 'height=0.2'.                                     %
+%     - subfigure: the size of the image of \mysubfigure when its options give      %
+%                  none. By default, 'width=1' (the width of the subfigure).        %
+%     - program: the width of \myprogram and \myincludeprogram when their           %
+%                options give none. By default, the width of the line.              %
+%     The defaults keep the base given with them: size={base=cm} does not make      %
+%     'height=0.2' a height of 0.2cm; size={base=cm, figure={height=5}} does        %
+%     give a height of 5cm.                                                         %
+%                                                                                   %
+%                                                                                   %
+% \myfigure[<options>]{<file>}[<short>]{<caption>}[<position>]                      %
+% \myfigure*[<options>]{<file>}{<caption>}[<position>]                              %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Creates a figure with an image and a caption.                                 %
+%     The starred form does not add a line in the list of figures.                  %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <options> (optional): can have 'height=' and/or 'width=' to a percentage    %
-%                             of the page height/width respectively.                %
-%                             By default, 'height=0.2'.                             %
+%     - <options> (optional): 'label=', 'short=' (see "General rules"),             %
+%                             'width=' and/or 'height=' (sizes, see "Sizes"         %
+%                             above), 'base=' (how these sizes are read),           %
+%                             'natural' (natural size of the image).                %
+%                             With both sizes, the image keeps its proportions      %
+%                             and fits in the box.                                  %
+%                             By default, 'height=0.2' (package option              %
+%                             size={figure=...}).                                   %
 %     - <file>: name of the image with the extension (.svg, .png, .jpeg, ...).      %
 %               File must be located in the folder set by the class option          %
 %               'images'.                                                           %
-%               The file name (without the extension) is used as the label.         %
+%               The label is fig:<file name without extension>, or                  %
+%               fig:<label> with 'label='.                                          %
 %     - <short> (optional): name used in the list of figures.                       %
 %                           By default, it is equal to <caption>.                   %
 %     - <caption>: the caption of the figure, shown underneath it.                  %
 %     - <position> (optional): the position of the figure.                          %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \myfigure*[<options>]{<file>}{<caption>}[<positon>]                               %
+% \begin{mysubfig}[<keys>]{<caption>}[<position>]                                   %
+% \end{mysubfig}                                                                    %
+% \begin{mysubfig*}[<keys>]{<caption>}[<position>]                                  %
+% \end{mysubfig*}                                                                   %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a figure that can be referenced with an image and a caption.          %
-%     Does not add a line in the list of figures.                                   %
+%     Creates a figure made of subfigures (\mysubfigure), with a caption.           %
+%     The starred form does not add a line in the list of figures.                  %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <options> (optional): can have 'height=' and/or 'width=' to a percentage    %
-%                             of the page height/width respectively.                %
-%                             By default, 'height=0.2'.                             %
-%     - <file>: name of the image with the extension (.svg, .png, .jpeg, ...).      %
-%               File must be located in the folder set by the class option          %
-%               'images'.                                                           %
-%               The file name (without the extension) is used as the label.         %
+%     - <keys> (optional): 'label=<label>': the figure is fig:<label> and its       %
+%                          subfigures fig:<label>:a, fig:<label>:b, ...             %
+%                          Without it, they have no label.                          %
+%                          'short=' (not for mysubfig*): name used in the list      %
+%                          of figures; by default, it is equal to <caption>.        %
 %     - <caption>: the caption of the figure, shown underneath it.                  %
 %     - <position> (optional): the position of the figure.                          %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \begin{mysub}{<label>}[<short>]{<caption>}[<position>]                            %
-% \end{mysub}                                                                       %
+% \mysubfigure[<options>]{<file>}[<caption>]{<width>}[<alignment>]                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a subfigure environment that can be referenced with a caption.        %
-%     Adds a line in the list of figures.                                           %
+%     Creates a subfigure (a), (b), ... with an image and a subcaption.             %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <label>: label to be able to reference. Also used as subfigure reference.   %
-%     - <short> (optional): name used in the list of figures.                       %
-%                           By default, it is equal to <caption>.                   %
-%     - <caption>: the caption of the figure, shown underneath it.                  %
-%     - <position> (optional): the position of the figure.                          %
-%                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
-%                                                                                   %
-% \begin{mysub*}{<label>}{<caption>}[<position>]                                    %
-% \end{mysub*}                                                                      %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a subfigure environment that can be referenced with a caption.        %
-%     Does not add a line in the list of figures.                                   %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label>: label to be able to reference. Also used as subfigure reference.   %
-%     - <caption>: the caption of the figure, shown underneath it.                  %
-%     - <position> (optional): the position of the figure.                          %
-%                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
-%                                                                                   %
-% \mysubfigure[<options>]{<file>}[<caption>]{<width>}[<positon>]                    %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a subfigure that can be referenced with an image and a subcaption.    %
-%     Does not add a line in the list of figures.                                   %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <options> (optional): can have 'height=' and/or 'width=' to a percentage    %
-%                             of the subpage height/width respectively.             %
-%                             By default, 'width=1'.                                %
+%     - <options> (optional): 'width=', 'height=', 'base=' and 'natural' as for     %
+%                             \myfigure, relative to the subfigure (width=1 is      %
+%                             the width of the subfigure). 'base=' also applies     %
+%                             to <width>.                                           %
+%                             By default, 'width=1' (package option                 %
+%                             size={subfigure=...}).                                %
+%                             'label=<label>' gives this subfigure the label        %
+%                             fig:<label> instead of fig:<group>:<letter>.          %
 %     - <file>: name of the image with the extension (.svg, .png, .jpeg, ...).      %
 %               File must be located in the folder set by the class option          %
 %               'images'.                                                           %
 %     - <caption> (optional): the subcaption of the subfigure, shown underneath it. %
-%     - <width>: the width of the subfigure environment as a percentage             %
-%                of the page width.                                                 %
-%     - <position> (optional): the position of the subfigure.                       %
-%                              Can be 'c', 't', 'T', 'b', 'B' or a                  %
-%                              combination of them.                                 %
-%                              By default, 'T' is used.                             %
+%     - <width>: the width of the subfigure (a size, see "Sizes").                  %
+%                With base=text, a fraction of the space left in its row by the     %
+%                gaps between the subfigures (package option size={gap=...}):       %
+%                widths that add up to 1 fill the row exactly. A row ends at        %
+%                '\\' or at a blank line. When the widths of a row add up to        %
+%                more than 1, a warning is given (they are not scaled down).        %
+%                The spaces between two \mysubfigure are replaced by the gap;       %
+%                '\hfill' is kept (it fills what the widths leave).                 %
+%     - <alignment> (optional): how the subfigures of a row are aligned:            %
+%                               't': the bottoms of the images line up, so the      %
+%                               captions start on the same line;                    %
+%                               'T': the tops of the images line up;                %
+%                               'b': the last lines of the captions line up;        %
+%                               'c': the subfigures are centred.                    %
+%                               By default, 't' is used.                            %
 %                                                                                   %
-% \myprogram[<options>]{<label>}{<file>}{<lang>}[<short>]{<caption>}[<position>]    %
+% \begin{mysubtab}[<keys>]{<caption>}[<position>]                                   %
+% \end{mysubtab}                                                                    %
+% \begin{mysubtab*}[<keys>]{<caption>}[<position>]                                  %
+% \end{mysubtab*}                                                                   %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a figure of the program that can be referenced.                       %
-%     Adds a line in the list of programs.                                          %
+%     Creates a table made of sub-tables (mysubtable environments), with a          %
+%     caption. The same as mysubfig, with tab: labels and the list of tables.       %
+%                                                                                   %
+% \begin{mysubtable}[<options>]{<columns>}[<caption>]{<width>}[<alignment>]         %
+% \end{mysubtable}                                                                  %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     A sub-table (a), (b), ... of a mysubtab group, labelled                       %
+%     tab:<group>:<letter> when the group has a label.                              %
+%     The rows of the table are written inside the environment.                     %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <options> (optional): can be 'bgcol=', 'framecol=', 'numcol=', 'numbgcol=', %
-%                             'numwidth=', or 'minted={<minted options>}'.          %
-%                              /!\ Ask for more info on options and command /!\     %
-%     - <label>: label to be able to reference.                                     %
+%     - <options> (optional): 'base=' (see "Sizes"), applies to <width>;            %
+%                             'label=<label>': the label tab:<label> instead.       %
+%     - <columns>: the columns, as for mytable.                                     %
+%     - <caption> (optional): the subcaption, shown underneath it.                  %
+%     - <width>: the width of the sub-table, with the same rules as the             %
+%                <width> of \mysubfigure (rows, gaps, warnings).                    %
+%     - <alignment> (optional): the vertical alignment, as for \mysubfigure         %
+%                               ('t': the bottom rows line up, the default).        %
+%                                                                                   %
+% \myprogram[<options>]{<file>}{<lang>}[<short>]{<caption>}[<position>]             %
+% \myprogram*[<options>]{<file>}{<lang>}{<caption>}[<position>]                     %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Creates a listing of a program with a caption.                                %
+%     The starred form does not add a line in the list of programs.                 %
+%   Parameters:                                                                     %
+%   -----------                                                                     %
+%     - <options> (optional): 'label=', 'short=' (see "General rules"),             %
+%                             'bgcol=', 'framecol=', 'numcol=', 'numbgcol=',        %
+%                             'numwidth=' (a size, or 'auto'), 'width=' (a size:    %
+%                             the width of the listing, centred; by default the     %
+%                             width of the line), 'base=' (see "Sizes"), or         %
+%                             'minted={<minted options>}'.                          %
 %     - <file>: name of the file with the extension (.c, .py, .java, ...).          %
 %               File must be located in the folder set by the class option          %
 %               'code'.                                                             %
+%               The label is code:<extension>:<file name without extension>,        %
+%               or code:<extension>:<label> with 'label='.                          %
 %     - <lang>: the program's language (c, python, java, ...).                      %
 %     - <short> (optional): name used in the list of programs.                      %
 %                           By default, it is equal to <caption>.                   %
 %     - <caption>: the caption of the program, shown underneath it.                 %
 %     - <position> (optional): the position of the figure.                          %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \myprogram*[<options>]{<label>}{<file>}{<lang>}{<caption>}[<position>]            %
+% \myincludeprogram[<options>]{<file>}{<lang>}                                      %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a figure of the program that can be referenced.                       %
-%     Does not add a line in the list of programs.                                  %
+%     The listing alone, without a caption or a float.                              %
+%                                                                                   %
+% \begin{mypseudocode}[<keys>]{<caption>}[<position>]                               %
+% \end{mypseudocode}                                                                %
+% \begin{mypseudocode*}[<keys>]{<caption>}[<position>]                              %
+% \end{mypseudocode*}                                                               %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     Pseudocode written with the commands of clrscode3e (loaded by mypackage),     %
+%     with a caption. The starred form is not in the list of programs.              %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <options> (optional): can be 'bgcol=', 'framecol=', 'numcol=', 'numbgcol=', %
-%                             'numwidth=', or 'minted={<minted options>}'.          %
-%                              /!\ Ask for more info on options and command /!\     %
-%     - <label>: label to be able to reference.                                     %
-%     - <file>: name of the file with the extension (.c, .py, .java, ...).          %
-%               File must be located in the folder set by the class option          %
-%               'code'.                                                             %
-%     - <lang>: the program's language (c, python, java, ...).                      %
-%     - <caption>: the caption of the program, shown underneath it.                 %
-%     - <position> (optional): the position of the figure.                          %
-%                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%     - <keys> (optional): 'label=<label>' (label code:pseudo:<label>; without      %
+%                          it, there is none), 'short=' (not for the starred        %
+%                          form).                                                   %
+%     - <caption>: the caption, shown underneath it.                                %
+%     - <position> (optional): the position, as for \myprogram.                     %
 %                                                                                   %
-% \begin{myequation}[<label>]{<name>}                                               %
+% \begin{myequation}[label=<label>, name=<name>]                                    %
 % \end{myequation}                                                                  %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates an environment to write math equations.                               %
-%     You can also align equations with the '&' symbol.                             %
-%     Adds a line in the list of equations.                                         %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label> (optional): label to be able to reference which adds a number       %
-%                           on the right of the equation.                           %
-%     - <name>: name of the equation to be showned in the list of equations .       %
-%                                                                                   %
-% \begin{myequation*}[<label>]                                                      %
+% \begin{myequation*}[name=<name>]                                                  %
 % \end{myequation*}                                                                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an environment to write math equations.                               %
 %     You can also align equations with the '&' symbol.                             %
-%     Does not add a line in the list of equations.                                 %
+%     myequation is always numbered; myequation* is not numbered.                   %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <label> (optional): label to be able to reference which adds a number       %
-%                           on the right of the equation.                           %
+%     - label=<label> (optional, myequation only): label eq:<label>.                %
+%     - name=<name> (optional): adds a line in the list of equations (without       %
+%                               a number for myequation*). Without it, the          %
+%                               equation is not listed.                             %
 %                                                                                   %
-% \begin{mytable}[<options>]{<columns>}{<label>}[<short>]{<caption>}[<positon>]     %
+% \begin{mytable}[<options>]{<columns>}[<short>]{<caption>}[<position>]             %
 % \end{mytable}                                                                     %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Creates a table that can be referenced and have alternating colored rows.     %
-%     Adds a line in the list of tables.                                            %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <options> (optional): can have 'firstrow=', 'contrastcol=',                 %
-%                             or 'defaultcol='.                                     %
-%                             'firstrow', when the row colors start.                %
-%                             'contrastcol=', the color of the contrast rows.       %
-%                             'defaultcol=', the table's default color.             %
-%                             By default, 'firstrow=1' and 'contrastcol=gray!25'.   %
-%     - <columns>: The number and type of columns.                                  %
-%                  Can be 'c' (centered), 'l' (left-justified),                     %
-%                  'r' (right-justified), 'p{<width>}' (top),                       %
-%                  'm{<width>}' {middle, vertically} or 'b{<width>}' (bottom).      %
-%                  Can also have '|' for a border or '||' for a double border.      %
-%                  Can also add '>{\center\arraybackslash}',                        %
-%                  '>{\raggedright\arraybackslash}' or                              %
-%                  '>{\raggedleft\arraybackslash}' before one of the column types   %
-%                  to align in the center, left or right respectively.              %
-%     - <label>: label to be able to reference the table.                           %
-%     - <short> (optional): name used in the list of tables.                        %
-%                           By default, it is equal to <caption>.                   %
-%     - <caption>: the caption of the table, shown underneath it.                   %
-%     - <position> (optional): the position of the figure.                          %
-%                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
-%                                                                                   %
-% \begin{mytable*}[<options>]{<columns>}{<label>}{<caption>}[<positon>]             %
+% \begin{mytable*}[<options>]{<columns>}{<caption>}[<position>]                     %
 % \end{mytable*}                                                                    %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a table that can be referenced and have alternating colored rows.     %
-%     Does note add a line in the list of tables.                                   %
+%     Creates a table with alternating colored rows and a caption.                  %
+%     The caption is as wide as the table (at least 3/4 of the line).               %
+%     The starred form does not add a line in the list of tables.                   %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <options> (optional): can have 'firstrow=', 'contrastcol=',                 %
-%                             or 'defaultcol='.                                     %
+%     - <options> (optional): 'label=<label>' (label tab:<label>; without it,       %
+%                             there is none), 'short=' (see "General rules"),       %
+%                             'firstrow=', 'contrastcol=', 'defaultcol=',           %
+%                             'oddcol=' and 'evencol='.                             %
 %                             'firstrow', when the row colors start.                %
 %                             'contrastcol=', the color of the contrast rows.       %
 %                             'defaultcol=', the table's default color.             %
+%                             'oddcol=' / 'evencol=': explicit colors,              %
+%                             overriding the two previous keys.                     %
 %                             By default, 'firstrow=1' and 'contrastcol=gray!25'.   %
 %     - <columns>: The number and type of columns.                                  %
 %                  Can be 'c' (centered), 'l' (left-justified),                     %
@@ -486,48 +539,33 @@
 %                  '>{\raggedright\arraybackslash}' or                              %
 %                  '>{\raggedleft\arraybackslash}' before one of the column types   %
 %                  to align in the center, left or right respectively.              %
-%     - <label>: label to be able to reference the table.                           %
+%     - <short> (optional): name used in the list of tables.                        %
+%                           By default, it is equal to <caption>.                   %
 %     - <caption>: the caption of the table, shown underneath it.                   %
-%     - <position> (optional): the position of the figure.                          %
+%     - <position> (optional): the position of the table.                           %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
-%                              By default, 'h' is used.                             %
+%                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \myref[]{<label>}                                                                 %
+% \myref[prefix=<text>]{<label>}                                                    %
+% \myseeref[prefix=<text>]{<label>}                                                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Reference a label and adds the type of label as text before the number.       %
+%     References a label and writes the kind of object before the number            %
+%     ("Figure 1.2"), as one link. \myseeref adds "see" ("see Figure 1.2").         %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - <prefix> (optional): text to add to the begin of the reference.             %
-%                            By default, prefix is ''.                              %
+%     - prefix=<text> (optional): text added at the beginning of the                %
+%                                 reference. Use braces to keep a final             %
+%                                 space: prefix={the }.                             %
 %     - <label>: the label with a prefix.                                           %
-%                The prefixes can be 'abst:' for the abstract,                      %
-%                'intro:' for the introduction, 'part:' for a part,                 %
-%                'chap:' for a chapter, 'sec:' for a section,                       %
-%                'subsec:' for a subsection, 'subsubsection:' for a subsubsection,  %
-%                'ann:' for an annex, 'toc:' for the table of contents,             %
-%                'lof:' for the list of figures, 'lot' for the list of tables,      %
-%                'lop:' for the list of programs, 'loe:' for the list of equations, %
-%                'fig:' for figures, 'tab:' for tables, 'code:' for programs,       %
-%                or 'eq:' for equations.                                            %
-%                                                                                   %
-% \myseeref{<label>}                                                                %
-%   Description:                                                                    %
-%   ------------                                                                    %
-%     Reference a label and adds 'see' as well as the type of label                 %
-%     as text before the number.                                                    %
-%   Parameters:                                                                     %
-%   -----------                                                                     %
-%     - <label>: the label with a prefix.                                           %
-%                The prefixes can be 'abst:' for the abstract,                      %
-%                'intro:' for the introduction, 'part:' for a part,                 %
-%                'chap:' for a chapter, 'sec:' for a section,                       %
-%                'subsec:' for a subsection, 'subsubsection:' for a subsubsection,  %
-%                'ann:' for an annex, 'toc:' for the table of contents,             %
-%                'lof:' for the list of figures, 'lot' for the list of tables,      %
-%                'lop:' for the list of programs, 'loe:' for the list of equations, %
-%                'fig:' for figures, 'tab:' for tables, 'code:' for programs,       %
-%                or 'eq:' for equations.                                            %
+%                The labels can be 'abst' for the abstract, 'intro' for the         %
+%                introduction, 'toc', 'lof', 'lot', 'lop', 'loe' for the table      %
+%                of contents and the lists, 'bib' for the bibliography (these       %
+%                give their name, not a number); the prefixes 'part:' for a         %
+%                part, 'chap:' for a chapter, 'sec:' for a section, 'subsec:'       %
+%                for a subsection, 'subsubsec:' for a subsubsection, 'ann:' for     %
+%                an annex, 'fig:' for figures, 'tab:' for tables, 'code:' for       %
+%                programs and pseudocode, or 'eq:' for equations.                   %
 %                                                                                   %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,16 @@
+% pkg-options-preloaded: a package loaded before mypackage keeps the options
+% it was loaded with; the defaults of mypackage and the key are applied with
+% its setup command (here \hypersetup).
+\input{regression-test}
+\documentclass{article}
+\usepackage[colorlinks=false, urlcolor=green]{hyperref}
+\usepackage[hyperref={citecolor=blue}]{mypackage}
+\input{mytest-helpers}
+\makeatletter
+\begin{document}
+\START
+\TYPE{colorlinks (document): \ifHy@colorlinks true\else false\fi}
+\TYPE{urlcolor (document): \@urlcolor}
+\TYPE{linkcolor (default): \@linkcolor}
+\TYPE{citecolor (key): \@citecolor}
+\end{document}

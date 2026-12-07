@@ -7,10 +7,10 @@ VAR l__mypackage_lang_tl=[british]
 VAR l__mypackage_path_images_tl=[images/]
 VAR l__mypackage_path_code_tl=[code/]
 VAR l__mypackage_path_sources_tl=[sources/sources.bib]
-VAR l__mypackage_position_figure_tl=[h]
-VAR l__mypackage_position_table_tl=[h]
-VAR l__mypackage_position_program_tl=[h]
-VAR l__mypackage_position_pseudocode_tl=[h]
+VAR l__mypackage_position_figure_tl=[htbp]
+VAR l__mypackage_position_table_tl=[htbp]
+VAR l__mypackage_position_program_tl=[htbp]
+VAR l__mypackage_position_pseudocode_tl=[htbp]
 VAR l__mypackage_toc_depth_int=[2]
 VAR l__mypackage_toc_annexdepth_int=[0]
 VAR l__mypackage_toc_bibdepth_int=[1]
@@ -24,11 +24,14 @@ part=0, chapter=1, section=2, subsection=3, subsubsection=4
 TEST 3: Required packages are loaded
 ============================================================
 adjustbox: loaded
+amsmath: loaded
 babel: loaded
 bbm: loaded
 biblatex: loaded
+bookmark: loaded
 caption: loaded
-chemmacros: loaded
+clrscode3e: loaded
+csquotes: loaded
 enumitem: loaded
 geometry: loaded
 graphicx: loaded
@@ -66,8 +69,11 @@ mychapterbox: ok
 mysectionbox: ok
 mysubsectionbox: ok
 mysubsubsectionbox: ok
-mysub: ok
-mysub*: ok
+mysubfig: ok
+mysubfig*: ok
+mysubtab: ok
+mysubtab*: ok
+mysubtable: ok
 myequation: ok
 myequation*: ok
 mytable: ok
@@ -105,9 +111,6 @@ encoding=T1, paper=597.50787pt x 845.04684pt, textwidth=455.24411pt, textheight=
 ============================================================
 (pkg-load.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `pkg-load.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-load
 (biblatex)                and rerun LaTeX afterwards.

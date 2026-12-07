@@ -8,10 +8,7 @@ Don't change this file in any respect.
 -------- pkg-pseudocode.mylop (end) -----------
 (pkg-pseudocode.mylop
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
-LaTeX Warning: `h' float specifier changed to `ht'.
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=4, equation=0, annex=0, page=1 (1)
 REF code:pseudo:insertion: number=[1.1] page=[1] anchor=[myprogram.1.1]
 REF code:pseudo:short: number=[1.2] page=[2] anchor=[myprogram.1.2]

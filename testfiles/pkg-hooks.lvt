@@ -1,0 +1,50 @@
+% pkg-hooks: the hooks of the objects (0.7.5, "Hooks for overrides").  Each
+% hook writes its name; the order shows where it runs (before: inside the
+% float, before the content; after: after the caption; caption: at the
+% start of the caption).
+\input{regression-test}
+\documentclass{article}
+\usepackage[paths={code=code/}]{mypackage}
+\input{mytest-helpers}
+\ExplSyntaxOn
+\clist_map_inline:nn {
+  figure , subfig , subfigure , table , subtab , subtable , program ,
+  pseudocode , equation
+} {
+  \AddToHook { mypackage / #1 / before } { \iow_term:n { HOOK~ #1 / before } }
+  \AddToHook { mypackage / #1 / after } { \iow_term:n { HOOK~ #1 / after } }
+}
+\AddToHook { mypackage / caption } { \iow_term:n { HOOK~ caption } }
+\AddToHook { mypackage / subcaption } { \iow_term:n { HOOK~ subcaption } }
+\ExplSyntaxOff
+\hbadness=10000
+\begin{document}
+\START
+\TEST{Figure}{\myfigure[height=0.05]{wide.png}{Caption.}[H]}
+\TEST{Sub-figures}{%
+  \begin{mysubfig}{Group.}[H]
+    \mysubfigure{wide.png}[a]{0.5}
+  \end{mysubfig}%
+}
+\TEST{Table}{%
+  \begin{mytable}{c}{Caption.}[H]
+    x \\
+  \end{mytable}%
+}
+\TEST{Sub-tables}{%
+  \begin{mysubtab}{Group.}[H]
+    \begin{mysubtable}{c}[a]{0.5}x \\\end{mysubtable}
+  \end{mysubtab}%
+}
+\TEST{Program}{\myprogram{hello.py}{python}{Caption.}[H]}
+\TEST{Pseudocode}{%
+  \begin{mypseudocode}{Caption.}[H]
+  \proc{A}(x)
+  \end{mypseudocode}%
+}
+\TEST{Equation}{%
+  \begin{myequation}
+    a = b
+  \end{myequation}%
+}
+\end{document}

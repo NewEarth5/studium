@@ -5,7 +5,5 @@ File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 REF fig:wide: number=[1.1] page=[1] anchor=[myfigure.1.1]
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
  <./images/wide.png (PNG copy)>]
 (compat-tikz-pgfplots.aux)

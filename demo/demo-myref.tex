@@ -8,33 +8,39 @@ the document language, as a single hyperlink.}
 
 \mysection*{Syntax}
 \begin{demosyntax}
-\myref[<prefix text>]{<label>}
-\myseeref[<prefix text>]{<label>}     % "see Figure 1.2"
+\myref[prefix={<prefix text>}]{<label>}
+\myseeref[prefix={<prefix text>}]{<label>}     % "see Figure 1.2"
 \end{demosyntax}
+\demonote{Keep the braces around a prefix that ends with a space
+(\texttt{prefix=\{the \}}): without them the space is dropped. The labels
+of the lists and of the bibliography (\texttt{toc}, \texttt{lof}, \dots,
+\texttt{bib}) give their name, not a number.}
 The kind is taken from the beginning of the label:
-\begin{mytable*}[firstrow=2]{ll}{prefixes}{Label prefixes.}[H]
+\begin{mytable*}[label=prefixes, firstrow=2]{ll}{Label prefixes.}[H]
   \textbf{Prefix} & \textbf{Object} \\
-  \texttt{abst:} & abstract (\verb|\myabstract[<label>]|) \\
-  \texttt{intro:} & introduction \\
+  \texttt{abst} & abstract (the whole label) \\
+  \texttt{intro} & introduction (the whole label) \\
   \texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},
   \texttt{subsubsec:} & sectioning levels (key \texttt{label=}) \\
   \texttt{ann:} & anything inside \texttt{myannex} (\texttt{ann:chap:...}) \\
-  \texttt{toc:}, \texttt{lof:}, \texttt{lot:}, \texttt{lop:},
-  \texttt{loe:}, \texttt{bib:} & table of contents, lists, bibliography \\
+  \texttt{toc}, \texttt{lof}, \texttt{lot}, \texttt{lop},
+  \texttt{loe}, \texttt{bib} & table of contents, lists, bibliography
+  (the whole label) \\
   \texttt{fig:} & figures (\texttt{fig:<file name>}), sub-figures
-  (\texttt{fig:<label>:a}) \\
-  \texttt{tab:}, \texttt{eq:} & tables, equations \\
-  \texttt{code:} & programs (\texttt{code:<ext>:<label>}) and pseudocode
+  (\texttt{fig:<group label>:a}) \\
+  \texttt{tab:} & tables, sub-tables (\texttt{tab:<group label>:a}) \\
+  \texttt{eq:} & equations \\
+  \texttt{code:} & programs (\texttt{code:<ext>:<file name>}) and pseudocode
   (\texttt{code:pseudo:<label>}) \\
 \end{mytable*}
 
-\mychapter{A chapter}[label=demo]
-\mysection{A section}[label=demo]
+\mychapter[label=demo]{A chapter}
+\mysection[label=demo]{A section}
 \myfigure[height=0.08]{wide.png}{A figure.}[H]
-\begin{mytable}{cc}{small}{A table.}[H]
+\begin{mytable}[label=small]{cc}{A table.}[H]
   a & b \\
 \end{mytable}
-\begin{myequation}[pythagoras]{Pythagoras}
+\begin{myequation}[label=pythagoras, name=Pythagoras]
   a^2 + b^2 = c^2
 \end{myequation}
 
@@ -42,6 +48,6 @@ The kind is taken from the beginning of the label:
 \begin{demo}
 \myref{chap:demo}, \myref{sec:demo}, \myref{fig:wide}, \myref{tab:small},
 \myref{eq:pythagoras}; \myseeref{fig:wide};
-\myref[the ]{tab:small}.
+\myref[prefix={the }]{tab:small}.
 \end{demo}
 \end{document}

@@ -1,6 +1,7 @@
 % compat-algorithms: algorithm + algpseudocode.  They cannot be combined
 % with clrscode3e (both define \For, \If, ...), so mypseudocode is not
-% available here; the program counter must still work.
+% available here (mypackage does not load clrscode3e and mypseudocode gives
+% an error, 0.7.5); the program counter must still work.
 \input{regression-test}
 \documentclass[paths={code=code/}]{myreport}
 \usepackage{algorithm}
@@ -17,6 +18,10 @@
 \EndProcedure
 \end{algorithmic}
 \end{algorithm}
-\myprogram{hello}{hello.py}{python}{Program.}
+\myprogram[label=hello]{hello.py}{python}{Program.}
 \SHOWREF{code:py:hello}
+\begin{mypseudocode}[label=euclid]{Without clrscode3e.}
+  Body
+\end{mypseudocode}
+\SHOWREF{code:pseudo:euclid}
 \end{document}

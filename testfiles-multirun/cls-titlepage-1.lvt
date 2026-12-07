@@ -3,17 +3,17 @@
 \input{regression-test}
 \documentclass{myreport}
 \input{mytest-helpers}
-\mycourse{Fluid mechanics}[MECA0025]
+\mycourse[id=MECA0025]{Fluid mechanics}
 \myaddprofessor{Delhez}{Eric}
-\myaddassistant*{Doe}{Jane}
+\myaddassistant[gender=f]{Doe}{Jane}
 \myacademicyear{2025-2026}
 \mytitle{Project: fluid simulation}
 \mysubtitle{Flow around a windscreen}
 \myimage[width=0.4]{wide.png}
 \mylogo{square.jpg}
 \mydate{1 January 2026}
-\myaddauthor*{Delvoie}{Romy}[s111111]
-\myaddauthor*{Lindsey}{Alex}[s222222]
+\myaddauthor[gender=f, id=s111111]{Delvoie}{Romy}
+\myaddauthor[gender=f, id=s222222]{Lindsey}{Alex}
 \begin{document}
 \START
 \showoutput

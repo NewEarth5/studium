@@ -8,13 +8,13 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\begin{mytable}{|l|c|}{rows}{Three rows, ending with hline.}
+\begin{mytable}[label=rows]{|l|c|}{Three rows, ending with hline.}
   \hline a & b \\ \hline
   c & d \\
   e & f \\ \hline
 \end{mytable}
 \TYPE{mytable: rownum=\the\rownum}
-\begin{mytable*}{lc}{rowsb}{Two rows.}
+\begin{mytable*}[label=rowsb]{lc}{Two rows.}
   a & b \\
   c & d \\
 \end{mytable*}

@@ -1,4 +1,21 @@
 --[[
+  Copyright (C) 2026 Alexandre Lindsey
+
+  This work may be distributed and/or modified under the conditions of the
+  LaTeX Project Public License, either version 1.3c of this license or (at
+  your option) any later version.  The latest version of this license is in
+    https://www.latex-project.org/lppl.txt
+  and version 1.3c or later is part of all distributions of LaTeX version
+  2008 or later.
+
+  This work has the LPPL maintenance status `maintained'.
+  The Current Maintainer of this work is Alexandre Lindsey.
+
+  This work consists of the files mypackage.sty, myreport.cls,
+  mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+  (none).  The repository (demos, tests and build files) is under the same
+  license.
+
   l3build-normalise.lua -- make the test logs independent of the TeX
   distribution (TeX Live / MiKTeX), the operating system and the version of
   the external programs (Pygments/minted, Inkscape).  Loaded by build.lua.
@@ -70,7 +87,9 @@ end
 ------------------------------------------------------------------------ 4
 if os.type == "windows" and not os.getenv("diffexe") then
   if os.execute("git --version >NUL 2>&1") then
-    os_diffexe = "git diff --no-index --no-color --text"
+    -- core.safecrlf=false: no "CRLF will be replaced by LF" warning for each
+    -- log (MiKTeX writes CRLF, .gitattributes asks for LF).
+    os_diffexe = "git -c core.safecrlf=false diff --no-index --no-color --text"
     os_diffext = ".diff"
   end
 end

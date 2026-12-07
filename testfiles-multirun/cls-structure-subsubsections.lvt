@@ -6,9 +6,9 @@
 \START
 \SHOWLIST{mytoc}
 \mytableofcontents
-\mysubsubsection{First}[label=f]
+\mysubsubsection[label=f]{First}
 \myfigure{wide.png}{A figure.}
-\mysubsubsection{Second}[label=s]
+\mysubsubsection[label=s]{Second}
 \myfigure{tall.png}{Another figure.}
 \SHOWTHE
 \SHOWFLAGS

@@ -17,9 +17,6 @@ l. ...
 ============================================================
 (cls-font-lmr.aux)
 LaTeX Warning: There were undefined references.
-Package rerunfilecheck Warning: File `cls-font-lmr.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                cls-font-lmr
 (biblatex)                and rerun LaTeX afterwards.

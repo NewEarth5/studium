@@ -1,6 +1,8 @@
 % pkg-counters: the \themy... representations depend on which sectioning
 % levels the document uses (flags normally set through the .aux file) and
-% on the annex mode.  Here the flags are set by hand.
+% on the annex mode.  Here the flags are set by hand.  The numbered objects
+% are numbered after the highest level used (the part when parts are used,
+% 0.7.5).
 \input{regression-test}
 \documentclass{article}
 \usepackage{mypackage}
@@ -66,5 +68,15 @@
   \setbox0\hbox{\mysubsubsectionbox{\themysubsubsection}}%
     \TYPE{subsubsection box: \the\wd0}%
   \TYPE{counters unchanged: \themysubsubsection}%
+}
+% Last: \__mypackage_object_reset: changes the counter resets globally.
+\TEST{Objects restart with the highest level used (0.7.5)}{%
+  \SETUSED{section}\csname __mypackage_object_reset:\endcsname
+  \SETALL\stepcounter{mysubsection}\SHOWCOUNTERS
+  \SETALL\stepcounter{mysection}\SHOWCOUNTERS
+  \SETALL\stepcounter{mychapter}\SHOWCOUNTERS
+  \SETUSED{part}\csname __mypackage_object_reset:\endcsname
+  \SETALL\stepcounter{mysection}\SHOWCOUNTERS
+  \SETALL\stepcounter{mypart}\SHOWCOUNTERS
 }
 \end{document}

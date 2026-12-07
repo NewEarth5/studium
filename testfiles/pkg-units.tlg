@@ -1,0 +1,175 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: No conversion by default: as typed
+============================================================
+QTY [] {5} {\mile }
+QTY [] {3.0} {\kilo \metre \per \hour }
+QTY [uncertainty-mode=separate,] {3.0 \pm  0.1} {\metre }
+QTY [round-mode=figures,round-precision=2,] {3.14159} {\metre }
+QTY [per-mode=symbol] {2} {\metre \per \second }
+============================================================
+============================================================
+TEST 2: Into SI
+============================================================
+QTY [round-mode=figures,round-precision=1,] {8046.72} {\metre }
+QTY [round-mode=figures,round-precision=3,] {8046.72} {\metre }
+QTY [round-mode=figures,round-precision=3,] {96560.64} {\metre \per \hour }
+QTY [round-mode=figures,round-precision=3,] {100} {\degreeCelsius }
+QTY [round-mode=figures,round-precision=2,] {10} {\degreeCelsius }
+QTY [round-mode=figures,round-precision=3,] {8436.834955669912} {\kilo \gram \per \metre \squared }
+QTY [round-mode=figures,round-precision=1,] {0.000049161192} {\metre \cubed }
+QTY [] {2.5} {\metre }
+QTY [] {10} {m/s}
+============================================================
+============================================================
+TEST 3: Into imperial
+============================================================
+QTY [round-mode=figures,round-precision=4,] {3280.839895013123} {\foot }
+QTY [round-mode=figures,round-precision=3,] {68} {\degreeFahrenheit }
+QTY [round-mode=figures,round-precision=3,] {80.33} {\degreeFahrenheit }
+QTY [round-mode=figures,round-precision=2,] {4.409245243697552} {\pound }
+QTY [round-mode=figures,round-precision=3,] {32.18503937007874} {\foot \per \second \squared }
+QTY [round-mode=figures,round-precision=2,] {115.861767458952} {\foot \tothe {4}}
+QTY [uncertainty-mode=separate,round-mode=uncertainty,round-precision=1,] {65.61679790026246 \pm  1.640419947506562} {\foot }
+============================================================
+============================================================
+TEST 4: display=original and both
+============================================================
+QTY [] {5} {\mile }
+QTY [round-mode=figures,round-precision=2,] {8046.72} {\metre }
+QTY [] {5.0} {\mile }
+============================================================
+============================================================
+TEST 5: Document option and system=none
+============================================================
+QTY [round-mode=figures,round-precision=1,] {1.524} {\metre }
+QTY [] {5} {\foot }
+============================================================
+============================================================
+TEST 6: Custom unit system
+============================================================
+QTY [round-mode=figures,round-precision=3,] {250000} {\centi \metre \per \second }
+QTY [round-mode=figures,round-precision=2,] {300000} {\dyne }
+============================================================
+============================================================
+TEST 7: Values
+============================================================
+QTY [] {9.81} {\metre \per \second \squared }
+QTY [uncertainty-mode=separate,] {9.81 \pm  0.01} {\metre \per \second \squared }
+QTY [round-mode=figures,round-precision=2,] {19.62} {\newton }
+QTY [round-mode=figures,round-precision=3,] {5.424942396007537} {\metre \per \second }
+NUM [round-mode=figures,round-precision=2,] {19.62}
+UNIT [round-mode=figures,round-precision=2,] {\newton }
+QTY [round-mode=figures,round-precision=2,] {4.41075146361632} {\poundforce }
+QTY [uncertainty-mode=separate,round-mode=uncertainty,round-precision=1,] {32.18503937007874 \pm  0.03280839895013123} {\foot \per \second \squared }
+QTY [round-mode=figures,round-precision=4,] {9.81} {\metre \per \second \squared }
+> \box...=
+\hbox(4.3045+1.94397)x18.91205
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 a
+.\kern-0.27771
+.\T1/cmr/m/n/10 v
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(4.30554+1.94444)x5.12846
+.\mathon
+.\OML/cmm/m/it/10 g
+.\kern0.35878
+.\mathoff
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+============================================================
+TEST 8: Values file
+============================================================
+(units-values.tex)
+QTY [] {1.25} {\metre }
+QTY [round-mode=figures,round-precision=3,] {1.5625} {\square \metre }
+============================================================
+============================================================
+TEST 9: Errors
+============================================================
+! Package mypackage Error: Unknown value 'q' (declare it with \myvalue or \myvalues).
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: The value 'b' is not a number or an expression of numbers and values: 'm \# 2' ('\#' is not allowed).
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: Unknown value 'nope' (declare it with \myvalue or \myvalues).
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: Unknown value 'nope' (declare it with \myvalue or \myvalues).
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+> \box...=
+\hbox(0.0+0.0)x0.0
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+! Package mypackage Error: Unknown unit system 'foo' (declare it with \mynewunitsystem): the quantity is not converted.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+QTY [] {1} {\metre }
+! Package mypackage Error: Invalid precision 'x': it must be a number of significant figures (1, 2, ...).
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+QTY [] {1} {\metre }
+! Package mypackage Error: Invalid conversion '\metre ={\foot ,}' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: Invalid conversion 'x={\foot , 2}' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: Invalid conversion '\metre ' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package mypackage Error: The values file 'no-such-file.tex' does not exist.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package mypackage Warning: The value 'g' is declared again: the new one is used.
+============================================================

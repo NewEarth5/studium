@@ -9,8 +9,6 @@ Don't change this file in any respect.
 -------- pkg-figure.mylof (end) -----------
 (pkg-figure.mylof
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 <images/wide.png, id=25, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
@@ -19,7 +17,6 @@ File: images/wide.png Graphic file (type png)
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
 LaTeX Warning: Float too large for page by 229.84332pt on input line ....
-LaTeX Warning: `h' float specifier changed to `ht'.
 <images/square.jpg, id=27, 200.75pt x 200.75pt>
 File: images/square.jpg Graphic file (type jpg)
 <use images/square.jpg>
@@ -28,11 +25,9 @@ File: images/square.jpg Graphic file (type jpg)
 File: ./svg-inkscape/plot_svg-tex.pdf Graphic file (type pdf)
 <use ./svg-inkscape/plot_svg-tex.pdf, page 1>
 )
-LaTeX Warning: `h' float specifier changed to `ht'.
 <images/sig.jpg, id=30, 301.125pt x 100.375pt>
 File: images/sig.jpg Graphic file (type jpg)
 <use images/sig.jpg>
-LaTeX Warning: `h' float specifier changed to `ht'.
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=5, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 REF fig:wide: number=[1.1] page=[1] anchor=[myfigure.1.1]
 REF fig:tall: number=[1.2] page=[2] anchor=[myfigure.1.2]

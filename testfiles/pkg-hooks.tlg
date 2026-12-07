@@ -1,0 +1,79 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Figure
+============================================================
+HOOK figure/before
+<images/wide.png, id=6, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+HOOK caption
+HOOK caption
+HOOK figure/after
+============================================================
+============================================================
+TEST 2: Sub-figures
+============================================================
+HOOK subfig/before
+HOOK subfigure/before
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+HOOK subcaption
+HOOK subcaption
+HOOK subfigure/after
+HOOK caption
+HOOK caption
+HOOK subfig/after
+============================================================
+============================================================
+TEST 3: Table
+============================================================
+HOOK table/before
+HOOK caption
+HOOK caption
+HOOK table/after
+============================================================
+============================================================
+TEST 4: Sub-tables
+============================================================
+HOOK subtab/before
+HOOK subtable/before
+HOOK subcaption
+HOOK subcaption
+HOOK subtable/after
+HOOK caption
+HOOK caption
+HOOK subtab/after
+============================================================
+============================================================
+TEST 5: Program
+============================================================
+HOOK caption
+HOOK caption
+HOOK caption
+HOOK caption
+HOOK program/before
+HOOK program/after
+============================================================
+============================================================
+TEST 6: Pseudocode
+============================================================
+HOOK pseudocode/before
+HOOK caption
+HOOK caption
+HOOK pseudocode/after
+============================================================
+============================================================
+TEST 7: Equation
+============================================================
+HOOK equation/before
+HOOK equation/after
+============================================================
+[1
+ <./images/wide.png (PNG copy)>]
+(pkg-hooks.aux)
+LaTeX Warning: There were undefined references.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                pkg-hooks
+(biblatex)                and rerun LaTeX afterwards.

@@ -8,8 +8,6 @@ Don't change this file in any respect.
 -------- pkg-equation.myloe (end) -----------
 (pkg-equation.myloe
 [1
-Non-PDF special ignored!
-<special> header=psfrag.pro
 ]
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=3, annex=0, page=1 (1)
 REF eq:first: number=[{1.1}] page=[1] anchor=[AMS.1]

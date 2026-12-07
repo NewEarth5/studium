@@ -14,13 +14,13 @@
 \SHOWLIST{mylop}
 \mylistofprograms
 \mychapter{Programs}
-\myprogram{hello}{hello.py}{python}{A short Python program.}
-\myprogram[bgcol=white, numbgcol=gray!20]{short}{short.c}{c}[Short.]{Options and short caption. Second sentence.}
+\myprogram[label=hello]{hello.py}{python}{A short Python program.}
+\myprogram[label=short, bgcol=white, numbgcol=gray!20]{short.c}{c}[Short.]{Options and short caption. Second sentence.}
 \clearpage
-\myprogram[minted={lastline=90}]{long}{long.c}{c}{A long program, typeset in the text flow.}
+\myprogram[label=long, minted={lastline=90}]{long.c}{c}{A long program, typeset in the text flow.}
 \clearpage
-\myprogram*{star}{short.c}{c}{Starred: not in the list.}
-\myprogram[minted={firstline=3, lastline=5}]{part}{long.c}{c}{Lines 3 to 5.}
+\myprogram*[label=star]{short.c}{c}{Starred: not in the list.}
+\myprogram[label=part, minted={firstline=3, lastline=5}]{long.c}{c}{Lines 3 to 5.}
 \SHOWCOUNTERS
 \SHOWREF{code:py:hello}\SHOWREF{code:c:short}\SHOWREF{code:c:long}
 \SHOWREF{code:c:star}\SHOWREF{code:c:part}

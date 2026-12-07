@@ -1,0 +1,30 @@
+% cls-robustness: 0.7.5 "Improve robustness".  The class keys with a fixed
+% set of values are checked: sectioning (break or nobreak), text fontsize
+% (10pt, 11pt, 12pt) and text fontfamily (an unknown family falls back to
+% cmr, with an error; checked again in the document so that the log does
+% not depend on the line numbers of the class).
+\input{regression-test}
+\documentclass{myreport}
+\input{mytest-helpers}
+\makeatletter
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST{Unknown~font~family}{
+  \tl_set:Nn \l__myreport_text_fontfamily_tl { xyz }
+  \__myreport_font_check:
+  \SHOWVAR{l__myreport_text_fontfamily_tl}
+}
+\TEST{Sectioning~values}{
+  \keys_set:nn { myreport } { sectioning = { chapter = maybe } }
+  \keys_set:nn { myreport } { sectioning = never }
+  \SHOWVAR{l__myreport_sectioning_part_tl}
+  \SHOWVAR{l__myreport_sectioning_chapter_tl}
+  \SHOWVAR{l__myreport_sectioning_section_tl}
+}
+\TEST{Font~size}{
+  \keys_set:nn { myreport / text } { fontsize = 13pt }
+  \SHOWVAR{l__myreport_text_fontsize_tl}
+}
+\ExplSyntaxOff
+\end{document}

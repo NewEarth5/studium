@@ -8,8 +8,8 @@ split into categories: articles, books, collections, manuals, theses,
 references, reports, websites and patents; other entry types come first,
 without a heading.}
 \begin{demosyntax}
-\mybibliography[<label>]     % label: bib:<label>; in the TOC
-\mybibliography*[<label>]    % not in the TOC
+\mybibliography     % label: bib; in the TOC
+\mybibliography*    % not in the TOC
 \end{demosyntax}
 \demonote{The \texttt{.bib} file is set with
 \texttt{paths=\{sources=...\}}. Compile with: pdflatex, biber, pdflatex,
@@ -23,6 +23,6 @@ patent \cite{pat1}, a thesis \cite{thesis1}, a report \cite{rep1}, and
 the rest \cite{coll1,man1,ref1,misc1,proc1}.
 \end{demo}
 \begin{demo}
-\mybibliography[bib]
+\mybibliography
 \end{demo}
 \end{document}

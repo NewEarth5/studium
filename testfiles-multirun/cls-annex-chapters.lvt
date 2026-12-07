@@ -6,13 +6,13 @@
 \START
 \SHOWLIST{mytoc}
 \mytableofcontents
-\mychapter{Main}[label=m]
+\mychapter[label=m]{Main}
 \mysection{Main section}
 \begin{myannex}
-\mychapter{Annex one}[label=a1]
-\mysection{Annex section, not in the TOC (annexdepth=0)}[label=as]
+\mychapter[label=a1]{Annex one}
+\mysection[label=as]{Annex section, not in the TOC (annexdepth=0)}
 \SHOWTHE
-\mychapter{Annex two}[label=a2]
+\mychapter[label=a2]{Annex two}
 \SHOWTHE
 \end{myannex}
 \SHOWREF{chap:m}\SHOWREF{ann:chap:a1}\SHOWREF{ann:sec:as}\SHOWREF{ann:chap:a2}

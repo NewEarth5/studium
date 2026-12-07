@@ -8,7 +8,7 @@ bibliography by category).
 
 Current version: **0.7.0** (in development on the `v0.7.0` branch; last
 release 0.6.5). See [CHANGELOG.md](CHANGELOG.md) and the roadmap in
-[TODO.txt](TODO.txt).
+[ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 
@@ -88,5 +88,12 @@ differs; see DEVELOPMENT.md, "Windows and MiKTeX".
 
 ## Licence
 
-Not chosen yet (planned for 1.0: the LaTeX Project Public License is the
-usual choice on CTAN).
+Copyright (C) 2026 Alexandre Lindsey.
+
+This work may be distributed and/or modified under the conditions of the
+[LaTeX Project Public License](https://www.latex-project.org/lppl.txt),
+either version 1.3c of this license or (at your option) any later version.
+It has the LPPL maintenance status "maintained"; the Current Maintainer is
+Alexandre Lindsey. The work consists of `mypackage.sty`, `myreport.cls`,
+`mypackage.cwl`, `myreport.cwl` and `documentation.txt`; the demos, tests
+and build files of the repository are under the same license.

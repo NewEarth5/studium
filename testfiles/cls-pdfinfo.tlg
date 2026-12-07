@@ -1,0 +1,11 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+before the first page: title=[] author=[]
+[1
+]
+after the first page: title=[\376\377\000F\000l\000u\000i\000d\000\040\000s\000i\000m\000u\000l\000a\000t\000i\000o\000n] author=[\376\377\000A\000l\000e\000x\000a\000n\000d\000r\000e\000\040\000L\000i\000n\000d\000s\000e\000y\000,\000\040\000A\000n\000n\000e\000\040\000D\000u\000p\000o\000n\000t]
+(cls-pdfinfo.aux)
+LaTeX Warning: There were undefined references.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                cls-pdfinfo
+(biblatex)                and rerun LaTeX afterwards.
