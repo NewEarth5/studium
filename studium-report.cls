@@ -11,7 +11,7 @@
 % This work has the LPPL maintenance status `maintained'.
 % The Current Maintainer of this work is Alexandre Lindsey.
 %
-% This work consists of the files studium.sty, studium-report.cls,
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
 % studium.cwl, studium-report.cwl and documentation.txt, and the derived files
 % (none).  The repository (demos, tests and build files) is under the same
 % license.
@@ -26,7 +26,7 @@
 \ProvidesClass{%                                   % Class information              %
   studium-report%                                        % - Name                   %
 }[%                                                %                                %
-  2026/10/12 V0.7.0 %                              % - Version (the space before %  %
+  2026/12/07 V0.8.0 %                              % - Version (the space before %  %
   Custom Report Class by Alexandre Lindsey%        %   ends the version number)     %
 ]                                                  %                                %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

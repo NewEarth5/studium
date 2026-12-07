@@ -11,7 +11,7 @@
   This work has the LPPL maintenance status `maintained'.
   The Current Maintainer of this work is Alexandre Lindsey.
 
-  This work consists of the files studium.sty, studium-report.cls,
+  This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
   studium.cwl, studium-report.cwl and documentation.txt, and the derived files
   (none).  The repository (demos, tests and build files) is under the same
   license.
@@ -41,8 +41,8 @@ dofile("l3build-normalise.lua")
 -- --------------------------------------------------------------- sources
 -- There is no .dtx/.ins yet (planned for v0.8.5): the .sty and .cls are
 -- the sources themselves, so "unpacking" is a plain copy.
-sourcefiles  = {"studium.sty", "studium-report.cls"}
-installfiles = {"studium.sty", "studium-report.cls"}
+sourcefiles  = {"studium.sty", "studium-*.sty", "studium-report.cls"}
+installfiles = {"studium.sty", "studium-*.sty", "studium-report.cls"}
 unpackfiles  = {}
 textfiles    = {"README.md", "CHANGELOG.md", "DEVELOPMENT.md", "ROADMAP.md",
                 "documentation.txt"}
@@ -121,6 +121,23 @@ target_list.saveall = {
     return 0
   end,
 }
+
+-- --------------------------------------------------------------- tag
+-- "l3build tag <version>" writes the same date and version in every file:
+-- \ProvidesPackage/\ProvidesClass "<yyyy/mm/dd> V<version>" and the
+-- "[<yyyy/mm/dd>]" of \RequirePackage{studium-...}.
+tagfiles = {"studium.sty", "studium-*.sty", "studium-report.cls"}
+function update_tag(file, content, tagname, tagdate)
+  local date = string.gsub(tagdate, "%-", "/")
+  local version = string.gsub(tagname, "^[vV]", "")
+  content = string.gsub(content,
+    "%d%d%d%d/%d%d/%d%d V%d+%.%d+%.%d+",
+    date .. " V" .. version)
+  content = string.gsub(content,
+    "(\\RequirePackage%s*{studium[%w%-#]*}%s*)%[%d%d%d%d/%d%d/%d%d%]",
+    "%1[" .. date .. "]")
+  return content
+end
 
 -- --------------------------------------------------------------- demos
 -- "l3build doc" typesets the demo documents (one per command).

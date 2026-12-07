@@ -11,7 +11,7 @@
 % This work has the LPPL maintenance status `maintained'.
 % The Current Maintainer of this work is Alexandre Lindsey.
 %
-% This work consists of the files studium.sty, studium-report.cls,
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
 % studium.cwl, studium-report.cwl and documentation.txt, and the derived files
 % (none).  The repository (demos, tests and build files) is under the same
 % license.
@@ -36,6 +36,36 @@
 %                        is none); the prefix (fig:, tab:, ...) is added.           %
 %       - short=<text>: name used in the list (same as the [<short>] argument,      %
 %                       which it overrides).                                        %
+%                                                                                   %
+% Modules (since 0.8.0)                                                             %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     \usepackage{studium} loads every module; modules={<list>} loads only some:    %
+%       \usepackage[modules={figure, math}]{studium}                                %
+%     Each module can also be loaded alone, without studium.sty:                    %
+%       \usepackage{studium-table}                                                  %
+%     - studium-core: options, messages, words, sectioning levels, numbering,       %
+%       TOC, objects (labels, captions, lists), sizes, utilities, annexes;          %
+%       loads fontenc, babel, hyperref, bookmark, xurl, xcolor.                     %
+%     - studium-floatbase (internal): placement, float hooks, sub-objects;          %
+%       caption, subcaption.                                                        %
+%     - studium-floats: figure + table.                                             %
+%     - studium-figure: \stuinclude, \stufigure, stusubfig, \stusubfigure;          %
+%       adjustbox, graphicx, svg.                                                   %
+%     - studium-table: stutable, stusubtab, stusubtable; multirow, tabularx.        %
+%     - studium-code: \stuincludeprogram, \stuprogram, stupseudocode;               %
+%       tcolorbox (minted).                                                         %
+%     - studium-math: stuequation; amsmath, bbm, upgreek.                           %
+%     - studium-refs: \sturef, \stuseeref.                                          %
+%     - studium-bib: bibliography categories; biblatex, csquotes.                   %
+%     - studium-units: values and units; siunitx.                                   %
+%     - studium-chem: mhchem.                                                       %
+%     - studium-columns, -data, -theorem, -glossary, -callout, -check, -title,      %
+%       -contrib: empty for now (filled in 0.8.5 to 0.8.8).                         %
+%     studium.sty also loads geometry and enumitem (page layout). The options       %
+%     go to the first module loaded (studium.sty or a leaf); a module loaded        %
+%     later warns and ignores its options (use \stusetup). A command of a           %
+%     module that is not loaded is an error naming the module.                      %
 %                                                                                   %
 % Options of the packages loaded by studium                                         %
 %   Description:                                                                    %

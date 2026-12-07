@@ -1,0 +1,123 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesPackage{studium-refs}[2026/12/07 V0.8.0 studium: references]
+% The options go to studium-core (or are ignored, with a warning, when it is
+% already loaded).
+\@ifpackageloaded{studium-core}{%
+  \expandafter\ifx\csname @raw@opt@studium-refs.sty\endcsname\relax\else
+    \PackageWarning{studium-refs}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
+  \fi
+}{%
+  \expandafter\ifx\csname @raw@opt@studium-refs.sty\endcsname\relax\else
+    \expandafter\expandafter\expandafter\PassOptionsToPackage
+    \expandafter\expandafter\expandafter{\csname @raw@opt@studium-refs.sty\endcsname}{studium-core}%
+  \fi
+}
+\RequirePackage{studium-core}[2026/12/07]
+\ExplSyntaxOn
+\__studium_void_options:
+\ExplSyntaxOff
+\ExplSyntaxOn
+\__studium_load:n { refs }
+\ExplSyntaxOff
+\ExplSyntaxOn
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% REFERENCES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \sturef[prefix=<text>]{<type>:<label>}: "<text><Word> <number>" (or the word      %
+% alone for abst, intro, toc, lof, lot, lop, loe and bib), linked to the label.     %
+% The word is chosen from the beginning of <type> (fig..., eq..., tab..., ...).     %
+% \stuseeref[prefix=<text>]{<label>}: the same, preceded by babel's \seename.       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cs_generate_variant:Nn \regex_extract_once:NnNTF { NV }
+\seq_const_from_clist:Nn \c__studium_ref_types_seq {
+  { fig } { \stufigurename } { n },
+  { eq } { \stuequationname } { n },
+  { tab } { \stutablename } { n },
+  { abst } { \stuabstractname } { w },
+  { intro } { \stuintroductionname } { w },
+  { part } { \stupartname } { n },
+  { chap } { \stuchaptername } { n },
+  { sec } { \stusectionname } { n },
+  { subsec } { \stusubsectionname } { n },
+  { subsubsec } { \stusubsubsectionname } { n },
+  { code } { \stuprogramname } { n },
+  { ann } { \stuannexname } { n },
+  { toc } { \stucontentsname } { w },
+  { lof } { \stulistfigurename } { w },
+  { lot } { \stulisttablename } { w },
+  { lop } { \stulistprogramname } { w },
+  { loe } { \stulistequationname } { w },
+  { bib } { \stubibname } { w },
+}
+\regex_const:Nn \c__studium_ref_type_regex { \A ([^:]*) }
+\str_new:N \l__studium_ref_type_str
+\seq_new:N \l__studium_ref_seq
+\tl_new:N  \l__studium_ref_text_tl
+\tl_new:N \l__studium_ref_prefix_tl
+\keys_define:nn { studium / ref } {
+  prefix.tl_set:N = \l__studium_ref_prefix_tl,
+}
+\NewDocumentCommand \sturef { O{} m } {
+  \group_begin:
+    \tl_clear:N \l__studium_ref_prefix_tl
+    \keys_set:nn { studium / ref } {#1}
+    \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
+  \group_end:
+}
+\cs_new_protected:Npn \__studium_ref:nn #1#2 {
+  \str_set:Nn \l__studium_ref_type_str {#2}
+  \regex_extract_once:NVNTF \c__studium_ref_type_regex \l__studium_ref_type_str \l__studium_ref_seq {
+    \str_set:Ne \l__studium_ref_type_str { \seq_item:Nn \l__studium_ref_seq { 2 } }
+  } {
+    \str_clear:N \l__studium_ref_type_str
+  }
+  \tl_set:Nn \l__studium_ref_text_tl { #1 \ref* {#2} }
+  \seq_map_inline:Nn \c__studium_ref_types_seq {
+    \__studium_ref_match:nnnnn {#1} {#2} ##1
+  }
+  \use:e {
+    \exp_not:N \hyperref [ \exp_not:n {#2} ] { \exp_not:V \l__studium_ref_text_tl }
+  }
+}
+\cs_new_protected:Npn \__studium_ref_match:nnnnn #1#2#3#4#5 {
+  \str_if_eq:eeT {
+    \str_range:Nnn \l__studium_ref_type_str { 1 } { \str_count:n {#3} }
+  } {
+    \tl_to_str:n {#3}
+  } {
+    \str_if_eq:nnTF {#5} { n } {
+      \tl_set:Nn \l__studium_ref_text_tl { #1 #4 \nobreakspace \ref* {#2} }
+    } {
+      \tl_set:Nn \l__studium_ref_text_tl { #1 #4 }
+    }
+    \seq_map_break:
+  }
+}
+\NewDocumentCommand \stuseeref { O{} m } {
+  \group_begin:
+    \tl_clear:N \l__studium_ref_prefix_tl
+    \keys_set:nn { studium / ref } {#1}
+    \tl_put_right:Nn \l__studium_ref_prefix_tl { \seename \nobreakspace }
+    \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
+  \group_end:
+}
+\ExplSyntaxOff

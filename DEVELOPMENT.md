@@ -256,7 +256,7 @@ fix.
 
 ### Naming conventions of the code
 
-See the comment "NAMING CONVENTIONS" at the top of `studium.sty`. In
+See the comment "NAMING CONVENTIONS" at the top of `studium-core.sty`. In
 short: document commands `\stu...`; programmer interface (expl3, public)
 `\studium_...`; private code `\__studium_...` / `\__studium_report_...`,
 which may change at any version. Tests may use private names, through the

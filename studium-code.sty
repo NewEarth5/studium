@@ -1,0 +1,440 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesPackage{studium-code}[2026/12/07 V0.8.0 studium: programs and pseudocode]
+% The options go to studium-core (or are ignored, with a warning, when it is
+% already loaded).
+\@ifpackageloaded{studium-core}{%
+  \expandafter\ifx\csname @raw@opt@studium-code.sty\endcsname\relax\else
+    \PackageWarning{studium-code}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
+  \fi
+}{%
+  \expandafter\ifx\csname @raw@opt@studium-code.sty\endcsname\relax\else
+    \expandafter\expandafter\expandafter\PassOptionsToPackage
+    \expandafter\expandafter\expandafter{\csname @raw@opt@studium-code.sty\endcsname}{studium-core}%
+  \fi
+}
+\RequirePackage{studium-core}[2026/12/07]
+\ExplSyntaxOn
+\__studium_void_options:
+\ExplSyntaxOff
+\RequirePackage{studium-floatbase}[2026/12/07]
+\ExplSyntaxOn
+\__studium_load:n { code }
+\ExplSyntaxOff
+\ExplSyntaxOn
+% Hooks of the objects of this module (see studium-floatbase.sty).
+\clist_map_inline:nn { program , pseudocode } {
+  \NewHook { stu / #1 / before }
+  \NewHook { stu / #1 / after }
+}
+\keys_define:nn { studium / pseudocode } { }
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% SETUPS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn                                      % Bold only for keywords: after  %
+\cs_if_exist:NT \minted@defstyle {                 % minted (2 or 3) defines the    %
+  \AddToHook { cmd/minted@defstyle/after } {      % style, the class/type names    %
+    \cs_set_eq:cN { PYG@tok@nc } \prg_do_nothing:  % (nc) and the names of the      %
+    \cs_set_eq:cN { PYG@tok@nn } \prg_do_nothing:  % imported packages (nn) are set %
+  }                                                % in the regular weight (command %
+}                                                  % hook: minted 2 takes 1 arg).   %
+\ExplSyntaxOff                                     %                                %
+\AddToHook{begindocument/before}{%                 % Pseudocode (codebox):          %
+  \IfPackageLoadedTF{algpseudocode}{}{%            % clrscode3e, unless a package   %
+  \IfPackageLoadedTF{algorithmic}{}{%              % that defines the same commands %
+  \IfPackageLoadedTF{algorithm2e}{}{%              % (\For, \If, ...) is loaded:     %
+  \IfPackageLoadedTF{clrscode}{}{%                 % then stupseudocode gives an    %
+    \RequirePackage{clrscode3e}%                   % error.                         %
+  }}}}%                                            %                                %
+}                                                  %                                %
+\definecolor{%                                     % Listing background             %
+  studium-program-bg%                            % - Name                           %
+}{%                                                %                                %
+  HTML%                                            % - Model                        %
+}{%                                                %                                %
+  282828%                                          % - Value                        %
+}                                                  %                                %
+\definecolor{%                                     % Background of line numbers     %
+  studium-program-numbg%                         % - Name                           %
+}{%                                                %                                %
+  rgb%                                             % - Model                        %
+}{%                                                %                                %
+  0.1, 0.1, 0.1%                                   % - Value                        %
+}                                                  %                                %
+\definecolor{%                                     % Line numbers                   %
+  studium-program-num%                           % - Name                           %
+}{%                                                %                                %
+  rgb%                                             % - Model                        %
+}{%                                                %                                %
+  0.5, 0.5, 0.5%                                   % - Value                        %
+}                                                  %                                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% PROGRAMS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \stuincludeprogram[<options>]{<file>}{<language>} a listing of the code           %
+%     folder; options: bgcol, framecol, numcol, numbgcol, numwidth (auto: two       %
+%     millimetres per digit of the last line number, or a size), width (a size,     %
+%     default size={program=...}: the width of the line; a narrower listing is      %
+%     centred), base, minted={...}.                                                 %
+% \stuprogram(*)[<options>]{<file>}{<language>}[<short>]{<caption>}[<placement>]    %
+%     the same with a caption; label code:<extension>:<file name>, or               %
+%     code:<extension>:<label> with label=; short= as [<short>].                    %
+%                                                                                   %
+% \stuprogram typesets the listing once in a box: if the box and its caption are    %
+% shorter than \textheight - 1cm, the box goes into a float; if not, the            %
+% listing is typeset again in the text flow, where it can break across pages.       %
+% When the number of non-empty lines of the file already shows that the listing     %
+% is too tall, the box is not made at all: every listing is typeset once,           %
+% except the ones whose height must be measured and that do not fit (twice).        %
+% (0.6.5 typeset each listing three times.)                                         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The tcolorbox listing: [<minted options>]{<file>}{<language>}{<background>}  %
+% {<frame>}{<width of the numbers>}{<background of the numbers>}{<options>}    %
+\newtcbinputlisting{\studium@listing}[8][]{  %
+  before skip=7pt,%
+  breakable,%
+  enhanced,%
+  listing only,%
+  boxrule=0.5pt,%
+  listing file={\studium@codepath #2},  %
+  minted language=#3,%
+  colback=#4,%
+  colframe=#5,%
+  left=#6 - 1mm,%
+  overlay={%
+    \begin{tcbclipinterior}%
+      \fill[#7] (frame.south west) rectangle ([xshift=#6]frame.north west);%
+    \end{tcbclipinterior}%
+  },%
+  #8,%
+  minted options={%
+    fontsize=\small,%
+    linenos=true,%
+    numbersep=1mm,%
+    breaklines=true,%
+    breakautoindent=true,%
+    mathescape=true,%
+    autogobble=true,%
+    #1%
+  },%
+}
+\ExplSyntaxOn
+\cs_new:Npn \studium@codepath { \l__studium_path_code_tl }
+\tl_new:N \l__studium_program_bgcol_tl
+\tl_new:N \l__studium_program_framecol_tl
+\tl_new:N \l__studium_program_numcol_tl
+\tl_new:N \l__studium_program_numbgcol_tl
+\tl_new:N \l__studium_program_numwidth_tl
+\tl_new:N \l__studium_program_minted_tl
+\int_new:N \l__studium_program_firstline_int
+\int_new:N \l__studium_program_lastline_int
+\int_new:N \l__studium_program_lines_int
+\int_new:N \l__studium_program_nonblank_int
+\bool_new:N \l__studium_program_exact_bool
+\bool_new:N \l__studium_program_found_bool
+\bool_new:N \g__studium_program_measure_bool
+\ior_new:N \g__studium_program_ior
+\dim_new:N \l__studium_program_line_dim
+\box_new:N \l__studium_program_box
+\keys_define:nn { studium / program } {
+  bgcol.tl_set:N = \l__studium_program_bgcol_tl,
+  bgcol.initial:n = white,
+  framecol.tl_set:N = \l__studium_program_framecol_tl,
+  framecol.initial:n = black,
+  numcol.tl_set:N = \l__studium_program_numcol_tl,
+  numcol.initial:n = black!50,
+  numbgcol.tl_set:N = \l__studium_program_numbgcol_tl,
+  numbgcol.initial:n = white,
+  numwidth.tl_set:N = \l__studium_program_numwidth_tl,
+  numwidth.initial:n = auto,
+  minted.tl_set:N = \l__studium_program_minted_tl,
+  minted.initial:n = { },
+  width.tl_set:N = \l__studium_size_width_tl,
+  base.code:n = {
+    \__studium_size_base_set:Nn \l__studium_size_local_base_tl {#1}
+  },
+}
+\tl_new:N \l__studium_program_tcb_tl
+% true while \stuprogram puts the listing in a box (a float is centred by
+% itself; tcolorbox's "center" would make the box as wide as the line).
+\bool_new:N \l__studium_program_boxed_bool
+% The options of \stuincludeprogram (in its group): every key, then the
+% default size when no width= is given.
+\cs_new_protected:Npn \__studium_program_keys:n #1 {
+  \__studium_size_init:
+  \keys_set:nn { studium / program } {#1}
+  \tl_if_empty:NT \l__studium_size_width_tl {
+    \keys_set:nV { studium / program } \l__studium_size_program_tl
+  }
+}
+\keys_define:nn { studium / program / minted } {
+  firstline.int_set:N = \l__studium_program_firstline_int ,
+  lastline.int_set:N = \l__studium_program_lastline_int ,
+  linerange.code:n = \bool_set_false:N \l__studium_program_exact_bool ,
+  fontsize.code:n = \bool_set_false:N \l__studium_program_exact_bool ,
+  baselinestretch.code:n = \bool_set_false:N \l__studium_program_exact_bool ,
+  unknown.code:n = { } ,
+}
+\cs_new_protected:Npn \__studium_program_options: {
+  \int_set:Nn \l__studium_program_firstline_int { 1 }
+  \int_set:Nn \l__studium_program_lastline_int { -1 }
+  \bool_set_true:N \l__studium_program_exact_bool
+  \keys_set:nV { studium / program / minted } \l__studium_program_minted_tl
+}
+\cs_new_protected:Npn \__studium_program_scan:n #1 {
+  \int_zero:N \l__studium_program_lines_int
+  \int_zero:N \l__studium_program_nonblank_int
+  \ior_open:NnTF \g__studium_program_ior {#1} {
+    \bool_set_true:N \l__studium_program_found_bool
+    \__studium_program_scan:
+    \ior_close:N \g__studium_program_ior
+  } {
+    \bool_set_false:N \l__studium_program_found_bool
+  }
+}
+\cs_new_protected:Npn \__studium_program_scan: {
+  \ior_str_map_inline:Nn \g__studium_program_ior {
+    \int_incr:N \l__studium_program_lines_int
+    \bool_lazy_and:nnT {
+      ! \int_compare_p:nNn \l__studium_program_lines_int < \l__studium_program_firstline_int
+    } {
+      \bool_lazy_or_p:nn {
+        \int_compare_p:nNn \l__studium_program_lastline_int < { 0 }
+      } {
+        ! \int_compare_p:nNn \l__studium_program_lines_int > \l__studium_program_lastline_int
+      }
+    } {
+      \tl_if_blank:nF {##1} {
+        \int_incr:N \l__studium_program_nonblank_int
+      }
+    }
+  }
+}
+\cs_new_protected:Npn \__studium_program_scan_code:n #1 {
+  \exp_args:Ne \__studium_program_scan:n { \l__studium_path_code_tl #1 }
+}
+\cs_new:Npn \__studium_program_digits:n #1 {
+  \tl_count:e { \int_eval:n {#1} }
+}
+\NewDocumentCommand \stuincludeprogram { O{} m m } {
+  \group_begin:
+    \__studium_program_keys:n {#1}
+    \__studium_program_options:
+    \tl_clear:N \l__studium_program_tcb_tl
+    \tl_if_empty:NF \l__studium_size_width_tl {
+      \studium_size_resolve:NVVn \l__studium_size_tmp_tl
+        \l__studium_size_local_base_tl \l__studium_size_width_tl { w }
+      \tl_set:Ne \l__studium_program_tcb_tl {
+        width = \exp_not:V \l__studium_size_tmp_tl
+        \bool_if:NF \l__studium_program_boxed_bool { , center }
+      }
+    }
+    \tl_if_eq:NnF \l__studium_program_numwidth_tl { auto } {
+      \studium_size_resolve:NVVn \l__studium_size_tmp_tl
+        \l__studium_size_local_base_tl \l__studium_program_numwidth_tl { w }
+      \tl_set_eq:NN \l__studium_program_numwidth_tl \l__studium_size_tmp_tl
+    }
+    \tl_if_eq:NnT \l__studium_program_numwidth_tl { auto } {
+      \int_compare:nNnTF \l__studium_program_lastline_int < { 0 } {
+        \__studium_program_scan_code:n {#2}
+        \bool_if:NF \l__studium_program_found_bool {
+          \use:e {
+            \msg_error:nnn { kernel } { file-not-found } {
+              \l__studium_path_code_tl \exp_not:n {#2}
+            }
+          }
+        }
+        \tl_set:Ne \l__studium_program_numwidth_tl {
+          \int_eval:n {
+            2 * \__studium_program_digits:n { \l__studium_program_lines_int }
+          } mm
+        }
+      } {
+        \tl_set:Ne \l__studium_program_numwidth_tl {
+          \int_eval:n {
+            2 * \__studium_program_digits:n { \l__studium_program_lastline_int }
+          } mm
+        }
+      }
+    }
+    \cs_set:Npn \theFancyVerbLine {
+      \ttfamily
+      \textcolor { \l__studium_program_numcol_tl } { \small { \arabic { FancyVerbLine } } }
+    }
+    \use:e {
+      \exp_not:N \studium@listing [
+        \exp_not:V \l__studium_program_minted_tl
+      ] {
+        \exp_not:n {#2}
+      } {
+        \exp_not:n {#3}
+      } {
+        \exp_not:V \l__studium_program_bgcol_tl
+      } {
+        \exp_not:V \l__studium_program_framecol_tl
+      } {
+        \exp_not:V \l__studium_program_numwidth_tl + 1mm
+      } {
+        \exp_not:V \l__studium_program_numbgcol_tl
+      } {
+        \exp_not:V \l__studium_program_tcb_tl
+      }
+    }
+  \group_end:
+}
+% Decides whether a box is needed: not when the listing is surely taller
+% than the limit (non-blank lines times the height of a line).
+\cs_new_protected:Npn \__studium_program_need_box:nn #1#2 {
+  \bool_gset_true:N \g__studium_program_measure_bool
+  \group_begin:
+    \__studium_program_keys:n {#1}
+    \__studium_program_options:
+    \bool_if:NT \l__studium_program_exact_bool {
+      \__studium_program_scan_code:n {#2}
+      \small
+      \dim_set:Nn \l__studium_program_line_dim {
+        \int_max:nn { \l__studium_program_nonblank_int - 1 } { 0 } \baselineskip
+      }
+      \dim_compare:nNnT \l__studium_program_line_dim > { \textheight - 1cm } {
+        \bool_gset_false:N \g__studium_program_measure_bool
+      }
+    }
+  \group_end:
+}
+\tl_new:N \l__studium_program_short_tl
+\cs_new_protected:Npn \__studium_program_caption:n #1 {
+  \captionof* { listing } {
+    \UseHook { stu/caption }
+    \__studium_caption_label:n { stuprogram } #1
+  }
+}
+% \stuprogram(*)[<options>]{<file>}{<language>}[<short>]{<caption>}[<placement>]
+\cs_generate_variant:Nn \__studium_program_need_box:nn { V }
+\NewDocumentCommand \stuprogram { s O{} m m O{#6} +m !O{\l__studium_position_program_tl} } {
+  \__studium_program:nnnnnnnn {#1} {#2} {} {#3} {#4} {#5} {#6} {#7}
+}
+\cs_new_protected:Npn \__studium_program:nnnnnnnn #1#2#3#4#5#6#7#8 {
+  \group_begin:
+    \__studium_object_keys:n {#2}
+    \tl_set:Ne \l__studium_program_short_tl { \__studium_object_short:nn {#6} {#7} }
+    \filename@parse {#4}
+    \__studium_program_need_box:Vn \l__studium_object_rest_clist {#4}
+    \centering
+    \__studium_object_start:nnn { stuprogram } { code: \filename@ext } { \filename@base }
+    \bool_if:NT \g__studium_program_measure_bool {
+      \sbox \l__studium_program_box {
+        \bool_set_true:N \l__studium_program_boxed_bool
+        \use:e { \exp_not:N \stuincludeprogram [ \exp_not:V \l__studium_object_rest_clist ] } {#4} {#5}
+      }
+      \hbox_set:Nn \l__studium_content_box {
+        \begin { minipage } [b] { \textwidth }
+          \usebox \l__studium_program_box
+          \__studium_program_caption:n {#7}
+        \end { minipage }
+      }
+      \dim_compare:nNnF { \box_ht_plus_dp:N \l__studium_content_box } < { \textheight - 1cm } {
+        \bool_gset_false:N \g__studium_program_measure_bool
+      }
+    }
+    \bool_if:NTF \g__studium_program_measure_bool {
+      % The caption is made outside the float: inside a "listing" float (float
+      % package) it would be placed at the left of the line, not under a
+      % listing narrower than the line.
+      \hbox_set:Nn \l__studium_content_box {
+        \begin { minipage } { \box_wd:N \l__studium_program_box }
+          \usebox \l__studium_program_box
+          \__studium_program_caption:n {#7}
+          \IfBooleanF {#1} { \__studium_list_add:nV { stuprogram } \l__studium_program_short_tl }
+        \end { minipage }
+      }
+      \begin { __studium_float } { listing } {#8}
+        \UseHook { stu/program/before }
+        \centering
+        \mode_leave_vertical:
+        \box_use:N \l__studium_content_box
+        \par
+        \UseHook { stu/program/after }
+      \end { __studium_float }
+    } {
+      \group_begin:
+        \UseHook { stu/program/before }
+        \IfBooleanF {#1} { \__studium_list_add:nV { stuprogram } \l__studium_program_short_tl }
+        \use:e { \exp_not:N \stuincludeprogram [ \exp_not:V \l__studium_object_rest_clist ] } {#4} {#5}
+        \__studium_program_caption:n {#7}
+        \UseHook { stu/program/after }
+      \group_end:
+    }
+  \group_end:
+}
+\ExplSyntaxOff
+\ExplSyntaxOn
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% PSEUDOCODE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{stupseudocode}[label=, short=]{<caption>}[<placement>]                     %
+% \begin{stupseudocode*}[label=]{<caption>}[<placement>]                            %
+%     a "codebox" (package clrscode3e, loaded by studium) numbered as a             %
+%     program; label code:pseudo:<label> with label=, none without.                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\msg_new:nnnn { studium } { no-codebox } {
+  stupseudocode~needs~the~codebox~environment~of~the~package~clrscode3e.
+} {
+  studium~loads~clrscode3e~itself,~except~when~a~package~defining~the~
+  same~commands~(algpseudocode,~algorithmic,~algorithm2e~or~clrscode)~is~
+  loaded:~the~two~cannot~be~used~together.~The~content~is~typeset~in~a~
+  plain~box.
+}
+% __studium_pseudocode {<keys>} {<listed: true|false>} {<caption>} {<placement>}
+\NewDocumentEnvironment { __studium_pseudocode } { m m m m } {
+  \cs_if_exist:NF \codebox {
+    \msg_error:nn { studium } { no-codebox }
+    \cs_set_eq:NN \endcodebox \endminipage
+    \cs_set:Npn \codebox { \minipage { \linewidth } }
+  }
+  \__studium_object_keys:n {#1}
+  \keys_set:nV { studium / pseudocode } \l__studium_object_rest_clist
+  \tl_set:Ne \l__studium_pseudocode_short_tl { \__studium_object_short:nn {#3} {#3} }
+  \begin { __studium_float } { figure } {#4}
+    \UseHook { stu/pseudocode/before }
+    \__studium_object_start:nnn { stuprogram } { code:pseudo } { }
+    \begin { codebox }
+} {
+    \end { codebox }
+    \caption* { \UseHook { stu/caption } \__studium_caption_label:n { stuprogram } #3 }
+    \bool_if:nT {#2} {
+      \__studium_list_add:nV { stuprogram } \l__studium_pseudocode_short_tl
+    }
+    \UseHook { stu/pseudocode/after }
+  \end { __studium_float }
+}
+\tl_new:N \l__studium_pseudocode_short_tl
+\NewDocumentEnvironment { stupseudocode } { O{} +m !O{\l__studium_position_pseudocode_tl} } {
+  \begin { __studium_pseudocode } {#1} { \c_true_bool } {#2} {#3}
+} {
+  \end { __studium_pseudocode }
+}
+\NewDocumentEnvironment { stupseudocode* } { O{} +m !O{\l__studium_position_pseudocode_tl} } {
+  \begin { __studium_pseudocode } {#1} { \c_false_bool } {#2} {#3}
+} {
+  \end { __studium_pseudocode }
+}
+\ExplSyntaxOff

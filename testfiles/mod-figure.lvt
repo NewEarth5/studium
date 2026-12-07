@@ -1,0 +1,20 @@
+% mod-figure: studium-figure.sty loaded alone (0.8.0): the packages it loads, one
+% of its commands, and a command of a module that is not loaded (error naming
+% the module).
+\input{regression-test}
+\documentclass{article}
+\usepackage{studium-figure}
+\makeatletter
+\begin{document}
+\START
+\TEST{Packages loaded}{%
+  \@for\x:=fontenc,adjustbox,amsmath,babel,bbm,biblatex,bookmark,caption,csquotes,enumitem,geometry,graphicx,hyperref,mhchem,minted,multirow,siunitx,subcaption,svg,tabularx,tcolorbox,upgreek,xurl,xcolor\do{%
+    \@ifpackageloaded{\x}{\TYPE{PACKAGE \x}}{}}%
+}
+\TEST{A command of the module}{%
+  \sbox0{\stuinclude[width=2cm]{wide.png}}\TYPE{WIDTH \the\wd0}%
+}
+\TEST{A command of another module}{%
+  \sbox0{\csname stutable\endcsname\csname endstutable\endcsname}%
+}
+\END

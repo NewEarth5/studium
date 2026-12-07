@@ -14,6 +14,31 @@ yet, with the version that should address them).
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 (no compatibility layer before 1.0).
 
+### Split into modules
+- **One file per module** (roadmap 0.8.0, "Bundle layout"): `studium.sty`
+  (main: `modules={...}`, default all; also loads geometry and enumitem),
+  `studium-core.sty`, `studium-floatbase.sty` (internal), `studium-floats.sty`
+  (group: figure + table), `studium-figure.sty`, `studium-table.sty`,
+  `studium-code.sty`, `studium-math.sty`, `studium-refs.sty`,
+  `studium-bib.sty`, `studium-units.sty`, `studium-chem.sty`, and empty
+  modules for later versions (`-columns`, `-data`, `-theorem`, `-glossary`,
+  `-callout`, `-check`, `-title`, `-contrib`).
+- Every module loads alone (`\usepackage{studium-table}`) with only the
+  packages it needs; the options go to the first module loaded (a later
+  module warns and ignores its own: use `\stusetup`).
+- A command of a module that is not loaded is an error naming the module.
+- bbm, upgreek -> studium-math; multirow -> studium-table; mhchem ->
+  studium-chem; enumitem -> studium.sty only.
+- Hooks are declared by their module (`stu/figure/...` in studium-figure,
+  ...).
+- Same date and version (2026/12/07 V0.8.0) in every file;
+  `\RequirePackage{studium-...}[<date>]` warns on mixed versions;
+  `l3build tag <version>` updates them all (`update_tag` in `build.lua`).
+
+### Tests (split)
+- New `mod-<module>` test for each module loaded alone (packages loaded,
+  one of its commands, the error for a command of another module).
+
 ### Renamed (all files)
 - **Name `studium`, prefix `stu`** (the working name of the roadmap, chosen
   2026-12-06; the GitHub repository is now `NewEarth5/studium` and every

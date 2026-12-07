@@ -1,0 +1,20 @@
+% mod-core: studium-core.sty loaded alone (0.8.0): the packages it loads, one
+% of its commands, and a command of a module that is not loaded (error naming
+% the module).
+\input{regression-test}
+\documentclass{article}
+\usepackage{studium-core}
+\makeatletter
+\begin{document}
+\START
+\TEST{Packages loaded}{%
+  \@for\x:=fontenc,adjustbox,amsmath,babel,bbm,biblatex,bookmark,caption,csquotes,enumitem,geometry,graphicx,hyperref,mhchem,minted,multirow,siunitx,subcaption,svg,tabularx,tcolorbox,upgreek,xurl,xcolor\do{%
+    \@ifpackageloaded{\x}{\TYPE{PACKAGE \x}}{}}%
+}
+\TEST{A command of the module}{%
+  \TYPE{LENMAX \stulenmax{1pt}{2pt}}%
+}
+\TEST{A command of another module}{%
+  \sbox0{\stufigure}%
+}
+\END

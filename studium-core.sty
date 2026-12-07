@@ -1,0 +1,1764 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesPackage{studium-core}[2026/12/07 V0.8.0 studium: core (keys, messages, words, structure, sizes)]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% NAMING CONVENTIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 1. Document interface (public, stable).  Commands and environments starting       %
+%    with "stu" (\stufigure, \sturef, stutable, ...), the words \stu<word>name, the %
+%    counters stu<level> / stu<object> with their \thestu<...>, the page-numbering  %
+%    style stualph, the utilities \stucleantext, \stucleanline, \stucleanfirstline, %
+%    \stulenmax, \stulenmin, \stuhighestsec and \stucurrentacyear.                  %
+% 2. Programmer interface (public, for studium-report.cls and other packages).      %
+%    expl3 functions and variables of the "studium" module without a double         %
+%    underscore: \studium_<name>:<arguments>, \l_studium_<name>_<type>.             %
+% 3. Private code (may change at any version).  \__studium_<name>:<args>,           %
+%    \l__studium_..., \g__studium_..., \c__studium_..., the keys under              %
+%    studium/..., and the few LaTeX2e-level internals \studium@<name>.              %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% MESSAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\msg_new:nnn { studium } { deprecated-option } {
+  The~option~'#1'~is~deprecated;~use~'#2'~instead.
+}
+\msg_new:nnn { studium } { deprecated-command } {
+  The~command~\iow_char:N \\ #1~is~deprecated;~
+  use~\iow_char:N \\ #2~instead.
+}
+\msg_new:nnn { studium } { structure-changed } {
+  The~sectioning~levels~used~by~the~document~have~changed.~
+  Rerun~to~get~the~numbering~right.
+}
+\seq_new:N \g__studium_deprecated_seq
+\cs_new_protected:Npn \studium_deprecated:nn #1#2 {
+  \seq_if_in:NnF \g__studium_deprecated_seq {#1} {
+    \seq_gput_right:Nn \g__studium_deprecated_seq {#1}
+    \msg_warning:nnnn { studium } { deprecated-command } {#1} {#2}
+  }
+}
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% PACKAGE OPTIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% lang=<babel language(s)>                         % default: british               %
+% paths={                                          % defaults:                      %
+%   images=<dir/>,                                 % - code/                        %
+%   code=<dir/>,                                   % - images/                      %
+%   sources=<file.bib>                             % - sources/sources.bib          %
+% }                                                %                                %
+% position=<placement>                             % placement for every float type %
+% position={                                       % per float type; defaults:      %
+%   figure=<placement>,                            % - htbp                         %
+%   table=<placement>,                             % - htbp                         %
+%   program=<placement>,                           % - htbp                         %
+%   pseudocode=<placement>                         % - htbp                         %
+% }                                                %                                %
+% toc={                                            % defaults:                      %
+%   depth=<n>,                                     % - 2                            %
+%   annexdepth=<n>,                                % - 0                            %
+%   bibdepth=<n>                                   % - 1                            %
+% }                                                %                                %
+% size=<base>                                      % shorthand for size={base=...}  %
+% size={                                           % defaults:                      %
+%   base=<text|none|unit>,                         % - text                         %
+%   gap=<size>,                                    % - 1em                          %
+%   figure={<size options>},                       % - height=0.2                   %
+%   subfigure={<size options>},                    % - width=1                      %
+%   program={<size options>}                       % - (width of the line)          %
+% }                                                %                                %
+% units=<SI|imperial|<system>|none>                % unit system of \stuqty, \val   %
+%                                                  % (default: none, as typed)      %
+% <package>={<options>}                            % options of a loaded package:   %
+%                                                  % adjustbox, amsmath, babel,     %
+%                                                  % bbm, biblatex, bookmark,       %
+%                                                  % caption, csquotes, enumitem,   %
+%                                                  % fontenc, geometry, graphicx,   %
+%                                                  % hyperref, mhchem, minted,      %
+%                                                  % multirow, siunitx, subcaption, %
+%                                                  % svg,                           %
+%                                                  % tabularx, tcolorbox, upgreek,  %
+%                                                  % xurl, xcolor                   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \stusetup{<keys>} sets the same keys after loading.  A package key there          %
+% goes through the setup command of the package (\hypersetup, \geometry, ...);      %
+% lang and the packages without one give an error.  Options of a package,           %
+% weakest first: the defaults of studium, \PassOptionsToPackage, the key.           %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Sizes (see the section SIZES below).  The base says how a size without a unit     %
+% is read: text = a fraction (0 to 1) of \textwidth (widths) or \textheight         %
+% (heights); none = no base, every size needs a unit (as in LaTeX); a unit (cm,     %
+% mm, pt, em, px, ...) = the unit given to the sizes that have none.  A size        %
+% with a unit is always taken as it is.  Every command with sizes also accepts      %
+% base=... in its options.  The defaults figure=, subfigure=, program= are used     %
+% when the options of a command give no size; they keep the base in effect when     %
+% they were set (so size={base=cm} does not turn height=0.2 into 0.2cm).            %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\msg_new:nnn { studium } { size-unknown-base } {
+  Unknown~size~base~'#1':~use~'text',~'none'~or~a~unit~
+  (em,~ex,~pt,~pc,~in,~cm,~mm,~bp,~dd,~cc,~sp,~px).~
+  The~base~'#2'~is~kept.
+}
+\msg_new:nnn { studium } { size-no-unit } {
+  The~size~'#1'~has~no~unit.~With~base=none~every~size~needs~one~
+  (for~example~'#1cm').~It~is~read~as~a~fraction~of~the~text~#2.
+}
+\msg_new:nnn { studium } { size-not-fraction } {
+  The~size~'#1'~is~not~between~0~and~1:~with~base=text~it~is~a~
+  fraction~of~the~text~#2~(1~=~the~whole~text~#2).
+}
+\msg_new:nnn { studium } { sub-row-too-wide } {
+  The~sub#4s~of~row~#1~of~#4~'#2'~are~#3~wider~than~the~line~
+  (their~widths~add~up~to~more~than~100~\c_percent_str \c_space_tl
+  of~the~space~left~by~the~gaps).~They~are~not~scaled~down.
+}
+\clist_const:Nn \c__studium_size_bases_clist {
+  text, none, em, ex, pt, pc, in, cm, mm, bp, dd, cc, nd, nc, sp, px
+}
+\tl_new:N \l__studium_size_tmp_tl
+% \__studium_size_base_set:Nn <tl> {<base>}: <tl> = <base> if it is valid.
+\cs_new_protected:Npn \__studium_size_base_set:Nn #1#2 {
+  \tl_set:Ne \l__studium_size_tmp_tl { \tl_trim_spaces:n {#2} }
+  \clist_if_in:NVTF \c__studium_size_bases_clist \l__studium_size_tmp_tl {
+    \tl_set_eq:NN #1 \l__studium_size_tmp_tl
+  } {
+    \bool_if:NF \l__studium_size_quiet_bool {
+      \msg_error:nnVV { studium } { size-unknown-base }
+        \l__studium_size_tmp_tl #1
+    }
+  }
+}
+\cs_generate_variant:Nn \msg_error:nnnn { nnVV }
+\bool_new:N \l__studium_size_quiet_bool
+\tl_new:N \l__studium_size_base_tl
+\tl_set:Nn \l__studium_size_base_tl { text }
+\tl_new:N \l__studium_size_gap_tl
+\tl_new:N \l__studium_size_gap_base_tl
+\tl_new:N \l__studium_size_figure_tl
+\tl_new:N \l__studium_size_subfigure_tl
+\tl_new:N \l__studium_size_program_tl
+\tl_set:Nn \l__studium_size_gap_tl { 1em }
+\tl_set:Nn \l__studium_size_gap_base_tl { text }
+\tl_set:Nn \l__studium_size_figure_tl { base = text , height = 0.2 }
+\tl_set:Nn \l__studium_size_subfigure_tl { base = text , width = 1 }
+\tl_set:Nn \l__studium_size_program_tl { }
+% The values given in one size={...} are first collected, then stored with
+% the base of the end of the list: the order of the keys does not matter.
+\clist_const:Nn \c__studium_size_defaults_clist { figure, subfigure, program }
+\clist_map_inline:Nn \c__studium_size_defaults_clist {
+  \tl_new:c { l__studium_size_ #1 _new_tl }
+  \bool_new:c { l__studium_size_ #1 _new_bool }
+}
+\tl_new:N \l__studium_size_gap_new_tl
+\bool_new:N \l__studium_size_gap_new_bool
+\keys_define:nn { studium / size } {
+  base.code:n = {
+    \__studium_size_base_set:Nn \l__studium_size_base_tl {#1}
+  },
+  gap.code:n = {
+    \tl_set:Nn \l__studium_size_gap_new_tl {#1}
+    \bool_set_true:N \l__studium_size_gap_new_bool
+  },
+  figure.code:n = {
+    \tl_set:Nn \l__studium_size_figure_new_tl {#1}
+    \bool_set_true:N \l__studium_size_figure_new_bool
+  },
+  subfigure.code:n = {
+    \tl_set:Nn \l__studium_size_subfigure_new_tl {#1}
+    \bool_set_true:N \l__studium_size_subfigure_new_bool
+  },
+  program.code:n = {
+    \tl_set:Nn \l__studium_size_program_new_tl {#1}
+    \bool_set_true:N \l__studium_size_program_new_bool
+  },
+}
+\cs_new_protected:Npn \__studium_size_option:n #1 {
+  \tl_if_blank:nF {#1} {
+    \tl_if_in:nnTF {#1} { = } {
+      \bool_set_false:N \l__studium_size_gap_new_bool
+      \clist_map_inline:Nn \c__studium_size_defaults_clist {
+        \bool_set_false:c { l__studium_size_ ##1 _new_bool }
+      }
+      \keys_set:nn { studium / size } {#1}
+      \bool_if:NT \l__studium_size_gap_new_bool {
+        \tl_set_eq:NN \l__studium_size_gap_tl \l__studium_size_gap_new_tl
+        \tl_set_eq:NN \l__studium_size_gap_base_tl \l__studium_size_base_tl
+      }
+      \clist_map_inline:Nn \c__studium_size_defaults_clist {
+        \bool_if:cT { l__studium_size_ ##1 _new_bool } {
+          \tl_set:ce { l__studium_size_ ##1 _tl } {
+            base = \exp_not:V \l__studium_size_base_tl ,
+            \exp_not:v { l__studium_size_ ##1 _new_tl }
+          }
+        }
+      }
+    } {
+      \__studium_size_base_set:Nn \l__studium_size_base_tl {#1}
+    }
+  }
+}
+\cs_generate_variant:Nn \__studium_size_option:n { o }
+\cs_generate_variant:Nn \tl_set:Nn { ce }
+\ExplSyntaxOff
+\ExplSyntaxOn
+\tl_new:N  \l__studium_lang_tl
+\bool_new:N \g__studium_loaded_bool
+\tl_new:N  \l__studium_path_images_tl
+\tl_new:N  \l__studium_path_code_tl
+\tl_new:N  \l__studium_path_sources_tl
+\tl_new:N  \l__studium_position_figure_tl
+\tl_new:N  \l__studium_position_table_tl
+\tl_new:N  \l__studium_position_program_tl
+\tl_new:N  \l__studium_position_pseudocode_tl
+\int_new:N \l__studium_toc_depth_int
+\int_new:N \l__studium_toc_annexdepth_int
+\int_new:N \l__studium_toc_bibdepth_int
+% The unit system of the document (units=): empty or none, no conversion.
+\tl_new:N \l__studium_units_tl
+\keys_define:nn { studium } {
+  lang.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \msg_error:nnnn { studium } { option-load-only } { lang } {#1}
+    } {
+      \tl_set:Ne \l__studium_lang_tl {#1}
+    }
+  },
+  lang.initial:n = british ,
+  paths.code:n = {
+    \keys_set:no { studium / paths } {#1}
+  },
+  position.code:n = {
+    \__studium_position_set:o {#1}
+  },
+  toc.code:n = {
+    \keys_set:no { studium / toc } {#1}
+  },
+  size.code:n = {
+    \__studium_size_option:o {#1}
+  },
+  units.tl_set:N = \l__studium_units_tl,
+}
+\keys_define:nn { studium / paths } {
+  images.tl_set:N = \l__studium_path_images_tl,
+  images.initial:n = images/,
+  code.tl_set:N = \l__studium_path_code_tl,
+  code.initial:n = code/,
+  sources.tl_set:N = \l__studium_path_sources_tl,
+  sources.initial:n = sources/sources.bib,
+}
+% A placement is made of the letters h, t, b, p, H (float package, loaded by
+% minted) and !, like the optional argument of \begin{figure}; any other value
+% is an error and the previous value is kept.
+\regex_const:Nn \c__studium_position_regex { \A [htbpH!]* \Z }
+\msg_new:nnn { studium } { position-invalid } {
+  Invalid~float~placement~'#1'~(#2):~a~placement~is~made~of~the~letters~
+  h,~t,~b,~p,~H~and~!.~#3
+}
+\cs_generate_variant:Nn \msg_error:nnnnn { nnnne }
+\cs_new_protected:Npn \__studium_position_store:nn #1#2 {
+  \regex_match:NnTF \c__studium_position_regex {#2} {
+    \tl_set:cn { l__studium_position_ #1 _tl } {#2}
+  } {
+    \msg_error:nnnne { studium } { position-invalid } {#2}
+      { position = { #1 = ... } }
+      { The~previous~value~'\tl_use:c { l__studium_position_ #1 _tl }'~is~kept. }
+  }
+}
+\keys_define:nn { studium / position } {
+  figure.code:n = \__studium_position_store:nn { figure } {#1},
+  figure.initial:n = htbp,
+  table.code:n = \__studium_position_store:nn { table } {#1},
+  table.initial:n = htbp,
+  program.code:n = \__studium_position_store:nn { program } {#1},
+  program.initial:n = htbp,
+  pseudocode.code:n = \__studium_position_store:nn { pseudocode } {#1},
+  pseudocode.initial:n = htbp,
+}
+\keys_define:nn { studium / toc } {
+  depth.int_set:N = \l__studium_toc_depth_int,
+  depth.initial:n = 2,
+  annexdepth.int_set:N = \l__studium_toc_annexdepth_int,
+  annexdepth.initial:n = 0,
+  bibdepth.int_set:N = \l__studium_toc_bibdepth_int,
+  bibdepth.initial:n = 1,
+}
+\cs_new_protected:Npn \__studium_position_set:n #1 {
+  \tl_if_blank:nF {#1} {
+    \tl_if_in:nnTF {#1} { = } {
+      \keys_set:nn { studium / position } {#1}
+    } {
+      \clist_map_inline:nn {
+        figure , table , program , pseudocode
+      } {
+        \__studium_position_store:nn {##1} {#1}
+      }
+    }
+  }
+}
+\cs_generate_variant:Nn \__studium_position_set:n { o }
+% One key per package loaded by studium: <package>={<options>}.  When
+% loading, the options are stored and given to the package when it is loaded
+% (see REQUIRED PACKAGES); with \stusetup, they go through the setup
+% command of the package (\hypersetup, ...), or give an error if it has none.
+\clist_new:N \l__studium_package_load_clist
+\clist_set:Nn \l__studium_package_load_clist {
+  fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
+  geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
+  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
+}
+\prop_const_from_keyval:Nn \c__studium_package_setup_prop {
+  biblatex = \ExecuteBibliographyOptions ,
+  bookmark = \bookmarksetup ,
+  caption = \captionsetup ,
+  csquotes = \ExecuteQuoteOptions ,
+  enumitem = \setlist ,
+  geometry = \geometry ,
+  graphicx = \setkeys { Gin } ,
+  hyperref = \hypersetup ,
+  mhchem = \mhchemoptions ,
+  minted = \setminted ,
+  siunitx = \sisetup ,
+  subcaption = \captionsetup [ sub ] ,
+  svg = \svgsetup ,
+  tcolorbox = \tcbset ,
+}
+\msg_new:nnn { studium } { package-load-only } {
+  The~options~of~the~package~'#1'~can~only~be~given~when~studium~is~
+  loaded~(\iow_char:N \\usepackage[#1={...}]{studium}~or~the~class~
+  options):~'#2'~is~ignored.
+}
+\msg_new:nnn { studium } { option-load-only } {
+  The~option~'#1'~can~only~be~given~when~studium~is~loaded:~
+  '#2'~is~ignored.
+}
+\cs_new_protected:Npn \__studium_package_key:nn #1#2 {
+  \bool_if:NTF \g__studium_loaded_bool {
+    \__studium_package_setup:nn {#1} {#2}
+  } {
+    \tl_if_blank:nF {#2} {
+      \tl_if_empty:cF { l__studium_package_ #1 _tl } {
+        \tl_put_right:cn { l__studium_package_ #1 _tl } { , }
+      }
+      \tl_put_right:cn { l__studium_package_ #1 _tl } {#2}
+    }
+  }
+}
+\clist_map_inline:nn {
+  fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
+  csquotes, enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+} {
+  \tl_new:c { l__studium_package_ #1 _tl }
+  \keys_define:nn { studium } {
+    #1 .code:n = { \__studium_package_key:nn {#1} {##1} } ,
+  }
+}
+% \stusetup{<keys>}: the options of studium after loading.
+\NewDocumentCommand \stusetup { m } {
+  \keys_set:nn { studium } {#1}
+}
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% REQUIRED PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Every package is loaded through \__studium_package_prepare:nn {<package>}       %
+% {<defaults>}: the options are, from the weakest to the strongest, the defaults    %
+% of studium, the options the document passed with \PassOptionsToPackage, and      %
+% the key <package>={...} of studium.  A package loaded before studium gets         %
+% the defaults and the key through its setup command (\hypersetup, ...), or, if    %
+% it has none, a second \RequirePackage (LaTeX's "Option clash" if they differ).    %
+% minted (loaded by tcolorbox) is set with \setminted after loading.                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\tl_new:N \l__studium_package_user_tl
+\tl_new:N \l__studium_package_tmp_tl
+\seq_new:N \l__studium_package_preloaded_seq
+\cs_new_protected:Npn \__studium_package_pass:nn #1#2 {
+  \tl_if_blank:nF {#2} { \PassOptionsToPackage {#2} {#1} }
+}
+\cs_generate_variant:Nn \__studium_package_pass:nn { nV , nv , ne }
+\cs_new_protected:Npn \__studium_package_prepare:nn #1#2 {
+  \IfPackageLoadedTF {#1} {
+    \seq_put_right:Nn \l__studium_package_preloaded_seq { {#1} {#2} }
+  } {
+    \cs_if_exist:cTF { @raw@opt@ #1 .sty } {
+      \tl_set_eq:Nc \l__studium_package_user_tl { @raw@opt@ #1 .sty }
+    } {
+      \cs_if_exist:cTF { opt@ #1 .sty } {
+        \tl_set_eq:Nc \l__studium_package_user_tl { opt@ #1 .sty }
+      } {
+        \tl_clear:N \l__studium_package_user_tl
+      }
+    }
+    \cs_undefine:c { opt@ #1 .sty }
+    \cs_undefine:c { @raw@opt@ #1 .sty }
+    \__studium_package_pass:nn {#1} {#2}
+    \__studium_package_pass:nV {#1} \l__studium_package_user_tl
+    \str_if_eq:nnF {#1} { minted } {
+      \__studium_package_pass:nv {#1} { l__studium_package_ #1 _tl }
+    }
+  }
+}
+% A package loaded before studium: defaults and key through its setup
+% command, or a second \RequirePackage with them.
+\cs_new_protected:Npn \__studium_package_preloaded:nn #1#2 {
+  \str_if_eq:nnF {#1} { minted } {
+    \tl_set:Ne \l__studium_package_tmp_tl {
+      \exp_not:n {#2} ,
+      \exp_not:v { l__studium_package_ #1 _tl }
+    }
+    \prop_if_in:NnTF \c__studium_package_setup_prop {#1} {
+      % The options the document loaded it with stay stronger than the defaults.
+      \tl_set:Ne \l__studium_package_tmp_tl {
+        \exp_not:n {#2} ,
+        \cs_if_exist:cT { @raw@opt@ #1 .sty } { \exp_not:v { @raw@opt@ #1 .sty } , }
+        \exp_not:v { l__studium_package_ #1 _tl }
+      }
+      \__studium_package_setup:nV {#1} \l__studium_package_tmp_tl
+    } {
+      \use:e {
+        \exp_not:N \RequirePackage [ \exp_not:V \l__studium_package_tmp_tl ] {#1}
+      }
+    }
+  }
+}
+\cs_generate_variant:Nn \__studium_package_prepare:nn { ne }
+% \__studium_package_setup:nn {<package>} {<options>}: the options through the
+% setup command of the package, or the error package-load-only.
+\cs_new_protected:Npn \__studium_package_setup:nn #1#2 {
+  \tl_if_blank:nF {#2} {
+    \prop_get:NnNTF \c__studium_package_setup_prop {#1}
+      \l__studium_package_tmp_tl {
+        \use:e { \exp_not:V \l__studium_package_tmp_tl { \exp_not:n {#2} } }
+      } {
+        \msg_error:nnnn { studium } { package-load-only } {#1} {#2}
+      }
+  }
+}
+\cs_generate_variant:Nn \__studium_package_setup:nn { nv , nV }
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% MODULES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% studium.sty and every module pass their options on to studium-core, which       %
+% processes them once (a module loaded later warns and ignores its options: use     %
+% \stusetup).  \__studium_load:n {<modules>} loads the packages of the core and of %
+% these modules that are not loaded yet, in the order below (see REQUIRED           %
+% PACKAGES); studium.sty loads those of every chosen module at once.               %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\msg_new:nnn { studium } { module-not-loaded } {
+  \iow_char:N\\#1~needs~the~module~studium-#2:~load~studium~or~
+  studium-#2.
+}
+% The options of a module were passed on to studium-core: the module itself
+% accepts them silently.
+\keys_define:nn { studium / void } { unknown .code:n = { } }
+\cs_new_protected:Npn \__studium_void_options: {
+  \ProcessKeyOptions [ studium / void ]
+}
+% The packages of each module, the order in which they are prepared (their
+% options) and loaded.
+\prop_const_from_keyval:Nn \c__studium_module_packages_prop {
+  core = { fontenc , babel , hyperref , bookmark , xurl , xcolor } ,
+  main = { enumitem , geometry } ,
+  floatbase = { caption , subcaption } ,
+  figure = { adjustbox , graphicx , svg } ,
+  table = { multirow , tabularx } ,
+  code = { tcolorbox } ,
+  math = { amsmath , bbm , upgreek } ,
+  bib = { biblatex , csquotes } ,
+  units = { siunitx } ,
+  chem = { mhchem } ,
+}
+\clist_const:Nn \c__studium_package_prepare_clist {
+  fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
+  csquotes, enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+}
+\clist_const:Nn \c__studium_package_order_clist {
+  fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
+  geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
+  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
+}
+% The defaults of studium for each package.
+\cs_new:Npn \__studium_package_defaults:n #1 {
+  \str_case:nn {#1} {
+    { fontenc } {
+      \bool_lazy_or:nnF { \sys_if_engine_luatex_p: } { \sys_if_engine_xetex_p: } {
+        \exp_not:V \l__studium_fontenc_defaults_tl
+      }
+    }
+    { babel } { \l__studium_lang_tl }
+    { biblatex } { backend = biber , style = numeric , }
+    { caption } { format = plain , labelfont = bf , justification = justified , }
+    { geometry } { a4paper , margin = 2.5cm , }
+    { hyperref } {
+      linktoc = none , colorlinks = true , linkcolor = black ,
+      urlcolor = black , citecolor = black ,
+    }
+    { mhchem } { version = 4 , }
+    { tcolorbox } { breakable , skins , minted , }
+    { xcolor } { table , dvipsnames , }
+  }
+}
+\tl_new:N \l__studium_fontenc_defaults_tl
+\clist_new:N \l__studium_load_needed_clist
+\clist_new:N \l__studium_load_now_clist
+\seq_new:N \g__studium_load_done_seq
+\cs_new_protected:Npn \__studium_load:n #1 {
+  \tl_if_in:NnTF \l__studium_lang_tl { russian }
+    { \tl_set:Nn \l__studium_fontenc_defaults_tl { T2A , T1 } }
+    { \tl_set:Nn \l__studium_fontenc_defaults_tl { T1 } }
+  \clist_clear:N \l__studium_load_needed_clist
+  \clist_map_inline:nn { core , #1 } {
+    \clist_put_right:Ne \l__studium_load_needed_clist
+      { \prop_item:Nn \c__studium_module_packages_prop {##1} }
+  }
+  \clist_if_in:NnT \l__studium_load_needed_clist { tcolorbox } {
+    \clist_put_right:Nn \l__studium_load_needed_clist { minted }
+  }
+  \clist_clear:N \l__studium_load_now_clist
+  \seq_clear:N \l__studium_package_preloaded_seq
+  \clist_map_inline:Nn \c__studium_package_prepare_clist {
+    \clist_if_in:NnT \l__studium_load_needed_clist {##1} {
+      \seq_if_in:NnF \g__studium_load_done_seq {##1} {
+        \__studium_package_prepare:ne {##1} { \__studium_package_defaults:n {##1} }
+      }
+    }
+  }
+  \clist_map_inline:Nn \c__studium_package_order_clist {
+    \clist_if_in:NnT \l__studium_load_needed_clist {##1} {
+      \seq_if_in:NnF \g__studium_load_done_seq {##1} {
+        \clist_put_right:Nn \l__studium_load_now_clist {##1}
+      }
+    }
+  }
+  % LuaTeX and XeTeX use TU: fontenc only with the key fontenc=.
+  \bool_lazy_and:nnT {
+    \bool_lazy_or_p:nn { \sys_if_engine_luatex_p: } { \sys_if_engine_xetex_p: }
+  } {
+    \tl_if_empty_p:c { l__studium_package_fontenc_tl }
+  } {
+    \clist_remove_all:Nn \l__studium_load_now_clist { fontenc }
+  }
+  \clist_map_inline:Nn \l__studium_load_now_clist {
+    \RequirePackage {##1}
+  }
+  \seq_map_inline:Nn \l__studium_package_preloaded_seq {
+    \__studium_package_preloaded:nn ##1
+  }
+  \clist_if_in:NnT \l__studium_load_needed_clist { tcolorbox } {
+    \seq_if_in:NnF \g__studium_load_done_seq { minted } {
+      \__studium_package_setup:nn { minted } { style = bw , }
+      \__studium_package_setup:nv { minted } { l__studium_package_minted_tl }
+    }
+  }
+  \clist_map_inline:Nn \l__studium_load_needed_clist {
+    \seq_if_in:NnF \g__studium_load_done_seq {##1} {
+      \seq_gput_right:Nn \g__studium_load_done_seq {##1}
+    }
+  }
+  \bool_gset_true:N \g__studium_loaded_bool
+}
+\clist_const:Nn \c__studium_modules_clist {
+  floats , figure , table , columns , data , code , math , theorem , refs ,
+  bib , units , chem , glossary , callout , check , title , contrib
+}
+\clist_new:N \l__studium_modules_clist
+\msg_new:nnn { studium } { module-unknown } {
+  Unknown~module~'#1'~in~modules={...}:~use~all~or~
+  \clist_use:Nn \c__studium_modules_clist { ,~ }.
+}
+\keys_define:nn { studium } {
+  modules .code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \msg_error:nnnn { studium } { option-load-only } { modules } {#1}
+    } {
+      \clist_clear:N \l__studium_modules_clist
+      \clist_map_inline:nn {#1} {
+        \str_if_eq:nnTF {##1} { all } {
+          \clist_concat:NNN \l__studium_modules_clist \l__studium_modules_clist \c__studium_modules_clist
+        } {
+          \clist_if_in:NnTF \c__studium_modules_clist {##1} {
+            \clist_put_right:Nn \l__studium_modules_clist {##1}
+          } {
+            \msg_error:nnn { studium } { module-unknown } {##1}
+          }
+        }
+      }
+    }
+  } ,
+  modules .initial:n = all ,
+}
+\cs_new:Npn \__studium_module_with_base:n #1 {
+  \str_case:nnF {#1} {
+    { figure } { , floatbase , figure }
+    { table } { , floatbase , table }
+    { code } { , floatbase , code }
+  } { , #1 }
+}
+\cs_new_protected:Npn \__studium_main_load: {
+  % floats = figure + table.
+  \clist_if_in:NnT \l__studium_modules_clist { floats } {
+    \clist_put_right:Nn \l__studium_modules_clist { figure , table }
+  }
+  \clist_remove_duplicates:N \l__studium_modules_clist
+  % The packages of every chosen module at once, in the usual order.
+  \tl_set:Ne \l__studium_package_tmp_tl {
+    main
+    \clist_map_function:NN \l__studium_modules_clist \__studium_module_with_base:n
+  }
+  \exp_args:NV \__studium_load:n \l__studium_package_tmp_tl
+}
+% The options (those of studium.sty or of the first module loaded, passed on
+% to studium-core), then the packages: those of the chosen modules when
+% studium.sty loads the core, else those of the core only.
+\ProcessKeyOptions [ studium ]
+\cs_if_exist:NTF \studium@main { \__studium_main_load: } { \__studium_load:n { } }
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% WORDS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Every word <w> is a macro \stu<w>name.  The words that babel already translates   %
+% are *defined as* babel's word (\def\stufigurename{\figurename}) so that they      %
+% follow \selectlanguage; the other ones come from the tables below.  A table       %
+% may also replace a babel word (French: "Liste des tables").                       %
+%                                                                                   %
+% \studium@definewords{<table>}{<word>=<text>, ...}  defines a table and            %
+% \studium@registerwords{<babel names>}{<table>}      uses it for these             %
+% languages (through babel's \captions<language>).                                  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\cs_new_protected:Npn \__studium_words_babel: {
+  \cs_set:Npn \stucontentsname { \contentsname }
+  \cs_set:Npn \stulistfigurename { \listfigurename }
+  \cs_set:Npn \stulisttablename { \listtablename }
+  \cs_set:Npn \stubibname { \bibname }
+  \cs_set:Npn \stuabstractname { \abstractname }
+  \cs_set:Npn \stuchaptername { \chaptername }
+  \cs_set:Npn \stupartname { \partname }
+  \cs_set:Npn \stufigurename { \figurename }
+  \cs_set:Npn \stutablename { \tablename }
+}
+\cs_new_protected:Npn \studium@definewords #1#2 {
+  \prop_gclear_new:c { g__studium_words_ #1 _prop }
+  \keyval_parse:nnn {
+    \__studium_words_put:nn {#1}
+  } {
+    \__studium_words_put:nnn {#1}
+  } {
+    #2
+  }
+}
+\cs_new_protected:Npn \__studium_words_put:nnn #1#2#3 {
+  \prop_gput:cnn { g__studium_words_ #1 _prop } {#2} {#3}
+}
+\cs_new_protected:Npn \__studium_words_put:nn #1#2 {
+  \prop_gput:cnn { g__studium_words_ #1 _prop } {#2} { }
+}
+\cs_new_protected:Npn \__studium_words_use:n #1 {
+  \__studium_words_babel:
+  \prop_map_inline:cn { g__studium_words_ #1 _prop } {
+    \cs_set:cpn { stu ##1 name } {##2}
+  }
+}
+\cs_new_protected:Npn \studium@registerwords #1#2 {
+  \clist_map_inline:nn {#1} {
+    \exp_args:Nc \addto { captions ##1 } { \__studium_words_use:n {#2} }
+  }
+}
+\ExplSyntaxOff
+\studium@definewords{english}{  %
+  equation      = Equation,
+  acyear        = Academic year,
+  books         = Books,
+  articles      = Articles,
+  collections   = Collections,
+  manuals       = Manuals,
+  theses        = Theses,
+  references    = References,
+  reports       = Reports,
+  websites      = Websites,
+  patents       = Patents,
+  program       = Program,
+  listprogram   = List of Programs,
+  listequation  = List of Equations,
+  introduction  = Introduction,
+  section       = Section,
+  subsection    = Subsection,
+  subsubsection = Subsubsection,
+  annex         = Annex,
+  professorm    = Professor,
+  professorf    = Professor,
+  professormp   = Professors,
+  professorfp   = Professors,
+  assistantm    = Assistant,
+  assistantf    = Assistant,
+  assistantmp   = Assistants,
+  assistantfp   = Assistants,
+  authorm       = Author,
+  authorf       = Author,
+  authormp      = Authors,
+  authorfp      = Authors,
+}
+\studium@definewords{german}{  %
+  equation      = Gleichung,
+  acyear        = Akademisches Jahr,
+  part          = Teil,
+  books         = Bücher,
+  articles      = Artikel,
+  collections   = Sammlungen,
+  manuals       = Handbücher,
+  theses        = Abschlussarbeiten,
+  references    = Referenzen,
+  reports       = Berichte,
+  websites      = Webseiten,
+  patents       = Patente,
+  program       = Programm,
+  listprogram   = Programmliste,
+  listequation  = Gleichungsverzeichnis,
+  introduction  = Einleitung,
+  section       = Abschnitt,
+  subsection    = Unterabschnitt,
+  subsubsection = Unterunterabschnitt,
+  annex         = Anhang,
+  professorm    = Professor,
+  professorf    = Professorin,
+  professormp   = Professoren,
+  professorfp   = Professorinnen,
+  assistantm    = Assistent,
+  assistantf    = Assistentin,
+  assistantmp   = Assistenten,
+  assistantfp   = Assistentinnen,
+  authorm       = Autor,
+  authorf       = Autorin,
+  authormp      = Autoren,
+  authorfp      = Autorinnen,
+}
+\studium@definewords{french}{  %
+  equation      = Équation,
+  acyear        = Année académique,
+  part          = Partie,
+  books         = Livres,
+  articles      = Articles,
+  collections   = Collections,
+  manuals       = Manuels,
+  theses        = Thèses,
+  references    = Références,
+  reports       = Rapports,
+  websites      = Sites Web,
+  patents       = Brevets,
+  program       = Programme,
+  listprogram   = Liste des programmes,
+  listequation  = Liste d'équations,
+  introduction  = Introduction,
+  section       = Section,
+  subsection    = Sous-section,
+  subsubsection = Sous-sous-section,
+  annex         = Annexe,
+  professorm    = Professeur,
+  professorf    = Professeure,
+  professormp   = Professeurs,
+  professorfp   = Professeures,
+  assistantm    = Assistant,
+  assistantf    = Assistante,
+  assistantmp   = Assistants,
+  assistantfp   = Assistantes,
+  authorm       = Auteur,
+  authorf       = Autrice,
+  authormp      = Auteurs,
+  authorfp      = Autrices,
+  listfigure    = Liste des figures,
+  listtable     = Liste des tables,
+}
+\studium@definewords{dutch}{  %
+  equation      = Vergelijking,
+  acyear        = Academiejaar,
+  part          = Deel,
+  books         = Boeken,
+  articles      = Artikelen,
+  collections   = Verzamelwerken,
+  manuals       = Handleidingen,
+  theses        = Scripties,
+  references    = Naslagwerken,
+  reports       = Rapporten,
+  websites      = Websites,
+  patents       = Octrooien,
+  program       = Programma,
+  listprogram   = Lijst van programma's,
+  listequation  = Lijst van vergelijkingen,
+  introduction  = Inleiding,
+  section       = Sectie,
+  subsection    = Subsectie,
+  subsubsection = Subsubsectie,
+  annex         = Bijlage,
+  professorm    = Professor,
+  professorf    = Professor,
+  professormp   = Professoren,
+  professorfp   = Professoren,
+  assistantm    = Assistent,
+  assistantf    = Assistente,
+  assistantmp   = Assistenten,
+  assistantfp   = Assistentes,
+  authorm       = Auteur,
+  authorf       = Auteur,
+  authormp      = Auteurs,
+  authorfp      = Auteurs,
+}
+\studium@definewords{spanish}{  %
+  equation      = Ecuación,
+  acyear        = Año académico,
+  part          = Parte,
+  books         = Libros,
+  articles      = Artículos,
+  collections   = Colecciones,
+  manuals       = Manuales,
+  theses        = Tesis,
+  references    = Referencias,
+  reports       = Informes,
+  websites      = Sitios web,
+  patents       = Patentes,
+  program       = Programa,
+  listprogram   = Lista de programas,
+  listequation  = Lista de ecuaciones,
+  introduction  = Introducción,
+  section       = Sección,
+  subsection    = Subsección,
+  subsubsection = Subsubsección,
+  annex         = Anexo,
+  professorm    = Profesor,
+  professorf    = Profesora,
+  professormp   = Profesores,
+  professorfp   = Profesoras,
+  assistantm    = Ayudante,
+  assistantf    = Ayudante,
+  assistantmp   = Ayudantes,
+  assistantfp   = Ayudantes,
+  authorm       = Autor,
+  authorf       = Autora,
+  authormp      = Autores,
+  authorfp      = Autoras,
+}
+\studium@definewords{italian}{  %
+  equation      = Equazione,
+  acyear        = Anno accademico,
+  part          = Parte,
+  books         = Libri,
+  articles      = Articoli,
+  collections   = Collezioni,
+  manuals       = Manuali,
+  theses        = Tesi,
+  references    = Riferimenti,
+  reports       = Rapporti,
+  websites      = Siti Web,
+  patents       = Brevetti,
+  program       = Programma,
+  listprogram   = Elenco dei programmi,
+  listequation  = Elenco di equazioni,
+  introduction  = Introduzione,
+  section       = Sezione,
+  subsection    = Sottosezione,
+  subsubsection = Sottosottosezione,
+  annex         = Allegato,
+  professorm    = Professore,
+  professorf    = Professoressa,
+  professormp   = Professori,
+  professorfp   = Professoresse,
+  assistantm    = Assistente,
+  assistantf    = Assistente,
+  assistantmp   = Assistenti,
+  assistantfp   = Assistenti,
+  authorm       = Autore,
+  authorf       = Autrice,
+  authormp      = Autori,
+  authorfp      = Autrici,
+}
+\studium@definewords{portuguese}{  %
+  equation      = Equação,
+  acyear        = Ano acadêmico,
+  part          = Parte,
+  books         = Livros,
+  articles      = Artigos,
+  collections   = Coleções,
+  manuals       = Manuais,
+  theses        = Teses,
+  references    = Referências,
+  reports       = Relatórios,
+  websites      = Sites Web,
+  patents       = Patentes,
+  program       = Programa,
+  listprogram   = Lista de Programas,
+  listequation  = Lista de Equações,
+  introduction  = Introdução,
+  section       = Seção,
+  subsection    = Subseção,
+  subsubsection = Subsubseção,
+  annex         = Anexo,
+  professorm    = Professor,
+  professorf    = Professora,
+  professormp   = Professores,
+  professorfp   = Professoras,
+  assistantm    = Assistente,
+  assistantf    = Assistente,
+  assistantmp   = Assistentes,
+  assistantfp   = Assistentes,
+  authorm       = Autor,
+  authorf       = Autora,
+  authormp      = Autores,
+  authorfp      = Autoras,
+}
+\studium@definewords{russian}{  %
+  equation      = Уравнение,
+  acyear        = Учебный год,
+  part          = Часть,
+  books         = Книги,
+  articles      = Статьи,
+  collections   = Сборники,
+  manuals       = Руководства,
+  theses        = Диссертации,
+  references    = Ссылки,
+  reports       = Отчёты,
+  websites      = Веб-сайты,
+  patents       = Патенты,
+  program       = Программа,
+  listprogram   = Список программ,
+  listequation  = Список уравнений,
+  introduction  = Введение,
+  section       = Раздел,
+  subsection    = Подраздел,
+  subsubsection = Подподраздел,
+  annex         = Приложение,
+  professorm    = Профессор,
+  professorf    = Профессорша,
+  professormp   = Профессора,
+  professorfp   = Профессорши,
+  assistantm    = Ассистент,
+  assistantf    = Ассистентка,
+  assistantmp   = Ассистенты,
+  assistantfp   = Ассистентки,
+  authorm       = Автор,
+  authorf       = Авторка,
+  authormp      = Авторы,
+  authorfp      = Авторки,
+}
+\studium@registerwords{  %
+  british,%
+  english,%
+  UKenglish,%
+  american,%
+  USenglish,%
+  canadian,%
+  australian,%
+  newzealand%
+}{english}
+\studium@registerwords{  %
+  ngerman,%
+  german,%
+  austrian,%
+  naustrian,%
+  swissgerman,%
+  nswissgerman%
+}{german}
+\studium@registerwords{
+  french,%
+  acadian%
+}{french}
+\studium@registerwords{  %
+  dutch%
+}{dutch}
+\studium@registerwords{  %
+  spanish%
+}{spanish}
+\studium@registerwords{  %
+  italian%
+}{italian}
+\studium@registerwords{  %
+  portuguese,%
+  portuges,%
+  brazilian,%
+  brazil%
+}{portuguese}
+\studium@registerwords{  %
+  russian%
+}{russian}
+\ExplSyntaxOn
+\__studium_words_use:n { english }
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% COUNTERS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{stupart}                                % Sectioning levels             %
+\newcounter{stuchapter}[stupart]                     %                              %
+\newcounter{stusection}[stuchapter]                  %                              %
+\newcounter{stusubsection}[stusection]               %                              %
+\newcounter{stusubsubsection}[stusubsection]         %                              %
+\newcounter{stufigure}                              % Numbered objects (reset at the %
+\newcounter{stusubfigure}[stufigure]                 % level of their number, see   %
+\newcounter{stuprogram}                             % Numbering below)              %
+\newcounter{stuequation}                            %                               %
+\newcounter{stutable}                               %                               %
+\newcounter{stusubtable}[stutable]                   %                              %
+\newcounter{stuannex}                               % Annex blocks                  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% SECTIONING LEVELS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The levels, from the highest: part (0), chapter (1), section (2), subsection (3)  %
+% and subsubsection (4).  The numbering depends on which levels the document        %
+% uses *anywhere*: a level is "used" when the previous run recorded it in the       %
+% .aux file.                                                                        %
+%                                                                                   %
+% - Each level is written to the .aux file (\studium@structure{<level>}) the        %
+%   first time it is registered in a run, once per .aux file (\include files have   %
+%   their own); \studium@structure{} is written once at \begin{document}.           %
+% - When the .aux file has this information, the flags it gives stay the same for   %
+%   the whole run (a level that is no longer used is reset).                        %
+% - Without it (first run, deleted .aux file), the source of the document is read   %
+%   at \begin{document} (\jobname.tex and the files it \input's, \include's or      %
+%   \subfile's) and every \stupart, \stuchapter, ... found outside comments counts as %
+%   used: the numbering is right from the first run, and a document without         %
+%   bibliography is final after two runs instead of three. A level used without     %
+%   being found counts as used from its first registration on.                      %
+% - At the end, if the levels registered differ from the levels in use at           %
+%   \begin{document}, the package asks for another run.                             %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\clist_const:Nn \c_studium_levels_clist {
+  part,
+  chapter,
+  section,
+  subsection,
+  subsubsection
+}
+\prop_const_from_keyval:Nn \c__studium_level_index_prop {
+  part = 0,
+  chapter = 1,
+  section = 2,
+  subsection = 3,
+  subsubsection = 4
+}
+\prop_const_from_keyval:Nn \c__studium_index_level_prop {
+  0 = part,
+  1 = chapter,
+  2 = section,
+  3 = subsection,
+  4 = subsubsection
+}
+\clist_map_inline:Nn \c_studium_levels_clist {
+  \bool_new:c { g__studium_ #1 _used_bool }
+  \bool_new:c { g__studium_ #1 _start_bool }
+  \bool_new:c { g__studium_ #1 _seen_bool }
+}
+\bool_new:N \g__studium_structure_known_bool
+\int_new:N \g__studium_highest_int
+\int_gset:Nn \g__studium_highest_int { 5 }
+\seq_new:N \g__studium_aux_main_seq
+\seq_new:N \g__studium_aux_part_seq
+\bool_new:N \l_studium_annex_bool
+\bool_new:N \l_studium_bibliography_bool
+\cs_new:Npn \studium_level_index:n #1 {
+  \prop_item:Nn \c__studium_level_index_prop {#1}
+}
+\cs_generate_variant:Nn \studium_level_index:n { e }
+\cs_generate_variant:Nn \studium_level_index:n { V }
+\cs_new:Npn \studium_index_level:n #1 {
+  \prop_item:Nn \c__studium_index_level_prop {#1}
+}
+\cs_generate_variant:Nn \studium_index_level:n { e }
+\cs_generate_variant:Nn \studium_index_level:n { V }
+\cs_new_protected:Npn \studium_level_set_used:n #1 {
+  \bool_gset_true:c { g__studium_ #1 _used_bool }
+  \int_compare:nNnT { \studium_level_index:n {#1} } < \g__studium_highest_int {
+    \int_gset:Nn \g__studium_highest_int { \studium_level_index:n {#1} }
+    \__studium_object_reset:
+  }
+}
+\prg_new_conditional:Npnn \studium_if_level_used:n #1 { p , T , F , TF } {
+  \bool_if:cTF { g__studium_ #1 _used_bool } {
+    \prg_return_true:
+  } {
+    \prg_return_false:
+  }
+}
+\prg_new_conditional:Npnn \studium_if_above_used:n #1 { p , T , F , TF } {
+  \int_compare:nNnTF \g__studium_highest_int < { \studium_level_index:n {#1} } {
+    \prg_return_true:
+  } {
+    \prg_return_false:
+  }
+}
+\cs_new:Npn \studium_highest_level: {
+  \int_case:nnF \g__studium_highest_int {
+    {0} {part} {1} {chapter} {2} {section} {3} {subsection}
+  } {
+    subsubsection
+  }
+}
+\cs_new_protected:Npn \studium_register_level:n #1 {
+  \bool_gset_true:c { g__studium_ #1 _seen_bool }
+  \bool_if:NF \g__studium_structure_known_bool {
+    \studium_level_set_used:n {#1}
+  }
+  \legacy_if:nT { @filesw } {
+    \if_meaning:w \@auxout \@partaux
+      \__studium_aux_write:Nn \g__studium_aux_part_seq {#1}
+    \else:
+      \__studium_aux_write:Nn \g__studium_aux_main_seq {#1}
+    \fi:
+  }
+}
+\cs_new_protected:Npn \__studium_aux_write:Nn #1#2 {
+  \seq_if_in:NnF #1 {#2} {
+    \seq_gput_right:Nn #1 {#2}
+    \iow_now:Nn \@auxout { \studium@structure {#2} }
+  }
+}
+\cs_new_protected:Npn \studium@structure #1 {
+  \bool_gset_true:N \g__studium_structure_known_bool
+  \clist_map_function:nN {#1} \studium_level_set_used:n
+}
+\cs_new_protected:Npn \__studium_structure_start: {
+  \legacy_if:nT { @filesw } {
+    \iow_now:Nn \@mainaux { \studium@structure { } }
+  }
+  \bool_if:NF \g__studium_structure_known_bool {
+    \exp_args:NV \__studium_scan_file:n \c_sys_jobname_str
+  }
+  \clist_map_inline:Nn \c_studium_levels_clist {
+    \bool_gset_eq:cc {
+      g__studium_ ##1 _start_bool
+    } {
+      g__studium_ ##1 _used_bool
+    }
+  }
+}
+\hook_gput_code:nnn { begindocument } { studium } {
+  \__studium_structure_start:
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% Scan of the source %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Each file is read once, line by line as a string (braces and catcodes do not      %
+% matter). Only the lines containing "\stu", "\input", "\include" or "\subfile"     %
+% are examined: the part after an unescaped % is removed, the line is split at      %
+% every "\stu", and a piece starting with a level name not followed by a letter     %
+% marks that level as used (\stuchapterbox is not \stuchapter). The files given     %
+% to \input, \include and \subfile are read after the current one (a stream         %
+% reads one file at a time). No regular expression is used: they are about a        %
+% hundred times slower on long documents.                                           %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ior_new:N \g__studium_scan_ior
+\seq_new:N \g__studium_scan_done_seq
+\seq_new:N \l__studium_scan_files_seq
+\seq_new:N \l__studium_scan_pieces_seq
+\str_new:N \l__studium_scan_name_str
+\str_new:N \l__studium_scan_line_str
+\str_new:N \l__studium_scan_piece_str
+\bool_new:N \l__studium_scan_bool
+\str_const:Ne \c__studium_scan_stu_str { \c_backslash_str stu }
+\str_const:Ne \c__studium_scan_percent_str { \c_percent_str }
+\str_const:Nn \c__studium_scan_letters_str {
+  abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+}
+\clist_const:Ne \c__studium_scan_files_clist {
+  \c_backslash_str \tl_to_str:n { input } ,
+  \c_backslash_str \tl_to_str:n { include } ,
+  \c_backslash_str \tl_to_str:n { subfile }
+}
+\cs_set_protected:Npn \__studium_tmp:nn #1#2 {
+  \cs_new:Npn \__studium_scan_braced:w #1 ##1 #2 ##2 \q_stop {##1}
+}
+\exp_args:NVV \__studium_tmp:nn \c_left_brace_str \c_right_brace_str
+\cs_new_protected:Npn \__studium_scan_file:n #1 {
+  \file_get_full_name:nNT {#1} \l__studium_scan_name_str {
+    \seq_if_in:NVF \g__studium_scan_done_seq \l__studium_scan_name_str {
+      \seq_gput_right:NV \g__studium_scan_done_seq \l__studium_scan_name_str
+      \group_begin:
+        \seq_clear:N \l__studium_scan_files_seq
+        \ior_open:NV \g__studium_scan_ior \l__studium_scan_name_str
+        \ior_str_map_variable:NNn \g__studium_scan_ior \l__studium_scan_line_str {
+          \__studium_scan_line:
+        }
+        \ior_close:N \g__studium_scan_ior
+        \seq_map_function:NN \l__studium_scan_files_seq \__studium_scan_file:n
+      \group_end:
+    }
+  }
+}
+\cs_new_protected:Npn \__studium_scan_line: {
+  \bool_set_false:N \l__studium_scan_bool
+  \clist_map_inline:Nn \c__studium_scan_files_clist {
+    \tl_if_in:NnT \l__studium_scan_line_str {##1} {
+      \bool_set_true:N \l__studium_scan_bool \clist_map_break:
+    }
+  }
+  \exp_args:NNV \tl_if_in:NnT \l__studium_scan_line_str \c__studium_scan_stu_str {
+    \bool_set_true:N \l__studium_scan_bool
+  }
+  \bool_if:NT \l__studium_scan_bool {
+    \exp_args:NNV \tl_if_in:NnT \l__studium_scan_line_str \c__studium_scan_percent_str {
+        \__studium_scan_comment:
+      }
+    \__studium_scan_levels:
+    \clist_map_function:NN \c__studium_scan_files_clist \__studium_scan_files:n
+  }
+}
+\cs_new_protected:Npn \__studium_scan_comment: {
+  \seq_set_split_keep_spaces:NVV \l__studium_scan_pieces_seq \c__studium_scan_percent_str \l__studium_scan_line_str
+  \seq_pop_left:NN \l__studium_scan_pieces_seq \l__studium_scan_line_str
+  \seq_map_inline:Nn \l__studium_scan_pieces_seq {
+    \str_if_eq:eeTF {
+      \str_item:Nn \l__studium_scan_line_str { -1 }
+    } {
+      \c_backslash_str
+    } {
+      \str_put_right:Ne \l__studium_scan_line_str { \c_percent_str ##1 }
+    } {
+      \seq_map_break:
+    }
+  }
+}
+\cs_new_protected:Npn \__studium_scan_levels: {
+  \seq_set_split_keep_spaces:NVV \l__studium_scan_pieces_seq \c__studium_scan_stu_str \l__studium_scan_line_str
+  \seq_pop_left:NN \l__studium_scan_pieces_seq \l__studium_scan_piece_str
+  \seq_map_inline:Nn \l__studium_scan_pieces_seq {
+    \str_set:Nn \l__studium_scan_piece_str {##1}
+    \clist_map_inline:Nn \c_studium_levels_clist {
+      \str_if_eq:eeT {
+        \str_range:Nnn \l__studium_scan_piece_str { 1 } { \str_count:n {####1} }
+      } {
+        ####1
+      } {
+        \__studium_scan_if_letter:eF {
+          \str_item:Nn \l__studium_scan_piece_str { \str_count:n {####1} + 1 }
+        } {
+          \studium_level_set_used:n {####1}
+        }
+      }
+    }
+  }
+}
+\prg_new_protected_conditional:Npnn \__studium_scan_if_letter:n #1 { F } {
+  \tl_if_empty:nTF {#1} {
+    \prg_return_false:
+  } {
+    \exp_args:NV \tl_if_in:nnTF \c__studium_scan_letters_str {#1} {
+      \prg_return_true:
+    } {
+      \prg_return_false:
+    }
+  }
+}
+\cs_generate_variant:Nn \__studium_scan_if_letter:nF { e }
+\cs_new_protected:Npn \__studium_scan_files:n #1 {
+  \tl_if_in:NnT \l__studium_scan_line_str {#1} {
+    \seq_set_split:NnV \l__studium_scan_pieces_seq {#1} \l__studium_scan_line_str
+    \seq_pop_left:NN \l__studium_scan_pieces_seq \l__studium_scan_piece_str
+    \seq_map_inline:Nn \l__studium_scan_pieces_seq {
+      \str_if_eq:eeT { \str_head:n {##1} } { \c_left_brace_str } {
+        \tl_set:Ne \l__studium_scan_piece_str { ##1 \c_right_brace_str }
+        \seq_put_right:Ne \l__studium_scan_files_seq {
+          \exp_after:wN \__studium_scan_braced:w
+            \l__studium_scan_piece_str \q_stop
+        }
+      }
+    }
+  }
+}
+\cs_generate_variant:Nn \seq_set_split_keep_spaces:Nnn { NVV }
+\cs_generate_variant:Nn \seq_set_split:Nnn { NnV }
+\cs_generate_variant:Nn \ior_open:Nn { NV }
+\cs_generate_variant:Nn \seq_if_in:NnF { NV }
+\hook_gput_code:nnn { include/before } { studium } {
+  \seq_gclear:N \g__studium_aux_part_seq
+}
+\cs_new_protected:Npn \__studium_structure_check: {
+  \legacy_if:nF { @partsw } {
+    \clist_map_inline:Nn \c_studium_levels_clist {
+      \bool_if:cTF { g__studium_ ##1 _seen_bool } {
+        \bool_if:cF { g__studium_ ##1 _start_bool } {
+          \clist_map_break:n { \__studium_structure_changed: }
+        }
+      } {
+        \bool_if:cT { g__studium_ ##1 _start_bool } {
+          \clist_map_break:n { \__studium_structure_changed: }
+        }
+      }
+    }
+  }
+}
+\cs_new_protected:Npn \__studium_structure_changed: {
+  \msg_warning:nn { studium } { structure-changed }
+}
+\hook_gput_code:nnn { enddocument/afterlastpage } { studium } {
+  \__studium_structure_check:
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% Numbering %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \thestu<level>: when a higher level is used, the number of the level above,       %
+% followed by ".<n>" if this level is used; otherwise <n> (A, B, ... in an          %
+% annex) if this level is used, nothing if not.                                     %
+% \thestu<object>: "<number of the reference level>.<n>", the reference level       %
+% being the highest level used (part, chapter, ...), or <n> alone; the counter      %
+% restarts at each new number of that level.                                        %
+% The definitions are generated below; they are expandable.                         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cs_new:Npn \__studium_the_own:n #1 {
+  \bool_if:cT { g__studium_ #1 _used_bool } {
+    \bool_if:NTF \l_studium_annex_bool {
+      \exp_after:wN \@Alph \cs:w c@stu #1 \cs_end:
+    } {
+      \exp_after:wN \@arabic \cs:w c@stu #1 \cs_end:
+    }
+  }
+}
+\cs_new:Npn \__studium_the_level:nnn #1#2#3{
+  \int_compare:nNnTF \g__studium_highest_int < {#1} {
+    \use:c { thestu #3 }
+    \bool_if:cT { g__studium_ #2 _used_bool } {
+      . \exp_after:wN \@arabic \cs:w c@stu #2 \cs_end:
+    }
+  } {
+    \__studium_the_own:n {#2}
+  }
+}
+\cs_new:Npn \__studium_the_object:n #1 {
+  \int_case:nnF \g__studium_highest_int {
+    {0} { \thestupart . }
+    {1} { \thestuchapter . }
+    {2} { \thestusection . }
+    {3} { \thestusubsection . }
+    {4} { \thestusubsubsection . }
+  } { }
+  \exp_after:wN \@arabic \cs:w c@stu #1 \cs_end:
+}
+\cs_set:Npn \thestupart { \__studium_the_own:n { part } }
+\cs_set:Npn \thestuchapter { \__studium_the_level:nnn { 1 } { chapter } { part } }
+\cs_set:Npn \thestusection { \__studium_the_level:nnn { 2 } { section } { chapter } }
+\cs_set:Npn \thestusubsection { \__studium_the_level:nnn { 3 } { subsection } { section } }
+\cs_set:Npn \thestusubsubsection { \__studium_the_level:nnn { 4 } { subsubsection } { subsection } }
+\clist_map_inline:nn { figure , table , program , equation } {
+  \cs_set:cpn { thestu #1 } { \__studium_the_object:n {#1} }
+}
+\cs_set:Npn \thestusubfigure { \thestufigure . \@alph \c@stusubfigure }
+\cs_set:Npn \thestusubtable { \thestutable . \@alph \c@stusubtable }
+% The numbered objects restart at each new number of the level their number
+% shows (the highest level used): \__studium_object_reset: moves them from
+% the previous level to the current highest one (when the highest level
+% changes: at \begin{document} or, without .aux information, during the run).
+\clist_const:Nn \c__studium_objects_clist { figure , table , program , equation }
+\tl_new:N \g__studium_object_reset_tl
+\cs_new_protected:Npn \__studium_object_reset: {
+  \tl_set:Ne \l__studium_object_reset_tl {
+    \int_compare:nNnT \g__studium_highest_int < { 5 } {
+      stu \studium_highest_level:
+    }
+  }
+  \tl_if_eq:NNF \l__studium_object_reset_tl \g__studium_object_reset_tl {
+    \clist_map_inline:Nn \c__studium_objects_clist {
+      \tl_if_empty:NF \g__studium_object_reset_tl {
+        \use:e { \exp_not:N \counterwithout* { stu ##1 } { \g__studium_object_reset_tl } }
+      }
+      \tl_if_empty:NF \l__studium_object_reset_tl {
+        \use:e { \exp_not:N \counterwithin* { stu ##1 } { \l__studium_object_reset_tl } }
+      }
+    }
+    \tl_gset_eq:NN \g__studium_object_reset_tl \l__studium_object_reset_tl
+  }
+}
+\tl_new:N \l__studium_object_reset_tl
+\cs_set:Npn \thestuannex { \@Alph \c@stuannex }
+\cs_new:Npn \stuhighestsec { stu \studium_highest_level: }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% Number boxes %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \stu<level>box[<align>]{<number>} typesets <number> in a box as wide as           %
+% <number> would be with every counter of this level and above set to 9 (the        %
+% widest digit). The TOC entries use them (written in the .stutoc file).            %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\box_new:N \l__studium_level_box
+\cs_new_protected:Npn \__studium_level_box:nnn #1#2#3 {
+  \group_begin:
+    \clist_map_inline:Nn \c_studium_levels_clist {
+      \int_compare:nNnF { \studium_level_index:n {##1} } > { \studium_level_index:n {#1} } {
+        \int_set:cn { c@stu ##1 } { 9 }
+      }
+    }
+    \sbox \l__studium_level_box {#3}
+    \makebox [ \box_wd:N \l__studium_level_box ] [#2] {#3}
+  \group_end:
+}
+\clist_map_inline:Nn \c_studium_levels_clist {
+  \exp_args:Nc \NewDocumentCommand { stu #1 box } { O{l} m } {
+    \__studium_level_box:nnn {#1} {##1} {##2}
+  }
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% Table of contents %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \studium_add_to_toc:nn {<level>} {<text>} adds a line of type stu<level>          %
+% to the TOC when its depth (0 for the highest level used, 1 for the next one,      %
+% ...) is at most toc={depth} (annexdepth in an annex, bibdepth in the              %
+% bibliography).                                                                    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cs_new:Npn \__studium_toc_limit: {
+  \bool_if:NTF \l_studium_annex_bool {
+    \l__studium_toc_annexdepth_int
+  } {
+    \bool_if:NTF \l_studium_bibliography_bool {
+      \l__studium_toc_bibdepth_int
+    } {
+      \l__studium_toc_depth_int
+    }
+  }
+}
+\cs_new_protected:Npn \studium_add_to_toc:nn #1#2 {
+  \int_compare:nNnF {
+    \studium_level_index:n {#1} - \int_min:nn { \g__studium_highest_int } { 4 }
+  } > {
+    \__studium_toc_limit:
+  } {
+    \addcontentsline { stutoc } { stu #1 } {#2}
+  }
+}
+\cs_generate_variant:Nn \studium_add_to_toc:nn { e }
+\cs_generate_variant:Nn \studium_add_to_toc:nn { ee }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% Page numbering %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \pagenumbering records the name of the style, so that the class can ask           %
+% which style is in use (the characters of \thepage are ambiguous: "i" is a         %
+% roman numeral and a letter). stualph: a, ..., z, aa, ab, ... (no limit).          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\str_new:N \g__studium_pagenumbering_str
+\str_gset:Nn \g__studium_pagenumbering_str { arabic }
+\NewCommandCopy \__studium_pagenumbering:n \pagenumbering
+\RenewDocumentCommand \pagenumbering { m } {
+  \str_gset:Nn \g__studium_pagenumbering_str {#1}
+  \__studium_pagenumbering:n {#1}
+}
+\prg_new_conditional:Npnn \studium_if_pagenumbering:n #1 { p , T , F , TF } {
+  \str_if_eq:VnTF \g__studium_pagenumbering_str {#1} {
+    \prg_return_true:
+  } {
+    \prg_return_false:
+  }
+}
+\cs_new:Npn \@stualph #1 { \int_to_alph:n {#1} }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% Anchors and labels %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \studium_anchor:n {<counter>} anchor <counter>.\the<counter>                      %
+% \studium_anchor_name:n {<name>} anchor <name>                                     %
+% \studium_label:nn {<counter>} {<label>} label whose text is \the<counter>         %
+% \studium_label_name:nn {<word>} {<label>} label whose text is \<word>name         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cs_new_protected:Npn \studium_anchor:n #1 {
+  \protected@edef \@currentHref { #1 . \use:c { the #1 } }
+  \hypertarget { #1 . \use:c { the #1 } } { }
+}
+\cs_new_protected:Npn \studium_anchor_name:n #1 {
+  \protected@edef \@currentHref {#1}
+  \hypertarget {#1} { }
+}
+\cs_new_protected:Npn \studium_label:nn #1#2 {
+  \protected@edef \@currentlabel { \use:c { the #1 } }
+  \label {#2}
+}
+\cs_generate_variant:Nn \studium_label:nn { nV , ne }
+\cs_new_protected:Npn \studium_label_name:nn #1#2 {
+  \protected@edef \@currentlabel { \use:c { #1 name } }
+  \label {#2}
+}
+\cs_generate_variant:Nn \studium_label_name:nn { nV }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% UTILITIES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \stulenmax{<dim>}{<dim>}, \stulenmin{<dim>}{<dim>}   larger / smaller length      %
+% \stucleantext{<text>} <text> without surrounding spaces                           %
+% \stucleanline{<text>} ... and without its final punctuation                       %
+% \stucleanfirstline{<text>} its first sentence, without final punctuation          %
+% \stucurrentacyear academic year of today (switches on 1 September)                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cs_new:Npn \stulenmax #1#2 { \dim_eval:n { \dim_max:nn {#1} {#2} } }
+\cs_new:Npn \stulenmin #1#2 { \dim_eval:n { \dim_min:nn {#1} {#2} } }
+\tl_new:N \l__studium_clean_tl
+\seq_new:N \l__studium_clean_seq
+\regex_const:Nn \c__studium_first_sentence_regex { \A \s* (.*? [.!?]+) (?: \s | \Z) }
+\regex_const:Nn \c__studium_final_punct_regex { [.,!?;:]+ $ }
+\NewDocumentCommand \stucleantext { m } {
+  \tl_set:Nn \l__studium_clean_tl {#1}
+  \tl_trim_spaces:N \l__studium_clean_tl
+  \tl_use:N \l__studium_clean_tl
+}
+\NewDocumentCommand \stucleanline { m } {
+  \tl_set:Ne \l__studium_clean_tl {#1}
+  \tl_trim_spaces:N \l__studium_clean_tl
+  \regex_replace_once:NnN \c__studium_final_punct_regex { } \l__studium_clean_tl
+  \tl_trim_spaces:N \l__studium_clean_tl
+  \tl_use:N \l__studium_clean_tl
+}
+\NewDocumentCommand \stucleanfirstline { m } {
+  \regex_extract_once:NnNTF \c__studium_first_sentence_regex {#1} \l__studium_clean_seq {
+    \stucleanline { \seq_item:Nn \l__studium_clean_seq { 2 } }
+  } {
+    \stucleanline {#1}
+  }
+}
+\cs_new:Npn \stucurrentacyear {
+  \int_compare:nNnTF \month > { 8 } {
+    \int_use:N \year - \int_eval:n { \year + 1 }
+  } {
+    \int_eval:n { \year - 1 } - \int_use:N \year
+  }
+}
+\cs_new_protected:Npn \studium_dotfill: {
+  \leaders \hbox { $ \m@th \mkern \@dotsep mu \hbox { . } \mkern \@dotsep mu $ } \hfill \kern \z@
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% SIZES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% A size is a number or a length.  A number is read with the base of the command    %
+% (its base= option, or the base of the package option size): base=text gives       %
+% <number>\textwidth for a width and <number>\textheight for a height (inside a     %
+% subfigure \textwidth is the width of the subfigure); base=<unit> gives            %
+% <number><unit>; base=none refuses a number (error, then read as base=text).       %
+% A length (5cm, 0.3\linewidth, \stulength, ...) is used as it is with every base.  %
+%                                                                                   %
+% \studium_size_resolve:Nnnn <tl> {<base>} {<size>} {<w|h>}  sets <tl> to the       %
+%     length (unevaluated, so that \textwidth is the one of the place of use)       %
+%     and \l_studium_size_fraction_bool to true when the size was a fraction        %
+%     of the text (base=text and a number).                                         %
+% Options of the commands with sizes: base=<base>, width=<size>, height=<size>      %
+% (\stuinclude, \stufigure, \stusubfigure), natural (no scaling, \stuinclude,       %
+% \stufigure, \stusubfigure).  With no width= / height= / natural, the defaults of  %
+% the package option size are used.                                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\regex_const:Nn \c__studium_size_number_regex
+  { \A [\+\-]? (?: \d+ (?: \. \d* )? | \. \d+ ) \Z }
+\bool_new:N \l_studium_size_fraction_bool
+\cs_new_protected:Npn \studium_size_resolve:Nnnn #1#2#3#4 {
+  \bool_set_false:N \l_studium_size_fraction_bool
+  \tl_set:Nn #1 {#3}
+  \tl_trim_spaces:N #1
+  \regex_match:NVT \c__studium_size_number_regex #1 {
+    \str_case:nnF {#2} {
+      { text } { \__studium_size_fraction:Nn #1 {#4} }
+      { none } {
+        \bool_if:NF \l__studium_size_quiet_bool {
+          \msg_error:nnVe { studium } { size-no-unit } #1
+            { \__studium_size_axis:n {#4} }
+        }
+        \group_begin:
+          \bool_set_true:N \l__studium_size_quiet_bool
+          \__studium_size_fraction:Nn #1 {#4}
+        \exp_args:NNNV \group_end:
+        \tl_set:Nn #1 #1
+        \bool_set_true:N \l_studium_size_fraction_bool
+      }
+    } {
+      \tl_put_right:Nn #1 {#2}
+    }
+  }
+}
+\cs_generate_variant:Nn \studium_size_resolve:Nnnn { NVnn , NVVn }
+\cs_generate_variant:Nn \regex_match:NnT { NV }
+\cs_generate_variant:Nn \msg_error:nnnn { nnVe }
+\cs_generate_variant:Nn \msg_warning:nnnn { nnVe }
+\cs_new:Npn \__studium_size_axis:n #1 {
+  \str_if_eq:nnTF {#1} { h } { height } { width }
+}
+\cs_new_protected:Npn \__studium_size_fraction:Nn #1#2 {
+  \bool_set_true:N \l_studium_size_fraction_bool
+  \bool_lazy_or:nnT {
+    \fp_compare_p:nNn {#1} < { 0 }
+  } {
+    \fp_compare_p:nNn {#1} > { 1 }
+  } {
+    \bool_if:NF \l__studium_size_quiet_bool {
+      \msg_warning:nnVe { studium } { size-not-fraction } #1
+        { \__studium_size_axis:n {#2} }
+    }
+  }
+  \str_if_eq:nnTF {#2} { h } {
+    \tl_put_right:Nn #1 { \textheight }
+  } {
+    \tl_put_right:Nn #1 { \textwidth }
+  }
+}
+% The options of a command: its base, the raw width= and height= (resolved
+% only once every option is read, so that base= may come after them).
+\tl_new:N \l__studium_size_local_base_tl
+\tl_new:N \l__studium_size_width_tl
+\tl_new:N \l__studium_size_height_tl
+\bool_new:N \l__studium_size_natural_bool
+\cs_new_protected:Npn \__studium_size_init: {
+  \tl_set_eq:NN \l__studium_size_local_base_tl \l__studium_size_base_tl
+  \tl_clear:N \l__studium_size_width_tl
+  \tl_clear:N \l__studium_size_height_tl
+  \bool_set_false:N \l__studium_size_natural_bool
+}
+\prg_new_conditional:Npnn \__studium_size_if_given: { TF , F } {
+  \bool_lazy_any:nTF {
+    { \l__studium_size_natural_bool }
+    { ! \tl_if_empty_p:N \l__studium_size_width_tl }
+    { ! \tl_if_empty_p:N \l__studium_size_height_tl }
+  } { \prg_return_true: } { \prg_return_false: }
+}
+% \__studium_size_gap:N <dim>: the space between two subfigures.
+\cs_new_protected:Npn \__studium_size_gap:N #1 {
+  \group_begin:
+    \studium_size_resolve:NVVn \l__studium_size_tmp_tl
+      \l__studium_size_gap_base_tl \l__studium_size_gap_tl { w }
+    \dim_set:Nn \l__studium_size_gap_dim { \l__studium_size_tmp_tl }
+  \exp_args:NNNV \group_end:
+  \dim_set:Nn #1 \l__studium_size_gap_dim
+}
+\dim_new:N \l__studium_size_gap_dim
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% OBJECTS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Shared by every numbered object (floats, equations): counter, anchor, label,     %
+% keys label= and short=, caption label and list line.                            %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\box_new:N \l__studium_content_box
+\ExplSyntaxOff
+\ExplSyntaxOn
+\cs_new_protected:Npn \__studium_object_start:nn #1#2 {
+  \stepcounter {#1}
+  \studium_anchor:n {#1}
+  \studium_label:nn {#1} {#2}
+}
+% The keys common to every object: label=<label> (the label after the prefix
+% fig:, tab:, ...) and short=<text> (its line in the list).  The other keys are
+% left in \l__studium_object_rest_clist for the keys of the object itself.
+\tl_new:N \l__studium_object_label_tl
+\tl_new:N \l__studium_object_short_tl
+\tl_new:N \l__studium_object_default_tl
+\bool_new:N \l__studium_object_short_bool
+\clist_new:N \l__studium_object_rest_clist
+\keys_define:nn { studium / object } {
+  label.tl_set:N = \l__studium_object_label_tl,
+  short.code:n = {
+    \bool_set_true:N \l__studium_object_short_bool
+    \tl_set:Nn \l__studium_object_short_tl {#1}
+  },
+}
+\cs_new_protected:Npn \__studium_object_keys:n #1 {
+  \tl_clear:N \l__studium_object_label_tl
+  \tl_clear:N \l__studium_object_short_tl
+  \bool_set_false:N \l__studium_object_short_bool
+  \keys_set_known:nnN { studium / object } {#1} \l__studium_object_rest_clist
+}
+% \__studium_object_start:nnn {<counter>} {<prefix>} {<default label>}: the
+% counter, the anchor, and the label <prefix>:<label> (label= or the default);
+% no label when both are empty.
+\cs_new_protected:Npn \__studium_object_start:nnn #1#2#3 {
+  \stepcounter {#1}
+  \studium_anchor:n {#1}
+  \tl_if_empty:NTF \l__studium_object_label_tl {
+    \tl_set:Ne \l__studium_object_default_tl {#3}
+    \tl_if_blank:VF \l__studium_object_default_tl {
+      \studium_label:ne {#1} { #2 : \exp_not:V \l__studium_object_default_tl }
+    }
+  } {
+    \studium_label:ne {#1} { #2 : \exp_not:V \l__studium_object_label_tl }
+  }
+}
+% \__studium_object_short:nn {<short argument>} {<caption>}: the text of the
+% list line (short= wins over the [<short>] argument).
+\cs_new:Npn \__studium_object_short:nn #1#2 {
+  \bool_if:NTF \l__studium_object_short_bool {
+    \exp_not:V \l__studium_object_short_tl
+  } {
+    \exp_not:n {#1}
+  }
+}
+\cs_new:Npn \__studium_caption_label:n #1 {
+  \textbf { \csname #1 name \endcsname \space \use:c { the #1 } \c_colon_str } \hspace { 0.75em }
+}
+\prop_const_from_keyval:Nn \c__studium_listof_prop {
+  stufigure = stulof,
+  stutable = stulot,
+  stuequation = stuloe,
+  stuprogram = stulop,
+}
+\cs_new_protected:Npn \__studium_list_add:nn #1#2 {
+  \addcontentsline {\prop_item:Nn \c__studium_listof_prop {#1}} {#1} { \makebox [ 3.5em ] [l] { \use:c { the #1 } } \stucleanfirstline {#2} }
+}
+\cs_generate_variant:Nn \__studium_list_add:nn { ne , nV }
+\ExplSyntaxOff
+\ExplSyntaxOn
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% ANNEXES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{stuannex} ... \end{stuannex}: the counters of the sectioning levels are    %
+% saved, the highest level continues the annex lettering, and they are              %
+% restored at the end.                                                              %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clist_map_inline:Nn \c_studium_levels_clist {
+  \int_new:c { l__studium_annex_ #1 _int }
+}
+\NewDocumentEnvironment { stuannex } { } {
+  \bool_set_true:N \l_studium_annex_bool
+  \clist_map_inline:Nn \c_studium_levels_clist {
+    \int_set:cn { l__studium_annex_ ##1 _int } { \value { stu ##1 } }
+  }
+  \setcounter { \stuhighestsec } { \value { stuannex } }
+} {
+  \setcounter { stuannex } { \value { \stuhighestsec } }
+  \clist_map_inline:Nn \c_studium_levels_clist {
+    \setcounter { stu ##1 } { \int_use:c { l__studium_annex_ ##1 _int } }
+  }
+  \bool_set_false:N \l_studium_annex_bool
+}
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% COMMANDS OF MODULES NOT LOADED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% At \begin{document}, every command or environment of a module that is not        %
+% loaded becomes an error naming the module.                                        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\prop_const_from_keyval:Nn \c__studium_module_commands_prop {
+  figure = { stuinclude , stufigure , stusubfig , stusubfig* , stusubfigure } ,
+  table = { stutable , stutable* , stusubtab , stusubtab* , stusubtable } ,
+  code = { stuincludeprogram , stuprogram , stupseudocode , stupseudocode* } ,
+  math = { stuequation , stuequation* } ,
+  refs = { sturef , stuseeref } ,
+  units = { stuqty , stuvalue , stuvalues , val , valnum , valunit , valname ,
+    valsymbol , stunewunitsystem } ,
+}
+\AddToHook { begindocument / before } {
+  \prop_map_inline:Nn \c__studium_module_commands_prop {
+    \clist_map_inline:nn {#2} {
+      \cs_if_exist:cF {##1} {
+        \cs_new_protected:cpn {##1} { \msg_error:nnnn { studium } { module-not-loaded } {##1} {#1} }
+        \cs_if_exist:cF { end ##1 } { \cs_new_protected:cpn { end ##1 } { } }
+      }
+    }
+  }
+}
+\ExplSyntaxOff

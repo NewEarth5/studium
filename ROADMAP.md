@@ -170,17 +170,17 @@ page, structure and look**, with its own rules and features.
   - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix
   - [x] Update tests, demos, `.cwl` files, README and CHANGELOG
 
-- [ ] Create the files of [Bundle layout](#bundle-layout-after-080) (each module is filled in the version that brings its features)
-  - [ ] Every leaf loads alone (`\usepackage{studium-table}` works without `studium.sty`), with one l3build test per leaf loaded alone
-  - [ ] Groups (`studium-floats`) only load their leaves; no groups of groups
-  - [ ] Commands of a module that is not loaded give an error naming the module
-  - [ ] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
+- [x] Create the files of [Bundle layout](#bundle-layout-after-080) (each module is filled in the version that brings its features)
+  - [x] Every leaf loads alone (`\usepackage{studium-table}` works without `studium.sty`), with one l3build test per leaf loaded alone
+  - [x] Groups (`studium-floats`) only load their leaves; no groups of groups
+  - [x] Commands of a module that is not loaded give an error naming the module
+  - [x] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
   - [ ] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
-  - [ ] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
+  - [x] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
 
 ### Report class
 
-- [ ] Renamed `studium-report.cls`; loads `studium`
+- [x] Renamed `studium-report.cls`; loads `studium`
 
 ---
 

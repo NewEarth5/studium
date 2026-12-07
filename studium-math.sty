@@ -1,0 +1,108 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesPackage{studium-math}[2026/12/07 V0.8.0 studium: equations]
+% The options go to studium-core (or are ignored, with a warning, when it is
+% already loaded).
+\@ifpackageloaded{studium-core}{%
+  \expandafter\ifx\csname @raw@opt@studium-math.sty\endcsname\relax\else
+    \PackageWarning{studium-math}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
+  \fi
+}{%
+  \expandafter\ifx\csname @raw@opt@studium-math.sty\endcsname\relax\else
+    \expandafter\expandafter\expandafter\PassOptionsToPackage
+    \expandafter\expandafter\expandafter{\csname @raw@opt@studium-math.sty\endcsname}{studium-core}%
+  \fi
+}
+\RequirePackage{studium-core}[2026/12/07]
+\ExplSyntaxOn
+\__studium_void_options:
+\ExplSyntaxOff
+\ExplSyntaxOn
+\__studium_load:n { math }
+\ExplSyntaxOff
+\ExplSyntaxOn
+% Hooks of the objects of this module (see studium-floatbase.sty).
+\clist_map_inline:nn { equation } {
+  \NewHook { stu / #1 / before }
+  \NewHook { stu / #1 / after }
+}
+\ExplSyntaxOff
+\ExplSyntaxOn
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% EQUATIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{stuequation}[label=<label>, name=<name>] ... \end{stuequation} numbered;   %
+%     label eq:<label>; listed under <name> when name= is given.                    %
+% \begin{stuequation*}[name=<name>] ... \end{stuequation*} not numbered; listed     %
+%     (without a number) when name= is given.                                       %
+% The content is set in an "aligned" environment (& aligns).                        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% __studium_equation {<numbered: true|false>} {<keys>}: keys label= (numbered
+% equations only) and name= (the line in the list of equations).
+\tl_new:N \l__studium_equation_name_tl
+\bool_new:N \l__studium_equation_name_bool
+\keys_define:nn { studium / equation } {
+  name.code:n = {
+    \bool_set_true:N \l__studium_equation_name_bool
+    \tl_set:Nn \l__studium_equation_name_tl {#1}
+  },
+}
+\keys_define:nn { studium / equation* } {
+  name.meta:nn = { studium / equation } { name = {#1} },
+}
+\NewDocumentEnvironment { __studium_equation } { m m } {
+  \bool_set_false:N \l__studium_equation_name_bool
+  \bool_if:nTF {#1} {
+    \__studium_object_keys:n {#2}
+    \keys_set:nV { studium / equation } \l__studium_object_rest_clist
+  } {
+    \keys_set:nn { studium / equation* } {#2}
+  }
+  \UseHook { stu/equation/before }
+  \begin { equation* }
+    \bool_if:nT {#1} { \__studium_object_start:nnn { stuequation } { eq } { } }
+    \begin { aligned }
+} {
+    \end { aligned }
+    \bool_if:nT {#1} { \tag { \thestuequation } }
+    \bool_if:NT \l__studium_equation_name_bool {
+      \bool_if:nTF {#1} {
+        \__studium_list_add:nV { stuequation } \l__studium_equation_name_tl
+      } {
+        \addcontentsline { stuloe } { stuequation } {
+          \makebox [ 3.5em ] [l] { } \stucleanfirstline { \l__studium_equation_name_tl }
+        }
+      }
+    }
+  \end { equation* }
+  \UseHook { stu/equation/after }
+}
+\NewDocumentEnvironment { stuequation } { O{} } {
+  \begin { __studium_equation } { \c_true_bool } {#1}
+} {
+  \end { __studium_equation }
+}
+\NewDocumentEnvironment { stuequation* } { O{} } {
+  \begin { __studium_equation } { \c_false_bool } {#1}
+} {
+  \end { __studium_equation }
+}
+\ExplSyntaxOff
