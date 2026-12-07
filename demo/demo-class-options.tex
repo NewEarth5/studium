@@ -55,7 +55,10 @@ Serif: \texttt{cmr} (default), \texttt{lmr}, \texttt{lmdh}, \texttt{qtm},
 \mysection*{Sectioning}
 \texttt{break}: the heading starts a new page; \texttt{nobreak}: it
 follows the text. \texttt{annex} and \texttt{bib} apply to the headings
-inside \texttt{myannex} and to the bibliography categories.
+inside \texttt{myannex} and to the bibliography categories. \texttt{annex}
+takes one value for every level or one per level
+(\texttt{annex=\{chapter=break, section=nobreak\}}); a level left out
+follows the main matter.
 
 \mysection*{Values in this document}
 \begin{mytable*}[label=values, firstrow=2]{ll}{Values seen by the class.}
@@ -65,7 +68,8 @@ inside \texttt{myannex} and to the bibliography categories.
   \showopt{text/lang}{l__myreport_text_lang_tl}
   \showopt{sectioning/part}{l__myreport_sectioning_part_tl}
   \showopt{sectioning/chapter}{l__myreport_sectioning_chapter_tl}
-  \showopt{sectioning/annex}{l__myreport_sectioning_annex_tl}
+  \showopt{sectioning/annex/chapter}{l__myreport_sectioning_annex_chapter_tl}
+  \showopt{sectioning/annex/section}{l__myreport_sectioning_annex_section_tl}
   \showopt{sectioning/bib}{l__myreport_sectioning_bib_tl}
   \showint{toc/depth}{l__mypackage_toc_depth_int}
 \end{mytable*}
