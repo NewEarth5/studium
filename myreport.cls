@@ -26,7 +26,7 @@
 \ProvidesClass{%                                   % Class information              %
   myreport%                                        % - Name                         %
 }[%                                                %                                %
-  2026/10/12 V0.7.0 %                              % - Version (the space before %  %
+  2026/12/08 V0.7.5 %                              % - Version (the space before %  %
   Custom Report Class by Alexandre Lindsey%        %   ends the version number)     %
 ]                                                  %                                %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
