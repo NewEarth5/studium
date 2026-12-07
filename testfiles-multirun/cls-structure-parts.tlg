@@ -36,7 +36,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{stusection.1.1
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l. ...
-                                          <./images/wide.png (PNG copy)>]
+                                           <./images/wide.png (PNG copy)>]
 THE: part=[1] chapter=[1.2] section=[1.2.0] subsection=[1.2.0.0] subsubsection=[1.2.0.0.0] figure=[1.1] subfigure=[1.1.] table=[1.0] program=[1.0] equation=[1.0]
 <images/tall.png, id=56, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)

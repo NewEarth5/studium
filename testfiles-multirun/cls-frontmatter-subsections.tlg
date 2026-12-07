@@ -23,7 +23,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{stuintroductio
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l. ...
-                 ]
+                  ]
 pdfTeX warning (ext4): destination with the same identifier (name{stuabstract}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
