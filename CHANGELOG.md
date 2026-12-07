@@ -89,7 +89,7 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   LaTeX's error "Unknown float option `H'". The user manual says to load
   float in that case; studium-floatbase should load it (0.8.x).
 
-## [0.7.5] - unreleased (branch `v0.7.5`)
+## [0.7.5] - 2026-12-08
 
 The roadmap moved from `TODO.txt` to `ROADMAP.md` (adopted 2026-12-06:
 working name studium, rename and module split planned for 0.8.0; the
