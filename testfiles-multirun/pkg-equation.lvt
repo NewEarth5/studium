@@ -1,29 +1,29 @@
-% pkg-equation: myequation (always numbered) / myequation* (never numbered),
+% pkg-equation: stuequation (always numbered) / stuequation* (never numbered),
 % aligned with &, listed in the list of equations.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{myloe}
-\mylistofequations
-\mychapter{Equations}
-\begin{myequation}[label=first, name=First equation]
+\SHOWLIST{stuloe}
+\stulistofequations
+\stuchapter{Equations}
+\begin{stuequation}[label=first, name=First equation]
   E = mc^2
-\end{myequation}
-\begin{myequation*}[name=Equation without label. Second sentence.]
+\end{stuequation}
+\begin{stuequation*}[name=Equation without label. Second sentence.]
   a = b
-\end{myequation*}
-\begin{myequation}[label=aligned, name=Aligned equation]
+\end{stuequation*}
+\begin{stuequation}[label=aligned, name=Aligned equation]
   x &= 1 \\
   y &= 2
-\end{myequation}
-\begin{myequation}[label=star]
+\end{stuequation}
+\begin{stuequation}[label=star]
   c = d
-\end{myequation}
-\begin{myequation*}
+\end{stuequation}
+\begin{stuequation*}
   e = f
-\end{myequation*}
+\end{stuequation*}
 \SHOWCOUNTERS
 \SHOWREF{eq:first}\SHOWREF{eq:aligned}\SHOWREF{eq:star}
 \end{document}

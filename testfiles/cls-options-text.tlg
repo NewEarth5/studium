@@ -3,10 +3,10 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Sub-option values
 ============================================================
-VAR l__myreport_text_fontsize_tl=[12pt]
-VAR l__myreport_text_fontfamily_tl=[lmr]
-VAR l__myreport_text_lang_tl=[french]
-VAR l__mypackage_lang_tl=[french]
+VAR l__studium_report_text_fontsize_tl=[12pt]
+VAR l__studium_report_text_fontfamily_tl=[lmr]
+VAR l__studium_report_text_lang_tl=[french]
+VAR l__studium_lang_tl=[french]
 ============================================================
 ============================================================
 TEST 2: Effect

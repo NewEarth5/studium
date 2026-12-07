@@ -9,6 +9,42 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
+## [0.8.0] - unreleased (branch `v0.8.0`)
+
+Rename and split (roadmap 0.8.0). Breaking: every document must be updated
+(no compatibility layer before 1.0).
+
+### Renamed (all files)
+- **Name `studium`, prefix `stu`** (the working name of the roadmap, chosen
+  2026-12-06; the GitHub repository is now `NewEarth5/studium` and every
+  link points there).
+  - Files: `mypackage.sty` -> `studium.sty`, `myreport.cls` ->
+    `studium-report.cls`, `mypackage.cwl` -> `studium.cwl`, `myreport.cwl`
+    -> `studium-report.cwl`, demos `demo-my*.tex` -> `demo-stu*.tex`.
+  - Document commands, environments, words and counters: `\my...` ->
+    `\stu...` (`\stufigure`, `stutable`, `\stufigurename`, counter
+    `stufigure`, `\thestufigure`, page style `stualph`, list files
+    `.stutoc`, `.stulof`, ...); `\mypackagesetup` -> `\stusetup`.
+    `\val`, `\valnum`, `\valunit`, `\valname`, `\valsymbol` keep their
+    names.
+  - Options and keys: `\usepackage[...]{studium}`,
+    `\documentclass[...]{studium-report}`; key families `studium/...` and
+    `studium-report/...`.
+  - Messages: `Package studium Error`, `Class studium-report Error`.
+  - Hooks: `mypackage/...` and `myreport/...` -> `stu/...`
+    (`stu/figure/before`, `stu/caption`, `stu/chapter/after`, ...).
+  - Colours: `studium-program-bg`, `studium-program-numbg`,
+    `studium-program-num`.
+  - Programmer interface: `\studium_...`, `\l_studium_...`; internals
+    `\__studium_...`, `\__studium_report_...`, `\studium@...`.
+- Commands that will replace a LaTeX command (`\chapter`, `figure`) keep
+  the `stu` prefix until the standard floats (0.8.1) and sectioning (0.8.2).
+
+### Tests
+- Every test, `.tlg` and demo renamed with the code; the test names
+  (`pkg-...`, `cls-...`) and the helpers `mytest-helpers.tex`,
+  `mydemo.sty` keep their names.
+
 ## [0.7.5] - unreleased (branch `v0.7.5`)
 
 The roadmap moved from `TODO.txt` to `ROADMAP.md` (adopted 2026-12-06:

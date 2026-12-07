@@ -1,11 +1,11 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-bib-star.mytoc (start) ---------
-(cls-bib-star.mytoc)
-\contentsline {mychapter}{Contents}{i}{mycontents}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{1}\hspace {1em}Chapter}{1}{mychapter.1}%[nl]
--------- cls-bib-star.mytoc (end) -----------
-(cls-bib-star.mytoc)
+-------- cls-bib-star.stutoc (start) ---------
+(cls-bib-star.stutoc)
+\contentsline {stuchapter}{Contents}{i}{stucontents}%[nl]
+\contentsline {stuchapter}{\stuchapterbox [l]{1}\hspace {1em}Chapter}{1}{stuchapter.1}%[nl]
+-------- cls-bib-star.stutoc (end) -----------
+(cls-bib-star.stutoc)
 [1
 ] [1
 ]

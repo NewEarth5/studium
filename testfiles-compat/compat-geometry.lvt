@@ -2,15 +2,15 @@
 % (\geometry, \newgeometry/\restoregeometry); the title page restores the
 % user's geometry.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \geometry{margin=2cm}
 \input{mytest-helpers}
-\mytitle{Title}
+\stutitle{Title}
 \begin{document}
 \START
 \TYPE{textwidth after \string\geometry: \the\textwidth}
-\mymaketitle
-\TYPE{textwidth after \string\mymaketitle: \the\textwidth}
+\stumaketitle
+\TYPE{textwidth after \string\stumaketitle: \the\textwidth}
 \newgeometry{margin=4cm}
 \TYPE{textwidth after \string\newgeometry: \the\textwidth}
 \restoregeometry

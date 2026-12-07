@@ -3,17 +3,17 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Shorthand
 ============================================================
-VAR l__myreport_sectioning_part_tl=[nobreak]
-VAR l__myreport_sectioning_chapter_tl=[nobreak]
-VAR l__myreport_sectioning_section_tl=[nobreak]
-VAR l__myreport_sectioning_subsection_tl=[nobreak]
-VAR l__myreport_sectioning_subsubsection_tl=[nobreak]
-VAR l__myreport_sectioning_annex_part_tl=[nobreak]
-VAR l__myreport_sectioning_annex_chapter_tl=[nobreak]
-VAR l__myreport_sectioning_annex_section_tl=[nobreak]
-VAR l__myreport_sectioning_annex_subsection_tl=[nobreak]
-VAR l__myreport_sectioning_annex_subsubsection_tl=[nobreak]
-VAR l__myreport_sectioning_bib_tl=[nobreak]
+VAR l__studium_report_sectioning_part_tl=[nobreak]
+VAR l__studium_report_sectioning_chapter_tl=[nobreak]
+VAR l__studium_report_sectioning_section_tl=[nobreak]
+VAR l__studium_report_sectioning_subsection_tl=[nobreak]
+VAR l__studium_report_sectioning_subsubsection_tl=[nobreak]
+VAR l__studium_report_sectioning_annex_part_tl=[nobreak]
+VAR l__studium_report_sectioning_annex_chapter_tl=[nobreak]
+VAR l__studium_report_sectioning_annex_section_tl=[nobreak]
+VAR l__studium_report_sectioning_annex_subsection_tl=[nobreak]
+VAR l__studium_report_sectioning_annex_subsubsection_tl=[nobreak]
+VAR l__studium_report_sectioning_bib_tl=[nobreak]
 ============================================================
 (cls-options-sectioning.aux)
 LaTeX Warning: There were undefined references.

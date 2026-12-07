@@ -1,19 +1,19 @@
 % cls-annex-chapters: annexes when chapters are the highest level.
 \input{regression-test}
-\documentclass[toc={depth=1, annexdepth=0}]{myreport}
+\documentclass[toc={depth=1, annexdepth=0}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mychapter[label=m]{Main}
-\mysection{Main section}
-\begin{myannex}
-\mychapter[label=a1]{Annex one}
-\mysection[label=as]{Annex section, not in the TOC (annexdepth=0)}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stuchapter[label=m]{Main}
+\stusection{Main section}
+\begin{stuannex}
+\stuchapter[label=a1]{Annex one}
+\stusection[label=as]{Annex section, not in the TOC (annexdepth=0)}
 \SHOWTHE
-\mychapter[label=a2]{Annex two}
+\stuchapter[label=a2]{Annex two}
 \SHOWTHE
-\end{myannex}
+\end{stuannex}
 \SHOWREF{chap:m}\SHOWREF{ann:chap:a1}\SHOWREF{ann:sec:as}\SHOWREF{ann:chap:a2}
 \end{document}

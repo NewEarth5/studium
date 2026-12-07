@@ -3,17 +3,17 @@
 % size=cm does not turn height=0.2 into 0.2cm.
 \input{regression-test}
 \documentclass{article}
-\usepackage[size=cm]{mypackage}
+\usepackage[size=cm]{studium}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 \TEST{Shorthand size=cm}{%
-  \SHOWVAR{l__mypackage_size_base_tl}
-  \SHOWVAR{l__mypackage_size_gap_tl}
-  \SHOWVAR{l__mypackage_size_gap_base_tl}
-  \SHOWVAR{l__mypackage_size_figure_tl}
-  \SHOWVAR{l__mypackage_size_subfigure_tl}
-  \SHOWVAR{l__mypackage_size_program_tl}
+  \SHOWVAR{l__studium_size_base_tl}
+  \SHOWVAR{l__studium_size_gap_tl}
+  \SHOWVAR{l__studium_size_gap_base_tl}
+  \SHOWVAR{l__studium_size_figure_tl}
+  \SHOWVAR{l__studium_size_subfigure_tl}
+  \SHOWVAR{l__studium_size_program_tl}
 }
 \end{document}

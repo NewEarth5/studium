@@ -1,7 +1,7 @@
 % cls-font-qpl: text={fontfamily=qpl} must load the matching font package and
 % make qpl the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=qpl}]{myreport}
+\documentclass[text={fontfamily=qpl}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

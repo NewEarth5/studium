@@ -3,36 +3,36 @@
 % (unnumbered, not in the TOC) forms.  Checks numbering, labels, anchors
 % and the TOC file.
 \input{regression-test}
-\documentclass[toc={depth=4}]{myreport}
+\documentclass[toc={depth=4}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mypart[label=p1]{First part}
-\mychapter[label=c1]{First chapter}
-\mysection[label=s1]{First section}
-\mysubsection[label=ss1]{First subsection}
-\mysubsubsection[label=sss1]{First subsubsection}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stupart[label=p1]{First part}
+\stuchapter[label=c1]{First chapter}
+\stusection[label=s1]{First section}
+\stusubsection[label=ss1]{First subsection}
+\stusubsubsection[label=sss1]{First subsubsection}
 \SHOWCOUNTERS
 \SHOWTHE
-\myfigure{wide.png}{A figure.}
-\mysubsubsection*{Unnumbered subsubsection}
-\mysubsubsection{Second subsubsection}
-\mysubsection{Second subsection}
+\stufigure{wide.png}{A figure.}
+\stusubsubsection*{Unnumbered subsubsection}
+\stusubsubsection{Second subsubsection}
+\stusubsection{Second subsection}
 \SHOWTHE
-\mysection{Second section}
-\mysection*{Unnumbered section}
-\mychapter[label=c2]{Second chapter}
+\stusection{Second section}
+\stusection*{Unnumbered section}
+\stuchapter[label=c2]{Second chapter}
 \SHOWTHE
-\myfigure{tall.png}{With parts, figures are numbered in the part.}
-\mychapter[number=7, label=c7]{Forced number}
-\mychapter*{Unnumbered chapter}
-\mypart[name=Book, label=p2]{Second part}
-\mychapter[label=c21]{Chapter of the second part}
+\stufigure{tall.png}{With parts, figures are numbered in the part.}
+\stuchapter[number=7, label=c7]{Forced number}
+\stuchapter*{Unnumbered chapter}
+\stupart[name=Book, label=p2]{Second part}
+\stuchapter[label=c21]{Chapter of the second part}
 \SHOWTHE
-\mypart*{Unnumbered part}
-\mypart[number=5, label=p5]{Forced part number}
+\stupart*{Unnumbered part}
+\stupart[number=5, label=p5]{Forced part number}
 \SHOWFLAGS
 \SHOWCOUNTERS
 \SHOWREF{part:p1}\SHOWREF{chap:c1}\SHOWREF{sec:s1}\SHOWREF{subsec:ss1}

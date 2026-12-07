@@ -1,51 +1,51 @@
 % pkg-utils: small utility commands of the package.
 \input{regression-test}
 \documentclass{article}
-\usepackage{mypackage}
+\usepackage{studium}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
-\TEST{\mylenmax and \mylenmin}{%
-  \TYPE{max(1pt,2pt)=\mylenmax{1pt}{2pt}; max(3cm,2pt)=\mylenmax{3cm}{2pt};
-    max(-1pt,-2pt)=\mylenmax{-1pt}{-2pt}; max(5pt,5pt)=\mylenmax{5pt}{5pt}}%
-  \TYPE{min(1pt,2pt)=\mylenmin{1pt}{2pt}; min(3cm,2pt)=\mylenmin{3cm}{2pt};
-    min(-1pt,-2pt)=\mylenmin{-1pt}{-2pt}; min(5pt,5pt)=\mylenmin{5pt}{5pt}}%
-  \TYPE{max(0.75\string\linewidth,100pt)=\mylenmax{0.75\linewidth}{100pt}}%
+\TEST{\stulenmax and \stulenmin}{%
+  \TYPE{max(1pt,2pt)=\stulenmax{1pt}{2pt}; max(3cm,2pt)=\stulenmax{3cm}{2pt};
+    max(-1pt,-2pt)=\stulenmax{-1pt}{-2pt}; max(5pt,5pt)=\stulenmax{5pt}{5pt}}%
+  \TYPE{min(1pt,2pt)=\stulenmin{1pt}{2pt}; min(3cm,2pt)=\stulenmin{3cm}{2pt};
+    min(-1pt,-2pt)=\stulenmin{-1pt}{-2pt}; min(5pt,5pt)=\stulenmin{5pt}{5pt}}%
+  \TYPE{max(0.75\string\linewidth,100pt)=\stulenmax{0.75\linewidth}{100pt}}%
 }
-\TEST{\mycleantext: trims spaces}{%
-  \SHOWTEXT{[\mycleantext{  Some text.  }]}%
+\TEST{\stucleantext: trims spaces}{%
+  \SHOWTEXT{[\stucleantext{  Some text.  }]}%
 }
-\TEST{\mycleanline: trims spaces and trailing punctuation}{%
-  \SHOWSTRING[ 1]{\mycleanline{Caption.}}%
-  \SHOWTEXT{[\mycleanline{  Caption ends with dots...  }]}%
-  \SHOWTEXT{[\mycleanline{Question?!}]}%
-  \SHOWTEXT{[\mycleanline{No punctuation}]}%
+\TEST{\stucleanline: trims spaces and trailing punctuation}{%
+  \SHOWSTRING[ 1]{\stucleanline{Caption.}}%
+  \SHOWTEXT{[\stucleanline{  Caption ends with dots...  }]}%
+  \SHOWTEXT{[\stucleanline{Question?!}]}%
+  \SHOWTEXT{[\stucleanline{No punctuation}]}%
 }
-\TEST{\mycleanfirstline: first sentence without its final punctuation}{%
-  \SHOWTEXT{[\mycleanfirstline{First sentence. Second sentence.}]}%
-  \SHOWTEXT{[\mycleanfirstline{Only one sentence.}]}%
-  \SHOWTEXT{[\mycleanfirstline{No final punctuation}]}%
-  \SHOWTEXT{[\mycleanfirstline{Is it? Yes it is.}]}%
-  \SHOWTEXT{[\mycleanfirstline{Value 3.5 m/s here. More.}]}%
+\TEST{\stucleanfirstline: first sentence without its final punctuation}{%
+  \SHOWTEXT{[\stucleanfirstline{First sentence. Second sentence.}]}%
+  \SHOWTEXT{[\stucleanfirstline{Only one sentence.}]}%
+  \SHOWTEXT{[\stucleanfirstline{No final punctuation}]}%
+  \SHOWTEXT{[\stucleanfirstline{Is it? Yes it is.}]}%
+  \SHOWTEXT{[\stucleanfirstline{Value 3.5 m/s here. More.}]}%
 }
-\TEST{\mycurrentacyear for every month}{%
+\TEST{\stucurrentacyear for every month}{%
   \TYPE{date of the test run: \the\year-\the\month-\the\day}%
   \count@=\month
   \@tempcnta=\@ne
   \loop
     \month=\@tempcnta
-    \TYPE{month \the\month: \mycurrentacyear}%
+    \TYPE{month \the\month: \stucurrentacyear}%
     \advance\@tempcnta\@ne
   \ifnum\@tempcnta<13 \repeat
   \month=\count@
 }
-\TEST{\myhighestsec for each combination of used levels}{%
-  \TYPE{none: \myhighestsec}%
-  \SETUSED{subsubsection} \TYPE{subsubsection: \myhighestsec}%
-  \SETUSED{subsection}    \TYPE{+subsection: \myhighestsec}%
-  \SETUSED{section}       \TYPE{+section: \myhighestsec}%
-  \SETUSED{chapter}       \TYPE{+chapter: \myhighestsec}%
-  \SETUSED{part}          \TYPE{+part: \myhighestsec}%
+\TEST{\stuhighestsec for each combination of used levels}{%
+  \TYPE{none: \stuhighestsec}%
+  \SETUSED{subsubsection} \TYPE{subsubsection: \stuhighestsec}%
+  \SETUSED{subsection}    \TYPE{+subsection: \stuhighestsec}%
+  \SETUSED{section}       \TYPE{+section: \stuhighestsec}%
+  \SETUSED{chapter}       \TYPE{+chapter: \stuhighestsec}%
+  \SETUSED{part}          \TYPE{+part: \stuhighestsec}%
 }
 \end{document}

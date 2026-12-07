@@ -1,15 +1,15 @@
 % cls-options-text: text={fontsize, fontfamily, lang}.
 \input{regression-test}
-\documentclass[text={fontsize=12pt, fontfamily=lmr, lang=french}]{myreport}
+\documentclass[text={fontsize=12pt, fontfamily=lmr, lang=french}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 \TEST{Sub-option values}{%
-  \SHOWVAR{l__myreport_text_fontsize_tl}
-  \SHOWVAR{l__myreport_text_fontfamily_tl}
-  \SHOWVAR{l__myreport_text_lang_tl}
-  \SHOWVAR{l__mypackage_lang_tl}
+  \SHOWVAR{l__studium_report_text_fontsize_tl}
+  \SHOWVAR{l__studium_report_text_fontfamily_tl}
+  \SHOWVAR{l__studium_report_text_lang_tl}
+  \SHOWVAR{l__studium_lang_tl}
 }
 \TEST{Effect}{%
   \TYPE{size: \f@size pt; family: \f@family; language: \languagename}%

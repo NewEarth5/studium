@@ -164,11 +164,11 @@ page, structure and look**, with its own rules and features.
 
 ### Package
 
-- [ ] Naming
-  - [ ] Confirm the name (CTAN package id and file search) and the prefix
-  - [ ] Rename files, `\stu...` commands, keys, messages, hooks, colours (`studium-...`), internals (`\__studium_...`), counters
+- [x] Naming
+  - [x] Confirm the name (CTAN package id and file search) and the prefix
+  - [x] Rename files, `\stu...` commands, keys, messages, hooks, colours (`studium-...`), internals (`\__studium_...`), counters
   - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix
-  - [ ] Update tests, demos, `.cwl` files, README and CHANGELOG
+  - [x] Update tests, demos, `.cwl` files, README and CHANGELOG
 
 - [ ] Create the files of [Bundle layout](#bundle-layout-after-080) (each module is filled in the version that brings its features)
   - [ ] Every leaf loads alone (`\usepackage{studium-table}` works without `studium.sty`), with one l3build test per leaf loaded alone

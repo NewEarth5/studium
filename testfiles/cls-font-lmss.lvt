@@ -1,7 +1,7 @@
 % cls-font-lmss: text={fontfamily=lmss} must load the matching font package and
 % make lmss the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=lmss}]{myreport}
+\documentclass[text={fontfamily=lmss}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

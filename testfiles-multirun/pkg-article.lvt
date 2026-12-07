@@ -2,27 +2,27 @@
 % sectioning commands of the class, so floats are numbered 1, 2, ...
 \input{regression-test}
 \documentclass{article}
-\usepackage{mypackage}
+\usepackage{studium}
 \input{mytest-helpers}
 \begin{document}
 \START
 \section{A standard section}
-\myfigure{wide.png}{A figure.}
-\begin{mytable}[label=t]{c}{A table.}
+\stufigure{wide.png}{A figure.}
+\begin{stutable}[label=t]{c}{A table.}
   x \\
-\end{mytable}
-\begin{myequation}[label=e, name=An equation]
+\end{stutable}
+\begin{stuequation}[label=e, name=An equation]
   a = b
-\end{myequation}
-\begin{mysubfig}[label=grp]{Group.}
-  \mysubfigure{wide.png}[A]{0.4}
-  \mysubfigure{tall.png}[B]{0.4}
-\end{mysubfig}
+\end{stuequation}
+\begin{stusubfig}[label=grp]{Group.}
+  \stusubfigure{wide.png}[A]{0.4}
+  \stusubfigure{tall.png}[B]{0.4}
+\end{stusubfig}
 \SHOWTHE
 \SHOWFLAGS
 \SHOWREF{fig:wide}\SHOWREF{tab:t}\SHOWREF{eq:e}\SHOWREF{fig:grp:b}
 \TEST{References}{%
-  \SHOWTEXT{\myref{fig:wide}}%
-  \SHOWTEXT{\myseeref{tab:t}}%
+  \SHOWTEXT{\sturef{fig:wide}}%
+  \SHOWTEXT{\stuseeref{tab:t}}%
 }
 \end{document}

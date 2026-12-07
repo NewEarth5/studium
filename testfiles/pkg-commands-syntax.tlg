@@ -3,58 +3,58 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Unknown keys
 ============================================================
-! LaTeX Error: The key 'mypackage/include/foo' is unknown and is being ignored.
+! LaTeX Error: The key 'studium/include/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/include' does not have a key called 'mypackage/include/foo'.
+The module 'studium/include' does not have a key called 'studium/include/foo'.
 Check that you have spelled the key name correctly.
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-! LaTeX Error: The key 'mypackage/table/foo' is unknown and is being ignored.
+! LaTeX Error: The key 'studium/table/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/table' does not have a key called 'mypackage/table/foo'.
+The module 'studium/table' does not have a key called 'studium/table/foo'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'mypackage/subfig/foo' is unknown and is being ignored.
+! LaTeX Error: The key 'studium/subfig/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/subfig' does not have a key called 'mypackage/subfig/foo'.
+The module 'studium/subfig' does not have a key called 'studium/subfig/foo'.
 Check that you have spelled the key name correctly.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-! LaTeX Error: The key 'mypackage/pseudocode/foo' is unknown and is being ignored.
+! LaTeX Error: The key 'studium/pseudocode/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/pseudocode' does not have a key called 'mypackage/pseudocode/foo'.
+The module 'studium/pseudocode' does not have a key called 'studium/pseudocode/foo'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'mypackage/equation/foo' is unknown and is being ignored.
+! LaTeX Error: The key 'studium/equation/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/equation' does not have a key called 'mypackage/equation/foo'.
+The module 'studium/equation' does not have a key called 'studium/equation/foo'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'mypackage/equation*/label' is unknown and is being ignored.
+! LaTeX Error: The key 'studium/equation*/label' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/equation*' does not have a key called 'mypackage/equation*/label'.
+The module 'studium/equation*' does not have a key called 'studium/equation*/label'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'myreport/section/foo' is unknown and is being ignored.
+! LaTeX Error: The key 'studium-report/section/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'myreport/section' does not have a key called 'myreport/section/foo'.
+The module 'studium-report/section' does not have a key called 'studium-report/section/foo'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'mypackage/ref/foo' is unknown and is being ignored.
+! LaTeX Error: The key 'studium/ref/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/ref' does not have a key called 'mypackage/ref/foo'.
+The module 'studium/ref' does not have a key called 'studium/ref/foo'.
 Check that you have spelled the key name correctly.
 LaTeX Warning: Hyper reference `fig:wide' on page 1 undefined on input line ....
 LaTeX Warning: Reference `fig:wide' on page 1 undefined on input line ....
@@ -62,27 +62,27 @@ LaTeX Warning: Reference `fig:wide' on page 1 undefined on input line ....
 ============================================================
 TEST 2: Title-page keys
 ============================================================
-! LaTeX Error: Key 'myreport/person/gender' accepts only a fixed set of choices.
+! LaTeX Error: Key 'studium-report/person/gender' accepts only a fixed set of choices.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The key 'myreport/person/gender' only accepts predefined values, and 'x' is not one of these.
-! LaTeX Error: The key 'myreport/person/id' is unknown and is being ignored.
+The key 'studium-report/person/gender' only accepts predefined values, and 'x' is not one of these.
+! LaTeX Error: The key 'studium-report/person/id' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'myreport/person' does not have a key called 'myreport/person/id'.
+The module 'studium-report/person' does not have a key called 'studium-report/person/id'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: Key 'myreport/title/underline' accepts boolean values only.
+! LaTeX Error: Key 'studium-report/title/underline' accepts boolean values only.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The key 'myreport/title/underline' only accepts the values 'true' and 'false'.
-! LaTeX Error: The key 'myreport/course/foo' is unknown and is being ignored.
+The key 'studium-report/title/underline' only accepts the values 'true' and 'false'.
+! LaTeX Error: The key 'studium-report/course/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'myreport/course' does not have a key called 'myreport/course/foo'.
+The module 'studium-report/course' does not have a key called 'studium-report/course/foo'.
 Check that you have spelled the key name correctly.
 ============================================================
 ============================================================
@@ -103,7 +103,7 @@ H read as the position
 ============================================================
 [1
  <./images/wide.png (PNG copy)>] [2]
-Package mypackage Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
+Package studium Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
 (pkg-commands-syntax.aux)
 LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.

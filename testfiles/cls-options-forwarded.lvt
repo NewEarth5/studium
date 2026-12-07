@@ -1,5 +1,5 @@
 % cls-options-forwarded: paths, position, toc, size and units are passed on to
-% mypackage.
+% studium.
 \input{regression-test}
 \documentclass[
   paths={images=img/, code=src/, sources=refs.bib},
@@ -7,19 +7,19 @@
   toc={depth=3, annexdepth=1, bibdepth=0},
   size={base=mm, figure={width=50}},
   units=imperial,
-]{myreport}
+]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 \TEST{Forwarded values}{%
-  \SHOWVAR{l__mypackage_path_images_tl} \SHOWVAR{l__mypackage_path_code_tl}
-  \SHOWVAR{l__mypackage_path_sources_tl}
-  \SHOWVAR{l__mypackage_position_figure_tl} \SHOWVAR{l__mypackage_position_table_tl}
-  \SHOWVAR{l__mypackage_position_program_tl} \SHOWVAR{l__mypackage_position_pseudocode_tl}
-  \SHOWVAR{l__mypackage_toc_depth_int} \SHOWVAR{l__mypackage_toc_annexdepth_int}
-  \SHOWVAR{l__mypackage_toc_bibdepth_int}
-  \SHOWVAR{l__mypackage_size_base_tl} \SHOWVAR{l__mypackage_size_figure_tl}
-  \SHOWVAR{l__mypackage_units_tl}
+  \SHOWVAR{l__studium_path_images_tl} \SHOWVAR{l__studium_path_code_tl}
+  \SHOWVAR{l__studium_path_sources_tl}
+  \SHOWVAR{l__studium_position_figure_tl} \SHOWVAR{l__studium_position_table_tl}
+  \SHOWVAR{l__studium_position_program_tl} \SHOWVAR{l__studium_position_pseudocode_tl}
+  \SHOWVAR{l__studium_toc_depth_int} \SHOWVAR{l__studium_toc_annexdepth_int}
+  \SHOWVAR{l__studium_toc_bibdepth_int}
+  \SHOWVAR{l__studium_size_base_tl} \SHOWVAR{l__studium_size_figure_tl}
+  \SHOWVAR{l__studium_units_tl}
 }
 \end{document}

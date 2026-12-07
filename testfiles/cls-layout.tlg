@@ -16,7 +16,7 @@ TEST 2: Spacing values
 double: 1.667
 factor: 1.3
 length 18pt: 1.5
-! Package myreport Error: Invalid line spacing 'wide' (layout={spacing=...}): use single, onehalf, double, a factor (1.5) or a length (14pt). Single spacing is used.
+! Package studium-report Error: Invalid line spacing 'wide' (layout={spacing=...}): use single, onehalf, double, a factor (1.5) or a length (14pt). Single spacing is used.
 Type <return> to continue.
  ...                                              
 l. ...

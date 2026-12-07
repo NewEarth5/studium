@@ -1,27 +1,27 @@
 % cls-structure-chapters: chapters are the highest level.  Floats are
 % numbered <chapter>.<n> and restart with each chapter.
 \input{regression-test}
-\documentclass[toc={depth=3}]{myreport}
+\documentclass[toc={depth=3}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mychapter[label=a]{Alpha}
-\mysection[label=a1]{Alpha one}
-\mysubsection[label=a11]{Alpha one one}
-\mysubsubsection[label=a111]{Alpha one one one}
-\myfigure{wide.png}{First.}
-\myfigure{tall.png}{Second.}
-\begin{mytable}[label=t1]{cc}{A table.}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stuchapter[label=a]{Alpha}
+\stusection[label=a1]{Alpha one}
+\stusubsection[label=a11]{Alpha one one}
+\stusubsubsection[label=a111]{Alpha one one one}
+\stufigure{wide.png}{First.}
+\stufigure{tall.png}{Second.}
+\begin{stutable}[label=t1]{cc}{A table.}
   a & b \\
-\end{mytable}
+\end{stutable}
 \SHOWTHE
-\mychapter[label=b]{Beta}
+\stuchapter[label=b]{Beta}
 \SHOWCOUNTERS
-\myfigure{square.jpg}{Third.}
-\mysection*{Beta star}
-\mysection[label=b1]{Beta one}
+\stufigure{square.jpg}{Third.}
+\stusection*{Beta star}
+\stusection[label=b1]{Beta one}
 \SHOWFLAGS
 \SHOWREF{chap:a}\SHOWREF{sec:a1}\SHOWREF{subsec:a11}\SHOWREF{subsubsec:a111}
 \SHOWREF{chap:b}\SHOWREF{sec:b1}

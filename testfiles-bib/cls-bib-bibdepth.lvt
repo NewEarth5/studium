@@ -1,13 +1,13 @@
 % cls-bib-bibdepth: toc={bibdepth=0}: the bibliography heading is in the
 % TOC, the category headings are not.
 \input{regression-test}
-\documentclass[toc={bibdepth=0}]{myreport}
+\documentclass[toc={bibdepth=0}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mychapter{Chapter}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stuchapter{Chapter}
 \cite{art1,book1,web1}
-\mybibliography
+\stubibliography
 \end{document}

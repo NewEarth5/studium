@@ -11,12 +11,12 @@
   This work has the LPPL maintenance status `maintained'.
   The Current Maintainer of this work is Alexandre Lindsey.
 
-  This work consists of the files mypackage.sty, myreport.cls,
-  mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+  This work consists of the files studium.sty, studium-report.cls,
+  studium.cwl, studium-report.cwl and documentation.txt, and the derived files
   (none).  The repository (demos, tests and build files) is under the same
   license.
 
-  build.lua -- l3build configuration for mypackage.sty / myreport.cls
+  build.lua -- l3build configuration for studium.sty / studium-report.cls
 
   Main commands (run from the repository root):
     l3build check                 run every test configuration below
@@ -32,7 +32,7 @@
   (config-*.lua) start from these settings and override a few of them.
 --]]
 
-module = "mypackage"
+module = "studium"
 
 -- Normalisation of the logs for MiKTeX, Windows and external programs
 -- (see the comments in that file).
@@ -41,8 +41,8 @@ dofile("l3build-normalise.lua")
 -- --------------------------------------------------------------- sources
 -- There is no .dtx/.ins yet (planned for v0.8.5): the .sty and .cls are
 -- the sources themselves, so "unpacking" is a plain copy.
-sourcefiles  = {"mypackage.sty", "myreport.cls"}
-installfiles = {"mypackage.sty", "myreport.cls"}
+sourcefiles  = {"studium.sty", "studium-report.cls"}
+installfiles = {"studium.sty", "studium-report.cls"}
 unpackfiles  = {}
 textfiles    = {"README.md", "CHANGELOG.md", "DEVELOPMENT.md", "ROADMAP.md",
                 "documentation.txt"}
@@ -63,7 +63,7 @@ checksuppfiles = {"images", "code", "sources", "mytest-helpers.tex", "units-valu
 
 checkengines = {"pdftex"}
 stdengine    = "pdftex"
--- minted (loaded by mypackage) refuses to load without -shell-escape.
+-- minted (loaded by studium) refuses to load without -shell-escape.
 checkopts    = "-interaction=nonstopmode -shell-escape"
 checkruns    = 1
 

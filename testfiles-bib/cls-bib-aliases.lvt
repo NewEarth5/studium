@@ -11,13 +11,13 @@
 @misc{misc, author={Aaron, Abe}, title={Something}, year=2005}
 \end{filecontents*}
 \input{regression-test}
-\documentclass[paths={sources=cls-bib-aliases.bib}]{myreport}
+\documentclass[paths={sources=cls-bib-aliases.bib}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mychapter{Chapter}
+\stuchapter{Chapter}
 \nocite{*}
-\mybibliography
+\stubibliography
 \TEST{Numbers, in printed order}{%
   \SHOWTEXT{\cite{misc}\cite{conf}\cite{art}\cite{phd}\cite{tech}\cite{www}}%
 }

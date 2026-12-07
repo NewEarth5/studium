@@ -2,10 +2,10 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 [1
 ]
-REF chap:c1: number=[1] page=[1] anchor=[mychapter.1]
-REF sec:s1: number=[1.1] page=[1] anchor=[mysection.1.1]
-REF sec:s2: number=[1.2] page=[1] anchor=[mysection.1.2]
-REF chap:c2: number=[2] page=[2] anchor=[mychapter.2]
+REF chap:c1: number=[1] page=[1] anchor=[stuchapter.1]
+REF sec:s1: number=[1.1] page=[1] anchor=[stusection.1.1]
+REF sec:s2: number=[1.2] page=[1] anchor=[stusection.1.2]
+REF chap:c2: number=[2] page=[2] anchor=[stuchapter.2]
 [2
 ]
 (cls-sectioning-chapters-break.aux)

@@ -1,14 +1,14 @@
-% demo-myfigure.tex -- \myfigure and \myfigure*
-\documentclass[sectioning=nobreak]{myreport}
+% demo-stufigure.tex -- \stufigure and \stufigure*
+\documentclass[sectioning=nobreak]{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{\string\myfigure}{A numbered figure from an image file, with a
+\demoheader{\string\stufigure}{A numbered figure from an image file, with a
 caption, an automatic label and an entry in the list of figures.}
 
-\mysection*{Syntax}
+\stusection*{Syntax}
 \begin{demosyntax}
-\myfigure[<options>]{<file>}[<short caption>]{<caption>}[<position>]
-\myfigure*[<options>]{<file>}{<caption>}[<position>]
+\stufigure[<options>]{<file>}[<short caption>]{<caption>}[<position>]
+\stufigure*[<options>]{<file>}{<caption>}[<position>]
 \end{demosyntax}
 \begin{itemize}
   \item \texttt{<options>}: \texttt{label=} (replaces the automatic
@@ -33,48 +33,48 @@ caption, an automatic label and an entry in the list of figures.}
   \item The starred form is not added to the list of figures.
 \end{itemize}
 
-\mysection*{List of figures of this demo}
-\mylistoffigures*
+\stusection*{List of figures of this demo}
+\stulistoffigures*
 
-\mychapter{Examples}
+\stuchapter{Examples}
 
-\mysection{Default size}
+\stusection{Default size}
 \begin{demo}
-\myfigure{wide.png}{A figure with the default height (20\% of the text
-height). See \myref{fig:wide}.}
+\stufigure{wide.png}{A figure with the default height (20\% of the text
+height). See \sturef{fig:wide}.}
 \end{demo}
 
-\mysection{Width, short caption and position}
+\stusection{Width, short caption and position}
 \begin{demo}
-\myfigure[width=0.4]{square.jpg}[Short caption for the list.]{A long caption,
+\stufigure[width=0.4]{square.jpg}[Short caption for the list.]{A long caption,
 with several sentences. Only the short caption goes to the list.}[H]
 \end{demo}
 
-\mysection{Bases and lengths}
+\stusection{Bases and lengths}
 \begin{demo}
-\myfigure[base=cm, width=4]{sig.jpg}{4\,cm wide: \texttt{base=cm,
+\stufigure[base=cm, width=4]{sig.jpg}{4\,cm wide: \texttt{base=cm,
 width=4}.}[H]
-\myfigure[width=30mm]{logo.svg}{30\,mm wide: a length is used as it
+\stufigure[width=30mm]{logo.svg}{30\,mm wide: a length is used as it
 is.}[H]
-Both sizes (\verb|\myinclude[width=0.3, height=0.03]{wide.png}|): the
+Both sizes (\verb|\stuinclude[width=0.3, height=0.03]{wide.png}|): the
 image keeps its proportions and fits in the box:
-\myinclude[width=0.3, height=0.03]{wide.png}.
+\stuinclude[width=0.3, height=0.03]{wide.png}.
 \end{demo}
 
-\mysection{SVG image}
+\stusection{SVG image}
 \begin{demo}
-\myfigure[height=0.12]{plot.svg}{An SVG file, converted with Inkscape by the
+\stufigure[height=0.12]{plot.svg}{An SVG file, converted with Inkscape by the
 \texttt{svg} package.}[H]
 \end{demo}
 
-\mysection{Starred form}
+\stusection{Starred form}
 \begin{demo}
-\myfigure*[height=0.08]{tall.png}{Not in the list of figures.}[H]
+\stufigure*[height=0.08]{tall.png}{Not in the list of figures.}[H]
 \end{demo}
 
-\mysection{Referencing}
+\stusection{Referencing}
 \begin{demo}
-Plain: \myref{fig:wide}; with ``see'': \myseeref{fig:square};
+Plain: \sturef{fig:wide}; with ``see'': \stuseeref{fig:square};
 number only: \ref{fig:plot}; page: \pageref{fig:plot}.
 \end{demo}
 \end{document}

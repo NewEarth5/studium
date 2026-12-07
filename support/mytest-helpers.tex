@@ -10,16 +10,16 @@
 % This work has the LPPL maintenance status `maintained'.
 % The Current Maintainer of this work is Alexandre Lindsey.
 %
-% This work consists of the files mypackage.sty, myreport.cls,
-% mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+% This work consists of the files studium.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl and documentation.txt, and the derived files
 % (none).  The repository (demos, tests and build files) is under the same
 % license.
 %
 % mytest-helpers.tex -- helper macros shared by every regression test.
 %
-% Input it *after* \documentclass/\usepackage{mypackage}:
+% Input it *after* \documentclass/\usepackage{studium}:
 %     \input{regression-test}
-%     \documentclass{myreport}
+%     \documentclass{studium-report}
 %     \input{mytest-helpers}
 %
 % Every helper writes a single, stable line to the log so that the .tlg
@@ -42,31 +42,31 @@
   \protected@edef\@tempa{#2}\typeout{STRING#1: \meaning\@tempa}\endgroup}
 % ---------------------------------------------------------------- counters
 \newcommand\SHOWCOUNTERS{%
-  \typeout{COUNTERS: part=\the\c@mypart, chapter=\the\c@mychapter,
-    section=\the\c@mysection, subsection=\the\c@mysubsection,
-    subsubsection=\the\c@mysubsubsection, figure=\the\c@myfigure,
-    subfigure=\the\c@mysubfigure, table=\the\c@mytable,
-    program=\the\c@myprogram, equation=\the\c@myequation,
-    annex=\the\c@myannex, page=\the\c@page\space(\thepage)}%
+  \typeout{COUNTERS: part=\the\c@stupart, chapter=\the\c@stuchapter,
+    section=\the\c@stusection, subsection=\the\c@stusubsection,
+    subsubsection=\the\c@stusubsubsection, figure=\the\c@stufigure,
+    subfigure=\the\c@stusubfigure, table=\the\c@stutable,
+    program=\the\c@stuprogram, equation=\the\c@stuequation,
+    annex=\the\c@stuannex, page=\the\c@page\space(\thepage)}%
 }
 \newcommand\SHOWTHE{%
-  \typeout{THE: part=[\themypart] chapter=[\themychapter]
-    section=[\themysection] subsection=[\themysubsection]
-    subsubsection=[\themysubsubsection] figure=[\themyfigure]
-    subfigure=[\themysubfigure] table=[\themytable]
-    program=[\themyprogram] equation=[\themyequation]}%
+  \typeout{THE: part=[\thestupart] chapter=[\thestuchapter]
+    section=[\thestusection] subsection=[\thestusubsection]
+    subsubsection=[\thestusubsubsection] figure=[\thestufigure]
+    subfigure=[\thestusubfigure] table=[\thestutable]
+    program=[\thestuprogram] equation=[\thestuequation]}%
 }
 \ExplSyntaxOn
 \cs_new:Npn \__mytest_tf:n #1 { \bool_if:nTF {#1} { T } { F } }
 \newcommand\SHOWFLAGS{%
-  \typeout{FLAGS:~part=\__mytest_tf:n { \mypackage_if_level_used_p:n { part } },~
-    chapter=\__mytest_tf:n { \mypackage_if_level_used_p:n { chapter } },~
-    section=\__mytest_tf:n { \mypackage_if_level_used_p:n { section } },~
-    subsection=\__mytest_tf:n { \mypackage_if_level_used_p:n { subsection } },~
-    subsubsection=\__mytest_tf:n { \mypackage_if_level_used_p:n { subsubsection } },~
-    annex=\__mytest_tf:n { \l_mypackage_annex_bool },~
-    bib=\__mytest_tf:n { \l_mypackage_bibliography_bool },~
-    highest=\myhighestsec}%
+  \typeout{FLAGS:~part=\__mytest_tf:n { \studium_if_level_used_p:n { part } },~
+    chapter=\__mytest_tf:n { \studium_if_level_used_p:n { chapter } },~
+    section=\__mytest_tf:n { \studium_if_level_used_p:n { section } },~
+    subsection=\__mytest_tf:n { \studium_if_level_used_p:n { subsection } },~
+    subsubsection=\__mytest_tf:n { \studium_if_level_used_p:n { subsubsection } },~
+    annex=\__mytest_tf:n { \l_studium_annex_bool },~
+    bib=\__mytest_tf:n { \l_studium_bibliography_bool },~
+    highest=\stuhighestsec}%
 }
 % \SETUSED{<levels>}: marks levels as used, *locally* (inside a \TEST group),
 % as if the .aux file had recorded them.
@@ -74,16 +74,16 @@
   {
     \clist_map_inline:nn {#1}
       {
-        \bool_set_true:c { g__mypackage_ ##1 _used_bool }
-        \int_set:Nn \g__mypackage_highest_int
-          { \int_min:nn { \g__mypackage_highest_int } { \mypackage_level_index:n {##1} } }
+        \bool_set_true:c { g__studium_ ##1 _used_bool }
+        \int_set:Nn \g__studium_highest_int
+          { \int_min:nn { \g__studium_highest_int } { \studium_level_index:n {##1} } }
       }
   }
-% \SETANNEX: annex mode, locally (as inside a myannex environment).
-\NewDocumentCommand \SETANNEX { } { \bool_set_true:N \l_mypackage_annex_bool }
+% \SETANNEX: annex mode, locally (as inside a stuannex environment).
+\NewDocumentCommand \SETANNEX { } { \bool_set_true:N \l_studium_annex_bool }
 % \IFPAGENUMBERING{<style>}{<true>}{<false>}
 \NewDocumentCommand \IFPAGENUMBERING { m m m }
-  { \mypackage_if_pagenumbering:nTF {#1} {#2} {#3} }
+  { \studium_if_pagenumbering:nTF {#1} {#2} {#3} }
 % \SHOWVAR{<expl3 variable name, without backslash>}: its value; integers
 % and booleans are evaluated, token lists and sequences shown as strings.
 \NewDocumentCommand \SHOWVAR { m }
@@ -103,31 +103,31 @@
 \ExplSyntaxOff
 % ---------------------------------------------------------------- words
 \newcommand\SHOWNAMES{%
-  \typeout{NAMES-1: contents=[\mycontentsname] lof=[\mylistfigurename]
-    lot=[\mylisttablename] bib=[\mybibname] abstract=[\myabstractname]
-    chapter=[\mychaptername] part=[\mypartname] figure=[\myfigurename]
-    table=[\mytablename]}%
-  \typeout{NAMES-2: equation=[\myequationname] acyear=[\myacyearname]
-    books=[\mybooksname] articles=[\myarticlesname]
-    collections=[\mycollectionsname] manuals=[\mymanualsname]
-    theses=[\mythesesname] references=[\myreferencesname]
-    reports=[\myreportsname] websites=[\mywebsitesname]
-    patents=[\mypatentsname]}%
-  \typeout{NAMES-3: program=[\myprogramname] lop=[\mylistprogramname]
-    loe=[\mylistequationname] introduction=[\myintroductionname]
-    section=[\mysectionname] subsection=[\mysubsectionname]
-    subsubsection=[\mysubsubsectionname] annex=[\myannexname]
+  \typeout{NAMES-1: contents=[\stucontentsname] lof=[\stulistfigurename]
+    lot=[\stulisttablename] bib=[\stubibname] abstract=[\stuabstractname]
+    chapter=[\stuchaptername] part=[\stupartname] figure=[\stufigurename]
+    table=[\stutablename]}%
+  \typeout{NAMES-2: equation=[\stuequationname] acyear=[\stuacyearname]
+    books=[\stubooksname] articles=[\stuarticlesname]
+    collections=[\stucollectionsname] manuals=[\stumanualsname]
+    theses=[\stuthesesname] references=[\stureferencesname]
+    reports=[\stureportsname] websites=[\stuwebsitesname]
+    patents=[\stupatentsname]}%
+  \typeout{NAMES-3: program=[\stuprogramname] lop=[\stulistprogramname]
+    loe=[\stulistequationname] introduction=[\stuintroductionname]
+    section=[\stusectionname] subsection=[\stusubsectionname]
+    subsubsection=[\stusubsubsectionname] annex=[\stuannexname]
     see=[\seename]}%
-  \typeout{NAMES-4: professor=[\myprofessormname|\myprofessorfname|%
-    \myprofessormpname|\myprofessorfpname]
-    assistant=[\myassistantmname|\myassistantfname|%
-    \myassistantmpname|\myassistantfpname]
-    author=[\myauthormname|\myauthorfname|%
-    \myauthormpname|\myauthorfpname]}%
+  \typeout{NAMES-4: professor=[\stuprofessormname|\stuprofessorfname|%
+    \stuprofessormpname|\stuprofessorfpname]
+    assistant=[\stuassistantmname|\stuassistantfname|%
+    \stuassistantmpname|\stuassistantfpname]
+    author=[\stuauthormname|\stuauthorfname|%
+    \stuauthormpname|\stuauthorfpname]}%
 }
 % ---------------------------------------------------------------- files
 % \SHOWLIST{ext}: content of \jobname.ext as left by the *previous* run.
-% Must be used before the matching \mytableofcontents/\mylistof... call,
+% Must be used before the matching \stutableofcontents/\stulistof... call,
 % which truncates the file.
 \newcommand\SHOWLIST[1]{\SHOWFILE{\jobname.#1}}
 % ---------------------------------------------------------------- option values

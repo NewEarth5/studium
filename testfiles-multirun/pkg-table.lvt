@@ -1,8 +1,8 @@
-% pkg-table: mytable / mytable*.  \rowcolors is spied on to check which
+% pkg-table: stutable / stutable*.  \rowcolors is spied on to check which
 % colours the keys firstrow, contrastcol, defaultcol, oddcol and evencol
 % produce; a last table is typeset with the real \rowcolors.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \let\REALrowcolors\rowcolors
@@ -11,33 +11,33 @@
 \let\rowcolors\SPYrowcolors
 \begin{document}
 \START
-\SHOWLIST{mylot}
-\mylistoftables
-\mychapter{Tables}
-\begin{mytable}[label=default]{|c|c|}{Default keys.}
+\SHOWLIST{stulot}
+\stulistoftables
+\stuchapter{Tables}
+\begin{stutable}[label=default]{|c|c|}{Default keys.}
   a & b \\ c & d \\
-\end{mytable}
-\begin{mytable}[label=first2, firstrow=2]{cc}[Short.]{firstrow=2. Second sentence.}
+\end{stutable}
+\begin{stutable}[label=first2, firstrow=2]{cc}[Short.]{firstrow=2. Second sentence.}
   a & b \\
-\end{mytable}
-\begin{mytable}[label=contrast, contrastcol=blue!10]{cc}{contrastcol.}
+\end{stutable}
+\begin{stutable}[label=contrast, contrastcol=blue!10]{cc}{contrastcol.}
   a & b \\
-\end{mytable}
-\begin{mytable}[label=default3, defaultcol=yellow, firstrow=3]{cc}{defaultcol, firstrow=3.}
+\end{stutable}
+\begin{stutable}[label=default3, defaultcol=yellow, firstrow=3]{cc}{defaultcol, firstrow=3.}
   a & b \\
-\end{mytable}
-\begin{mytable}[label=odd, oddcol=red]{cc}{oddcol only.}
+\end{stutable}
+\begin{stutable}[label=odd, oddcol=red]{cc}{oddcol only.}
   a & b \\
-\end{mytable}
-\begin{mytable}[label=even, evencol=green]{cc}{evencol only.}
+\end{stutable}
+\begin{stutable}[label=even, evencol=green]{cc}{evencol only.}
   a & b \\
-\end{mytable}
-\begin{mytable}[label=both, oddcol=red, evencol=green, firstrow=2]{cc}{Both.}[t]
+\end{stutable}
+\begin{stutable}[label=both, oddcol=red, evencol=green, firstrow=2]{cc}{Both.}[t]
   a & b \\
-\end{mytable}
-\begin{mytable*}[label=star, firstrow=2]{cc}{Starred: not in the list.}
+\end{stutable}
+\begin{stutable*}[label=star, firstrow=2]{cc}{Starred: not in the list.}
   a & b \\
-\end{mytable*}
+\end{stutable*}
 \TYPE{arraystretch after the tables: \arraystretch}
 \SHOWCOUNTERS
 \SHOWREF{tab:default}\SHOWREF{tab:first2}\SHOWREF{tab:both}\SHOWREF{tab:star}

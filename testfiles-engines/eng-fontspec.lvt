@@ -1,7 +1,7 @@
 % eng-fontspec: the user selects an OpenType font with fontspec; the class
 % must not override it (text={fontfamily=...} is left at its default).
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \usepackage{fontspec}
 \setmainfont{texgyrepagella-regular.otf}[
   BoldFont=texgyrepagella-bold.otf, ItalicFont=texgyrepagella-italic.otf,
@@ -10,7 +10,7 @@
 \begin{document}
 \START
 \makeatletter\TYPE{family: \f@family; encoding: \f@encoding}\makeatother
-\mychapter{Chapter}
-\myfigure{wide.png}{Caption in the main font: é.}
+\stuchapter{Chapter}
+\stufigure{wide.png}{Caption in the main font: é.}
 \TEST{Typeset text}{\SHOWTEXT{Text é}}
 \end{document}

@@ -4,7 +4,7 @@
 % preamble are shown after \START.
 \input{regression-test}
 \documentclass[layout={paper=letter, margins={left=3cm, binding=5mm},
-  sides=two, spacing=onehalf, mode=screen}]{myreport}
+  sides=two, spacing=onehalf, mode=screen}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
@@ -20,10 +20,10 @@
 \ExplSyntaxOn
 \TEST{Spacing~values}{
   \group_begin:
-  \__myreport_spacing:n { double }  \TYPE{double:~\baselinestretch}
-  \__myreport_spacing:n { 1.3 }     \TYPE{factor:~\baselinestretch}
-  \__myreport_spacing:n { 18pt }    \TYPE{length~18pt:~\baselinestretch}
-  \__myreport_spacing:n { wide }    \TYPE{invalid:~\baselinestretch}
+  \__studium_report_spacing:n { double }  \TYPE{double:~\baselinestretch}
+  \__studium_report_spacing:n { 1.3 }     \TYPE{factor:~\baselinestretch}
+  \__studium_report_spacing:n { 18pt }    \TYPE{length~18pt:~\baselinestretch}
+  \__studium_report_spacing:n { wide }    \TYPE{invalid:~\baselinestretch}
   \group_end:
 }
 \ExplSyntaxOff

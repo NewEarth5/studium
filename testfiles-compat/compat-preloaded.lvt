@@ -1,4 +1,4 @@
-% compat-preloaded: packages that mypackage loads with options (xcolor,
+% compat-preloaded: packages that studium loads with options (xcolor,
 % hyperref, geometry, caption) are already loaded by the user, without
 % those options.  This must not cause an option clash.
 \input{regression-test}
@@ -7,14 +7,14 @@
 \usepackage{geometry}
 \usepackage{caption}
 \usepackage{hyperref}
-\usepackage{mypackage}
+\usepackage{studium}
 \input{mytest-helpers}
 \begin{document}
 \START
-\myfigure{wide.png}{A figure.}
-\begin{mytable}[label=t]{cc}{Row colours need xcolor's table option.}
+\stufigure{wide.png}{A figure.}
+\begin{stutable}[label=t]{cc}{Row colours need xcolor's table option.}
   a & b \\ c & d \\
-\end{mytable}
+\end{stutable}
 \makeatletter
 \TYPE{rowcolors defined: \ifdefined\rowcolors yes\else no\fi;
   DarkOrchid defined: \@ifundefinedcolor{DarkOrchid}{no}{yes}}

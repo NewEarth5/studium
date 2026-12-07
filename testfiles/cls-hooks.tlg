@@ -79,7 +79,7 @@ HOOK bibliography/after
 ============================================================
 [3
 ]
-Package mypackage Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
+Package studium Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
 (cls-hooks.aux)
 LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.

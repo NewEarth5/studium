@@ -1,15 +1,15 @@
-% pkg-subfigure-align: the vertical alignment of \mysubfigure and mysubtable
+% pkg-subfigure-align: the vertical alignment of \stusubfigure and stusubtable
 % (<position>).  With the default 't', the baseline of a sub-object is the
 % bottom of its image (of its table): the images of a row line up at the
 % bottom and the captions start on the same line.  With 'T', the baseline is
 % the top (height 0pt).  BOX: height and depth of the last sub-object.
 \input{regression-test}
 \documentclass{article}
-\usepackage{mypackage}
+\usepackage{studium}
 \input{mytest-helpers}
 \ExplSyntaxOn
 \NewDocumentCommand \B { } {
-  \bool_if:NF \l__mypackage_sub_scan_bool {
+  \bool_if:NF \l__studium_sub_scan_bool {
     \setbox 0 \lastbox
     \typeout { BOX~height=\the\ht0,~depth=\the\dp0 }
     \box 0
@@ -22,25 +22,25 @@
   \TYPE{0.04 textheight=\the\dimexpr0.04\textheight\relax, 0.08 textheight=\the\dimexpr0.08\textheight\relax}%
 }
 \TEST{Default t: the baseline is the bottom of the image}{%
-  \begin{mysubfig}[label=deft]{Default.}[H]
-    \mysubfigure[height=0.04]{wide.png}[Short]{0.45}\B
-    \mysubfigure[height=0.08]{wide.png}[A longer caption that takes more than one line of text]{0.45}\B
-  \end{mysubfig}
+  \begin{stusubfig}[label=deft]{Default.}[H]
+    \stusubfigure[height=0.04]{wide.png}[Short]{0.45}\B
+    \stusubfigure[height=0.08]{wide.png}[A longer caption that takes more than one line of text]{0.45}\B
+  \end{stusubfig}
 }
 \TEST{T: the baseline is the top}{%
-  \begin{mysubfig}[label=tops]{Tops.}[H]
-    \mysubfigure[height=0.04]{wide.png}[Short]{0.45}[T]\B
-    \mysubfigure[height=0.08]{wide.png}[Long]{0.45}[T]\B
-  \end{mysubfig}
+  \begin{stusubfig}[label=tops]{Tops.}[H]
+    \stusubfigure[height=0.04]{wide.png}[Short]{0.45}[T]\B
+    \stusubfigure[height=0.08]{wide.png}[Long]{0.45}[T]\B
+  \end{stusubfig}
 }
-\TEST{mysubtable default t: the baseline is the bottom row}{%
-  \begin{mysubtab}[label=tabt]{Tables.}[H]
-    \begin{mysubtable}{cc}[Two rows]{0.45}
+\TEST{stusubtable default t: the baseline is the bottom row}{%
+  \begin{stusubtab}[label=tabt]{Tables.}[H]
+    \begin{stusubtable}{cc}[Two rows]{0.45}
       a & b \\ c & d
-    \end{mysubtable}\B
-    \begin{mysubtable}{cc}[Four rows]{0.45}
+    \end{stusubtable}\B
+    \begin{stusubtable}{cc}[Four rows]{0.45}
       a & b \\ c & d \\ e & f \\ g & h
-    \end{mysubtable}\B
-  \end{mysubtab}
+    \end{stusubtable}\B
+  \end{stusubtab}
 }
 \END

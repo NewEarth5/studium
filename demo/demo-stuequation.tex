@@ -1,0 +1,56 @@
+% demo-stuequation.tex -- stuequation / stuequation*
+\documentclass[sectioning=nobreak]{studium-report}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{stuequation}{A displayed equation (aligned with \&): numbered
+with \texttt{stuequation}, unnumbered with \texttt{stuequation*}, listed in
+the list of equations when it has a name.}
+
+\stusection*{Syntax}
+\begin{demosyntax}
+\begin{stuequation}[label=<label>, name=<name in the list of equations>]
+  ... & = ... \\
+\end{stuequation}
+\begin{stuequation*}[name=<name>]       % unnumbered
+\end{demosyntax}
+\begin{itemize}
+  \item \texttt{stuequation} is always numbered; \texttt{label=<label>}
+    gives it the label \texttt{eq:<label>}. \texttt{stuequation*} is not
+    numbered and has no label.
+  \item With \texttt{name=} the equation is listed in the list of
+    equations (an unnumbered one without a number); without it, it is
+    not listed. Both keys are optional.
+  \item The body is set in an \texttt{aligned} environment: use \&
+    to align and \verb|\\| to break lines.
+\end{itemize}
+
+\stusection*{Examples}
+\begin{demo}
+\begin{stuequation}[label=reynolds, name=Reynolds number]
+  Re = \frac{\rho U L}{\mu}
+\end{stuequation}
+\end{demo}
+\begin{demo}
+\begin{stuequation}[label=cfl, name=Courant number]
+  CFL &= \frac{U \Delta t}{\Delta x} \approx 1 \\
+  \Rightarrow \Delta t &= \frac{\Delta x}{U}
+\end{stuequation}
+\end{demo}
+\begin{demo}
+\begin{stuequation*}[name=Listed but not numbered (no label)]
+  a^2 + b^2 = c^2
+\end{stuequation*}
+\end{demo}
+\begin{demo}
+\begin{stuequation}[label=energy]
+  E = mc^2
+\end{stuequation}
+\begin{stuequation*}
+  1 + 1 = 2
+\end{stuequation*}
+See \sturef{eq:reynolds}, \sturef{eq:cfl} and \stuseeref{eq:energy}.
+\end{demo}
+
+\stusection*{List of equations}
+\stulistofequations*
+\end{document}

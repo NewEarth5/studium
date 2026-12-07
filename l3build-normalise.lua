@@ -11,8 +11,8 @@
   This work has the LPPL maintenance status `maintained'.
   The Current Maintainer of this work is Alexandre Lindsey.
 
-  This work consists of the files mypackage.sty, myreport.cls,
-  mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+  This work consists of the files studium.sty, studium-report.cls,
+  studium.cwl, studium-report.cwl and documentation.txt, and the derived files
   (none).  The repository (demos, tests and build files) is under the same
   license.
 
@@ -45,7 +45,7 @@
      packages after \START and every *information* message of LaTeX and
      of packages ("Package x Info: ...", "LaTeX Font Info: ...") are removed:
      they change with the versions of other packages and say nothing about
-     the behaviour of mypackage/myreport.  Warnings and errors are kept.
+     the behaviour of studium/studium-report.  Warnings and errors are kept.
 
   5. Errors raised before \START (while the class and the packages are
      loaded) are copied after it: l3build would not compare them otherwise.

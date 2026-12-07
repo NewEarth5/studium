@@ -65,19 +65,19 @@ COUNTERS: part=2, chapter=3, section=4, subsection=6, subsubsection=0, figure=7,
 COUNTERS: part=2, chapter=3, section=4, subsection=5, subsubsection=6, figure=8, subfigure=0, table=8, program=9, equation=10, annex=0, page=1 (1)
 ============================================================
 ============================================================
-TEST 13: myannex environment saves and restores the counters
+TEST 13: stuannex environment saves and restores the counters
 ============================================================
 COUNTERS: part=2, chapter=3, section=4, subsection=5, subsubsection=6, figure=7, subfigure=2, table=8, program=9, equation=10, annex=0, page=1 (1)
-FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=T, bib=F, highest=mypart
+FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=T, bib=F, highest=stupart
 COUNTERS: part=0, chapter=3, section=4, subsection=5, subsubsection=6, figure=7, subfigure=2, table=8, program=9, equation=10, annex=0, page=1 (1)
 THE: part=[A] chapter=[A.0] section=[A.0] subsection=[A.0] subsubsection=[A.0] figure=[A.7] subfigure=[A.7.b] table=[A.8] program=[A.9] equation=[A.10]
-FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=mypart
+FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=stupart
 COUNTERS: part=2, chapter=3, section=4, subsection=5, subsubsection=6, figure=7, subfigure=2, table=8, program=9, equation=10, annex=1, page=1 (1)
 second annex block continues at: A
 THE: part=[B] chapter=[B.0] section=[B.0] subsection=[B.0] subsubsection=[B.0] figure=[B.7] subfigure=[B.7.b] table=[B.8] program=[B.9] equation=[B.10]
 ============================================================
 ============================================================
-TEST 14: Width boxes (\mypartbox and co.)
+TEST 14: Width boxes (\stupartbox and co.)
 ============================================================
 part box: 4.99878pt
 chapter box: 12.77466pt

@@ -19,7 +19,7 @@ Reported per version:
 import argparse, hashlib, os, re, shutil, subprocess, sys, time, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AUX_EXT = [".aux", ".mytoc", ".mylof", ".mylot", ".mylop", ".myloe", ".bbl", ".toc"]
+AUX_EXT = [".aux", ".stutoc", ".stulof", ".stulot", ".stulop", ".stuloe", ".bbl", ".toc"]
 
 
 def digest(base):
@@ -49,7 +49,7 @@ def build(version_dir, engine, workdir, maxruns=10):
     os.makedirs(workdir)
     subprocess.run([sys.executable, os.path.join(HERE, "make_assets.py"), workdir],
                    check=True, stdout=subprocess.DEVNULL)
-    for f in ("mypackage.sty", "myreport.cls"):
+    for f in ("studium.sty", "studium-report.cls"):
         shutil.copy(os.path.join(version_dir, f), workdir)
     shutil.copy(os.path.join(HERE, "report.tex"), workdir)
     base = os.path.join(workdir, "report")

@@ -1,4 +1,4 @@
-% demo-package-options.tex -- options of mypackage
+% demo-package-options.tex -- options of studium
 \documentclass{article}
 \usepackage[
   lang=british,
@@ -7,9 +7,9 @@
   toc={depth=2, annexdepth=0, bibdepth=1},
   size={base=text, gap=1em, figure={height=0.2}, subfigure={width=1}},
   hyperref={linkcolor=blue},
-]{mypackage}
+]{studium}
 \usepackage{mydemo}
-\mypackagesetup{position=h}
+\stusetup{position=h}
 % The values are private variables of the package (they may be renamed at
 % any version): shown here for the demonstration only.
 \ExplSyntaxOn
@@ -19,8 +19,8 @@
   { \texttt {#1} & \texttt { \int_use:c {#2} } \\ }
 \ExplSyntaxOff
 \begin{document}
-\demoheader{\string\usepackage[...]\{mypackage\}}{Package options. With
-the myreport class, give the same options to \string\documentclass.}
+\demoheader{\string\usepackage[...]\{studium\}}{Package options. With
+the studium-report class, give the same options to \string\documentclass.}
 
 \section*{Syntax}
 \begin{democode}
@@ -32,42 +32,42 @@ the myreport class, give the same options to \string\documentclass.}
   size=<base>  or  size={base=<text|none|unit>, gap=<size>,
                          figure={...}, subfigure={...}, program={...}},
   <package>={<options of that package>},          % hyperref, geometry, biblatex, ...
-]{mypackage}
-\mypackagesetup{<the same keys>}                  % after loading
+]{studium}
+\stusetup{<the same keys>}                  % after loading
 \end{democode}
-\demonote{Every package that mypackage loads has a key with its name
+\demonote{Every package that studium loads has a key with its name
 (\texttt{hyperref=\{colorlinks=false\}}, \texttt{biblatex=\{style=apa\}},
 \dots). Its options are stronger than those passed with
 \texttt{\string\PassOptionsToPackage}, which are stronger than the
-defaults of mypackage. \texttt{\string\mypackagesetup} takes the same keys
+defaults of studium. \texttt{\string\stusetup} takes the same keys
 after loading; a package key there goes through the setup command of the
 package (\texttt{\string\hypersetup}, \texttt{\string\geometry},
 \texttt{\string\captionsetup}, \texttt{\string\setminted}, \dots).
 \texttt{lang}, \texttt{babel}, \texttt{xcolor} and the other packages
 without a setup command can only be set when loading. A value containing a
 command (\texttt{fontsize=\string\small}) cannot be a class option: use
-\texttt{\string\mypackagesetup}.}
+\texttt{\string\stusetup}.}
 
 \section*{Values in this document}
-\begin{mytable*}[label=values, firstrow=2]{ll}{Values seen by the package.}
+\begin{stutable*}[label=values, firstrow=2]{ll}{Values seen by the package.}
   \textbf{Option} & \textbf{Value} \\
-  \showopt{lang}{l__mypackage_lang_tl}
-  \showopt{paths/images}{l__mypackage_path_images_tl}
-  \showopt{paths/code}{l__mypackage_path_code_tl}
-  \showopt{paths/sources}{l__mypackage_path_sources_tl}
-  \showopt{position/figure}{l__mypackage_position_figure_tl}
-  \showopt{position/table}{l__mypackage_position_table_tl}
-  \showopt{position/program}{l__mypackage_position_program_tl}
-  \showopt{position/pseudocode}{l__mypackage_position_pseudocode_tl}
-  \showint{toc/depth}{l__mypackage_toc_depth_int}
-  \showint{toc/annexdepth}{l__mypackage_toc_annexdepth_int}
-  \showint{toc/bibdepth}{l__mypackage_toc_bibdepth_int}
-  \showopt{size/base}{l__mypackage_size_base_tl}
-  \showopt{size/gap}{l__mypackage_size_gap_tl}
-  \showopt{size/figure}{l__mypackage_size_figure_tl}
-  \showopt{size/subfigure}{l__mypackage_size_subfigure_tl}
-  \showopt{size/program}{l__mypackage_size_program_tl}
-\end{mytable*}
+  \showopt{lang}{l__studium_lang_tl}
+  \showopt{paths/images}{l__studium_path_images_tl}
+  \showopt{paths/code}{l__studium_path_code_tl}
+  \showopt{paths/sources}{l__studium_path_sources_tl}
+  \showopt{position/figure}{l__studium_position_figure_tl}
+  \showopt{position/table}{l__studium_position_table_tl}
+  \showopt{position/program}{l__studium_position_program_tl}
+  \showopt{position/pseudocode}{l__studium_position_pseudocode_tl}
+  \showint{toc/depth}{l__studium_toc_depth_int}
+  \showint{toc/annexdepth}{l__studium_toc_annexdepth_int}
+  \showint{toc/bibdepth}{l__studium_toc_bibdepth_int}
+  \showopt{size/base}{l__studium_size_base_tl}
+  \showopt{size/gap}{l__studium_size_gap_tl}
+  \showopt{size/figure}{l__studium_size_figure_tl}
+  \showopt{size/subfigure}{l__studium_size_subfigure_tl}
+  \showopt{size/program}{l__studium_size_program_tl}
+\end{stutable*}
 
 \section*{Defaults}
 \sloppy
@@ -89,5 +89,5 @@ numeric), bookmark, caption, csquotes, enumitem, fontenc (pdf\TeX), geometry
 minted (black and white), multirow, subcaption, svg, tabularx, tcolorbox,
 upgreek, xurl and xcolor
 (table, dvipsnames): compile with \texttt{-shell-escape}. Here the links
-are blue (\texttt{hyperref=\{linkcolor=blue\}}): \myref{tab:values}.}
+are blue (\texttt{hyperref=\{linkcolor=blue\}}): \sturef{tab:values}.}
 \end{document}

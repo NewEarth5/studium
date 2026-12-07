@@ -1,14 +1,14 @@
-% demo-myinclude.tex -- \myinclude
-\documentclass[sectioning=nobreak]{myreport}
+% demo-stuinclude.tex -- \stuinclude
+\documentclass[sectioning=nobreak]{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{\string\myinclude}{Includes an image (not a float, no caption),
-sized relative to the text block.  Used by \string\myfigure,
-\string\mysubfigure, \string\mylogo\ and \string\myimage.}
+\demoheader{\string\stuinclude}{Includes an image (not a float, no caption),
+sized relative to the text block.  Used by \string\stufigure,
+\string\stusubfigure, \string\stulogo\ and \string\stuimage.}
 
-\mysection*{Syntax}
+\stusection*{Syntax}
 \begin{demosyntax}
-\myinclude[<options>]{<file>}
+\stuinclude[<options>]{<file>}
 \end{demosyntax}
 \begin{itemize}
   \item \texttt{height=<f>}: height = $f\times$\verb|\textheight|;
@@ -25,22 +25,22 @@ sized relative to the text block.  Used by \string\myfigure,
         (\texttt{-shell-escape} needed).
 \end{itemize}
 
-\mysection*{Examples}
+\stusection*{Examples}
 \begin{demo}
-\myinclude{wide.png}
+\stuinclude{wide.png}
 \end{demo}
 \begin{demo}
-\myinclude[width=0.3]{wide.png}\hfill\myinclude[height=0.1]{tall.png}
+\stuinclude[width=0.3]{wide.png}\hfill\stuinclude[height=0.1]{tall.png}
 \end{demo}
 \begin{demo}
-\myinclude[height=0.05, width=0.5]{square.jpg} % fits: 0.05 high
-\hfill \myinclude[base=cm, width=3]{wide.png}   % 3 cm
-\hfill \myinclude[width=2cm]{wide.png}          % 2 cm
+\stuinclude[height=0.05, width=0.5]{square.jpg} % fits: 0.05 high
+\hfill \stuinclude[base=cm, width=3]{wide.png}   % 3 cm
+\hfill \stuinclude[width=2cm]{wide.png}          % 2 cm
 \end{demo}
 \begin{demo}
-In a sentence: \myinclude[height=0.02]{square.jpg} inline.
+In a sentence: \stuinclude[height=0.02]{square.jpg} inline.
 \end{demo}
 \begin{demo}
-\myinclude[width=0.4]{plot.svg}
+\stuinclude[width=0.4]{plot.svg}
 \end{demo}
 \end{document}

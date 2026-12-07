@@ -4,47 +4,47 @@
 % start of the caption).
 \input{regression-test}
 \documentclass{article}
-\usepackage[paths={code=code/}]{mypackage}
+\usepackage[paths={code=code/}]{studium}
 \input{mytest-helpers}
 \ExplSyntaxOn
 \clist_map_inline:nn {
   figure , subfig , subfigure , table , subtab , subtable , program ,
   pseudocode , equation
 } {
-  \AddToHook { mypackage / #1 / before } { \iow_term:n { HOOK~ #1 / before } }
-  \AddToHook { mypackage / #1 / after } { \iow_term:n { HOOK~ #1 / after } }
+  \AddToHook { stu / #1 / before } { \iow_term:n { HOOK~ #1 / before } }
+  \AddToHook { stu / #1 / after } { \iow_term:n { HOOK~ #1 / after } }
 }
-\AddToHook { mypackage / caption } { \iow_term:n { HOOK~ caption } }
-\AddToHook { mypackage / subcaption } { \iow_term:n { HOOK~ subcaption } }
+\AddToHook { stu / caption } { \iow_term:n { HOOK~ caption } }
+\AddToHook { stu / subcaption } { \iow_term:n { HOOK~ subcaption } }
 \ExplSyntaxOff
 \hbadness=10000
 \begin{document}
 \START
-\TEST{Figure}{\myfigure[height=0.05]{wide.png}{Caption.}[H]}
+\TEST{Figure}{\stufigure[height=0.05]{wide.png}{Caption.}[H]}
 \TEST{Sub-figures}{%
-  \begin{mysubfig}{Group.}[H]
-    \mysubfigure{wide.png}[a]{0.5}
-  \end{mysubfig}%
+  \begin{stusubfig}{Group.}[H]
+    \stusubfigure{wide.png}[a]{0.5}
+  \end{stusubfig}%
 }
 \TEST{Table}{%
-  \begin{mytable}{c}{Caption.}[H]
+  \begin{stutable}{c}{Caption.}[H]
     x \\
-  \end{mytable}%
+  \end{stutable}%
 }
 \TEST{Sub-tables}{%
-  \begin{mysubtab}{Group.}[H]
-    \begin{mysubtable}{c}[a]{0.5}x \\\end{mysubtable}
-  \end{mysubtab}%
+  \begin{stusubtab}{Group.}[H]
+    \begin{stusubtable}{c}[a]{0.5}x \\\end{stusubtable}
+  \end{stusubtab}%
 }
-\TEST{Program}{\myprogram{hello.py}{python}{Caption.}[H]}
+\TEST{Program}{\stuprogram{hello.py}{python}{Caption.}[H]}
 \TEST{Pseudocode}{%
-  \begin{mypseudocode}{Caption.}[H]
+  \begin{stupseudocode}{Caption.}[H]
   \proc{A}(x)
-  \end{mypseudocode}%
+  \end{stupseudocode}%
 }
 \TEST{Equation}{%
-  \begin{myequation}
+  \begin{stuequation}
     a = b
-  \end{myequation}%
+  \end{stuequation}%
 }
 \end{document}

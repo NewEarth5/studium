@@ -1,7 +1,7 @@
 % cls-font-qbk: text={fontfamily=qbk} must load the matching font package and
 % make qbk the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=qbk}]{myreport}
+\documentclass[text={fontfamily=qbk}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

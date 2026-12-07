@@ -6,7 +6,7 @@ TEST 1: Reference lengths
 textwidth=455.24411pt, 0.5 textwidth=227.62206pt
 ============================================================
 ============================================================
-TEST 2: Width of the listing in a box (as in myprogram)
+TEST 2: Width of the listing in a box (as in stuprogram)
 ============================================================
 []: 455.24411pt
 [width=0.5]: 227.62206pt
@@ -23,7 +23,7 @@ TEST 3: In the text: as wide as the line (centred)
 ============================================================
 TEST 4: base=none: a number is an error
 ============================================================
-! Package mypackage Error: The size '8' has no unit. With base=none every size needs one (for example '8cm'). It is read as a fraction of the text width.
+! Package studium Error: The size '8' has no unit. With base=none every size needs one (for example '8cm'). It is read as a fraction of the text width.
 Type <return> to continue.
  ...                                              
 l. ...

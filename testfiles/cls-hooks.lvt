@@ -1,23 +1,23 @@
 % cls-hooks: the hooks of the class (0.7.5, "Hooks for overrides"): before
 % and after every heading level, the title page and the bibliography.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \ExplSyntaxOn
 \clist_map_inline:nn {
   part , chapter , section , subsection , subsubsection , titlepage ,
   bibliography
 } {
-  \AddToHook { myreport / #1 / before } { \iow_term:n { HOOK~ #1 / before } }
-  \AddToHook { myreport / #1 / after } { \iow_term:n { HOOK~ #1 / after } }
+  \AddToHook { stu / #1 / before } { \iow_term:n { HOOK~ #1 / before } }
+  \AddToHook { stu / #1 / after } { \iow_term:n { HOOK~ #1 / after } }
 }
 \ExplSyntaxOff
-\mytitle{Title}
+\stutitle{Title}
 \begin{document}
 \START
-\TEST{Title page}{\mymaketitle}
+\TEST{Title page}{\stumaketitle}
 \TEST{Headings}{%
-  \mypart{P}\mychapter{C}\mysection{S}\mysubsection{SS}\mysubsubsection{SSS}%
+  \stupart{P}\stuchapter{C}\stusection{S}\stusubsection{SS}\stusubsubsection{SSS}%
 }
-\TEST{Bibliography}{\mybibliography}
+\TEST{Bibliography}{\stubibliography}
 \end{document}

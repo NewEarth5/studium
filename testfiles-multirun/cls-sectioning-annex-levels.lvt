@@ -5,33 +5,33 @@
 % section=break.  The pages of the headings show the breaks.
 \input{regression-test}
 \documentclass[sectioning={chapter=break, section=nobreak,
-  annex={chapter=nobreak, section=break}}]{myreport}
+  annex={chapter=nobreak, section=break}}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mypart[label=p]{P}
-\mychapter[label=c1]{C1}
+\stupart[label=p]{P}
+\stuchapter[label=c1]{C1}
 Text.
-\mysection[label=s1]{S1}
+\stusection[label=s1]{S1}
 Text.
-\mychapter[label=c2]{C2}
+\stuchapter[label=c2]{C2}
 Text.
-\begin{myannex}
-\mypart[label=ap]{AP}
-\mychapter[label=ac1]{AC1}
+\begin{stuannex}
+\stupart[label=ap]{AP}
+\stuchapter[label=ac1]{AC1}
 Text.
-\mychapter[label=ac2]{AC2}
+\stuchapter[label=ac2]{AC2}
 Text.
-\mysection[label=as]{AS}
+\stusection[label=as]{AS}
 Text.
-\end{myannex}
+\end{stuannex}
 \SHOWREF{part:p}\SHOWREF{chap:c1}\SHOWREF{sec:s1}\SHOWREF{chap:c2}
 \SHOWREF{ann:part:ap}\SHOWREF{ann:chap:ac1}\SHOWREF{ann:chap:ac2}
 \SHOWREF{ann:sec:as}
 \ExplSyntaxOn
 \TEST{Invalid~annex~value}{
-  \keys_set:nn { myreport } { sectioning = { annex = maybe } }
-  \keys_set:nn { myreport } { sectioning = { annex = { part = maybe } } }
+  \keys_set:nn { studium-report } { sectioning = { annex = maybe } }
+  \keys_set:nn { studium-report } { sectioning = { annex = { part = maybe } } }
 }
 \ExplSyntaxOff
 \end{document}

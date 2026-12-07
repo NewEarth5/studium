@@ -1,16 +1,16 @@
-% demo-mytable.tex -- mytable / mytable*
-\documentclass[sectioning=nobreak]{myreport}
+% demo-stutable.tex -- stutable / stutable*
+\documentclass[sectioning=nobreak]{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{mytable}{A numbered, captioned table with alternating row
+\demoheader{stutable}{A numbered, captioned table with alternating row
 colours, a label and an entry in the list of tables.}
 
-\mysection*{Syntax}
+\stusection*{Syntax}
 \begin{demosyntax}
-\begin{mytable}[label=<label>, <options>]{<columns>}[<short caption>]{<caption>}[<position>]
+\begin{stutable}[label=<label>, <options>]{<columns>}[<short caption>]{<caption>}[<position>]
   ... & ... \\
-\end{mytable}
-\begin{mytable*}[label=<label>, <options>]{<columns>}{<caption>}[<position>]
+\end{stutable}
+\begin{stutable*}[label=<label>, <options>]{<columns>}{<caption>}[<position>]
 \end{demosyntax}
 \begin{itemize}
   \item \texttt{<options>}: \texttt{label=<label>} (the table is then
@@ -25,41 +25,41 @@ colours, a label and an entry in the list of tables.}
     like the caption of a figure.
 \end{itemize}
 
-\mysection*{Examples}
+\stusection*{Examples}
 \begin{demo}
-\begin{mytable}[label=basic]{|l|c|r|}{Default colours.}[H]
+\begin{stutable}[label=basic]{|l|c|r|}{Default colours.}[H]
   \hline Left & Centre & Right \\ \hline
   a & b & c \\ d & e & f \\ g & h & i \\ \hline
-\end{mytable}
+\end{stutable}
 \end{demo}
 
 \begin{demo}
-\begin{mytable}[label=header, firstrow=2]{|l|c|}[Header row]{The header (row 1)
+\begin{stutable}[label=header, firstrow=2]{|l|c|}[Header row]{The header (row 1)
 stays white: colours start at row 2.}[H]
   \hline \textbf{Name} & \textbf{Value} \\ \hline
   a & 1 \\ b & 2 \\ c & 3 \\ \hline
-\end{mytable}
+\end{stutable}
 \end{demo}
 
 \begin{demo}
-\begin{mytable}[label=colours, contrastcol=blue!10, defaultcol=yellow!10]{lc}{Two
+\begin{stutable}[label=colours, contrastcol=blue!10, defaultcol=yellow!10]{lc}{Two
 custom colours.}[H]
   a & 1 \\ b & 2 \\ c & 3 \\ d & 4 \\
-\end{mytable}
+\end{stutable}
 \end{demo}
 
 \begin{demo}
-\begin{mytable}[label=oddeven, oddcol=red!10, evencol=green!10]{lc}{Explicit odd
+\begin{stutable}[label=oddeven, oddcol=red!10, evencol=green!10]{lc}{Explicit odd
 and even colours.}[H]
   a & 1 \\ b & 2 \\ c & 3 \\
-\end{mytable}
+\end{stutable}
 \end{demo}
 
 \begin{demo}
-\begin{mytable*}[label=star]{p{4cm}|>{\centering\arraybackslash}p{3cm}}{Starred:
+\begin{stutable*}[label=star]{p{4cm}|>{\centering\arraybackslash}p{3cm}}{Starred:
 not in the list of tables. Centred p column.}[H]
   A long text that wraps in the column & centred \\
-\end{mytable*}
-See \myref{tab:basic}, \myref{tab:star}.
+\end{stutable*}
+See \sturef{tab:basic}, \sturef{tab:star}.
 \end{demo}
 \end{document}

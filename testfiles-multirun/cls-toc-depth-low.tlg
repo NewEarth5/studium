@@ -1,15 +1,15 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-toc-depth-low.mytoc (start) ---------
-(cls-toc-depth-low.mytoc)
-\contentsline {mysubsection}{Contents}{i}{mycontents}%[nl]
-\contentsline {mysubsection}{\mysubsectionbox [l]{1}\hspace {1em}First subsection}{1}{mysubsection.1}%[nl]
-\contentsline {mysubsection}{\mysubsectionbox [l]{2}\hspace {1em}Second subsection}{1}{mysubsection.2}%[nl]
--------- cls-toc-depth-low.mytoc (end) -----------
-(cls-toc-depth-low.mytoc
+-------- cls-toc-depth-low.stutoc (start) ---------
+(cls-toc-depth-low.stutoc)
+\contentsline {stusubsection}{Contents}{i}{stucontents}%[nl]
+\contentsline {stusubsection}{\stusubsectionbox [l]{1}\hspace {1em}First subsection}{1}{stusubsection.1}%[nl]
+\contentsline {stusubsection}{\stusubsectionbox [l]{2}\hspace {1em}Second subsection}{1}{stusubsection.2}%[nl]
+-------- cls-toc-depth-low.stutoc (end) -----------
+(cls-toc-depth-low.stutoc
 [1
 ]
-FLAGS: part=F, chapter=F, section=F, subsection=T, subsubsection=T, annex=F, bib=F, highest=mysubsection
+FLAGS: part=F, chapter=F, section=F, subsection=T, subsubsection=T, annex=F, bib=F, highest=stusubsection
 [1
 ]
 (cls-toc-depth-low.aux)

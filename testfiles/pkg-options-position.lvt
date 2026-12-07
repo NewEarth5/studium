@@ -1,15 +1,15 @@
 % pkg-options-position: position=<value> applies to every float type.
 \input{regression-test}
 \documentclass{article}
-\usepackage[position=tbp]{mypackage}
+\usepackage[position=tbp]{studium}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 \TEST{Shorthand position value}{%
-  \SHOWVAR{l__mypackage_position_figure_tl}
-  \SHOWVAR{l__mypackage_position_table_tl}
-  \SHOWVAR{l__mypackage_position_program_tl}
-  \SHOWVAR{l__mypackage_position_pseudocode_tl}
+  \SHOWVAR{l__studium_position_figure_tl}
+  \SHOWVAR{l__studium_position_table_tl}
+  \SHOWVAR{l__studium_position_program_tl}
+  \SHOWVAR{l__studium_position_pseudocode_tl}
 }
 \end{document}

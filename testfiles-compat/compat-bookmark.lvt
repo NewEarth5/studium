@@ -1,14 +1,14 @@
 % compat-bookmark: the bookmark package (recommended by hyperref's
 % rerunfilecheck) with the class headings.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \usepackage{bookmark}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mytableofcontents
-\mypart{Part}
-\mychapter{Chapter}
-\mysection{Section}
+\stutableofcontents
+\stupart{Part}
+\stuchapter{Chapter}
+\stusection{Section}
 \makeatletter\TYPE{bookmark loaded: \ifdefined\bookmarksetup yes\else no\fi}\makeatother
 \end{document}

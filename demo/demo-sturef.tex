@@ -1,28 +1,28 @@
-% demo-myref.tex -- \myref and \myseeref
-\documentclass[sectioning=nobreak, paths={code=code/}]{myreport}
+% demo-sturef.tex -- \sturef and \stuseeref
+\documentclass[sectioning=nobreak, paths={code=code/}]{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{\string\myref, \string\myseeref}{References that write the
+\demoheader{\string\sturef, \string\stuseeref}{References that write the
 kind of object (Figure, Table, Chapter, ...) in front of the number, in
 the document language, as a single hyperlink.}
 
-\mysection*{Syntax}
+\stusection*{Syntax}
 \begin{demosyntax}
-\myref[prefix={<prefix text>}]{<label>}
-\myseeref[prefix={<prefix text>}]{<label>}     % "see Figure 1.2"
+\sturef[prefix={<prefix text>}]{<label>}
+\stuseeref[prefix={<prefix text>}]{<label>}     % "see Figure 1.2"
 \end{demosyntax}
 \demonote{Keep the braces around a prefix that ends with a space
 (\texttt{prefix=\{the \}}): without them the space is dropped. The labels
 of the lists and of the bibliography (\texttt{toc}, \texttt{lof}, \dots,
 \texttt{bib}) give their name, not a number.}
 The kind is taken from the beginning of the label:
-\begin{mytable*}[label=prefixes, firstrow=2]{ll}{Label prefixes.}[H]
+\begin{stutable*}[label=prefixes, firstrow=2]{ll}{Label prefixes.}[H]
   \textbf{Prefix} & \textbf{Object} \\
   \texttt{abst} & abstract (the whole label) \\
   \texttt{intro} & introduction (the whole label) \\
   \texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},
   \texttt{subsubsec:} & sectioning levels (key \texttt{label=}) \\
-  \texttt{ann:} & anything inside \texttt{myannex} (\texttt{ann:chap:...}) \\
+  \texttt{ann:} & anything inside \texttt{stuannex} (\texttt{ann:chap:...}) \\
   \texttt{toc}, \texttt{lof}, \texttt{lot}, \texttt{lop},
   \texttt{loe}, \texttt{bib} & table of contents, lists, bibliography
   (the whole label) \\
@@ -32,22 +32,22 @@ The kind is taken from the beginning of the label:
   \texttt{eq:} & equations \\
   \texttt{code:} & programs (\texttt{code:<ext>:<file name>}) and pseudocode
   (\texttt{code:pseudo:<label>}) \\
-\end{mytable*}
+\end{stutable*}
 
-\mychapter[label=demo]{A chapter}
-\mysection[label=demo]{A section}
-\myfigure[height=0.08]{wide.png}{A figure.}[H]
-\begin{mytable}[label=small]{cc}{A table.}[H]
+\stuchapter[label=demo]{A chapter}
+\stusection[label=demo]{A section}
+\stufigure[height=0.08]{wide.png}{A figure.}[H]
+\begin{stutable}[label=small]{cc}{A table.}[H]
   a & b \\
-\end{mytable}
-\begin{myequation}[label=pythagoras, name=Pythagoras]
+\end{stutable}
+\begin{stuequation}[label=pythagoras, name=Pythagoras]
   a^2 + b^2 = c^2
-\end{myequation}
+\end{stuequation}
 
-\mysection{References}
+\stusection{References}
 \begin{demo}
-\myref{chap:demo}, \myref{sec:demo}, \myref{fig:wide}, \myref{tab:small},
-\myref{eq:pythagoras}; \myseeref{fig:wide};
-\myref[prefix={the }]{tab:small}.
+\sturef{chap:demo}, \sturef{sec:demo}, \sturef{fig:wide}, \sturef{tab:small},
+\sturef{eq:pythagoras}; \stuseeref{fig:wide};
+\sturef[prefix={the }]{tab:small}.
 \end{demo}
 \end{document}

@@ -2,12 +2,12 @@
 % the label fig:<file name>, without the folders and the extension (also
 % with several dots in the name).
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mychapter{Subfolders}
-\myfigure{diagrams/flow.png}{An image in a subfolder.}
-\myfigure{diagrams/mesh.v2.jpg}{A name with two dots.}
+\stuchapter{Subfolders}
+\stufigure{diagrams/flow.png}{An image in a subfolder.}
+\stufigure{diagrams/mesh.v2.jpg}{A name with two dots.}
 \SHOWREF{fig:flow}\SHOWREF{fig:mesh.v2}
 \end{document}

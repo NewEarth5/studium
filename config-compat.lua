@@ -10,14 +10,14 @@
 -- This work has the LPPL maintenance status `maintained'.
 -- The Current Maintainer of this work is Alexandre Lindsey.
 --
--- This work consists of the files mypackage.sty, myreport.cls,
--- mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+-- This work consists of the files studium.sty, studium-report.cls,
+-- studium.cwl, studium-report.cwl and documentation.txt, and the derived files
 -- (none).  The repository (demos, tests and build files) is under the same
 -- license.
 
 -- config-compat.lua -- compatibility with other packages.
 --
--- Each test loads mypackage/myreport together with one family of widely
+-- Each test loads studium/studium-report together with one family of widely
 -- used packages (in the order a user would) and exercises the commands
 -- that interact with it.  The tests mostly guard against errors, so the
 -- .tlg files are short.

@@ -4,27 +4,27 @@
 % cmr, with an error; checked again in the document so that the log does
 % not depend on the line numbers of the class).
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 \ExplSyntaxOn
 \TEST{Unknown~font~family}{
-  \tl_set:Nn \l__myreport_text_fontfamily_tl { xyz }
-  \__myreport_font_check:
-  \SHOWVAR{l__myreport_text_fontfamily_tl}
+  \tl_set:Nn \l__studium_report_text_fontfamily_tl { xyz }
+  \__studium_report_font_check:
+  \SHOWVAR{l__studium_report_text_fontfamily_tl}
 }
 \TEST{Sectioning~values}{
-  \keys_set:nn { myreport } { sectioning = { chapter = maybe } }
-  \keys_set:nn { myreport } { sectioning = never }
-  \SHOWVAR{l__myreport_sectioning_part_tl}
-  \SHOWVAR{l__myreport_sectioning_chapter_tl}
-  \SHOWVAR{l__myreport_sectioning_section_tl}
+  \keys_set:nn { studium-report } { sectioning = { chapter = maybe } }
+  \keys_set:nn { studium-report } { sectioning = never }
+  \SHOWVAR{l__studium_report_sectioning_part_tl}
+  \SHOWVAR{l__studium_report_sectioning_chapter_tl}
+  \SHOWVAR{l__studium_report_sectioning_section_tl}
 }
 \TEST{Font~size}{
-  \keys_set:nn { myreport / text } { fontsize = 13pt }
-  \SHOWVAR{l__myreport_text_fontsize_tl}
+  \keys_set:nn { studium-report / text } { fontsize = 13pt }
+  \SHOWVAR{l__studium_report_text_fontsize_tl}
 }
 \ExplSyntaxOff
 \end{document}

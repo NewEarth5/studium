@@ -2,7 +2,7 @@
 % (Times-like text and maths) and leaves the families to them (newtx is not
 % a family name).
 \input{regression-test}
-\documentclass[text={fontfamily=newtx}]{myreport}
+\documentclass[text={fontfamily=newtx}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

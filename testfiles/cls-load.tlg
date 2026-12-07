@@ -3,30 +3,30 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Class option values (defaults)
 ============================================================
-VAR l__myreport_text_fontsize_tl=[10pt]
-VAR l__myreport_text_fontfamily_tl=[cmr]
-VAR l__myreport_text_lang_tl=[british]
-VAR l__myreport_position_tl=[]
-VAR l__myreport_sectioning_part_tl=[break]
-VAR l__myreport_sectioning_chapter_tl=[break]
-VAR l__myreport_sectioning_section_tl=[nobreak]
-VAR l__myreport_sectioning_subsection_tl=[nobreak]
-VAR l__myreport_sectioning_subsubsection_tl=[nobreak]
-VAR l__myreport_sectioning_annex_chapter_tl=[]
-VAR l__myreport_sectioning_bib_tl=[break]
+VAR l__studium_report_text_fontsize_tl=[10pt]
+VAR l__studium_report_text_fontfamily_tl=[cmr]
+VAR l__studium_report_text_lang_tl=[british]
+VAR l__studium_report_position_tl=[]
+VAR l__studium_report_sectioning_part_tl=[break]
+VAR l__studium_report_sectioning_chapter_tl=[break]
+VAR l__studium_report_sectioning_section_tl=[nobreak]
+VAR l__studium_report_sectioning_subsection_tl=[nobreak]
+VAR l__studium_report_sectioning_subsubsection_tl=[nobreak]
+VAR l__studium_report_sectioning_annex_chapter_tl=[]
+VAR l__studium_report_sectioning_bib_tl=[break]
 ============================================================
 ============================================================
-TEST 2: Values received by mypackage
+TEST 2: Values received by studium
 ============================================================
-VAR l__mypackage_lang_tl=[british]
-VAR l__mypackage_path_images_tl=[images/]
-VAR l__mypackage_path_code_tl=[code/]
-VAR l__mypackage_path_sources_tl=[sources/sources.bib]
-VAR l__mypackage_position_figure_tl=[htbp]
-VAR l__mypackage_position_table_tl=[htbp]
-VAR l__mypackage_toc_depth_int=[2]
-VAR l__mypackage_toc_annexdepth_int=[0]
-VAR l__mypackage_toc_bibdepth_int=[1]
+VAR l__studium_lang_tl=[british]
+VAR l__studium_path_images_tl=[images/]
+VAR l__studium_path_code_tl=[code/]
+VAR l__studium_path_sources_tl=[sources/sources.bib]
+VAR l__studium_position_figure_tl=[htbp]
+VAR l__studium_position_table_tl=[htbp]
+VAR l__studium_toc_depth_int=[2]
+VAR l__studium_toc_annexdepth_int=[0]
+VAR l__studium_toc_bibdepth_int=[1]
 ============================================================
 ============================================================
 TEST 3: Base class, size, fonts
@@ -38,7 +38,7 @@ paper: 597.50787pt x 845.04684pt
 amsmath: loaded
 amsfonts: loaded
 amssymb: loaded
-mypackage: loaded
+studium: loaded
 ============================================================
 ============================================================
 TEST 4: Words
@@ -51,12 +51,12 @@ NAMES-4: professor=[Professor|Professor|Professors|Professors] assistant=[Assist
 ============================================================
 TEST 5: Title-page defaults
 ============================================================
-VAR g__myreport_course_tl=[]
-VAR g__myreport_title_tl=[]
-VAR g__myreport_date_tl=[\today ]
-VAR g__myreport_acyear_tl=[\mycurrentacyear ]
-VAR g__myreport_author_seq=[]
-VAR g__myreport_professor_seq=[]
+VAR g__studium_report_course_tl=[]
+VAR g__studium_report_title_tl=[]
+VAR g__studium_report_date_tl=[\today ]
+VAR g__studium_report_acyear_tl=[\stucurrentacyear ]
+VAR g__studium_report_author_seq=[]
+VAR g__studium_report_professor_seq=[]
 ============================================================
 (cls-load.aux)
 LaTeX Warning: There were undefined references.

@@ -94,28 +94,28 @@ QTY [round-mode=figures,round-precision=3,] {1.5625} {\square \metre }
 ============================================================
 TEST 9: Errors
 ============================================================
-! Package mypackage Error: Unknown value 'q' (declare it with \myvalue or \myvalues).
+! Package studium Error: Unknown value 'q' (declare it with \stuvalue or \stuvalues).
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: The value 'b' is not a number or an expression of numbers and values: 'm \# 2' ('\#' is not allowed).
+! Package studium Error: The value 'b' is not a number or an expression of numbers and values: 'm \# 2' ('\#' is not allowed).
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Unknown value 'nope' (declare it with \myvalue or \myvalues).
+! Package studium Error: Unknown value 'nope' (declare it with \stuvalue or \stuvalues).
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Unknown value 'nope' (declare it with \myvalue or \myvalues).
+! Package studium Error: Unknown value 'nope' (declare it with \stuvalue or \stuvalues).
 Type <return> to continue.
  ...                                              
 l. ...
@@ -127,7 +127,7 @@ If that doesn't work, type X <return> to quit.
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
-! Package mypackage Error: Unknown unit system 'foo' (declare it with \mynewunitsystem): the quantity is not converted.
+! Package studium Error: Unknown unit system 'foo' (declare it with \stunewunitsystem): the quantity is not converted.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -135,7 +135,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 QTY [] {1} {\metre }
-! Package mypackage Error: Invalid precision 'x': it must be a number of significant figures (1, 2, ...).
+! Package studium Error: Invalid precision 'x': it must be a number of significant figures (1, 2, ...).
 Type <return> to continue.
  ...                                              
 l. ...
@@ -143,33 +143,33 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 QTY [] {1} {\metre }
-! Package mypackage Error: Invalid conversion '\metre ={\foot ,}' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
+! Package studium Error: Invalid conversion '\metre ={\foot ,}' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid conversion 'x={\foot , 2}' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
+! Package studium Error: Invalid conversion 'x={\foot , 2}' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid conversion '\metre ' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
+! Package studium Error: Invalid conversion '\metre ' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: The values file 'no-such-file.tex' does not exist.
+! Package studium Error: The values file 'no-such-file.tex' does not exist.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-Package mypackage Warning: The value 'g' is declared again: the new one is used.
+Package studium Warning: The value 'g' is declared again: the new one is used.
 ============================================================

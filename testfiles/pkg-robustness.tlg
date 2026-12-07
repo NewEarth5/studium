@@ -10,50 +10,50 @@ bookmark: loaded
 ============================================================
 TEST 2: Invalid placement keys keep the previous value
 ============================================================
-! Package mypackage Error: Invalid float placement 'x' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
+! Package studium Error: Invalid float placement 'x' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid float placement 'hq' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
+! Package studium Error: Invalid float placement 'hq' (position={figure=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid float placement 'hq' (position={table=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'tb!' is kept.
+! Package studium Error: Invalid float placement 'hq' (position={table=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'tb!' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid float placement 'hq' (position={program=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
+! Package studium Error: Invalid float placement 'hq' (position={program=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: Invalid float placement 'hq' (position={pseudocode=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
+! Package studium Error: Invalid float placement 'hq' (position={pseudocode=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-VAR l__mypackage_position_figure_tl=[htbp]
-VAR l__mypackage_position_table_tl=[tb!]
-VAR l__mypackage_position_program_tl=[htbp]
-VAR l__mypackage_position_pseudocode_tl=[htbp]
+VAR l__studium_position_figure_tl=[htbp]
+VAR l__studium_position_table_tl=[tb!]
+VAR l__studium_position_program_tl=[htbp]
+VAR l__studium_position_pseudocode_tl=[htbp]
 ============================================================
 ============================================================
 TEST 3: Invalid trailing placement
 ============================================================
-! Package mypackage Error: Invalid float placement 'z' (trailing [<placement>] argument): a placement is made of the letters h, t, b, p, H and !. LaTeX's default placement is used.
+! Package studium Error: Invalid float placement 'z' (trailing [<placement>] argument): a placement is made of the letters h, t, b, p, H and !. LaTeX's default placement is used.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -63,7 +63,7 @@ If that doesn't work, type X <return> to quit.
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-! Package mypackage Error: Invalid float placement 'top' (trailing [<placement>] argument): a placement is made of the letters h, t, b, p, H and !. LaTeX's default placement is used.
+! Package studium Error: Invalid float placement 'top' (trailing [<placement>] argument): a placement is made of the letters h, t, b, p, H and !. LaTeX's default placement is used.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -74,14 +74,14 @@ If that doesn't work, type X <return> to quit.
 ============================================================
 TEST 4: Sub-objects outside their group
 ============================================================
-! Package mypackage Error: \mysubfigure can only be used inside a mysubfig environment or a float (figure, table): it is left out.
+! Package studium Error: \stusubfigure can only be used inside a stusubfig environment or a float (figure, table): it is left out.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: mysubtable can only be used inside a mysubtab environment or a float (figure, table): it is left out.
+! Package studium Error: stusubtable can only be used inside a stusubtab environment or a float (figure, table): it is left out.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -94,7 +94,7 @@ File: images/wide.png Graphic file (type png)
 ============================================================
 TEST 5: Missing bibliography file
 ============================================================
-Package mypackage Warning: The bibliography file 'missing.bib' was not found (set it with paths={sources=<file>}): the bibliography is empty.
+Package studium Warning: The bibliography file 'missing.bib' was not found (set it with paths={sources=<file>}): the bibliography is empty.
 LaTeX Warning: Empty bibliography on input line ....
 LaTeX Warning: Empty bibliography on input line ....
 ============================================================

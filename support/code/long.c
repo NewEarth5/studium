@@ -1,4 +1,4 @@
-/* A long file: more than half a page, so \myprogram must not float it. */
+/* A long file: more than half a page, so \stuprogram must not float it. */
 #include <stdio.h>
 
 int f1(int x) { return x + 1; }

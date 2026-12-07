@@ -1,28 +1,28 @@
-% cls-frontmatter-chapters: \myabstract and \myintroduction when the highest
+% cls-frontmatter-chapters: \stuabstract and \stuintroduction when the highest
 % level of the document is the chapters level.  The front matter is numbered
 % with Roman numerals, the introduction starts the arabic numbering.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
+\SHOWLIST{stutoc}
 \SHOWCOUNTERS
-\myabstract
+\stuabstract
 Abstract text.
 \SHOWCOUNTERS
-\mytableofcontents
+\stutableofcontents
 \SHOWCOUNTERS
-\myintroduction
+\stuintroduction
 Introduction text.
 \SHOWCOUNTERS
 \SHOWTHE
-\mychapter[label=main]{Main chapter}
-\mysection{A section}
+\stuchapter[label=main]{Main chapter}
+\stusection{A section}
 \SHOWCOUNTERS
-\myintroduction*
+\stuintroduction*
 \SHOWCOUNTERS
-\myabstract*
+\stuabstract*
 \SHOWREF{abst}\SHOWREF{intro}
 \SHOWREF{toc}
 \SHOWFLAGS

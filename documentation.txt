@@ -11,8 +11,8 @@
 % This work has the LPPL maintenance status `maintained'.
 % The Current Maintainer of this work is Alexandre Lindsey.
 %
-% This work consists of the files mypackage.sty, myreport.cls,
-% mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+% This work consists of the files studium.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl and documentation.txt, and the derived files
 % (none).  The repository (demos, tests and build files) is under the same
 % license.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -22,10 +22,10 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     - Labels and other settings are given as keys in the first optional           %
-%       argument: \mysection[label=method]{Method}. No command has a mandatory      %
+%       argument: \stusection[label=method]{Method}. No command has a mandatory     %
 %       label, and an empty mandatory argument never means "nothing".               %
 %     - An optional argument may sit between two mandatory ones, as in LaTeX        %
-%       (\myfigure{<file>}[<short>]{<caption>}).                                    %
+%       (\stufigure{<file>}[<short>]{<caption>}).                                   %
 %     - The float position is the last optional argument, as for                    %
 %       \begin{figure}[h]. It is only read when it touches the closing brace:       %
 %       a '[' on the next line is ordinary text.                                    %
@@ -37,37 +37,37 @@
 %       - short=<text>: name used in the list (same as the [<short>] argument,      %
 %                       which it overrides).                                        %
 %                                                                                   %
-% Options of the packages loaded by mypackage                                       %
+% Options of the packages loaded by studium                                         %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Every package loaded by mypackage has a package (and class) option with its   %
+%     Every package loaded by studium has a package (and class) option with its     %
 %     name: adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,  %
 %     enumitem, fontenc, geometry, graphicx, hyperref, mhchem, minted, multirow,    %
 %     siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor.         %
-%       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{mypackage}   %
-%       \documentclass[geometry={margin=2cm}]{myreport}                             %
+%       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}     %
+%       \documentclass[geometry={margin=2cm}]{studium-report}                       %
 %     The options of a package, from the weakest to the strongest:                  %
-%       - the defaults of mypackage (hyperref: black coloured links; geometry:      %
+%       - the defaults of studium (hyperref: black coloured links; geometry:        %
 %         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
 %         caption: format=plain, labelfont=bf, justification=justified;             %
 %         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
 %         skins, minted; mhchem: version=4);                                        %
 %       - the options passed with \PassOptionsToPackage{...}{<package>} before;     %
 %       - the key <package>={...}.                                                  %
-%     myreport also has keys for the packages it loads itself: amsmath, amsfonts,   %
+%     studium-report also has keys for the packages it loads itself: amsmath, amsfonts,   %
 %     amssymb and the font packages (lmodern, tgtermes, tgpagella, tgbonum,         %
 %     tgschola, mathptmx, utopia, palatino, bookman, charter, tgadventor,           %
 %     tgheros, helvet, tgcursor, courier, newtxtext, newtxmath); these can          %
 %     only be class options.                                                        %
-%     A package loaded before mypackage keeps the options it was loaded with;       %
+%     A package loaded before studium keeps the options it was loaded with;         %
 %     the defaults and the key are then given to its setup command.                 %
 %     A value containing a command (fontsize=\small) cannot be a class option:      %
-%     use \mypackagesetup.                                                          %
+%     use \stusetup.                                                                %
 %                                                                                   %
-% \mypackagesetup{<keys>}                                                           %
+% \stusetup{<keys>}                                                                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Sets the options of mypackage after loading: paths, position, toc, size,      %
+%     Sets the options of studium after loading: paths, position, toc, size,        %
 %     units,                                                                        %
 %     and the package keys, which go through the setup command of the package:      %
 %     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
@@ -81,47 +81,47 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Code given with \AddToHook{<hook>}{<code>} in the preamble runs at fixed      %
-%     places (names fixed until the 0.8.0 rename, where mypackage/ and myreport/    %
-%     become stu/):                                                                 %
-%     - mypackage/<object>/before: inside the object, before its content;           %
-%       mypackage/<object>/after: after its caption, still inside. Objects:         %
-%       figure, subfig (the mysubfig group), subfigure, table, subtab,              %
+%     places (the names, fixed since 0.8.0, start with stu/):                       %
+%                                                                                   %
+%     - stu/<object>/before: inside the object, before its content;                 %
+%       stu/<object>/after: after its caption, still inside. Objects:               %
+%       figure, subfig (the stusubfig group), subfigure, table, subtab,             %
 %       subtable, program, pseudocode, equation (around the equation).              %
-%     - mypackage/caption: at the start of every caption; mypackage/subcaption:     %
+%     - stu/caption: at the start of every caption; stu/subcaption:                 %
 %       at the start of the captions of sub-figures and sub-tables. A caption       %
 %       may be typeset more than once (it is measured first): put settings          %
 %       there (\itshape, \small), not text.                                         %
-%     - myreport/<level>/before (part, chapter, section, subsection,                %
+%     - stu/<level>/before (part, chapter, section, subsection,                     %
 %       subsubsection): after the page break, before the heading;                   %
-%       myreport/<level>/after: after the heading. Also for the abstract, the       %
+%       stu/<level>/after: after the heading. Also for the abstract, the            %
 %       lists, the introduction and the bibliography heading (at their level).      %
-%     - myreport/titlepage/before, .../after: inside the title page.                %
-%     - myreport/bibliography/before, .../after: around the bibliography.           %
-%     Example: \AddToHook{mypackage/caption}{\small}                                %
+%     - stu/titlepage/before, .../after: inside the title page.                     %
+%     - stu/bibliography/before, .../after: around the bibliography.                %
+%     Example: \AddToHook{stu/caption}{\small}                                      %
 %                                                                                   %
 % Values and units                                                                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     \myqty[<keys>]{<number>}{<unit>}: a quantity (siunitx \qty). The unit is a    %
+%     \stuqty[<keys>]{<number>}{<unit>}: a quantity (siunitx \qty). The unit is a   %
 %     siunitx unit (\kilo\metre\per\hour); it is converted into the unit system     %
 %     of the document (option units=) or of the key system=.                        %
-%     \myvalue[<keys>]{<name>}{<number or expression>}{<unit>}: declares a value;   %
+%     \stuvalue[<keys>]{<name>}{<number or expression>}{<unit>}: declares a value;  %
 %       keys uncertainty=<number>, symbol=<math>, name=<text>. An expression uses   %
 %       numbers, the names of values declared before (letters, digits, _) and       %
 %       the functions of \fpeval (sqrt, sin, ...): {m * g}. A name that is not      %
 %       declared is an error, and so is any other character (text values are        %
 %       not allowed). Declaring a name again warns and replaces it.                 %
-%     \myvalues{<file>}: reads a file of \myvalue lines (the values file).          %
+%     \stuvalues{<file>}: reads a file of \stuvalue lines (the values file).        %
 %     \val[<keys>]{<name>} (number and unit), \valnum, \valunit, \valname,          %
 %       \valsymbol (in math): recall a value; \val[uncertainty]{g} shows its        %
 %       uncertainty.                                                                %
-%     Keys of \myqty and \val:                                                      %
+%     Keys of \stuqty and \val:                                                     %
 %     - system=<SI|imperial|<system>|none>: overrides the option units=;            %
 %     - display=converted|original|both (both: converted, then the original in      %
 %       parentheses);                                                               %
 %     - precision=<figures>: rounds to that many significant figures;               %
 %     - difference: a temperature difference (no offset);                           %
-%     - uncertainty (\val) or uncertainty=<number> (\myqty): shows +-;              %
+%     - uncertainty (\val) or uncertainty=<number> (\stuqty): shows +-;             %
 %     - siunitx={<options>}: options of \qty.                                       %
 %     Rounding: a converted or computed number keeps the significant figures of     %
 %     the number typed (5 -> 1, 5.00 -> 3); with an uncertainty, it is rounded      %
@@ -136,11 +136,11 @@
 %     \pound, \poundforce, \psi, \gallon, \fluidounce, \acre,                       %
 %     \degreeFahrenheit, \horsepower and \BTU are siunitx units (they work in       %
 %     \qty, \unit and S columns).                                                   %
-%     \mynewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}:   %
+%     \stunewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}:  %
 %     a new system: <number in target> = <number> * <factor> + <offset>.            %
-%       \mynewunitsystem{cgs}{\metre = {\centi\metre, 100},                         %
+%       \stunewunitsystem{cgs}{\metre = {\centi\metre, 100},                        %
 %         \kilogram = {\gram, 1000}}                                                %
-%     siunitx is loaded by mypackage (key siunitx={...}, \sisetup).                 %
+%     siunitx is loaded by studium (key siunitx={...}, \sisetup).                   %
 %                                                                                   %
 % Checks (errors and warnings)                                                      %
 %   Description:                                                                    %
@@ -148,23 +148,23 @@
 %     - A placement (position=..., the trailing [<placement>] of a float) is made   %
 %       of the letters h, t, b, p, H and !; any other value is an error (a key      %
 %       keeps its previous value, a float uses LaTeX's default placement).          %
-%     - \mysubfigure and mysubtable outside a float (mysubfig, mysubtab, figure,    %
+%     - \stusubfigure and stusubtable outside a float (stusubfig, stusubtab, figure,    %
 %       table, ...) are an error and are left out.                                  %
-%     - The first \printbibliography (or \mybibliography) warns when the file of   %
+%     - The first \printbibliography (or \stubibliography) warns when the file of  %
 %       paths={sources=...} does not exist.                                         %
-%     - myreport: sectioning accepts break or nobreak, text={fontsize=...} 10pt,    %
+%     - studium-report: sectioning accepts break or nobreak, text={fontsize=...} 10pt,    %
 %       11pt or 12pt, text={fontfamily=...} a known family (otherwise an error and  %
 %       cmr).                                                                       %
 %     - Unknown keys of every command are errors (since 0.7.5).                     %
 %     - The oldest LaTeX tested is 2023-11-01 (TeX Live 2023).                      %
 %                                                                                   %
-% \myabstract                                                                       %
-% \myabstract*                                                                      %
+% \stuabstract                                                                      %
+% \stuabstract*                                                                     %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an abstract on a new blank page.                                      %
 %     The starred form does not add a line in the table of contents.                %
-%     The first abstract has the label 'abst' (\myref{abst}).                       %
+%     The first abstract has the label 'abst' (\sturef{abst}).                      %
 %                                                                                   %
 % Layout and page numbering (class options)                                         %
 %   Description:                                                                    %
@@ -191,20 +191,20 @@
 %       A part of the document left and resumed (main matter after the              %
 %       annexes, ...) continues its numbers.                                        %
 %                                                                                   %
-% \myintroduction                                                                   %
-% \myintroduction*                                                                  %
+% \stuintroduction                                                                  %
+% \stuintroduction*                                                                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an unnumbered introduction on a new blank page, at the highest        %
 %     sectioning level used, and starts the arabic page numbering.                  %
 %     The starred form does not add a line in the table of contents.                %
-%     The first introduction has the label 'intro' (\myref{intro}).                 %
+%     The first introduction has the label 'intro' (\sturef{intro}).                %
 %                                                                                   %
-% \mypart[<keys>]{<title>}                                                          %
-% \mychapter[<keys>]{<title>}                                                       %
-% \mysection[<keys>]{<title>}                                                       %
-% \mysubsection[<keys>]{<title>}                                                    %
-% \mysubsubsection[<keys>]{<title>}                                                 %
+% \stupart[<keys>]{<title>}                                                         %
+% \stuchapter[<keys>]{<title>}                                                      %
+% \stusection[<keys>]{<title>}                                                      %
+% \stusubsection[<keys>]{<title>}                                                   %
+% \stusubsubsection[<keys>]{<title>}                                                %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a sectioning title and adds a line in the table of contents.          %
@@ -214,23 +214,23 @@
 %     - <keys> (optional):                                                          %
 %       - label=<label>: label to be able to reference, with the prefix of the      %
 %                        level: part:, chap:, sec:, subsec:, subsubsec:             %
-%                        (ann:<prefix> inside myannex).                             %
+%                        (ann:<prefix> inside stuannex).                            %
 %       - number=<n>: sets the number of this title (the next ones follow).         %
 %       - short=<text>: text used in the table of contents.                         %
-%       - name=<word> (\mypart only): replaces the word "Part".                     %
+%       - name=<word> (\stupart only): replaces the word "Part".                    %
 %     - <title>: text containing the title.                                         %
 %                                                                                   %
-% \mypart*{<title>}                                                                 %
-% \mychapter*{<title>}                                                              %
-% \mysection*{<title>}                                                              %
-% \mysubsection*{<title>}                                                           %
-% \mysubsubsection*{<title>}                                                        %
+% \stupart*{<title>}                                                                %
+% \stuchapter*{<title>}                                                             %
+% \stusection*{<title>}                                                             %
+% \stusubsection*{<title>}                                                          %
+% \stusubsubsection*{<title>}                                                       %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an unnumbered title that is not in the table of contents.             %
 %                                                                                   %
-% \begin{myannex}                                                                   %
-% \end{myannex}                                                                     %
+% \begin{stuannex}                                                                  %
+% \end{stuannex}                                                                    %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     The sectioning commands inside the environment create annexes:                %
@@ -244,21 +244,21 @@
 %       - a level not given breaks as in the main matter.                           %
 %     The highest level of an annex always starts a new page.                      %
 %                                                                                   %
-% \mytableofcontents                                                                %
-% \mylistoffigures                                                                  %
-% \mylistoftables                                                                   %
-% \mylistofprograms                                                                 %
-% \mylistofequations                                                                %
+% \stutableofcontents                                                               %
+% \stulistoffigures                                                                 %
+% \stulistoftables                                                                  %
+% \stulistofprograms                                                                %
+% \stulistofequations                                                               %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates the table of contents or a list on a new blank page, with a line      %
-%     in the table of contents. The starred forms (\mytableofcontents*, ...)        %
+%     in the table of contents. The starred forms (\stutableofcontents*, ...)       %
 %     do not add that line.                                                         %
 %     Their labels are fixed: 'toc', 'lof', 'lot', 'lop' and 'loe' (the first       %
-%     one of each kind). \myref{lof} writes "List of Figures".                      %
+%     one of each kind). \sturef{lof} writes "List of Figures".                     %
 %                                                                                   %
-% \mybibliography                                                                   %
-% \mybibliography*                                                                  %
+% \stubibliography                                                                  %
+% \stubibliography*                                                                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a bibliography on a new blank page.                                   %
@@ -275,30 +275,30 @@
 %     The starred form does not add a line in the table of contents.                %
 %     Its label is fixed: 'bib'.                                                    %
 %                                                                                   %
-% \mycourse[id=<course ID>]{<course name>}                                          %
-% \myaddprofessor[gender=f|m]{<last name>}{<first name>}                            %
-% \myaddassistant[gender=f|m]{<last name>}{<first name>}                            %
-% \myaddauthor[gender=f|m, id=<student ID>]{<last name>}{<first name>}              %
-% \myacademicyear{<text>}                                                           %
-% \mytitle[underline=true|false]{<title>}                                           %
-% \mysubtitle{<subtitle>}                                                           %
-% \myimage[<options>]{<file>}                                                       %
-% \mylogo[<options>]{<file>}                                                        %
-% \mydate{<date>}                                                                   %
-% \mymaketitle[style=1|2, margins=title|page]                                       %
+% \stucourse[id=<course ID>]{<course name>}                                         %
+% \stuaddprofessor[gender=f|m]{<last name>}{<first name>}                           %
+% \stuaddassistant[gender=f|m]{<last name>}{<first name>}                           %
+% \stuaddauthor[gender=f|m, id=<student ID>]{<last name>}{<first name>}             %
+% \stuacademicyear{<text>}                                                          %
+% \stutitle[underline=true|false]{<title>}                                          %
+% \stusubtitle{<subtitle>}                                                          %
+% \stuimage[<options>]{<file>}                                                      %
+% \stulogo[<options>]{<file>}                                                       %
+% \studate{<date>}                                                                  %
+% \stumaketitle[style=1|2, margins=title|page]                                      %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Fill in and create the title page.                                            %
 %     - gender= (default m) chooses the words: "Professor" or "Professors",         %
 %       "Professeure", ... The 'add' commands can be repeated.                      %
-%     - id= of \mycourse is shown after the course name; id= of \myaddauthor        %
+%     - id= of \stucourse is shown after the course name; id= of \stuaddauthor      %
 %       is shown after the author's name.                                           %
 %     - underline= (default true): underlines the title.                            %
-%     - \myacademicyear default: \mycurrentacyear. \mydate default: \today.         %
-%       An empty value (\mydate{}) is not shown.                                    %
-%     - \myimage default: width=1. \mylogo default: height=0.035.                   %
-%     - The PDF properties Title and Author are filled from \mytitle and the        %
-%       \myaddauthor names ("First Last", separated by commas), unless the          %
+%     - \stuacademicyear default: \stucurrentacyear. \studate default: \today.      %
+%       An empty value (\studate{}) is not shown.                                   %
+%     - \stuimage default: width=1. \stulogo default: height=0.035.                 %
+%     - The PDF properties Title and Author are filled from \stutitle and the       %
+%       \stuaddauthor names ("First Last", separated by commas), unless the         %
 %       document sets them (hyperref={pdftitle=..., pdfauthor=...} or               %
 %       \hypersetup).                                                               %
 %     - style= (default 1): the layout of the title page. margins=title             %
@@ -308,8 +308,8 @@
 % Sizes                                                                             %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Every size of a command (width=, height=, the <width> of \mysubfigure,        %
-%     numwidth= of \myprogram) is a number or a length. A number is read            %
+%     Every size of a command (width=, height=, the <width> of \stusubfigure,       %
+%     numwidth= of \stuprogram) is a number or a length. A number is read           %
 %     according to the base, set for the document with the package (or class)       %
 %     option size=<base> and for one command with its option base=<base>:           %
 %     - text (default): a fraction, between 0 and 1, of the text width (for a       %
@@ -325,19 +325,19 @@
 %     - base: see above. By default, 'text'.                                        %
 %     - gap: the space between two subfigures of a row (a size).                    %
 %            By default, '1em'.                                                     %
-%     - figure: the size of \myfigure and \myinclude when their options give        %
+%     - figure: the size of \stufigure and \stuinclude when their options give      %
 %               none. By default, 'height=0.2'.                                     %
-%     - subfigure: the size of the image of \mysubfigure when its options give      %
+%     - subfigure: the size of the image of \stusubfigure when its options give     %
 %                  none. By default, 'width=1' (the width of the subfigure).        %
-%     - program: the width of \myprogram and \myincludeprogram when their           %
+%     - program: the width of \stuprogram and \stuincludeprogram when their         %
 %                options give none. By default, the width of the line.              %
 %     The defaults keep the base given with them: size={base=cm} does not make      %
 %     'height=0.2' a height of 0.2cm; size={base=cm, figure={height=5}} does        %
 %     give a height of 5cm.                                                         %
 %                                                                                   %
 %                                                                                   %
-% \myfigure[<options>]{<file>}[<short>]{<caption>}[<position>]                      %
-% \myfigure*[<options>]{<file>}{<caption>}[<position>]                              %
+% \stufigure[<options>]{<file>}[<short>]{<caption>}[<position>]                     %
+% \stufigure*[<options>]{<file>}{<caption>}[<position>]                             %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a figure with an image and a caption.                                 %
@@ -364,34 +364,34 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \begin{mysubfig}[<keys>]{<caption>}[<position>]                                   %
-% \end{mysubfig}                                                                    %
-% \begin{mysubfig*}[<keys>]{<caption>}[<position>]                                  %
-% \end{mysubfig*}                                                                   %
+% \begin{stusubfig}[<keys>]{<caption>}[<position>]                                  %
+% \end{stusubfig}                                                                   %
+% \begin{stusubfig*}[<keys>]{<caption>}[<position>]                                 %
+% \end{stusubfig*}                                                                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a figure made of subfigures (\mysubfigure), with a caption.           %
+%     Creates a figure made of subfigures (\stusubfigure), with a caption.          %
 %     The starred form does not add a line in the list of figures.                  %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - <keys> (optional): 'label=<label>': the figure is fig:<label> and its       %
 %                          subfigures fig:<label>:a, fig:<label>:b, ...             %
 %                          Without it, they have no label.                          %
-%                          'short=' (not for mysubfig*): name used in the list      %
+%                          'short=' (not for stusubfig*): name used in the list     %
 %                          of figures; by default, it is equal to <caption>.        %
 %     - <caption>: the caption of the figure, shown underneath it.                  %
 %     - <position> (optional): the position of the figure.                          %
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \mysubfigure[<options>]{<file>}[<caption>]{<width>}[<alignment>]                  %
+% \stusubfigure[<options>]{<file>}[<caption>]{<width>}[<alignment>]                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a subfigure (a), (b), ... with an image and a subcaption.             %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - <options> (optional): 'width=', 'height=', 'base=' and 'natural' as for     %
-%                             \myfigure, relative to the subfigure (width=1 is      %
+%                             \stufigure, relative to the subfigure (width=1 is     %
 %                             the width of the subfigure). 'base=' also applies     %
 %                             to <width>.                                           %
 %                             By default, 'width=1' (package option                 %
@@ -408,7 +408,7 @@
 %                widths that add up to 1 fill the row exactly. A row ends at        %
 %                '\\' or at a blank line. When the widths of a row add up to        %
 %                more than 1, a warning is given (they are not scaled down).        %
-%                The spaces between two \mysubfigure are replaced by the gap;       %
+%                The spaces between two \stusubfigure are replaced by the gap;      %
 %                '\hfill' is kept (it fills what the widths leave).                 %
 %     - <alignment> (optional): how the subfigures of a row are aligned:            %
 %                               't': the bottoms of the images line up, so the      %
@@ -418,35 +418,35 @@
 %                               'c': the subfigures are centred.                    %
 %                               By default, 't' is used.                            %
 %                                                                                   %
-% \begin{mysubtab}[<keys>]{<caption>}[<position>]                                   %
-% \end{mysubtab}                                                                    %
-% \begin{mysubtab*}[<keys>]{<caption>}[<position>]                                  %
-% \end{mysubtab*}                                                                   %
+% \begin{stusubtab}[<keys>]{<caption>}[<position>]                                  %
+% \end{stusubtab}                                                                   %
+% \begin{stusubtab*}[<keys>]{<caption>}[<position>]                                 %
+% \end{stusubtab*}                                                                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a table made of sub-tables (mysubtable environments), with a          %
-%     caption. The same as mysubfig, with tab: labels and the list of tables.       %
+%     Creates a table made of sub-tables (stusubtable environments), with a         %
+%     caption. The same as stusubfig, with tab: labels and the list of tables.      %
 %                                                                                   %
-% \begin{mysubtable}[<options>]{<columns>}[<caption>]{<width>}[<alignment>]         %
-% \end{mysubtable}                                                                  %
+% \begin{stusubtable}[<options>]{<columns>}[<caption>]{<width>}[<alignment>]        %
+% \end{stusubtable}                                                                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     A sub-table (a), (b), ... of a mysubtab group, labelled                       %
+%     A sub-table (a), (b), ... of a stusubtab group, labelled                      %
 %     tab:<group>:<letter> when the group has a label.                              %
 %     The rows of the table are written inside the environment.                     %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - <options> (optional): 'base=' (see "Sizes"), applies to <width>;            %
 %                             'label=<label>': the label tab:<label> instead.       %
-%     - <columns>: the columns, as for mytable.                                     %
+%     - <columns>: the columns, as for stutable.                                    %
 %     - <caption> (optional): the subcaption, shown underneath it.                  %
 %     - <width>: the width of the sub-table, with the same rules as the             %
-%                <width> of \mysubfigure (rows, gaps, warnings).                    %
-%     - <alignment> (optional): the vertical alignment, as for \mysubfigure         %
+%                <width> of \stusubfigure (rows, gaps, warnings).                   %
+%     - <alignment> (optional): the vertical alignment, as for \stusubfigure        %
 %                               ('t': the bottom rows line up, the default).        %
 %                                                                                   %
-% \myprogram[<options>]{<file>}{<lang>}[<short>]{<caption>}[<position>]             %
-% \myprogram*[<options>]{<file>}{<lang>}{<caption>}[<position>]                     %
+% \stuprogram[<options>]{<file>}{<lang>}[<short>]{<caption>}[<position>]            %
+% \stuprogram*[<options>]{<file>}{<lang>}{<caption>}[<position>]                    %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a listing of a program with a caption.                                %
@@ -472,18 +472,18 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \myincludeprogram[<options>]{<file>}{<lang>}                                      %
+% \stuincludeprogram[<options>]{<file>}{<lang>}                                     %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     The listing alone, without a caption or a float.                              %
 %                                                                                   %
-% \begin{mypseudocode}[<keys>]{<caption>}[<position>]                               %
-% \end{mypseudocode}                                                                %
-% \begin{mypseudocode*}[<keys>]{<caption>}[<position>]                              %
-% \end{mypseudocode*}                                                               %
+% \begin{stupseudocode}[<keys>]{<caption>}[<position>]                              %
+% \end{stupseudocode}                                                               %
+% \begin{stupseudocode*}[<keys>]{<caption>}[<position>]                             %
+% \end{stupseudocode*}                                                              %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Pseudocode written with the commands of clrscode3e (loaded by mypackage),     %
+%     Pseudocode written with the commands of clrscode3e (loaded by studium),       %
 %     with a caption. The starred form is not in the list of programs.              %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
@@ -491,28 +491,28 @@
 %                          it, there is none), 'short=' (not for the starred        %
 %                          form).                                                   %
 %     - <caption>: the caption, shown underneath it.                                %
-%     - <position> (optional): the position, as for \myprogram.                     %
+%     - <position> (optional): the position, as for \stuprogram.                    %
 %                                                                                   %
-% \begin{myequation}[label=<label>, name=<name>]                                    %
-% \end{myequation}                                                                  %
-% \begin{myequation*}[name=<name>]                                                  %
-% \end{myequation*}                                                                 %
+% \begin{stuequation}[label=<label>, name=<name>]                                   %
+% \end{stuequation}                                                                 %
+% \begin{stuequation*}[name=<name>]                                                 %
+% \end{stuequation*}                                                                %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an environment to write math equations.                               %
 %     You can also align equations with the '&' symbol.                             %
-%     myequation is always numbered; myequation* is not numbered.                   %
+%     stuequation is always numbered; stuequation* is not numbered.                 %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
-%     - label=<label> (optional, myequation only): label eq:<label>.                %
+%     - label=<label> (optional, stuequation only): label eq:<label>.               %
 %     - name=<name> (optional): adds a line in the list of equations (without       %
-%                               a number for myequation*). Without it, the          %
+%                               a number for stuequation*). Without it, the         %
 %                               equation is not listed.                             %
 %                                                                                   %
-% \begin{mytable}[<options>]{<columns>}[<short>]{<caption>}[<position>]             %
-% \end{mytable}                                                                     %
-% \begin{mytable*}[<options>]{<columns>}{<caption>}[<position>]                     %
-% \end{mytable*}                                                                    %
+% \begin{stutable}[<options>]{<columns>}[<short>]{<caption>}[<position>]            %
+% \end{stutable}                                                                    %
+% \begin{stutable*}[<options>]{<columns>}{<caption>}[<position>]                    %
+% \end{stutable*}                                                                   %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates a table with alternating colored rows and a caption.                  %
@@ -546,12 +546,12 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \myref[prefix=<text>]{<label>}                                                    %
-% \myseeref[prefix=<text>]{<label>}                                                 %
+% \sturef[prefix=<text>]{<label>}                                                   %
+% \stuseeref[prefix=<text>]{<label>}                                                %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     References a label and writes the kind of object before the number            %
-%     ("Figure 1.2"), as one link. \myseeref adds "see" ("see Figure 1.2").         %
+%     ("Figure 1.2"), as one link. \stuseeref adds "see" ("see Figure 1.2").        %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - prefix=<text> (optional): text added at the beginning of the                %

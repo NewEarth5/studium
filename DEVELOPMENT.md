@@ -42,13 +42,13 @@ A minimal test:
 
 ```latex
 \input{regression-test}      % l3build's macros: \START, \TEST, \TYPE ...
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}       % our helpers (support/mytest-helpers.tex)
 \begin{document}
 \START                       % comparison starts here
 \TEST{Numbering of chapters}{%
-  \mychapter{One}
-  \TYPE{\themychapter}       % writes "1" to the log
+  \stuchapter{One}
+  \TYPE{\thestuchapter}       % writes "1" to the log
 }
 \end{document}
 ```
@@ -78,7 +78,7 @@ Our helpers (`support/mytest-helpers.tex`) add one-line summaries:
 `\SHOWREF{label}` (number, page and anchor of a label), `\SHOWCOUNTERS`,
 `\SHOWTHE`, `\SHOWFLAGS`, `\SHOWNAMES` (localised words), `\SHOWOPT\macro`
 (value of a macro), `\SHOWVAR{variable}` (value of an expl3 variable, e.g.
-`\SHOWVAR{l__mypackage_toc_depth_int}`), `\SHOWLIST{ext}` (content of a
+`\SHOWVAR{l__studium_toc_depth_int}`), `\SHOWLIST{ext}` (content of a
 TOC/LoF... file), `\SHOWTEXT{text}` (the typeset box). To set up a state
 without headings: `\SETUSED{chapter,section}` (levels used, locally),
 `\SETANNEX` (annex mode, locally), `\IFPAGENUMBERING{style}{yes}{no}`.
@@ -223,7 +223,7 @@ git worktree add -b baseline-tlg ../baseline v0.6.5   # the old code
 cd ../baseline
 l3build saveall                                       # results of YOUR installation
 git commit -am "Local baseline"
-cd ../mypackage
+cd ../studium
 git worktree add --detach ../check                    # scratch copy of the new code (committed)
 cd ../check
 git checkout baseline-tlg -- ":(glob)testfiles*/*.tlg"
@@ -256,9 +256,9 @@ fix.
 
 ### Naming conventions of the code
 
-See the comment "NAMING CONVENTIONS" at the top of `mypackage.sty`. In
-short: document commands `\my...`; programmer interface (expl3, public)
-`\mypackage_...`; private code `\__mypackage_...` / `\__myreport_...`,
+See the comment "NAMING CONVENTIONS" at the top of `studium.sty`. In
+short: document commands `\stu...`; programmer interface (expl3, public)
+`\studium_...`; private code `\__studium_...` / `\__studium_report_...`,
 which may change at any version. Tests may use private names, through the
 helpers when possible.
 
@@ -282,8 +282,8 @@ the time of the first (cold) and of a warm run, errors and warnings.
 ### Creating the repository
 
 ```
-cd mypackage                         # this folder (it is already a git repository)
-git remote add origin git@github.com:<you>/mypackage.git
+cd studium                         # this folder (it is already a git repository)
+git remote add origin git@github.com:<you>/studium.git
 git push -u origin main --tags
 ```
 

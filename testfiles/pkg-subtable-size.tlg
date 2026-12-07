@@ -15,7 +15,7 @@ WIDTH 222.62328pt
 ============================================================
 TEST 3: Rows: a row of 0.6 + 0.6 is too wide
 ============================================================
-Package mypackage Warning: The subtables of row 2 of table 'tab:rows' are 89.04932pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
+Package studium Warning: The subtables of row 2 of table 'tab:rows' are 89.04932pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
 WIDTH 455.24411pt (first of its row)
 WIDTH 267.14793pt (first of its row)
 WIDTH 267.14793pt

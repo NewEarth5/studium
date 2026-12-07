@@ -1,15 +1,15 @@
 % cls-rendering-toc: the shipped TOC page (indentation, leaders, links).
 \input{regression-test}
-\documentclass[toc={depth=4}]{myreport}
+\documentclass[toc={depth=4}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
 \showoutput
-\mytableofcontents
+\stutableofcontents
 \tracingoutput=0
-\mypart{P}
-\mychapter{C}
-\mysection{S}
-\mysubsection{SS}
-\mysubsubsection{SSS}
+\stupart{P}
+\stuchapter{C}
+\stusection{S}
+\stusubsection{SS}
+\stusubsubsection{SSS}
 \end{document}

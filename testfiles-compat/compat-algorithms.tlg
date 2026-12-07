@@ -1,12 +1,12 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
-REF code:py:hello: number=[1.1] page=[1] anchor=[myprogram.1.1]
-! Package mypackage Error: mypseudocode needs the codebox environment of the package clrscode3e.
+REF code:py:hello: number=[1.1] page=[1] anchor=[stuprogram.1.1]
+! Package studium Error: stupseudocode needs the codebox environment of the package clrscode3e.
 For immediate help type H <return>.
  ...                                              
 l. ...
-mypackage loads clrscode3e itself, except when a package defining the same commands (algpseudocode, algorithmic, algorithm2e or clrscode) is loaded: the two cannot be used together. The content is typeset in a plain box.
-REF code:pseudo:euclid: number=[1.2] page=[1] anchor=[myprogram.1.2]
+studium loads clrscode3e itself, except when a package defining the same commands (algpseudocode, algorithmic, algorithm2e or clrscode) is loaded: the two cannot be used together. The content is typeset in a plain box.
+REF code:pseudo:euclid: number=[1.2] page=[1] anchor=[stuprogram.1.2]
 [1
 ]
 (compat-algorithms.aux)

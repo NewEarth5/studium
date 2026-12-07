@@ -1,8 +1,8 @@
-# mypackage / myreport
+# studium / studium-report
 
-`mypackage.sty` is a LaTeX package for reports (numbered figures, tables,
+`studium.sty` is a LaTeX package for reports (numbered figures, tables,
 programs and equations with automatic labels, typed cross-references,
-localised words). `myreport.cls` is a report class built on it (title
+localised words). `studium-report.cls` is a report class built on it (title
 pages, adaptive sectioning, annexes, table of contents and lists,
 bibliography by category).
 
@@ -32,24 +32,24 @@ LaTeX Workshop rerun LaTeX by themselves when needed.
 
 ## Using it
 
-Copy `mypackage.sty` and `myreport.cls` next to your document, or install
+Copy `studium.sty` and `studium-report.cls` next to your document, or install
 them once for all documents with `l3build install` (copies them into your
 personal TEXMF tree). Then:
 
 ```latex
-\documentclass[text={lang=french}]{myreport}
+\documentclass[text={lang=french}]{studium-report}
 ```
 
 Every command has a demo in `demo/` (`l3build doc` typesets them into
 `build/doc/`), and `documentation.txt` describes the interface. Only the
-commands starting with `my` (and the words `\my...name`) are meant for
-documents: see "Naming conventions" at the top of `mypackage.sty`.
+commands starting with `stu` (and the words `\stu...name`) are meant for
+documents: see "Naming conventions" at the top of `studium.sty`.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `mypackage.sty`, `myreport.cls` | the sources |
+| `studium.sty`, `studium-report.cls` | the sources |
 | `*.cwl` | TeXstudio completion files |
 | `build.lua`, `config-*.lua` | l3build configuration (tests, demos) |
 | `testfiles*/` | tests: `.lvt` = test input, `.tlg` = expected log |
@@ -94,6 +94,6 @@ This work may be distributed and/or modified under the conditions of the
 [LaTeX Project Public License](https://www.latex-project.org/lppl.txt),
 either version 1.3c of this license or (at your option) any later version.
 It has the LPPL maintenance status "maintained"; the Current Maintainer is
-Alexandre Lindsey. The work consists of `mypackage.sty`, `myreport.cls`,
-`mypackage.cwl`, `myreport.cwl` and `documentation.txt`; the demos, tests
+Alexandre Lindsey. The work consists of `studium.sty`, `studium-report.cls`,
+`studium.cwl`, `studium-report.cwl` and `documentation.txt`; the demos, tests
 and build files of the repository are under the same license.

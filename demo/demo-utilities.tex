@@ -1,34 +1,34 @@
-% demo-utilities.tex -- small helper commands of mypackage
-\documentclass[sectioning=nobreak]{myreport}
+% demo-utilities.tex -- small helper commands of studium
+\documentclass[sectioning=nobreak]{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{Utilities}{\string\mycurrentacyear, \string\mycleantext,
-\string\mycleanline, \string\mycleanfirstline, \string\mylenmax,
-\string\mylenmin, and \string\myhighestsec}
+\demoheader{Utilities}{\string\stucurrentacyear, \string\stucleantext,
+\string\stucleanline, \string\stucleanfirstline, \string\stulenmax,
+\string\stulenmin, and \string\stuhighestsec}
 
-\mysection*{\textbackslash mycurrentacyear}
+\stusection*{\textbackslash stucurrentacyear}
 \begin{demo}
-Academic year (switches on 1 September): \mycurrentacyear
+Academic year (switches on 1 September): \stucurrentacyear
 \end{demo}
 \demonote{Expandable (usable in \texttt{\string\edef}, PDF metadata, ...).
 The former name \texttt{\string\currentacyear} still works but is
 deprecated (one warning).}
 
-\mysection*{Text cleaning}
+\stusection*{Text cleaning}
 \begin{demo}
-[\mycleantext{  spaces around  }]
-[\mycleanline{A caption ending with dots...}]
-[\mycleanfirstline{First sentence. Second sentence.}]
+[\stucleantext{  spaces around  }]
+[\stucleanline{A caption ending with dots...}]
+[\stucleanfirstline{First sentence. Second sentence.}]
 \end{demo}
 
-\mysection*{Lengths}
+\stusection*{Lengths}
 \begin{demo}
-\mylenmax{2cm}{50pt}, \mylenmin{2cm}{50pt},
-\mylenmax{0.5\textwidth}{100pt}
+\stulenmax{2cm}{50pt}, \stulenmin{2cm}{50pt},
+\stulenmax{0.5\textwidth}{100pt}
 \end{demo}
 
-\mysection*{Structure}
+\stusection*{Structure}
 \begin{demo}
-Highest level used in this document: \myhighestsec.
+Highest level used in this document: \stuhighestsec.
 \end{demo}
 \end{document}

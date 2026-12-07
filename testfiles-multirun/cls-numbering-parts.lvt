@@ -2,28 +2,28 @@
 % <part>.<n> and restart with each part only, not with each chapter
 % (0.7.5).  A forced number (number=) restarts the lower levels too.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mypart{One}
-\mychapter{One A}
-\myfigure{wide.png}{Figure one.}
-\begin{mytable}[label=t1]{c}{Table one.}
+\stupart{One}
+\stuchapter{One A}
+\stufigure{wide.png}{Figure one.}
+\begin{stutable}[label=t1]{c}{Table one.}
   a \\
-\end{mytable}
-\mychapter{One B}
-\myfigure{tall.png}{Figure two of part one.}
-\begin{myequation}[label=e1, name=Equation]
+\end{stutable}
+\stuchapter{One B}
+\stufigure{tall.png}{Figure two of part one.}
+\begin{stuequation}[label=e1, name=Equation]
   a = b
-\end{myequation}
+\end{stuequation}
 \SHOWTHE
-\mypart{Two}
-\mychapter{Two A}
-\mysection{Section}
-\myfigure{square.jpg}{First figure of part two.}
-\mychapter[number=7]{Forced}
-\mysection{Section of the forced chapter}
+\stupart{Two}
+\stuchapter{Two A}
+\stusection{Section}
+\stufigure{square.jpg}{First figure of part two.}
+\stuchapter[number=7]{Forced}
+\stusection{Section of the forced chapter}
 \SHOWTHE
 \SHOWCOUNTERS
 \SHOWREF{fig:wide}\SHOWREF{tab:t1}\SHOWREF{fig:tall}\SHOWREF{eq:e1}

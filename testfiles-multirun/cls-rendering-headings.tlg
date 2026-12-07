@@ -108,9 +108,9 @@ Completed box being shipped out [1]
 .....\glue(\rightskip) 0.0 plus 1.0fil
 ....\glue 0.0
 ....\glue 0.0
-....\pdfdest name{mypart.1} xyz
+....\pdfdest name{stupart.1} xyz
 ....\penalty 10000
-....\write1{\@writefile{mytoc}{\protect \contentsline {mypart}{\mypartbox [l]{Part 1}\protect \hspace  {1em}Part title}{\thepage }{mypart.1}\protected@file@percent }}
+....\write1{\@writefile{stutoc}{\protect \contentsline {stupart}{\stupartbox [l]{Part 1}\protect \hspace  {1em}Part title}{\thepage }{stupart.1}\protected@file@percent }}
 ....\glue 39.99023
 ....\glue 0.0
 ....\glue 0.0 plus 1.0fil
@@ -197,9 +197,9 @@ Completed box being shipped out [2]
 .....\glue(\rightskip) 0.0
 ....\glue -9.32176
 ....\glue 0.0
-....\pdfdest name{mychapter.1.1} xyz
+....\pdfdest name{stuchapter.1.1} xyz
 ....\penalty 10000
-....\write1{\@writefile{mytoc}{\protect \contentsline {mychapter}{\mychapterbox [l]{1.1}\protect \hspace  {1em}Chapter title}{\thepage }{mychapter.1.1}\protected@file@percent }}
+....\write1{\@writefile{stutoc}{\protect \contentsline {stuchapter}{\stuchapterbox [l]{1.1}\protect \hspace  {1em}Chapter title}{\thepage }{stuchapter.1.1}\protected@file@percent }}
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
 ....\glue(\baselineskip) 5.1128
@@ -257,9 +257,9 @@ Completed box being shipped out [2]
 .....\glue(\rightskip) 0.0
 ....\glue -15.83623
 ....\glue 0.0
-....\pdfdest name{mysection.1.1.1} xyz
+....\pdfdest name{stusection.1.1.1} xyz
 ....\penalty 10000
-....\write1{\@writefile{mytoc}{\protect \contentsline {mysection}{\mysectionbox [l]{1.1.1}\protect \hspace  {1em}Section title}{\thepage }{mysection.1.1.1}\protected@file@percent }}
+....\write1{\@writefile{stutoc}{\protect \contentsline {stusection}{\stusectionbox [l]{1.1.1}\protect \hspace  {1em}Section title}{\thepage }{stusection.1.1.1}\protected@file@percent }}
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
 ....\glue(\baselineskip) 5.1128
@@ -322,7 +322,7 @@ Completed box being shipped out [2]
 .....\glue(\rightskip) 0.0
 ....\glue -13.4967
 ....\glue 0.0
-....\pdfdest name{mysubsection.1.1.1.1} xyz
+....\pdfdest name{stusubsection.1.1.1.1} xyz
 ....\penalty 10000
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
@@ -391,7 +391,7 @@ Completed box being shipped out [2]
 .....\glue(\rightskip) 0.0
 ....\glue -11.4972
 ....\glue 0.0
-....\pdfdest name{mysubsubsection.1.1.1.1.1} xyz
+....\pdfdest name{stusubsubsection.1.1.1.1.1} xyz
 ....\penalty 10000
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
@@ -446,7 +446,7 @@ Completed box being shipped out [2]
 .....\glue(\rightskip) 0.0
 ....\glue -15.83623
 ....\glue 0.0
-....\pdfdest name{mysection.1.1.1} xyz
+....\pdfdest name{stusection.1.1.1} xyz
 ....\penalty 10000
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
@@ -474,7 +474,7 @@ Completed box being shipped out [2]
 .....\glue 0.0 plus 1.0fil
 ....\pdfcolorstack 0 pop
 .\kern 0.0
-pdfTeX warning (ext4): destination with the same identifier (name{mysection.1.1.1}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{stusection.1.1.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l. ...

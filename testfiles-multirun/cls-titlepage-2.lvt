@@ -1,23 +1,23 @@
-% cls-titlepage-2: \mymaketitle[2] with every field filled in, two
+% cls-titlepage-2: \stumaketitle[2] with every field filled in, two
 % professors (mixed genders), two assistants, three authors.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
-\mycourse[id=MECA0025]{Fluid mechanics}
-\myaddprofessor{Delhez}{Eric}
-\myaddprofessor[gender=f]{Smith}{Anna}
-\myaddassistant{Doe}{John}
-\myaddassistant{Roe}{Rick}
-\myacademicyear{2025-2026}
-\mytitle[underline=false]{Project: fluid simulation}
-\mysubtitle{Flow around a windscreen}
-\mylogo[height=0.05]{square.jpg}
-\mydate{1 January 2026}
-\myaddauthor[id=s111111]{Delvoie}{Romeo}
-\myaddauthor[id=s222222]{Lindsey}{Alexandre}
-\myaddauthor[gender=f]{Third}{Author}
+\stucourse[id=MECA0025]{Fluid mechanics}
+\stuaddprofessor{Delhez}{Eric}
+\stuaddprofessor[gender=f]{Smith}{Anna}
+\stuaddassistant{Doe}{John}
+\stuaddassistant{Roe}{Rick}
+\stuacademicyear{2025-2026}
+\stutitle[underline=false]{Project: fluid simulation}
+\stusubtitle{Flow around a windscreen}
+\stulogo[height=0.05]{square.jpg}
+\studate{1 January 2026}
+\stuaddauthor[id=s111111]{Delvoie}{Romeo}
+\stuaddauthor[id=s222222]{Lindsey}{Alexandre}
+\stuaddauthor[gender=f]{Third}{Author}
 \begin{document}
 \START
 \showoutput
-\mymaketitle[style=2]
+\stumaketitle[style=2]
 \end{document}

@@ -3,54 +3,54 @@
 % argument is only read when it touches the closing brace (a [ on the
 % next line is text, so [Q] gives no "Unknown float option" error).
 \input{regression-test}
-\documentclass[paths={code=code/}]{myreport}
+\documentclass[paths={code=code/}]{studium-report}
 \input{mytest-helpers}
 \hbadness=10000
 \begin{document}
 \START
-\mychapter{Syntax}
+\stuchapter{Syntax}
 \TEST{Unknown keys}{%
-  \myfigure[foo=1, height=0.05]{wide.png}{Caption.}%
-  \begin{mytable}[foo]{c}{Caption.}
+  \stufigure[foo=1, height=0.05]{wide.png}{Caption.}%
+  \begin{stutable}[foo]{c}{Caption.}
     x \\
-  \end{mytable}
-  \begin{mysubfig}[foo=1]{Caption.}
-    \mysubfigure{wide.png}{1}
-  \end{mysubfig}
-  \begin{mypseudocode}[foo=1]{Caption.}
+  \end{stutable}
+  \begin{stusubfig}[foo=1]{Caption.}
+    \stusubfigure{wide.png}{1}
+  \end{stusubfig}
+  \begin{stupseudocode}[foo=1]{Caption.}
   \proc{A}(x)
-  \end{mypseudocode}
-  \begin{myequation}[foo=1]
+  \end{stupseudocode}
+  \begin{stuequation}[foo=1]
     a = b
-  \end{myequation}
-  \begin{myequation*}[label=x]
+  \end{stuequation}
+  \begin{stuequation*}[label=x]
     a = b
-  \end{myequation*}
-  \mysection[foo=1]{Title}%
-  \myref[foo=1]{fig:wide}%
+  \end{stuequation*}
+  \stusection[foo=1]{Title}%
+  \sturef[foo=1]{fig:wide}%
 }
 \TEST{Title-page keys}{%
-  \myaddauthor[gender=x]{Last}{First}%
-  \myaddprofessor[id=1]{Last}{First}%
-  \mytitle[underline=maybe]{Title}%
-  \mycourse[foo=1]{Course}%
+  \stuaddauthor[gender=x]{Last}{First}%
+  \stuaddprofessor[id=1]{Last}{First}%
+  \stutitle[underline=maybe]{Title}%
+  \stucourse[foo=1]{Course}%
 }
 \TEST{Position on the next line is text}{%
-  \myfigure*[height=0.05]{wide.png}{Caption.}
+  \stufigure*[height=0.05]{wide.png}{Caption.}
   [Q]
-  \begin{mysubfig*}{Caption.}
-    \mysubfigure{wide.png}{1}
-  \end{mysubfig*}
+  \begin{stusubfig*}{Caption.}
+    \stusubfigure{wide.png}{1}
+  \end{stusubfig*}
   [Q]
-  \begin{mytable*}{c}{Caption.}
+  \begin{stutable*}{c}{Caption.}
     x \\
-  \end{mytable*}
+  \end{stutable*}
   [Q]
   \par
   \TYPE{no float option error above}%
 }
 \TEST{Position touching the brace}{%
-  \myfigure*[height=0.05]{wide.png}{Caption.}[H]%
+  \stufigure*[height=0.05]{wide.png}{Caption.}[H]%
   \TYPE{H read as the position}%
 }
 \end{document}

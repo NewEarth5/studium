@@ -2,21 +2,21 @@
 % are created with \label after setting \@currentlabel by hand, so
 % cleveref does not know their type.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \usepackage{cleveref}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mychapter[label=c]{Chapter}
-\myfigure{wide.png}{Figure.}
-\begin{mytable}[label=t]{c}{Table.}
+\stuchapter[label=c]{Chapter}
+\stufigure{wide.png}{Figure.}
+\begin{stutable}[label=t]{c}{Table.}
   x \\
-\end{mytable}
+\end{stutable}
 \TEST{\cref on package labels}{%
   \SHOWTEXT{\cref{fig:wide}}%
   \SHOWTEXT{\cref{chap:c}}%
 }
-\TEST{\myref still works}{%
-  \SHOWTEXT{\myref{fig:wide}}%
+\TEST{\sturef still works}{%
+  \SHOWTEXT{\sturef{fig:wide}}%
 }
 \end{document}

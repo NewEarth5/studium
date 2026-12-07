@@ -1,10 +1,10 @@
 % cls-pdfinfo-user: a PDF title and author set by the document are kept.
 \input{regression-test}
-\documentclass[hyperref={pdfauthor={Group 3}}]{myreport}
+\documentclass[hyperref={pdfauthor={Group 3}}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
-\mytitle{Fluid simulation}
-\myaddauthor{Lindsey}{Alexandre}
+\stutitle{Fluid simulation}
+\stuaddauthor{Lindsey}{Alexandre}
 \hypersetup{pdftitle={My own title}}
 \begin{document}
 \START

@@ -1,17 +1,17 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-frontmatter-parts.mytoc (start) ---------
-(cls-frontmatter-parts.mytoc)
-\contentsline {mypart}{Abstract}{i}{myabstract}%[nl]
-\contentsline {mypart}{Contents}{ii}{mycontents}%[nl]
-\contentsline {mypart}{Introduction}{1}{myintroduction}%[nl]
-\contentsline {mypart}{\mypartbox [l]{Part 1}\hspace {1em}Main part}{2}{mypart.1}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{1.1}\hspace {1em}A chapter}{3}{mychapter.1.1}%[nl]
--------- cls-frontmatter-parts.mytoc (end) -----------
+-------- cls-frontmatter-parts.stutoc (start) ---------
+(cls-frontmatter-parts.stutoc)
+\contentsline {stupart}{Abstract}{i}{stuabstract}%[nl]
+\contentsline {stupart}{Contents}{ii}{stucontents}%[nl]
+\contentsline {stupart}{Introduction}{1}{stuintroduction}%[nl]
+\contentsline {stupart}{\stupartbox [l]{Part 1}\hspace {1em}Main part}{2}{stupart.1}%[nl]
+\contentsline {stuchapter}{\stuchapterbox [l]{1.1}\hspace {1em}A chapter}{3}{stuchapter.1.1}%[nl]
+-------- cls-frontmatter-parts.stutoc (end) -----------
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (i)
 [1
-] (cls-frontmatter-parts.mytoc
+] (cls-frontmatter-parts.stutoc
 [2
 ]
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=3 (iii)
@@ -24,21 +24,21 @@ THE: part=[0] chapter=[0.0] section=[0.0] subsection=[0.0] subsubsection=[0.0] f
 COUNTERS: part=1, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=3 (3)
 [3
 ]
-pdfTeX warning (ext4): destination with the same identifier (name{myintroduction}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{stuintroduction}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l. ...
 COUNTERS: part=1, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=4 (4)
 [4
 ]
-pdfTeX warning (ext4): destination with the same identifier (name{myabstract}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{stuabstract}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l. ...
-REF abst: number=[Abstract] page=[i] anchor=[myabstract]
-REF intro: number=[Introduction] page=[1] anchor=[myintroduction]
-REF toc: number=[Contents] page=[ii] anchor=[mycontents]
-FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=mypart
+REF abst: number=[Abstract] page=[i] anchor=[stuabstract]
+REF intro: number=[Introduction] page=[1] anchor=[stuintroduction]
+REF toc: number=[Contents] page=[ii] anchor=[stucontents]
+FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=stupart
 [3
 ]
 (cls-frontmatter-parts.aux)

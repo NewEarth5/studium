@@ -1,16 +1,16 @@
-% demo-myprogram.tex -- \myprogram, \myprogram*, \myincludeprogram
-\documentclass[sectioning=nobreak, paths={code=code/}]{myreport}
+% demo-stuprogram.tex -- \stuprogram, \stuprogram*, \stuincludeprogram
+\documentclass[sectioning=nobreak, paths={code=code/}]{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{\string\myprogram}{A source file typeset with syntax
+\demoheader{\string\stuprogram}{A source file typeset with syntax
 highlighting (minted), line numbers, a caption, a label and an entry in
 the list of programs.}
 
-\mysection*{Syntax}
+\stusection*{Syntax}
 \begin{demosyntax}
-\myprogram[label=<label>, <options>]{<file>}{<language>}[<short caption>]{<caption>}[<position>]
-\myprogram*[label=<label>, <options>]{<file>}{<language>}{<caption>}[<position>]
-\myincludeprogram[<options>]{<file>}{<language>}      % listing only
+\stuprogram[label=<label>, <options>]{<file>}{<language>}[<short caption>]{<caption>}[<position>]
+\stuprogram*[label=<label>, <options>]{<file>}{<language>}{<caption>}[<position>]
+\stuincludeprogram[<options>]{<file>}{<language>}      % listing only
 \end{demosyntax}
 \begin{itemize}
   \item \texttt{<options>}: \texttt{bgcol=}, \texttt{framecol=},
@@ -32,32 +32,32 @@ the list of programs.}
   \item Needs \texttt{-shell-escape} and Pygments.
 \end{itemize}
 
-\mysection*{Examples}
+\stusection*{Examples}
 \begin{demo}
-\myprogram[label=hello]{hello.py}{python}{A Python program.}[H]
-Reference: \myref{code:py:hello}.
+\stuprogram[label=hello]{hello.py}{python}{A Python program.}[H]
+Reference: \sturef{code:py:hello}.
 \end{demo}
 \begin{demo}
-\myprogram[label=narrow, width=0.6]{short.c}{c}{A listing 60\,\% of the text
+\stuprogram[label=narrow, width=0.6]{short.c}{c}{A listing 60\,\% of the text
 width (\texttt{width=0.6}), centred.}[H]
 \end{demo}
 \begin{demo}
-\myprogram[label=light, bgcol=white, framecol=gray, numcol=black,
+\stuprogram[label=light, bgcol=white, framecol=gray, numcol=black,
   numbgcol=gray!15]{short.c}{c}[Light colours]{The same mechanism
 with light colours.}[H]
 \end{demo}
 \begin{demo}
-\myprogram[label=part, minted={firstline=3, lastline=8}]{long.c}{c}{Lines 3
+\stuprogram[label=part, minted={firstline=3, lastline=8}]{long.c}{c}{Lines 3
 to 8 of a long file.}[H]
 \end{demo}
 \begin{demo}
-\myincludeprogram[numwidth=8mm]{short.c}{c}
+\stuincludeprogram[numwidth=8mm]{short.c}{c}
 \end{demo}
 \begin{demo}
-\myprogram*[label=long]{long.c}{c}{A long program, not floated, not in the
+\stuprogram*[label=long]{long.c}{c}{A long program, not floated, not in the
 list.}
 \end{demo}
 
-\mysection*{List of programs}
-\mylistofprograms*
+\stusection*{List of programs}
+\stulistofprograms*
 \end{document}

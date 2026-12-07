@@ -1,7 +1,7 @@
 % pkg-lang-italian: the localised words used by the package with lang=italian.
 \input{regression-test}
 \documentclass{report}
-\usepackage[lang=italian]{mypackage}
+\usepackage[lang=italian]{studium}
 \input{mytest-helpers}
 \begin{document}
 \START
@@ -10,6 +10,6 @@
   \SHOWNAMES
 }
 \TEST{Typeset words (glyphs and font encoding)}{%
-  \SHOWTEXT{\myfigurename\ \mytablename\ \myequationname\ \myannexname}%
+  \SHOWTEXT{\stufigurename\ \stutablename\ \stuequationname\ \stuannexname}%
 }
 \end{document}

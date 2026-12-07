@@ -1,18 +1,18 @@
 % cls-rendering-floats: the shipped page with a figure, a table and an
 % equation (caption layout).
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mychapter{Floats}
+\stuchapter{Floats}
 \showoutput
-\myfigure[height=0.05]{wide.png}{A figure caption that is long enough to wrap onto a second line of text in the caption box.}
-\begin{mytable}[label=t]{|c|c|}{A table.}
+\stufigure[height=0.05]{wide.png}{A figure caption that is long enough to wrap onto a second line of text in the caption box.}
+\begin{stutable}[label=t]{|c|c|}{A table.}
   \hline a & b \\ \hline
-\end{mytable}
-\begin{myequation}[label=e, name=Equation]
+\end{stutable}
+\begin{stuequation}[label=e, name=Equation]
   a &= b
-\end{myequation}
+\end{stuequation}
 \clearpage
 \end{document}

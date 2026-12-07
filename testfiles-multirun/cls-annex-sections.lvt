@@ -1,16 +1,16 @@
 % cls-annex-sections: annexes when sections are the highest level.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mysection[label=m]{Main}
-\begin{myannex}
-\mysection[label=a1]{Annex one}
-\mysubsection[label=asub]{Annex sub}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stusection[label=m]{Main}
+\begin{stuannex}
+\stusection[label=a1]{Annex one}
+\stusubsection[label=asub]{Annex sub}
 \SHOWTHE
-\end{myannex}
+\end{stuannex}
 \SHOWREF{sec:m}\SHOWREF{ann:sec:a1}\SHOWREF{ann:subsec:asub}
 \end{document}

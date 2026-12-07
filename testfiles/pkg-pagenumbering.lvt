@@ -5,7 +5,7 @@
 % "C", "D", "I", ... likewise for the upper-case styles.
 \input{regression-test}
 \documentclass{article}
-\usepackage{mypackage}
+\usepackage{studium}
 \input{mytest-helpers}
 \makeatletter
 % The \IfIs... commands are not expandable: record each answer first.

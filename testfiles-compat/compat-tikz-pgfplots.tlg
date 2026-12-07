@@ -3,7 +3,7 @@ Don't change this file in any respect.
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-REF fig:wide: number=[1.1] page=[1] anchor=[myfigure.1.1]
+REF fig:wide: number=[1.1] page=[1] anchor=[stufigure.1.1]
 [1
  <./images/wide.png (PNG copy)>]
 (compat-tikz-pgfplots.aux)

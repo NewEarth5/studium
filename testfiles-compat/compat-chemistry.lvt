@@ -1,16 +1,16 @@
 % compat-chemistry: mhchem and siunitx (mhchem loaded by the package) together.
 % chemmacros is no longer loaded by the package (0.7.5): \ch is undefined.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \usepackage{siunitx}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mychapter{Chemistry}
+\stuchapter{Chemistry}
 \ce{H2O + CO2 -> H2CO3}, \qty{25}{\celsius}, \texttt{\string\ch} defined: \ifdefined\ch yes\else no\fi,
 $\mathbbm{R}$, $\upmu$.
-\begin{myequation}[label=ch, name=Chemistry]
+\begin{stuequation}[label=ch, name=Chemistry]
   \ce{A + B <=> C}
-\end{myequation}
+\end{stuequation}
 \SHOWREF{eq:ch}
 \end{document}
