@@ -26,7 +26,7 @@ jobs:
             apk add --no-cache diffutils inkscape python3 py3-pygments ttf-dejavu zip
             l3build doc
             mkdir -p dist
-            cp studium.sty studium-report.cls studium.cwl studium-report.cwl CHANGELOG.md dist/
+            cp studium.sty studium-*.sty studium-report.cls studium.cwl studium-report.cwl CHANGELOG.md dist/
             zip -j dist/demos.zip build/doc/demo-*.pdf
 
       - name: Publish the release
