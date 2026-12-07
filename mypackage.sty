@@ -95,13 +95,16 @@
 %   subfigure={<size options>},                    % - width=1                      %
 %   program={<size options>}                       % - (width of the line)          %
 % }                                                %                                %
+% units=<SI|imperial|<system>|none>                % unit system of \myqty, \val    %
+%                                                  % (default: none, as typed)      %
 % <package>={<options>}                            % options of a loaded package:   %
 %                                                  % adjustbox, amsmath, babel,     %
 %                                                  % bbm, biblatex, bookmark,       %
 %                                                  % caption, csquotes, enumitem,   %
 %                                                  % fontenc, geometry, graphicx,   %
 %                                                  % hyperref, mhchem, minted,      %
-%                                                  % multirow, subcaption, svg,     %
+%                                                  % multirow, siunitx, subcaption, %
+%                                                  % svg,                           %
 %                                                  % tabularx, tcolorbox, upgreek,  %
 %                                                  % xurl, xcolor                   %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -239,6 +242,8 @@
 \int_new:N \l__mypackage_toc_depth_int
 \int_new:N \l__mypackage_toc_annexdepth_int
 \int_new:N \l__mypackage_toc_bibdepth_int
+% The unit system of the document (units=): empty or none, no conversion.
+\tl_new:N \l__mypackage_units_tl
 \keys_define:nn { mypackage } {
   lang.code:n = {
     \bool_if:NTF \g__mypackage_loaded_bool {
@@ -260,6 +265,7 @@
   size.code:n = {
     \__mypackage_size_option:o {#1}
   },
+  units.tl_set:N = \l__mypackage_units_tl,
 }
 \keys_define:nn { mypackage / paths } {
   images.tl_set:N = \l__mypackage_path_images_tl,
@@ -326,8 +332,8 @@
 \clist_new:N \l__mypackage_package_load_clist
 \clist_set:Nn \l__mypackage_package_load_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
-  geometry, graphicx, hyperref, bookmark, mhchem, multirow, subcaption, svg,
-  tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
+  geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
+  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
 }
 \prop_const_from_keyval:Nn \c__mypackage_package_setup_prop {
   biblatex = \ExecuteBibliographyOptions ,
@@ -340,6 +346,7 @@
   hyperref = \hypersetup ,
   mhchem = \mhchemoptions ,
   minted = \setminted ,
+  siunitx = \sisetup ,
   subcaption = \captionsetup [ sub ] ,
   svg = \svgsetup ,
   tcolorbox = \tcbset ,
@@ -368,7 +375,7 @@
 \clist_map_inline:nn {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
   csquotes, enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
 } {
   \tl_new:c { l__mypackage_package_ #1 _tl }
   \keys_define:nn { mypackage } {
@@ -507,6 +514,7 @@
 }                                                  %                                %
 \__mypackage_package_prepare:nn { minted } { }     % Listings (loaded by tcolorbox) %
 \__mypackage_package_prepare:nn { multirow } { }   % Multirow cells in tabulars     %
+\__mypackage_package_prepare:nn { siunitx } { }    % Numbers and units              %
 \__mypackage_package_prepare:nn { subcaption } { } % Subfigures with captions       %
 \__mypackage_package_prepare:nn { svg } { }        % Include and scale SVG files    %
 \__mypackage_package_prepare:nn { tabularx } { }   % More tabular customisation     %
@@ -2747,6 +2755,630 @@
   \begin { __mypackage_pseudocode } {#1} { \c_false_bool } {#2} {#3}
 } {
   \end { __mypackage_pseudocode }
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% VALUES AND UNITS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \myqty[<keys>]{<number>}{<unit>}: a quantity (siunitx \qty), converted into the   %
+%     unit system of the document (option units=) or of the key system=.           %
+% \myvalue[<keys>]{<name>}{<number or expression>}{<unit>}: declares a value       %
+%     (keys uncertainty=, symbol=, name=).  An expression uses numbers, the names   %
+%     of values declared before and the functions of \fpeval; it keeps the fewest  %
+%     significant figures of the values it uses.                                    %
+% \myvalues{<file>}: reads a file of \myvalue (the values file).                    %
+% \val[<keys>]{<name>}, \valnum, \valunit, \valname, \valsymbol: recall a value.   %
+% \mynewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}:       %
+%     a unit system: the units converted into it, unit by unit.                     %
+% Keys of \myqty and \val: system=<name|none>, display=converted|original|both,    %
+%     precision=<figures>, difference (temperature difference: no offset),         %
+%     uncertainty (\val: show it; \myqty: uncertainty=<number>),                  %
+%     siunitx={<options of \qty>}.                                                  %
+% A converted or computed number is rounded to the significant figures of the      %
+% number typed; a number shown as typed is not rounded (unless precision=).        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Imperial and US customary units, usable in \qty, \unit and S columns.
+\DeclareSIUnit \inch { in }
+\DeclareSIUnit \foot { ft }
+\DeclareSIUnit \yard { yd }
+\DeclareSIUnit \mile { mi }
+\DeclareSIUnit \ounce { oz }
+\DeclareSIUnit \pound { lb }
+\DeclareSIUnit \poundforce { lbf }
+\DeclareSIUnit \psi { psi }
+\DeclareSIUnit \gallon { gal }
+\DeclareSIUnit \fluidounce { fl \, oz }
+\DeclareSIUnit \acre { ac }
+\DeclareSIUnit \degreeFahrenheit { \SIUnitSymbolDegree F }
+\DeclareSIUnit \horsepower { hp }
+\DeclareSIUnit \BTU { BTU }
+\msg_new:nnn { mypackage } { unit-system-unknown } {
+  Unknown~unit~system~'#1'~(declare~it~with~\iow_char:N\\mynewunitsystem):~
+  the~quantity~is~not~converted.
+}
+\msg_new:nnn { mypackage } { unit-system-invalid } {
+  Invalid~conversion~'#2'~in~the~unit~system~'#1':~it~must~be~
+  <unit>~=~\{<target~unit>,~<factor>[,~offset=<number>]\}.
+}
+\msg_new:nnn { mypackage } { value-unknown } {
+  Unknown~value~'#1'~(declare~it~with~\iow_char:N\\myvalue~or~
+  \iow_char:N\\myvalues).
+}
+\msg_new:nnn { mypackage } { value-not-number } {
+  The~value~'#1'~is~not~a~number~or~an~expression~of~numbers~and~values:~
+  '#2'~(#3).
+}
+\msg_new:nnn { mypackage } { value-exists } {
+  The~value~'#1'~is~declared~again:~the~new~one~is~used.
+}
+\msg_new:nnn { mypackage } { precision-invalid } {
+  Invalid~precision~'#1':~it~must~be~a~number~of~significant~figures~
+  (1,~2,~...).
+}
+\msg_new:nnn { mypackage } { value-file-missing } {
+  The~values~file~'#1'~does~not~exist.
+}
+\tl_new:N \l__mypackage_units_tmpa_tl
+\tl_new:N \l__mypackage_units_tmpb_tl
+%%%%%% Unit systems %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \g__mypackage_unitsystem_<name>_prop: <unit name> -> {<target>}{<factor>}{<offset>}.
+\prop_const_from_keyval:Nn \c__mypackage_unit_prefix_prop {
+  quecto = -30 , ronto = -27 , yocto = -24 , zepto = -21 , atto = -18 ,
+  femto = -15 , pico = -12 , nano = -9 , micro = -6 , milli = -3 ,
+  centi = -2 , deci = -1 , deca = 1 , deka = 1 , hecto = 2 , kilo = 3 ,
+  mega = 6 , giga = 9 , tera = 12 , peta = 15 , exa = 18 , zetta = 21 ,
+  yotta = 24 , ronna = 27 , quetta = 30 ,
+}
+\tl_new:N \l__mypackage_unitsys_offset_tl
+\keys_define:nn { mypackage / unitsystem } {
+  offset .tl_set:N = \l__mypackage_unitsys_offset_tl ,
+}
+\cs_new_protected:Npn \mynewunitsystem #1#2 {
+  \prop_gclear_new:c { g__mypackage_unitsystem_ #1 _prop }
+  \keyval_parse:nnn
+    { \msg_error:nnnn { mypackage } { unit-system-invalid } {#1} }
+    { \__mypackage_unitsystem_add:nnn {#1} }
+    {#2}
+}
+\cs_new_protected:Npn \__mypackage_unitsystem_add:nnn #1#2#3 {
+  \tl_clear:N \l__mypackage_unitsys_offset_tl
+  \__mypackage_unitsystem_split:nnw {#1} {#2} #3 , , \q_stop
+}
+\cs_new_protected:Npn \__mypackage_unitsystem_split:nnw #1#2#3 , #4 , #5 \q_stop {
+  \bool_lazy_or:nnTF
+    { \tl_if_blank_p:n {#3} }
+    { \bool_lazy_or_p:nn { \tl_if_blank_p:n {#4} } { ! \__mypackage_unit_is_cs_p:n {#2} } }
+    { \msg_error:nnnn { mypackage } { unit-system-invalid } {#1} { #2 = {#3,#4} } }
+    {
+      \tl_if_blank:nF {#5} { \keys_set:nn { mypackage / unitsystem } {#5} }
+      \tl_set:Ne \l__mypackage_units_tmpa_tl { \tl_trim_spaces:n {#2} }
+      \tl_set:Ne \l__mypackage_units_tmpa_tl
+        { \exp_after:wN \cs_to_str:N \l__mypackage_units_tmpa_tl }
+      % \kilogram is read as \kilo \gram: stored as \gram.
+      \tl_set:Nn \l__mypackage_units_tmpb_tl { #4 }
+      \str_if_eq:VnT \l__mypackage_units_tmpa_tl { kilogram } {
+        \tl_set:Nn \l__mypackage_units_tmpa_tl { gram }
+        \tl_set:Nn \l__mypackage_units_tmpb_tl { ( #4 ) / 1000 }
+      }
+      \prop_gput:cee { g__mypackage_unitsystem_ #1 _prop }
+        { \l__mypackage_units_tmpa_tl }
+        {
+          { \exp_not:n {#3} } { \fp_eval:n { \l__mypackage_units_tmpb_tl } }
+          { \tl_if_blank:VTF \l__mypackage_unitsys_offset_tl { 0 }
+            { \fp_eval:n { \l__mypackage_unitsys_offset_tl } } }
+        }
+    }
+}
+\cs_generate_variant:Nn \prop_gput:Nnn { cee }
+% True if #1 is one control sequence (\metre).
+\prg_new_conditional:Npnn \__mypackage_unit_is_cs:n #1 { p , TF } {
+  \bool_lazy_and:nnTF
+    { \int_compare_p:nNn { \tl_count:n {#1} } = { 1 } }
+    { \exp_args:Ne \tl_if_single_token_p:n { \tl_trim_spaces:n {#1} } }
+    {
+      \exp_last_unbraced:Ne \token_if_cs:NTF { \tl_trim_spaces:n {#1} }
+        { \prg_return_true: } { \prg_return_false: }
+    }
+    { \prg_return_false: }
+}
+\mynewunitsystem { SI } {
+  \inch = { \metre , 0.0254 } ,
+  \foot = { \metre , 0.3048 } ,
+  \yard = { \metre , 0.9144 } ,
+  \mile = { \metre , 1609.344 } ,
+  \ounce = { \gram , 28.349523125 } ,
+  \pound = { \kilo \gram , 0.45359237 } ,
+  \poundforce = { \newton , 4.4482216152605 } ,
+  \psi = { \kilo \pascal , 6.894757293168361 } ,
+  \gallon = { \litre , 3.785411784 } ,
+  \fluidounce = { \milli \litre , 29.5735295625 } ,
+  \acre = { \square \metre , 4046.8564224 } ,
+  \degreeFahrenheit = { \degreeCelsius , 5/9 , offset = -160/9 } ,
+  \horsepower = { \watt , 745.6998715822702 } ,
+  \BTU = { \joule , 1055.05585262 } ,
+}
+\mynewunitsystem { imperial } {
+  \metre = { \foot , 1/0.3048 } ,
+  \meter = { \foot , 1/0.3048 } ,
+  \gram = { \pound , 1/453.59237 } ,
+  \newton = { \poundforce , 1/4.4482216152605 } ,
+  \pascal = { \psi , 1/6894.757293168361 } ,
+  \litre = { \gallon , 1/3.785411784 } ,
+  \liter = { \gallon , 1/3.785411784 } ,
+  \degreeCelsius = { \degreeFahrenheit , 1.8 , offset = 32 } ,
+  \kelvin = { \degreeFahrenheit , 1.8 , offset = -459.67 } ,
+  \watt = { \horsepower , 1/745.6998715822702 } ,
+  \joule = { \BTU , 1/1055.05585262 } ,
+}
+%%%%%% Conversion %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \__mypackage_conv:nn {<system>} {<unit>}: the factor, offset and unit of the
+% unit in the system.  The unit is read token by token: prefixes (\kilo),
+% \per, \square, \cubic, \squared, \cubed, \tothe{<n>} and units.  A unit
+% written as text ({m/s}) is never converted.
+\fp_new:N \l__mypackage_conv_factor_fp
+\tl_new:N \l__mypackage_conv_offset_tl
+\tl_new:N \l__mypackage_conv_unit_tl
+\bool_new:N \l__mypackage_conv_bool
+\bool_new:N \l__mypackage_conv_text_bool
+\int_new:N \l__mypackage_conv_count_int
+\tl_new:N \l__mypackage_conv_prefix_tl
+\int_new:N \l__mypackage_conv_exp_int
+\int_new:N \l__mypackage_conv_power_int
+\bool_new:N \l__mypackage_conv_per_bool
+\bool_new:N \l__mypackage_conv_tothe_bool
+\seq_new:N \l__mypackage_conv_units_seq
+\cs_new_protected:Npn \__mypackage_conv_reset: {
+  \tl_clear:N \l__mypackage_conv_prefix_tl
+  \int_zero:N \l__mypackage_conv_exp_int
+  \int_set:Nn \l__mypackage_conv_power_int { 1 }
+  \bool_set_false:N \l__mypackage_conv_per_bool
+}
+\cs_new_protected:Npn \__mypackage_conv:nn #1#2 {
+  \fp_set:Nn \l__mypackage_conv_factor_fp { 1 }
+  \tl_set:Nn \l__mypackage_conv_offset_tl { 0 }
+  \tl_clear:N \l__mypackage_conv_unit_tl
+  \bool_set_false:N \l__mypackage_conv_bool
+  \bool_set_false:N \l__mypackage_conv_text_bool
+  \bool_set_false:N \l__mypackage_conv_tothe_bool
+  \seq_clear:N \l__mypackage_conv_units_seq
+  \__mypackage_conv_reset:
+  \tl_map_inline:nn {#2} { \__mypackage_conv_item:n {##1} }
+  \bool_if:NF \l__mypackage_conv_text_bool {
+    \int_set:Nn \l__mypackage_conv_count_int
+      { \seq_count:N \l__mypackage_conv_units_seq }
+    \seq_map_inline:Nn \l__mypackage_conv_units_seq {
+      \__mypackage_conv_unit:nnnnnn {#1} ##1
+    }
+  }
+  \bool_if:NF \l__mypackage_conv_bool {
+    \tl_set:Nn \l__mypackage_conv_unit_tl {#2}
+  }
+}
+\cs_generate_variant:Nn \__mypackage_conv:nn { V }
+\cs_new_protected:Npn \__mypackage_conv_item:n #1 {
+  \bool_if:NTF \l__mypackage_conv_tothe_bool {
+    \bool_set_false:N \l__mypackage_conv_tothe_bool
+    \__mypackage_conv_power:n {#1}
+  } {
+    \__mypackage_unit_is_cs:nTF {#1} {
+      \__mypackage_conv_token:Ne #1 { \cs_to_str:N #1 }
+    } {
+      \tl_if_blank:nF {#1} { \bool_set_true:N \l__mypackage_conv_text_bool }
+    }
+  }
+}
+\cs_new_protected:Npn \__mypackage_conv_token:Nn #1#2 {
+  \prop_get:NnNTF \c__mypackage_unit_prefix_prop {#2} \l__mypackage_units_tmpa_tl {
+    \tl_put_right:Nn \l__mypackage_conv_prefix_tl {#1}
+    \int_add:Nn \l__mypackage_conv_exp_int { \l__mypackage_units_tmpa_tl }
+  } {
+    \str_case:nnF {#2} {
+      { per } { \bool_set_true:N \l__mypackage_conv_per_bool }
+      { square } { \int_set:Nn \l__mypackage_conv_power_int { 2 } }
+      { cubic } { \int_set:Nn \l__mypackage_conv_power_int { 3 } }
+      { squared } { \__mypackage_conv_power:n { 2 } }
+      { cubed } { \__mypackage_conv_power:n { 3 } }
+      { tothe } { \bool_set_true:N \l__mypackage_conv_tothe_bool }
+      { kilogram } {
+        \int_add:Nn \l__mypackage_conv_exp_int { 3 }
+        \tl_put_right:Nn \l__mypackage_conv_prefix_tl { \kilo }
+        \__mypackage_conv_store:nn { \gram } { gram }
+      }
+    } {
+      \__mypackage_conv_store:nn {#1} {#2}
+    }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_conv_token:Nn { Ne }
+% A unit: {<prefix tokens>}{<prefix exponent>}{<unit>}{<name>}{<power>}.
+\cs_new_protected:Npn \__mypackage_conv_store:nn #1#2 {
+  \seq_put_right:Ne \l__mypackage_conv_units_seq {
+    { \exp_not:V \l__mypackage_conv_prefix_tl }
+    { \int_use:N \l__mypackage_conv_exp_int }
+    { \exp_not:n {#1} } {#2}
+    { \bool_if:NT \l__mypackage_conv_per_bool { - } \int_use:N \l__mypackage_conv_power_int }
+  }
+  \__mypackage_conv_reset:
+}
+% \squared, \cubed, \tothe{<n>}: the power of the last unit.
+\cs_new_protected:Npn \__mypackage_conv_power:n #1 {
+  \seq_pop_right:NNTF \l__mypackage_conv_units_seq \l__mypackage_units_tmpa_tl {
+    \seq_put_right:Ne \l__mypackage_conv_units_seq {
+      \exp_after:wN \__mypackage_conv_repower:nnnnnn \l__mypackage_units_tmpa_tl {#1}
+    }
+  } {
+    \bool_set_true:N \l__mypackage_conv_text_bool
+  }
+}
+\cs_new:Npn \__mypackage_conv_repower:nnnnnn #1#2#3#4#5#6 {
+  { \exp_not:n {#1} } {#2} { \exp_not:n {#3} } {#4}
+  { \int_eval:n { \int_sign:n {#5} * (#6) } }
+}
+% One unit #2-#6 into the system #1.
+\cs_new_protected:Npn \__mypackage_conv_unit:nnnnnn #1#2#3#4#5#6 {
+  \prop_get:cnNTF { g__mypackage_unitsystem_ #1 _prop } {#5}
+    \l__mypackage_units_tmpa_tl
+    {
+      \bool_set_true:N \l__mypackage_conv_bool
+      \exp_after:wN \__mypackage_conv_apply:nnnnn \l__mypackage_units_tmpa_tl
+        {#3} {#6}
+    }
+    {
+      \int_compare:nNnT {#6} < { 0 }
+        { \tl_put_right:Nn \l__mypackage_conv_unit_tl { \per } }
+      \tl_put_right:Nn \l__mypackage_conv_unit_tl { #2 #4 }
+      \__mypackage_conv_unit_power:n {#6}
+    }
+}
+% {<target>}{<factor>}{<offset>}{<prefix exponent>}{<power>}.  The offset
+% (temperatures) only for a lone unit, power 1, without prefix and not a
+% difference.
+\cs_new_protected:Npn \__mypackage_conv_apply:nnnnn #1#2#3#4#5 {
+  \fp_set:Nn \l__mypackage_conv_factor_fp
+    { \l__mypackage_conv_factor_fp * ( 10 ^ (#4) * (#2) ) ^ (#5) }
+  \bool_lazy_all:nT {
+    { \int_compare_p:nNn { \l__mypackage_conv_count_int } = { 1 } }
+    { \int_compare_p:nNn {#5} = { 1 } }
+    { \int_compare_p:nNn {#4} = { 0 } }
+    { ! \l__mypackage_qty_difference_bool }
+  } {
+    \tl_set:Nn \l__mypackage_conv_offset_tl {#3}
+  }
+  \int_compare:nNnT {#5} < { 0 }
+    { \tl_put_right:Nn \l__mypackage_conv_unit_tl { \per } }
+  \tl_put_right:Nn \l__mypackage_conv_unit_tl {#1}
+  \__mypackage_conv_unit_power:n {#5}
+}
+\cs_new_protected:Npn \__mypackage_conv_unit_power:n #1 {
+  \int_case:nnF { \int_abs:n {#1} } {
+    { 1 } { }
+    { 2 } { \tl_put_right:Nn \l__mypackage_conv_unit_tl { \squared } }
+    { 3 } { \tl_put_right:Nn \l__mypackage_conv_unit_tl { \cubed } }
+  } {
+    \tl_put_right:Ne \l__mypackage_conv_unit_tl
+      { \exp_not:N \tothe { \int_abs:n {#1} } }
+  }
+}
+%%%%%% Quantities %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tl_new:N \l__mypackage_qty_system_tl
+\tl_new:N \l__mypackage_qty_display_tl
+\tl_new:N \l__mypackage_qty_precision_tl
+\tl_new:N \l__mypackage_qty_siunitx_tl
+\tl_new:N \l__mypackage_qty_uncertainty_tl
+\bool_new:N \l__mypackage_qty_difference_bool
+\bool_new:N \l__mypackage_qty_showunc_bool
+\keys_define:nn { mypackage / qty } {
+  system .tl_set:N = \l__mypackage_qty_system_tl ,
+  display .choices:nn = { converted , original , both }
+    { \tl_set_eq:NN \l__mypackage_qty_display_tl \l_keys_choice_tl } ,
+  precision .code:n = {
+    \regex_match:nnTF { \A \s* [1-9] [0-9]* \s* \Z } {#1}
+      { \tl_set:Nn \l__mypackage_qty_precision_tl {#1} }
+      {
+        \msg_error:nnn { mypackage } { precision-invalid } {#1}
+      }
+  } ,
+  difference .bool_set:N = \l__mypackage_qty_difference_bool ,
+  difference .default:n = true ,
+  siunitx .tl_set:N = \l__mypackage_qty_siunitx_tl ,
+  uncertainty .code:n = {
+    \tl_if_blank:nTF {#1}
+      { \bool_set_true:N \l__mypackage_qty_showunc_bool }
+      {
+        \bool_set_true:N \l__mypackage_qty_showunc_bool
+        \tl_set:Nn \l__mypackage_qty_uncertainty_tl {#1}
+      }
+  } ,
+  uncertainty .default:n = { } ,
+}
+\cs_new_protected:Npn \__mypackage_qty_keys:n #1 {
+  \tl_set_eq:NN \l__mypackage_qty_system_tl \l__mypackage_units_tl
+  \tl_set:Nn \l__mypackage_qty_display_tl { converted }
+  \tl_clear:N \l__mypackage_qty_precision_tl
+  \tl_clear:N \l__mypackage_qty_siunitx_tl
+  \tl_clear:N \l__mypackage_qty_uncertainty_tl
+  \bool_set_false:N \l__mypackage_qty_difference_bool
+  \bool_set_false:N \l__mypackage_qty_showunc_bool
+  \keys_set:nn { mypackage / qty } {#1}
+}
+% Significant figures of a number as typed: 5 -> 1, 5.00 -> 3, 0.0120 -> 3.
+\tl_new:N \l__mypackage_sigfig_tl
+\cs_new_protected:Npn \__mypackage_sigfigs:nN #1#2 {
+  \tl_set:Ne \l__mypackage_sigfig_tl {#1}
+  \regex_replace_once:nnN { [eE] .* } { } \l__mypackage_sigfig_tl
+  \regex_replace_all:nnN { [^0-9] } { } \l__mypackage_sigfig_tl
+  \regex_replace_once:nnN { \A 0+ } { } \l__mypackage_sigfig_tl
+  \tl_set:Ne #2 { \int_max:nn { 1 } { \tl_count:N \l__mypackage_sigfig_tl } }
+}
+% \__mypackage_qty:nnnnN {<number>} {<unit>} {<uncertainty>} {<figures>} <cmd>:
+% the quantity with the keys already set; <figures>: empty for a number as
+% typed; <cmd>: \qty, \num or \unit.
+\tl_new:N \l__mypackage_qty_fig_tl
+\tl_new:N \l__mypackage_qty_num_tl
+\tl_new:N \l__mypackage_qty_unc_tl
+\tl_new:N \l__mypackage_qty_uncfig_tl
+\cs_new_protected:Npn \__mypackage_qty:nnnnN #1#2#3#4#5 {
+  \__mypackage_sigfigs:nN {#3} \l__mypackage_qty_uncfig_tl
+  \bool_set_false:N \l__mypackage_conv_bool
+  \bool_lazy_or:nnF
+    { \tl_if_blank_p:V \l__mypackage_qty_system_tl }
+    { \str_if_eq_p:Vn \l__mypackage_qty_system_tl { none } }
+    {
+      \prop_if_exist:cTF
+        { g__mypackage_unitsystem_ \l__mypackage_qty_system_tl _prop }
+        { \__mypackage_conv:Vn \l__mypackage_qty_system_tl {#2} }
+        {
+          \msg_error:nnV { mypackage } { unit-system-unknown }
+            \l__mypackage_qty_system_tl
+        }
+    }
+  \bool_if:NTF \l__mypackage_conv_bool {
+    \tl_if_blank:nTF {#4}
+      { \__mypackage_sigfigs:nN {#1} \l__mypackage_qty_fig_tl }
+      { \tl_set:Nn \l__mypackage_qty_fig_tl {#4} }
+    \str_case:Vn \l__mypackage_qty_display_tl {
+      { converted } { \__mypackage_qty_converted:nnN {#1} {#3} #5 }
+      { original } { \__mypackage_qty_out:nnnnN {#1} {#2} {#3} {#4} #5 }
+      { both } {
+        \__mypackage_qty_converted:nnN {#1} {#3} #5
+        \c_space_tl ( \__mypackage_qty_out:nnnnN {#1} {#2} {#3} {#4} #5 )
+      }
+    }
+  } {
+    \__mypackage_qty_out:nnnnN {#1} {#2} {#3} {#4} #5
+  }
+}
+\cs_generate_variant:Nn \str_case:nn { V }
+\cs_new_protected:Npn \__mypackage_qty_converted:nnN #1#2#3 {
+  \tl_set:Ne \l__mypackage_qty_num_tl
+    { \fp_eval:n { (#1) * \l__mypackage_conv_factor_fp + \l__mypackage_conv_offset_tl } }
+  \tl_set:Ne \l__mypackage_qty_unc_tl
+    { \tl_if_blank:nF {#2} { \fp_eval:n { abs ( (#2) * \l__mypackage_conv_factor_fp ) } } }
+  \__mypackage_qty_out:VVVVN \l__mypackage_qty_num_tl \l__mypackage_conv_unit_tl
+    \l__mypackage_qty_unc_tl \l__mypackage_qty_fig_tl #3
+}
+% The siunitx command: rounded to <figures> (#4) or to precision=, with the
+% uncertainty #3 if any.
+\cs_new_protected:Npn \__mypackage_qty_out:nnnnN #1#2#3#4#5 {
+  \bool_lazy_and:nnTF
+    { ! \tl_if_blank_p:n {#3} }
+    { \l__mypackage_qty_showunc_bool }
+    { \tl_set:Nn \l__mypackage_units_tmpb_tl { uncertainty-mode = separate , } }
+    { \tl_clear:N \l__mypackage_units_tmpb_tl }
+  \tl_if_blank:VTF \l__mypackage_qty_precision_tl {
+    \tl_if_blank:nF {#4} {
+      % Converted or computed: to the uncertainty (its figures as typed) if
+      % shown, else to the figures of the number.
+      \bool_lazy_and:nnTF
+        { ! \tl_if_blank_p:n {#3} }
+        { \l__mypackage_qty_showunc_bool }
+        {
+          \tl_put_right:Ne \l__mypackage_units_tmpb_tl {
+            round-mode = uncertainty ,
+            round-precision = \l__mypackage_qty_uncfig_tl ,
+          }
+        }
+        {
+          \tl_put_right:Nn \l__mypackage_units_tmpb_tl
+            { round-mode = figures , round-precision = #4 , }
+        }
+    }
+  } {
+    \tl_put_right:Ne \l__mypackage_units_tmpb_tl {
+      round-mode = figures ,
+      round-precision = \l__mypackage_qty_precision_tl ,
+    }
+  }
+  \tl_put_right:NV \l__mypackage_units_tmpb_tl \l__mypackage_qty_siunitx_tl
+  \use:e {
+    \exp_not:N #5 [ \exp_not:V \l__mypackage_units_tmpb_tl ]
+    \str_if_eq:nnF {#5} { \unit }
+      {
+        {
+          \exp_not:n {#1}
+          \bool_lazy_and:nnT
+            { ! \tl_if_blank_p:n {#3} }
+            { \l__mypackage_qty_showunc_bool }
+            { \c_space_tl \exp_not:N \pm \c_space_tl \exp_not:n {#3} }
+        }
+      }
+    \str_if_eq:nnF {#5} { \num } { { \exp_not:n {#2} } }
+  }
+}
+\cs_generate_variant:Nn \__mypackage_qty_out:nnnnN { VVVVN }
+\NewDocumentCommand \myqty { O{} m m } {
+  \group_begin:
+    \__mypackage_qty_keys:n {#1}
+    \exp_args:NnnV \__mypackage_qty:nnnnN {#2} {#3}
+      \l__mypackage_qty_uncertainty_tl { } \qty
+  \group_end:
+}
+%%%%%% Values %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \g__mypackage_value_<name>_prop: number, figures (empty: as typed), unit,
+% uncertainty, symbol, name.
+\tl_new:N \l__mypackage_value_number_tl
+\tl_new:N \l__mypackage_value_figures_tl
+\tl_new:N \l__mypackage_value_uncertainty_tl
+\tl_new:N \l__mypackage_value_symbol_tl
+\tl_new:N \l__mypackage_value_name_tl
+\bool_new:N \l__mypackage_value_ok_bool
+\seq_new:N \l__mypackage_value_tokens_seq
+\keys_define:nn { mypackage / value } {
+  uncertainty .tl_set:N = \l__mypackage_value_uncertainty_tl ,
+  symbol .tl_set:N = \l__mypackage_value_symbol_tl ,
+  name .tl_set:N = \l__mypackage_value_name_tl ,
+}
+\regex_const:Nn \c__mypackage_value_number_regex
+  { \A \s* [+\-]? ( [0-9]+ \.? [0-9]* | \. [0-9]+ ) ( [eE] [+\-]? [0-9]+ )? \s* \Z }
+\regex_const:Nn \c__mypackage_value_name_regex { \A [A-Za-z\_] [A-Za-z0-9\_]* \Z }
+% Functions and constants of \fpeval allowed in an expression.
+\clist_const:Nn \c__mypackage_value_functions_clist {
+  abs , exp , ln , sqrt , sin , cos , tan , cot , sec , csc , asin , acos ,
+  atan , acot , asec , acsc , sind , cosd , tand , asind , acosd , atand ,
+  max , min , round , trunc , ceil , floor , pi , deg , e , inf , nan
+}
+\NewDocumentCommand \myvalue { O{} m m m } {
+  \group_begin:
+    \tl_clear:N \l__mypackage_value_uncertainty_tl
+    \tl_clear:N \l__mypackage_value_symbol_tl
+    \tl_clear:N \l__mypackage_value_name_tl
+    \keys_set:nn { mypackage / value } {#1}
+    \__mypackage_value_number:nn {#2} {#3}
+    \bool_if:NT \l__mypackage_value_ok_bool {
+      \prop_if_exist:cT { g__mypackage_value_ #2 _prop }
+        { \msg_warning:nnn { mypackage } { value-exists } {#2} }
+      \prop_gclear_new:c { g__mypackage_value_ #2 _prop }
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { number }
+        \l__mypackage_value_number_tl
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { figures }
+        \l__mypackage_value_figures_tl
+      \prop_gput:cnn { g__mypackage_value_ #2 _prop } { unit } {#4}
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { uncertainty }
+        \l__mypackage_value_uncertainty_tl
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { symbol }
+        \l__mypackage_value_symbol_tl
+      \prop_gput:cnV { g__mypackage_value_ #2 _prop } { name }
+        \l__mypackage_value_name_tl
+    }
+  \group_end:
+}
+% The number of the value #1 from #2: a number as typed, or an expression
+% evaluated with \fp_eval:n.
+\cs_new_protected:Npn \__mypackage_value_number:nn #1#2 {
+  \bool_set_true:N \l__mypackage_value_ok_bool
+  \tl_clear:N \l__mypackage_value_figures_tl
+  \regex_match:NnTF \c__mypackage_value_number_regex {#2} {
+    \tl_set:Ne \l__mypackage_value_number_tl { \tl_trim_spaces:n {#2} }
+  } {
+    \regex_extract_all:nnN
+      { [0-9]* \.? [0-9]+ (?: [eE] [+\-]? [0-9]+ )? | [A-Za-z\_] [A-Za-z0-9\_]* | \S }
+      {#2} \l__mypackage_value_tokens_seq
+    \tl_clear:N \l__mypackage_value_number_tl
+    \seq_map_inline:Nn \l__mypackage_value_tokens_seq {
+      \__mypackage_value_token:nnn {#1} {#2} {##1}
+    }
+    \bool_if:NT \l__mypackage_value_ok_bool {
+      \tl_set:Ne \l__mypackage_value_number_tl
+        { \fp_eval:n { \l__mypackage_value_number_tl } }
+    }
+  }
+}
+\cs_new_protected:Npn \__mypackage_value_token:nnn #1#2#3 {
+  \bool_if:NT \l__mypackage_value_ok_bool {
+    \regex_match:nnTF { \A [0-9.] } {#3} {
+      \tl_put_right:Nn \l__mypackage_value_number_tl {#3}
+    } {
+      \regex_match:NnTF \c__mypackage_value_name_regex {#3} {
+        \prop_if_exist:cTF { g__mypackage_value_ #3 _prop } {
+          \prop_get:cnN { g__mypackage_value_ #3 _prop } { number }
+            \l__mypackage_units_tmpa_tl
+          \tl_put_right:Ne \l__mypackage_value_number_tl
+            { ( \exp_not:V \l__mypackage_units_tmpa_tl ) }
+          \prop_get:cnN { g__mypackage_value_ #3 _prop } { figures }
+            \l__mypackage_units_tmpa_tl
+          \tl_if_blank:VT \l__mypackage_units_tmpa_tl {
+            \__mypackage_sigfigs:nN
+              { \prop_item:cn { g__mypackage_value_ #3 _prop } { number } }
+              \l__mypackage_units_tmpa_tl
+          }
+          \tl_set:Ne \l__mypackage_value_figures_tl {
+            \tl_if_blank:VTF \l__mypackage_value_figures_tl
+              { \l__mypackage_units_tmpa_tl }
+              {
+                \int_min:nn
+                  { \l__mypackage_value_figures_tl }
+                  { \l__mypackage_units_tmpa_tl }
+              }
+          }
+        } {
+          \clist_if_in:NnTF \c__mypackage_value_functions_clist {#3} {
+            \tl_put_right:Nn \l__mypackage_value_number_tl {#3}
+          } {
+            \bool_set_false:N \l__mypackage_value_ok_bool
+            \msg_error:nnn { mypackage } { value-unknown } {#3}
+          }
+        }
+      } {
+        \regex_match:nnTF { \A [\+\-\*\/\^\(\)\,\.\<\>\=\!\?\:\|\&] \Z } {#3} {
+          \tl_put_right:Ne \l__mypackage_value_number_tl { \tl_to_str:n {#3} }
+        } {
+          \tl_if_blank:nF {#3} {
+            \bool_set_false:N \l__mypackage_value_ok_bool
+            \msg_error:nnnnn { mypackage } { value-not-number } {#1} {#2}
+              { '#3'~is~not~allowed }
+          }
+        }
+      }
+    }
+  }
+}
+% \myvalues{<file>}: the values file.
+\NewDocumentCommand \myvalues { m } {
+  \file_if_exist:nTF {#1}
+    { \file_input:n {#1} }
+    { \msg_error:nnn { mypackage } { value-file-missing } {#1} }
+}
+% \__mypackage_value_get:nnTF {<name>} {<key>}: the item in
+% \l__mypackage_units_tmpa_tl, or the error value-unknown.
+\prg_new_protected_conditional:Npnn \__mypackage_value_get:nn #1#2 { T , F , TF } {
+  \prop_if_exist:cTF { g__mypackage_value_ #1 _prop } {
+    \prop_get:cnN { g__mypackage_value_ #1 _prop } {#2} \l__mypackage_units_tmpa_tl
+    \prg_return_true:
+  } {
+    \msg_error:nnn { mypackage } { value-unknown } {#1}
+    \prg_return_false:
+  }
+}
+% \val[<keys>]{<name>} (\qty), \valnum (\num), \valunit (\unit).
+\cs_new_protected:Npn \__mypackage_val:nnN #1#2#3 {
+  \prop_if_exist:cTF { g__mypackage_value_ #2 _prop } {
+    \group_begin:
+      \__mypackage_qty_keys:n {#1}
+      \tl_if_blank:VT \l__mypackage_qty_uncertainty_tl {
+        \tl_set:Ne \l__mypackage_qty_uncertainty_tl
+          { \prop_item:cn { g__mypackage_value_ #2 _prop } { uncertainty } }
+      }
+      \use:e {
+        \exp_not:N \__mypackage_qty:nnnnN
+          { \prop_item:cn { g__mypackage_value_ #2 _prop } { number } }
+          { \prop_item:cn { g__mypackage_value_ #2 _prop } { unit } }
+          { \exp_not:V \l__mypackage_qty_uncertainty_tl }
+          { \prop_item:cn { g__mypackage_value_ #2 _prop } { figures } }
+          \exp_not:N #3
+      }
+    \group_end:
+  } {
+    \msg_error:nnn { mypackage } { value-unknown } {#2}
+  }
+}
+\NewDocumentCommand \val { O{} m } { \__mypackage_val:nnN {#1} {#2} \qty }
+\NewDocumentCommand \valnum { O{} m } { \__mypackage_val:nnN {#1} {#2} \num }
+\NewDocumentCommand \valunit { O{} m } { \__mypackage_val:nnN {#1} {#2} \unit }
+\NewDocumentCommand \valname { m } {
+  \__mypackage_value_get:nnT {#1} { name } { \tl_use:N \l__mypackage_units_tmpa_tl }
+}
+\NewDocumentCommand \valsymbol { m } {
+  \__mypackage_value_get:nnT {#1} { symbol }
+    { \ensuremath { \tl_use:N \l__mypackage_units_tmpa_tl } }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% ANNEXES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

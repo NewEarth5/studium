@@ -43,7 +43,7 @@
 %     Every package loaded by mypackage has a package (and class) option with its   %
 %     name: adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,  %
 %     enumitem, fontenc, geometry, graphicx, hyperref, mhchem, minted, multirow,    %
-%     subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor.                  %
+%     siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor.         %
 %       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{mypackage}   %
 %       \documentclass[geometry={margin=2cm}]{myreport}                             %
 %     The options of a package, from the weakest to the strongest:                  %
@@ -68,12 +68,13 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Sets the options of mypackage after loading: paths, position, toc, size,      %
+%     units,                                                                        %
 %     and the package keys, which go through the setup command of the package:      %
 %     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
 %     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
 %     minted (\setminted), tcolorbox (\tcbset), enumitem (\setlist), graphicx       %
 %     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
-%     (\ExecuteQuoteOptions), bookmark (\bookmarksetup).                           %
+%     (\ExecuteQuoteOptions), bookmark (\bookmarksetup), siunitx (\sisetup).        %
 %     lang and the other packages can only be set when loading (error).             %
 %                                                                                   %
 % Hooks                                                                             %
@@ -97,6 +98,49 @@
 %     - myreport/titlepage/before, .../after: inside the title page.                %
 %     - myreport/bibliography/before, .../after: around the bibliography.           %
 %     Example: \AddToHook{mypackage/caption}{\small}                                %
+%                                                                                   %
+% Values and units                                                                  %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     \myqty[<keys>]{<number>}{<unit>}: a quantity (siunitx \qty). The unit is a    %
+%     siunitx unit (\kilo\metre\per\hour); it is converted into the unit system     %
+%     of the document (option units=) or of the key system=.                        %
+%     \myvalue[<keys>]{<name>}{<number or expression>}{<unit>}: declares a value;   %
+%       keys uncertainty=<number>, symbol=<math>, name=<text>. An expression uses   %
+%       numbers, the names of values declared before (letters, digits, _) and       %
+%       the functions of \fpeval (sqrt, sin, ...): {m * g}. A name that is not      %
+%       declared is an error, and so is any other character (text values are        %
+%       not allowed). Declaring a name again warns and replaces it.                 %
+%     \myvalues{<file>}: reads a file of \myvalue lines (the values file).          %
+%     \val[<keys>]{<name>} (number and unit), \valnum, \valunit, \valname,          %
+%       \valsymbol (in math): recall a value; \val[uncertainty]{g} shows its        %
+%       uncertainty.                                                                %
+%     Keys of \myqty and \val:                                                      %
+%     - system=<SI|imperial|<system>|none>: overrides the option units=;            %
+%     - display=converted|original|both (both: converted, then the original in      %
+%       parentheses);                                                               %
+%     - precision=<figures>: rounds to that many significant figures;               %
+%     - difference: a temperature difference (no offset);                           %
+%     - uncertainty (\val) or uncertainty=<number> (\myqty): shows +-;              %
+%     - siunitx={<options>}: options of \qty.                                       %
+%     Rounding: a converted or computed number keeps the significant figures of     %
+%     the number typed (5 -> 1, 5.00 -> 3); with an uncertainty, it is rounded      %
+%     to the uncertainty. A number shown as typed is not rounded.                   %
+%     Conversion: unit by unit (prefixes folded into the number, \per,              %
+%     \square, \cubic, \squared, \cubed, \tothe{n}); a unit missing from the        %
+%     system is kept; a unit written as text ({m/s}) is never converted.            %
+%     Temperatures get their offset only as a lone unit without prefix.             %
+%     Systems: SI (imperial and US units into SI) and imperial (SI into             %
+%     imperial: foot, pound, poundforce, psi, gallon, degreeFahrenheit,             %
+%     horsepower, BTU). The units \inch, \foot, \yard, \mile, \ounce,               %
+%     \pound, \poundforce, \psi, \gallon, \fluidounce, \acre,                       %
+%     \degreeFahrenheit, \horsepower and \BTU are siunitx units (they work in       %
+%     \qty, \unit and S columns).                                                   %
+%     \mynewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}:   %
+%     a new system: <number in target> = <number> * <factor> + <offset>.            %
+%       \mynewunitsystem{cgs}{\metre = {\centi\metre, 100},                         %
+%         \kilogram = {\gram, 1000}}                                                %
+%     siunitx is loaded by mypackage (key siunitx={...}, \sisetup).                 %
 %                                                                                   %
 % Checks (errors and warnings)                                                      %
 %   Description:                                                                    %

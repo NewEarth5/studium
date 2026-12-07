@@ -59,7 +59,7 @@ checkconfigs = {
 
 testfiledir    = "testfiles"
 supportdir     = "support"        -- copied into the test directory
-checksuppfiles = {"images", "code", "sources", "mytest-helpers.tex"}
+checksuppfiles = {"images", "code", "sources", "mytest-helpers.tex", "units-values.tex"}
 
 checkengines = {"pdftex"}
 stdengine    = "pdftex"

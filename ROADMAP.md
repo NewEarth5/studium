@@ -109,16 +109,16 @@ page, structure and look**, with its own rules and features.
   - [x] Error message when mypseudocode is used without clrscode3e
   - [x] `\NeedsTeXFormat` set to the oldest LaTeX actually tested (e-type expl3 functions need a 2023 kernel), with an l3build config that tests it (CI job "Oldest LaTeX": the demos typeset with TeX Live 2023)
 
-- [ ] Values and units
-  - [ ] Values file: `\stuvalue{<name>}{<number>}{<unit>}[uncertainty=, symbol=, name=]`, loaded with `\stuvalues{<file>}`
-  - [ ] Numbers only; a text value gives an error
-  - [ ] Recall: `\val{g}`, `\valnum{g}`, `\valunit{g}`, `\val[uncertainty]{g}`
-  - [ ] Computed values: `expr={m * g}` with `\fpeval`
-  - [ ] Imperial units declared as siunitx units (work in `\qty` and `S` columns)
-  - [ ] Unit systems: document option `units=SI|imperial|<custom>`, per-command `system=`, for values from the file and values typed directly
-  - [ ] `\stunewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=]}, ...}`; compound units converted unit by unit; temperature offsets only for lone units, `difference` key for temperature differences
-  - [ ] `display=converted|original|both`; rounding to the input's significant figures, `precision=` override
-  - [ ] Simplified siunitx interface
+- [x] Values and units
+  - [x] Values file: `\stuvalue[uncertainty=, symbol=, name=]{<name>}{<number or expression>}{<unit>}`, loaded with `\stuvalues{<file>}` (`\myvalue`, `\myvalues` until 0.8.0)
+  - [x] Numbers only; a text value gives an error
+  - [x] Recall: `\val{g}`, `\valnum{g}`, `\valunit{g}`, `\val[uncertainty]{g}`
+  - [x] Computed values: the number argument is an expression (`{m * g}`) evaluated with `\fpeval`
+  - [x] Imperial units declared as siunitx units (work in `\qty` and `S` columns)
+  - [x] Unit systems: document option `units=SI|imperial|<custom>`, per-command `system=`, for values from the file and values typed directly
+  - [x] `\stunewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=]}, ...}`; compound units converted unit by unit; temperature offsets only for lone units, `difference` key for temperature differences
+  - [x] `display=converted|original|both`; rounding to the input's significant figures, `precision=` override
+  - [x] Simplified siunitx interface
 
 - [ ] Hooks for overrides
   - [ ] Hook names fixed once: `stu/<object>/before`, `stu/<object>/after`, `stu/caption`, `stu/titlepage`, ...

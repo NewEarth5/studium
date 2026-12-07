@@ -25,6 +25,24 @@ working name studium, rename and module split planned for 0.8.0; the
 ### mypackage.sty
 
 #### Added
+- **Values and units** (roadmap 0.7.5): siunitx is loaded (key
+  `siunitx={...}`, `\sisetup` in `\mypackagesetup`).
+  `\myqty[<keys>]{<number>}{<unit>}` converts a quantity into the unit
+  system of the document (option `units=SI|imperial|<system>|none`, default
+  none) or of the key `system=`, unit by unit (prefixes, `\per`, powers;
+  temperature offsets only for a lone unit, key `difference`), with
+  `display=converted|original|both`, rounding to the significant figures of
+  the number typed (`precision=` overrides it) and `siunitx={...}`.
+  `\myvalue[uncertainty=, symbol=, name=]{<name>}{<number or expression>}{<unit>}`
+  declares a value (expressions of numbers, earlier values and `\fpeval`
+  functions; text is an error), `\myvalues{<file>}` reads a values file,
+  `\val`, `\valnum`, `\valunit`, `\valname`, `\valsymbol` recall it.
+  `\mynewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=]}}`
+  declares a system; SI and imperial are shipped. Imperial and US units
+  (`\inch`, `\foot`, `\yard`, `\mile`, `\ounce`, `\pound`, `\poundforce`,
+  `\psi`, `\gallon`, `\fluidounce`, `\acre`, `\degreeFahrenheit`,
+  `\horsepower`, `\BTU`) are siunitx units. The roadmap's `expr={...}` key
+  became the third argument of `\myvalue` (consistent commands).
 - **Hooks for overrides** (roadmap 0.7.5): `mypackage/<object>/before` and
   `.../after` for figure, subfig, subfigure, table, subtab, subtable,
   program, pseudocode and equation; `mypackage/caption` and
@@ -232,6 +250,8 @@ working name studium, rename and module split planned for 0.8.0; the
 ### myreport.cls
 
 #### Added
+- **Unit system option**: `units=` is passed on to mypackage, like
+  `siunitx={...}`.
 - **Hooks for overrides**: `myreport/<level>/before` and `.../after` for
   every heading level, `myreport/titlepage/...` and
   `myreport/bibliography/...`.
@@ -310,6 +330,10 @@ working name studium, rename and module split planned for 0.8.0; the
   subsubsections moved into mypackage (see above).
 
 ### Tests
+- Values and units: new `pkg-units` (`\qty`, `\num` and `\unit` replaced by
+  commands that write the options, number and unit given to siunitx;
+  values file `support/units-values.tex`); `cls-options-forwarded` shows
+  `units=`. New demo `demo-units.tex`.
 - Hooks: new `pkg-hooks`, `cls-hooks` (order of the hooks).
 - Layout: new `cls-layout`, `cls-pagenumbering`, `cls-pagenumbering-styles`,
   `cls-pagenumbering-continue` (multirun); about 30 `.tlg` files with the

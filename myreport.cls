@@ -69,6 +69,7 @@
 %   bibdepth=<n>                                   % - 1                            %
 % }                                                %                                %
 % size=<base> or size={...}                        % sizes, see mypackage.sty       %
+% units=<SI|imperial|<system>|none>                % unit system (default: none)    %
 % <package>={<options>}                            % options of a package loaded by %
 %                                                  % mypackage, see mypackage.sty   %
 %                                                  % or by the class (amsmath (for  %
@@ -112,6 +113,7 @@
 \tl_new:N \l__myreport_position_tl
 \tl_new:N \l__myreport_toc_tl
 \tl_new:N \l__myreport_size_tl
+\tl_new:N \l__myreport_units_tl
 \clist_const:Nn \c__myreport_sectioning_clist {
   part,
   chapter,
@@ -141,6 +143,7 @@
   position.tl_set:N = \l__myreport_position_tl,
   toc.tl_set:N = \l__myreport_toc_tl ,
   size.tl_set:N = \l__myreport_size_tl ,
+  units.tl_set:N = \l__myreport_units_tl ,
   sectioning.code:n = { \__myreport_sectioning_set:o {#1} },
 }
 \keys_define:nn { myreport / text } {
@@ -223,7 +226,7 @@
 \clist_map_inline:nn {
   fontenc, adjustbox, babel, bbm, biblatex, bookmark, caption, csquotes,
   enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
 } {
   \keys_define:nn { myreport } {
     #1 .code:n = {
@@ -402,6 +405,7 @@
     position = { \exp_not:V \l__myreport_position_tl }, % - Float placement              %
     toc = { \exp_not:V \l__myreport_toc_tl },      % - TOC options                  %
     size = { \exp_not:V \l__myreport_size_tl },    % - Sizes                        %
+    units = { \exp_not:V \l__myreport_units_tl },  % - Unit system                  %
     \exp_not:V \l__myreport_packages_tl            % - Options of its packages      %
   ] { mypackage }                                  %                                %
 }                                                  %                                %

@@ -1,0 +1,94 @@
+% pkg-units: values and units (0.7.5).  \qty, \num and \unit are replaced by
+% commands that write their arguments, so the test shows the siunitx options
+% (rounding), the number and the unit that mypackage gives to siunitx.
+\input{regression-test}
+\documentclass{article}
+\usepackage{mypackage}
+\input{mytest-helpers}
+\RenewDocumentCommand\qty{O{}mm}{\TYPE{QTY [#1] {#2} {\detokenize{#3}}}}
+\RenewDocumentCommand\num{O{}m}{\TYPE{NUM [#1] {#2}}}
+\RenewDocumentCommand\unit{O{}m}{\TYPE{UNIT [#1] {\detokenize{#2}}}}
+\begin{document}
+\START
+\TEST{No conversion by default: as typed}{%
+  \myqty{5}{\mile}
+  \myqty{3.0}{\kilo\metre\per\hour}
+  \myqty[uncertainty=0.1]{3.0}{\metre}
+  \myqty[precision=2]{3.14159}{\metre}
+  \myqty[siunitx={per-mode=symbol}]{2}{\metre\per\second}
+}
+\TEST{Into SI}{%
+  \myqty[system=SI]{5}{\mile}
+  \myqty[system=SI]{5.00}{\mile}
+  \myqty[system=SI]{60.0}{\mile\per\hour}
+  \myqty[system=SI]{212}{\degreeFahrenheit}
+  \myqty[system=SI,difference]{18}{\degreeFahrenheit}
+  \myqty[system=SI]{12.0}{\pound\per\square\inch}
+  \myqty[system=SI]{3}{\inch\cubed}
+  \myqty[system=SI]{2.5}{\metre}
+  \myqty[system=SI]{10}{m/s}
+}
+\TEST{Into imperial}{%
+  \myqty[system=imperial]{1.000}{\kilo\metre}
+  \myqty[system=imperial]{20.0}{\degreeCelsius}
+  \myqty[system=imperial]{300.}{\kelvin}
+  \myqty[system=imperial]{2.0}{\kilogram}
+  \myqty[system=imperial]{9.81}{\metre\per\second\squared}
+  \myqty[system=imperial]{1.0}{\metre\tothe{4}}
+  \myqty[system=imperial,uncertainty=0.5]{20.0}{\metre}
+}
+\TEST{display=original and both}{%
+  \myqty[system=SI,display=original]{5}{\mile}
+  \myqty[system=SI,display=both]{5.0}{\mile}
+}
+\TEST{Document option and system=none}{%
+  \mypackagesetup{units=SI}
+  \myqty{5}{\foot}
+  \myqty[system=none]{5}{\foot}
+  \mypackagesetup{units=none}
+}
+\TEST{Custom unit system}{%
+  \mynewunitsystem{cgs}{
+    \metre = {\centi\metre, 100},
+    \gram = {\gram, 1},
+    \newton = {\dyne, 1e5},
+  }
+  \myqty[system=cgs]{2.50}{\kilo\metre\per\second}
+  \myqty[system=cgs]{3.0}{\newton}
+}
+\TEST{Values}{%
+  \myvalue[symbol=g, name=grav, uncertainty=0.01]
+    {g}{9.81}{\metre\per\second\squared}
+  \myvalue[symbol=m]{m}{2.0}{\kilogram}
+  \myvalue{F}{m * g}{\newton}
+  \myvalue{v}{sqrt(2 * g * 1.50)}{\metre\per\second}
+  \myvalue{n}{3}{}
+  \val{g}
+  \val[uncertainty]{g}
+  \val{F}
+  \val{v}
+  \valnum{F}
+  \valunit{F}
+  \val[system=imperial]{F}
+  \val[system=imperial,uncertainty]{g}
+  \val[precision=4]{g}
+  \SHOWTEXT{\valname{g}}
+  \SHOWTEXT{\valsymbol{g}}
+}
+\TEST{Values file}{%
+  \myvalues{units-values.tex}
+  \val{L}
+  \val{A}
+}
+\TEST{Errors}{%
+  \myvalue{a}{m * q}{\metre}
+  \myvalue{b}{m \# 2}{\metre}
+  \val{nope}
+  \SHOWTEXT{\valname{nope}}
+  \myqty[system=foo]{1}{\metre}
+  \myqty[precision=x]{1}{\metre}
+  \mynewunitsystem{bad}{\metre = {\foot}, x = {\foot, 2}, \metre}
+  \myvalues{no-such-file.tex}
+  \myvalue{g}{9.8}{\metre\per\second\squared}
+}
+\END

@@ -22,6 +22,7 @@
 #include:graphicx
 #include:xcolor
 #include:hyperref
+#include:siunitx
 
 # Internal commands
 \mypartbox[alignment]{number}#i
@@ -143,4 +144,51 @@ base=
 #endkeyvals
 #keyvals:\myref,\myseeref
 prefix=
+#endkeyvals
+
+# Values and units
+\myqty{number}{unit}
+\myqty[keys%keyvals]{number}{unit}
+\myvalue{name}{number or expression}{unit}
+\myvalue[keys%keyvals]{name}{number or expression}{unit}
+\myvalues{file}#i
+\val{name}
+\val[keys%keyvals]{name}
+\valnum{name}
+\valnum[keys%keyvals]{name}
+\valunit{name}
+\valunit[keys%keyvals]{name}
+\valname{name}
+\valsymbol{name}
+\mynewunitsystem{name}{conversions}
+\inch
+\foot
+\yard
+\mile
+\ounce
+\pound
+\poundforce
+\psi
+\gallon
+\fluidounce
+\acre
+\degreeFahrenheit
+\horsepower
+\BTU
+#keyvals:\myqty,\val,\valnum,\valunit
+system=
+display=#converted,original,both
+precision=
+difference
+uncertainty
+siunitx={%<options%>}
+#endkeyvals
+#keyvals:\myvalue
+uncertainty=
+symbol=
+name=
+#endkeyvals
+#keyvals:\usepackage/mypackage#c,\mypackagesetup
+units=#SI,imperial,none
+siunitx={%<options%>}
 #endkeyvals

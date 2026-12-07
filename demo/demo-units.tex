@@ -1,0 +1,59 @@
+% demo-units.tex -- \myqty, \myvalue, \val, unit systems
+\documentclass[sectioning=nobreak]{myreport}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{values and units}{Quantities typed once and shown in the unit
+system of the document (\texttt{units=SI}, \texttt{imperial}, a system of
+your own, or \texttt{none}, the default: as typed). Values are declared
+once, by name, and recalled anywhere.}
+
+\mysection*{Syntax}
+\begin{demosyntax}
+\myqty[<keys>]{<number>}{<siunitx unit>}
+\myvalue[uncertainty=<n>, symbol=<math>, name=<text>]{<name>}{<number or expression>}{<unit>}
+\myvalues{<file>}                       % a file of \myvalue
+\val[<keys>]{<name>}  \valnum{<name>}  \valunit{<name>}  \valname{<name>}  \valsymbol{<name>}
+\mynewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}
+keys: system=<name|none>, display=converted|original|both, precision=<figures>,
+      difference, uncertainty (=<n> for \myqty), siunitx={<options>}
+\end{demosyntax}
+\begin{itemize}
+  \item The unit is a siunitx unit (\verb|\kilo\metre\per\hour|); each
+    unit is converted on its own, the prefixes are folded into the number.
+    A unit written as text (\verb|{m/s}|) is never converted.
+  \item A converted or computed number is rounded to the significant
+    figures of the number typed (\texttt{precision=} overrides it); a
+    number shown as typed is not rounded.
+  \item Temperatures get their offset only when alone (\verb|\degreeCelsius|);
+    \texttt{difference} converts a temperature difference.
+  \item An expression uses numbers, values declared before and the
+    functions of \verb|\fpeval| (\texttt{sqrt}, \texttt{sin}, \dots); it
+    keeps the fewest significant figures of the values it uses.
+\end{itemize}
+
+\mysection*{Examples}
+\begin{demo}
+\myqty{5}{\mile} is
+\myqty[system=SI]{5.00}{\mile};
+\myqty[system=imperial, display=both]{20.0}{\degreeCelsius};
+a rise of \myqty[system=imperial, difference]{5.0}{\degreeCelsius};
+\myqty[system=SI]{30.0}{\psi}.
+\end{demo}
+\begin{demo}
+\myvalue[symbol=g, name=gravitational acceleration, uncertainty=0.01]
+  {g}{9.81}{\metre\per\second\squared}
+\myvalue[symbol=m]{m}{2.50}{\kilogram}
+\myvalue[symbol=F]{F}{m * g}{\newton}
+The \valname{g} $\valsymbol{g} = \val[uncertainty]{g}$ gives
+$\valsymbol{F} = \val{F}$ (\val[system=imperial]{F}).
+\end{demo}
+\begin{demo}
+\DeclareSIUnit\dyne{dyn}
+\mynewunitsystem{cgs}{
+  \metre = {\centi\metre, 100},
+  \kilogram = {\gram, 1000},
+  \newton = {\dyne, 1e5},
+}
+\val[system=cgs]{F}, \myqty[system=cgs]{1.0}{\kilogram\per\metre\cubed}
+\end{demo}
+\end{document}
