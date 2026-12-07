@@ -120,9 +120,9 @@ page, structure and look**, with its own rules and features.
   - [ ] `display=converted|original|both`; rounding to the input's significant figures, `precision=` override
   - [ ] Simplified siunitx interface
 
-- [x] Hooks for overrides
-  - [x] Hook names fixed once: `stu/<object>/before`, `stu/<object>/after`, `stu/caption`, `stu/titlepage`, ... (`mypackage/...` and `myreport/...` until the 0.8.0 rename)
-  - [x] Listed in the manual and tested
+- [ ] Hooks for overrides
+  - [ ] Hook names fixed once: `stu/<object>/before`, `stu/<object>/after`, `stu/caption`, `stu/titlepage`, ...
+  - [ ] Listed in the manual and tested
 
 - [x] LPPL 1.3c notice ("or any later version") and copyright line at the top of every source file
 
@@ -154,7 +154,7 @@ page, structure and look**, with its own rules and features.
   - [x] Error and warning messages
   - [x] Every command key validated
 
-- [x] Hooks for overrides
+- [ ] Hooks for overrides
 
 - [x] LPPL 1.3c notice
 
@@ -385,11 +385,11 @@ page, structure and look**, with its own rules and features.
 - [ ] Contributions (`studium-contrib`, every class)
   - [ ] On sectioning commands: `\chapter[contrib={lead=JD, support=AL}]{...}`
   - [ ] As tasks: `\stucontribution{<task>}{lead=..., equal=..., support=..., review=...}`
-  - [ ] `\stucontributiontable` prints sections and tasks (`rows=sections|tasks|both`), tasks after a rule
+  - [ ] `\stucontributiontable` prints three groups, each separated by a `\midrule`: sectioning contributions, task contributions, CRediT roles; `groups={sections, tasks, credit}` chooses which ones
   - [ ] Depth of the table set once (`contrib={depth=part|chapter|section|subsection}`) with a per-table `depth=` override
   - [ ] People from the title data (initials typed once)
   - [ ] Roles `\stunewrole{<role>}{name=, symbol=}`; defaults lead (filled dot), equal (half-filled dot), support (empty dot), review (dashed dot); legend under the table
-  - [ ] CRediT roles in the same table: `\stucredit{software={lead=MK}, ...}` (or `credit={...}` on sections), printed as a second block of rows after a `\midrule`, only the CRediT roles in use, names translated; `contrib={credit=false}` hides them
+  - [ ] CRediT roles: `\stucredit{software={lead=MK}, ...}` (or `credit={...}` on sections), printed as the third group, only the CRediT roles in use, names translated
   - [ ] Symbols drawn with TikZ (class colours in kreport)
   - [ ] Summary per person `\stucontributionsummary{<person>}{<text>}`, under the table or as a last column
   - [ ] Works anywhere, including in `stuannex`
@@ -415,7 +415,7 @@ page, structure and look**, with its own rules and features.
 
 - [ ] `studium-kreport.cls`: presentation report, "to sell", on scrreprt + the same modules
 - [ ] `\RedeclareSectionCommand`, scrlayer-scrpage, tocbasic
-- [ ] Colour scheme: main, accent and contrast colours (optional second accent), set by hand or derived from the main colour with `method=complementary|split-complementary|analogous|triadic|monochrome`; text colour on each one picked from its luminance (readable contrast)
+- [ ] Colour scheme: main, accent and contrast colours (optional second accent), set by hand or derived from the main colour with `method=complementary|split-complementary|analogous|triadic|monochrome`; the contrast colour follows the method (a very light tint of the accent hue, or very dark with `contrast=dark`); text colour on each one picked from its luminance (readable contrast)
 - [ ] Profile colours, logos
 - [ ] Themes: `theme=<name>` sets fonts (serif or sans), colour scheme and heading style; profiles can pick a theme
 - [ ] Document status in the header: DRAFT, FOR REVIEW, FINAL, CONFIDENTIAL, with version and date from the revisions
@@ -507,6 +507,7 @@ page, structure and look**, with its own rules and features.
 
 - [ ] Tagged PDF (needs the standard sectioning and floats of 0.8.x), using the `alt=` texts
 - [ ] Accessibility (PDF/UA-2)
+- [ ] PDF/A output in every class: `\DocumentMetadata{pdfstandard=a-2b}` in the templates, a `pdfa` check that warns when it is asked for but missing, XMP metadata filled from the title data
 
 ## 1.0.0 CTAN
 
