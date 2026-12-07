@@ -9,7 +9,7 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
-## [0.7.5] - unreleased (branch `v0.7.5`)
+## [0.7.5] - 2026-12-08
 
 The roadmap moved from `TODO.txt` to `ROADMAP.md` (adopted 2026-12-06:
 working name studium, rename and module split planned for 0.8.0; the
