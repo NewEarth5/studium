@@ -65,10 +65,10 @@ directly.
 | `studium-check.sty` | leaf | document checks | core |
 | `studium-title.sty` | leaf | title data, revisions, PDF metadata | core |
 | `studium-index.sty` | leaf | index (`\stuterm`) | core, imakeidx |
-| `studium-contrib.sty` | leaf | contributions table | core, title, tikz |
+| `studium-contrib.sty` | leaf | contributions table | core, title, pict2e |
 | `studium-report.cls` | class | standard scientific report | `studium` |
 | `studium-thesis.cls` | class | thesis | `studium` |
-| `studium-kreport.cls` | class | presentation report (scrreprt) | `studium` |
+| `studium-kreport.cls` | class | presentation report, built on the report class | `studium` |
 | `studium-beamer.cls` | class | beamer + the studium theme | core, title, refs, code, math, units, glossary |
 | `beamerthemestudium.sty` | theme | the same look for `\documentclass{beamer}` | core, title |
 
@@ -164,6 +164,7 @@ page, structure and look**, with its own rules and features.
 - [ ] Position-aware references: `\sturef[where]{...}` and document-wide `ref={where=auto}` ("Figure 3 on the next page", "Figure 3 on page 12", nothing extra on the same page)
 - [ ] Cross-document references: `\sturef[doc=<name>]{...}` reads the labels of another document from its `.aux` (slides to thesis, main report to annex volume), e.g. "(thesis, Table 4.2)"
 - [ ] Equation groups: sub-equations (2a, 2b) as a key on equation environments
+- [ ] `stuequation` and `stuequation*` read `[keys]` only when the bracket touches `\begin{stuequation}` (same line, no space); a bracket after a space or line break is maths (`[A, B] = AB - BA`); l3build test for both cases. Standard `equation`, `align`, `gather` keep `\label` inside
 
 ---
 
@@ -210,6 +211,7 @@ page, structure and look**, with its own rules and features.
   - [ ] Order: object default style, then `style=`, then the command's own keys (see the order of settings in the rules)
   - [ ] Built internally on LaTeX's template system (`\NewTemplateType`, `\DeclareInstance`); `\stunewstyle` stays the user interface
   - [ ] Default styles per object type replace scattered defaults (`\stusetup{figure={...}}` edits the `figure` style)
+  - [ ] `\stushowsettings{<object>}` writes to the log the final value of each key and where it came from (class default, profile, class option, `\stusetup`, style, command)
 
 - [ ] Conventions as document-wide defaults
   - [ ] Caption position by type: `caption={position={table=above, figure=below, program=above}}`, per command `caption-position=`
@@ -268,7 +270,7 @@ page, structure and look**, with its own rules and features.
   - [ ] Table notes: `note={...}` (general "Note.") and `notes={a=..., b=...}` with `\tnote{a}`; markers `alph|num|symbol`; threeparttable(x)
 
 - [ ] Source line on figures and tables
-  - [ ] `source={...}`, `source-type=original|adapted|reprinted|data` (translated prefixes)
+  - [ ] `source={...}`, `source-type=original|adapted|reprinted|data` (translated prefixes); own work (`original`, the default) needs no key and prints nothing
   - [ ] Document keys `source={position=below|caption, font=, prefix=}`
   - [ ] Never in the list of figures; under the table after the notes
 
@@ -283,6 +285,7 @@ page, structure and look**, with its own rules and features.
   - [ ] Colours
   - [ ] Line numbers
   - [ ] Inline code `\stucode[<language>]{...}`
+  - [ ] `stucode` environment for code typed in the document, same keys and caption as `\stuprogram` (`\begin{stucode}[language=python, label=...]{<caption>}`)
 
 ---
 
@@ -301,10 +304,12 @@ page, structure and look**, with its own rules and features.
   - [ ] `\stutable[file=<csv>, columns={...}]{<caption>}`
   - [ ] `\stuplot[file=<csv>, x=, y=, xlabel=, ylabel=]{<caption>}` in the document's style (fonts, unit labels from `units-label`)
   - [ ] Colour-blind-safe palette that still reads in grayscale (markers and line styles differ per series), set once: `plot={palette=okabe-ito, print=grayscale}`
-  - [ ] Same series, same look in every plot: a series named `series=steel` keeps its style in every plot; order from `\stuseriesorder{...}` in the preamble when given, otherwise from the previous run (aux file), so moving a figure does not swap styles; `\stunewseries{steel}{colour=, marker=, line=}` fixes it by hand
-  - [ ] `\stuplot[<keys>]{<series>}{<data>}` adds the legend entry from the series name; plain `\addplot` keeps working
+  - [ ] Same series, same look in every plot: a series named `series=steel` keeps one style in the whole document; order from `\stuseriesorder{...}` in the preamble when given, otherwise from the previous run (aux file), so moving a figure does not swap styles; `\stunewseries{steel}{colour=, marker=, line=}` fixes it by hand
+  - [ ] Styles shared between series that never appear in the same plot: the aux file records which series meet, and each series takes the first style not used by a series it meets; a log message and a recap note say when a new plot changes a series' style; rerun warning until it settles
+  - [ ] `\stuplot[<keys>]{<series>}{<data>}` adds the legend entry from the series name; `legend=` replaces the text, `legend+={20 °C}` appends a condition; axis units come from the axis keys (`xlabel={Load}{\kilo\newton}`); plain `\addplot` keeps working
   - [ ] Legend only with more than one series; no plot title key (the caption is the title)
   - [ ] Series types: `type=data` (markers only), `type=theory` (solid line), `type=fit` (dashed line, `model=linear` computed by pgfplots, equation in the legend)
+  - [ ] `save=<name>` on a fit series stores `<name>-slope` and `<name>-intercept` as values (units from the axes), usable with `\val` anywhere, before the plot through the aux file
   - [ ] Plot caching: `plots/cache=true` with memoize, recompiling only plots whose code or series styles changed
 
 ---
@@ -330,6 +335,8 @@ page, structure and look**, with its own rules and features.
   - [ ] Computed value without unit: warning
   - [ ] Regression test for significant figures of typed numbers (trailing zeros kept, `8.20` has three)
   - [ ] `\stulistofvalues`: list of the values used in the document (symbol, value, uncertainty, unit, source), for a "data and constants" annex
+
+- [ ] Currencies as units (`\EUR`, `\USD`, `\GBP`, ...) usable in `\qty`, `\val` and values files, with the symbol before or after the number per language ("€1,200", "1 200 €"); exchange rates as a custom unit system with a `date=` key printed in a note
 
 - [ ] Equation numbering: `equations={side=right|left, format=(1)|[1]|1}` document wide
 
@@ -385,6 +392,8 @@ page, structure and look**, with its own rules and features.
 
 - [ ] Title data (`studium-title`)
   - [ ] One set of title data used by every class (also fills pdftitle/pdfauthor)
+  - [ ] Key-list form `\stutitledata{title=, subtitle=, course={<name>, id=}, author={<last>, <first>, gender=, id=}, professor=, assistant=, person={<last>, <first>, role=}, image=, logo=, date=, academic-year=}`, each key calling the single command (`\stutitle`, `\stucourse`, `\stuaddauthor`, ...); repeatable person keys add one person each, in order; both forms can be mixed, the last setting wins
+  - [ ] `\stuimporttitle{<document>}` reads the title data another document wrote to its `.aux` (slides from the thesis or report); any field can still be overridden
   - [ ] Revisions `\sturevision{<version>}{<date>}{<changes>}[author=]`; latest version in `\stuversion`, `\stuversiondate` and the PDF metadata; `\sturevisiontable` with order and columns as keys
 
 - [ ] Contributions (`studium-contrib`, every class)
@@ -393,9 +402,9 @@ page, structure and look**, with its own rules and features.
   - [ ] `\stucontributiontable` prints three groups, each separated by a `\midrule`: sectioning contributions, task contributions, CRediT roles; `groups={sections, tasks, credit}` chooses which ones
   - [ ] Depth of the table set once (`contrib={depth=part|chapter|section|subsection}`) with a per-table `depth=` override
   - [ ] People from the title data (initials typed once)
-  - [ ] Roles `\stunewrole{<role>}{name=, symbol=}`; defaults lead (filled dot), equal (half-filled dot), support (empty dot), review (dashed dot); legend under the table
+  - [ ] Roles `\stunewrole{<role>}{name=, symbol=}`; defaults lead (filled dot), equal (half-filled dot), support (empty dot), review (circle of three dashes with gaps equal to the dashes, one dash at the top); legend under the table
   - [ ] CRediT roles: `\stucredit{software={lead=MK}, ...}` (or `credit={...}` on sections), printed as the third group, only the CRediT roles in use, names translated
-  - [ ] Symbols drawn with TikZ (class colours in kreport)
+  - [ ] Symbols drawn with pict2e (no TikZ, no font needed): identical in any text font, scale with the font size, take colours (class colours in kreport)
   - [ ] Summary per person `\stucontributionsummary{<person>}{<text>}`, under the table or as a last column; generated summary of each person's roles with `summary=numbers|titles` (section numbers or titles)
   - [ ] Works anywhere, including in `stuannex`
 
@@ -471,8 +480,7 @@ page, structure and look**, with its own rules and features.
 
 ### Kreport class (new)
 
-- [ ] `studium-kreport.cls`: presentation report, "to sell", on scrreprt + the same modules
-- [ ] `\RedeclareSectionCommand`, scrlayer-scrpage, tocbasic
+- [ ] `studium-kreport.cls`: presentation report, "to sell", built on the studium report class (same sectioning, headers and lists code; kreport only adds its look) + the same modules
 - [ ] Colour scheme (keys in core since 0.8.3): main, accent and contrast colours (optional second accent), set by hand or derived from the main colour with `method=complementary|split-complementary|analogous|triadic|monochrome`; the contrast colour follows the method (a very light tint of the accent hue, or very dark with `contrast=dark`); text colour on each one picked from its luminance (readable contrast)
 - [ ] Profile colours, logos
 - [ ] Kreport l3build configuration, smoke test and demo
@@ -500,6 +508,8 @@ page, structure and look**, with its own rules and features.
 
 - [ ] `studium-beamer.cls`: beamer + core, title, refs, code, math, units, glossary
 - [ ] The same look as a beamer theme, `\usetheme{studium}`, for `\documentclass{beamer}` users; the class is beamer + theme + modules
+- [ ] Own theme code (flat frame-title bar, progress in the frame title, plain section slides; ideas only from moloch, whose CC BY-SA code is not copied), set only with studium keys
+- [ ] Title data from the report or thesis with `\stuimporttitle`
 - [ ] Beamer l3build configuration, smoke test and demo
 - [ ] Same commands as in the reports (`\stufigure`, `\stutable`, `\val`, units, `\sturef`), objects as non-floating blocks numbered like the report, values from the same values file
 - [ ] No captions by default (`caption=none`, the number is kept for references); `caption=show` per object or document
