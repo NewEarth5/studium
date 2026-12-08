@@ -7,4 +7,11 @@ TEST 1: Marks
 ============================================================
 leftmark=[\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1\hskip 1em\relax Chapter}] rightmark=[\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1\hskip 1em\relax Short}]
 ============================================================
+[2
+]
+============================================================
+TEST 2: Marks redefined
+============================================================
+leftmark=[\protect \foreignlanguage {british}{\protect \bbl@restore@actives CH: Other}] rightmark=[\protect \foreignlanguage {british}{\protect \bbl@restore@actives SEC: 2.1\ Second}]
+============================================================
 (compat-fancyhdr.aux)

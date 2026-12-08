@@ -105,10 +105,10 @@ page, structure and look**, with its own rules and features.
 
 ### Report class
 
-- [ ] Sectioning on the standard commands
+- [x] Sectioning on the standard commands
   - [x] `\part`, `\chapter`, `\section`, ... keep their syntax (`*`, `[short]`, `{title}`); an optional argument containing `=` is read as keys: `\chapter[label=intro, toc={Short}]{Title}`
-  - [ ] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working (done: `.toc`, bookmarks, hyperref, `\label`; left: `\chaptermark`/`\sectionmark` hooks, tagging)
-  - [ ] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings (done: section levels on `\@startsection`; left: chapter and part, with the chapter styles)
+  - [x] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working (done: `.toc`, bookmarks, hyperref, `\label`, `\chaptermark`/`\sectionmark`; tagging itself is the 0.9.5 Tagged PDF item)
+  - [x] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings (section levels on `\@startsection`; chapter and part follow report.cls, which has no `\@startsection` for them, with the styles of `chapter-style=`)
   - [x] Numbering from the highest level used: `structure=auto|part|chapter|section` (default auto); the source scan only for auto
   - [x] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
   - [x] Keep headings off the bottom of a page with a minimum of lines after them
@@ -122,7 +122,7 @@ page, structure and look**, with its own rules and features.
 
 ### Package and class
 
-- [ ] Dependencies only when needed
+- [x] Dependencies only when needed
   - [x] `code=minted|listings|auto` (as `code={engine=...}`; auto: minted when it can run, i.e. minted 3 under the default restricted shell-escape or full shell-escape; otherwise listings, with one warning saying how to get minted or silence it)
   - [x] svg, chemmacros, mhchem, bbm, upgreek only with their module or option (svg: `figure={svg=auto|true|false}`, auto from the previous compile; bbm and upgreek left to the document)
   - [x] svg with `inkscapeversion` set, so `inkscape -V` is not run at every compile when Inkscape is missing

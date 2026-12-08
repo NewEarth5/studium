@@ -64,6 +64,10 @@ merged in, and its section is removed from `ROADMAP.md`.
   `annex-newpage-ignored` (a page cannot carry two letters).
 - New class option `chapter-style=classic|bar|number|minimal` (default
   `classic`, the look so far).
+- The marks of the headings go through `\chaptermark`, `\sectionmark`,
+  `\subsectionmark` (number in `\l_studium_mark_number_tl`): a document can
+  redefine them. fancyhdr's own definitions (made when it loads) are
+  replaced by the class's just after it, so the look does not change.
 - Tests: `cls-matter`, `cls-annex-newpage`, `cls-annex-newpage-ignored`,
   `cls-chapter-style` (multirun); `cls-doc-interface` lists the new
   commands and keys.

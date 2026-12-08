@@ -1263,7 +1263,11 @@ lines below it on the page goes to the next page.
 The headings set the marks of the page styles\since{0.8.2}: the first level
 of the document (chapter, or section without chapters) sets \cs{leftmark}
 to its number and title, the level below \cs{rightmark}, as in the standard
-classes, so headers made with fancyhdr can show them.
+classes, so headers made with fancyhdr can show them. The marks go through
+\cs{chaptermark}, \cs{sectionmark} and \cs{subsectionmark}, which a document
+can redefine (after \verb|\usepackage{fancyhdr}|, which would otherwise give
+its own upper-case marks: the class keeps its look when fancyhdr is loaded),
+for example \verb|\renewcommand\chaptermark[1]{\markboth{#1}{}}|.
 \begin{keys}
   \item[label=\meta{label}] the label, with the prefix of the level
     (\texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},

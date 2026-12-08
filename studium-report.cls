@@ -738,24 +738,44 @@
 % level below it \markright{<number> <title>}, as report.cls and article.cls.
 % Parts and lower levels set no mark.  The title is the short= text when
 % given (\l__studium_report_mark_tl, set by the sectioning commands).
+% The marks go through \chaptermark, \sectionmark and \subsectionmark (0.8.2),
+% as in the standard classes: a document can redefine them (fancyhdr:
+% \renewcommand\chaptermark[1]{\markboth{#1}{}}); the number of the heading is
+% \l_studium_mark_number_tl (empty for an unnumbered heading).
 \tl_new:N \l__studium_report_mark_tl
+\tl_new:N \l_studium_mark_number_tl
+% fancyhdr redefines \chaptermark and \sectionmark when it is loaded: they are
+% set again just after it, so the marks keep this look until the document
+% redefines them.
+\cs_new_protected:Npn \__studium_report_marks_set: {
+  \cs_set_protected:Npn \chaptermark ##1 {
+    \markboth { \__studium_report_mark_text:Vn \l_studium_mark_number_tl {##1} } { }
+  }
+  \cs_set_protected:Npn \sectionmark ##1 {
+    \studium_if_level_used:nTF { chapter }
+      { \markright { \__studium_report_mark_text:Vn \l_studium_mark_number_tl {##1} } }
+      { \markboth { \__studium_report_mark_text:Vn \l_studium_mark_number_tl {##1} } { } }
+  }
+  \cs_set_protected:Npn \subsectionmark ##1 {
+    \studium_if_level_used:nF { chapter }
+      { \markright { \__studium_report_mark_text:Vn \l_studium_mark_number_tl {##1} } }
+  }
+  \cs_set_eq:NN \subsubsectionmark \use_none:n
+}
+\__studium_report_marks_set:
+\hook_gput_code:nnn { package / fancyhdr / after } { studium-report }
+  { \__studium_report_marks_set: }
 \cs_new_protected:Npn \__studium_report_mark:nnn #1#2#3 {
-  \studium_if_level_used:nTF { chapter } {
-    \str_case:nn {#1} {
-      { chapter } { \markboth { \__studium_report_mark_text:nn {#2} {#3} } { } }
-      { section } { \markright { \__studium_report_mark_text:nn {#2} {#3} } }
-    }
-  } {
-    \str_case:nn {#1} {
-      { section } { \markboth { \__studium_report_mark_text:nn {#2} {#3} } { } }
-      { subsection } { \markright { \__studium_report_mark_text:nn {#2} {#3} } }
-    }
+  \str_case:nnT {#1} { { chapter } { } { section } { } { subsection } { } } {
+    \tl_set:Nn \l_studium_mark_number_tl {#2}
+    \use:c { #1mark } {#3}
   }
 }
 \cs_generate_variant:Nn \__studium_report_mark:nnn { nnV }
 \cs_new:Npn \__studium_report_mark_text:nn #1#2 {
   \tl_if_empty:nF {#1} { #1 \quad } #2
 }
+\cs_generate_variant:Nn \__studium_report_mark_text:nn { V }
 \cs_generate_variant:Nn \__studium_report_heading_any:nnn { e }
 \cs_generate_variant:Nn \__studium_report_heading_any:nnn { nV }
 \cs_new:Npn \__studium_report_front_level: {
