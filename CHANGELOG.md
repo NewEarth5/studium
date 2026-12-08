@@ -14,6 +14,17 @@ yet, with the version that should address them).
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 (no compatibility layer before 1.0).
 
+### `modules={!<module>}` (roadmap 0.8.0)
+
+- A module marked `!` is left out: `modules={!chem, !bib}` loads every
+  module but chem and bib (before, leaving one out meant listing all the
+  others). Items are read in order; a list that starts with `!` starts from
+  `all`; removing `figure` or `table` keeps the other one of `floats`; an
+  unknown module after `!` is the usual `module-unknown` error.
+- studium-report: a module the class needs (`figure`, `bib`) stays loaded,
+  with the warning `module-required`.
+- New tests `pkg-modules-not`, `cls-modules-not`.
+
 ### One `\val` (roadmap 0.8.0)
 
 - `\valname{<name>}` and `\valsymbol{<name>}` are removed: `\val[name]{<name>}`

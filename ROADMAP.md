@@ -121,7 +121,7 @@ page, structure and look**, with its own rules and features.
   - [x] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
   - [x] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
   - [x] `\stusetup[<setting>]{<keys>}` sets the keys of one setting without repeating it: `\stusetup[position]{figure=h, table=b}` is `\stusetup{position={figure=h, table=b}}`
-  - [ ] `modules={!<module>, ...}`: every default module except those marked `!` (`modules={!chem, !bib}`); items are read in order, a list starting with `!` starts from `all`; a module the class needs stays loaded, with a warning
+  - [x] `modules={!<module>, ...}`: every default module except those marked `!` (`modules={!chem, !bib}`); items are read in order, a list starting with `!` starts from `all`; a module the class needs stays loaded, with a warning
   - [x] Class `modules=` key: each class declares the modules it needs, and class options stop reaching every module (loading only floats, math, refs, bib, units: about -15% per run)
   - [x] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
   - [x] Fix: placement `H` without the code module (only minted loaded the float package, so `[H]` gave "Unknown float option `H'"): `studium-floatbase` loads float; l3build test with `[H]` for each float module loaded alone (figure, table, code)

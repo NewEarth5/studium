@@ -42,6 +42,10 @@
 %   ------------                                                                    %
 %     \usepackage{studium} loads every module; modules={<list>} loads only some:    %
 %       \usepackage[modules={figure, math}]{studium}                                %
+%     A module marked ! is left out (since 0.8.0): modules={!chem, !bib} loads      %
+%     every module but chem and bib. The items are read in order; a list that       %
+%     starts with ! starts from all; modules={floats, math, !table} loads figure    %
+%     and math.  With the class, a module it needs stays loaded (warning).          %
 %     Each module can also be loaded alone, without studium.sty:                    %
 %       \usepackage{studium-table}                                                  %
 %     - studium-core: options, messages, words, sectioning levels, numbering,       %

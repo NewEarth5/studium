@@ -412,6 +412,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% REQUIRED PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% modules={!<module>} (0.8.0): a module the class needs stays loaded.
+\msg_new:nnn { studium-report } { module-required } {
+  The~class~needs~the~module~'#1':~'!#1'~in~modules={...}~is~ignored.
+}
+\clist_map_inline:Nn \c__studium_report_modules_clist {
+  \exp_args:NV \clist_if_in:nnT \l__studium_report_modules_tl { !#1 } {
+    \msg_warning:nnn { studium-report } { module-required } {#1}
+  }
+}
 \use:e {                                           %                                %
   \exp_not:N \RequirePackage [                     % My custom package              %
     modules = { \exp_not:V \l__studium_report_modules_tl ,      % - Modules: the chosen    %

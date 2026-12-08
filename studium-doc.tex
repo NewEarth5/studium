@@ -244,6 +244,12 @@ loaded alone, without \file{studium.sty}:
 \usepackage[modules={figure, math}]{studium}
 \usepackage{studium-table}
 \end{code}
+A module marked \texttt{!} is left out\since{0.8.0}: \verb|modules={!chem, !bib}|
+loads every module but \pkg{chem} and \pkg{bib}. The items are read in
+order: a list that starts with \texttt{!} starts from \texttt{all}, and
+\verb|modules={floats, math, !table}| loads \pkg{figure} and \pkg{math}.
+With \pkg{studium-report}, a module the class needs (\pkg{figure},
+\pkg{bib}) stays loaded, with a warning.
 
 \begin{center}
 \small
