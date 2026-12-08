@@ -101,57 +101,11 @@ page, structure and look**, with its own rules and features.
 
 ---
 
-## 0.8.0 Rename and split (breaking, done once before 1.0)
-
-### Package
-
-- [x] Naming
-  - [x] Confirm the name (CTAN package id and file search) and the prefix
-  - [x] Rename files, `\stu...` commands, keys, messages, hooks, colours (`studium-...`), internals (`\__studium_...`), counters
-  - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix
-  - [x] Update tests, demos, `.cwl` files, README and CHANGELOG
-  - [x] One `\val[<keys>]{<name>}` with `num`, `unit`, `name`, `pm` replaces `\valnum`, `\valunit`, `\val[uncertainty]`
-  - [x] Minimum LaTeX raised to 2024-06 (TeX Live 2024, current MiKTeX); the "Oldest LaTeX" CI job moves to TeX Live 2024
-
-- [x] Create the files of [Bundle layout](#bundle-layout-after-080) (each module is filled in the version that brings its features)
-  - [x] Every leaf loads alone (`\usepackage{studium-table}` works without `studium.sty`), with one l3build test per leaf loaded alone
-  - [x] Groups (`studium-floats`) only load their leaves; no groups of groups
-  - [x] Commands of a module that is not loaded give an error naming the module
-  - [x] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
-  - [x] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
-  - [x] Class `modules=` key: each class declares the modules it needs, and class options stop reaching every module (loading only floats, math, refs, bib, units: about -15% per run)
-  - [x] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
-  - [x] Fix: placement `H` without the code module (only minted loaded the float package, so `[H]` gave "Unknown float option `H'"): `studium-floatbase` loads float; l3build test with `[H]` for each float module loaded alone (figure, table, code)
-
-- [x] Faster commands (patch ready in the optimisation proposal, about -24% on the document body)
-  - [x] No regular expression compiled per call: `\sturef` type prefix, `\stucleanline`/`\stucleanfirstline`, significant figures; the regexes still needed are compiled once
-  - [x] `\sturef` exact label lookup first, prefix scan only when needed
-
-- [x] Clearer messages (patch ready in the optimisation proposal; test `pkg-ux-messages`)
-  - [x] Unknown option in any key family: error naming the command, "Did you mean ...?" and the list of valid options
-  - [x] Empty mandatory argument: error instead of empty output
-  - [x] Missing image or program file: error and a framed placeholder, so compilation goes on
-  - [x] Invalid size or placement: error naming the value and what is accepted
-  - [x] Decimal comma accepted in `\stuvalue` and `\stuqty` (`3,14`)
-  - [x] `\sturef`: warning for an unknown type prefix (lists the known ones), "Did you mean ...?" for a near label
-  - [x] Fix: the 17 "Options ignored" warnings on every document (empty option list taken as unknown options)
-  - [x] Fix: `\stucleanline` crash on robust commands (`\textbf`)
-  - [x] Fix: `\stuprogram` reports an unknown option twice
-  - [x] List the new messages in documentation.txt
-
-- [x] Issue core in `studium-core`: `\__stu_issue:nnn {<kind>}{<text>}{<page>}` used by every module to report problems (log only until 0.8.8); one shared "did you mean" function (edit distance) for keys, labels and later values, symbols, people and series
-- [x] Performance script in `perf/`: load time of `studium` with all modules and compile time of the demos, recorded each version
-
-### Report class
-
-- [x] Renamed `studium-report.cls`; loads `studium`
-
----
-
 ## 0.8.1 Standard floats and references
 
 ### Package
 
+- [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix (from 0.8.0: floats and equations here, sectioning in 0.8.2)
 - [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
 - [ ] Standard `\listoffigures`, `\listoftables`, list of listings
 - [ ] Equations on the standard `equation` counter (`\eqref` and `align` work)

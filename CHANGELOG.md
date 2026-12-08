@@ -9,6 +9,10 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
+## [0.8.1] - unreleased (branch `v0.8.1`)
+
+Standard floats and references (roadmap 0.8.1).
+
 ## [0.8.0] - unreleased (branch `v0.8.0`)
 
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
