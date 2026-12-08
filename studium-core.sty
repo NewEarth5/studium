@@ -2193,11 +2193,78 @@
 \cs_new_protected:Npn \studium_label:nn #1#2 {
   \protected@edef \@currentlabel { \use:c { the #1 } }
   \tl_set:Nn \@currentcounter {#1}
+  \__studium_cref_label:n {#1}
   \cs_if_exist:NTF \__studium_ref_label:nn
     { \__studium_ref_label:nn {#1} {#2} }
     { \label {#2} }
 }
 \cs_generate_variant:Nn \studium_label:nn { nV , ne }
+% cleveref (when loaded): the labels made by studium get the cleveref type of
+% the matching LaTeX object (figure, table, chapter, ...), so that \cref and
+% \Cref give its name; sectioning levels inside an annex are appendices.  The
+% value is set before \label, which writes it (cleveref's own \label); the
+% aliases cover the versions of cleveref and LaTeX that take the type from
+% the counter.  program has no cleveref name: one is given unless the
+% document gave its own.
+\prop_const_from_keyval:Nn \c__studium_cref_types_prop {
+  stufigure = figure , stusubfigure = subfigure ,
+  stutable = table , stusubtable = subtable ,
+  stuequation = equation , stuprogram = program ,
+  stupart = part , stuchapter = chapter , stusection = section ,
+  stusubsection = subsection , stusubsubsection = subsubsection ,
+}
+\prop_const_from_keyval:Nn \c__studium_cref_annex_types_prop {
+  stuchapter = appendix , stusection = subappendix ,
+  stusubsection = subsubappendix , stusubsubsection = subsubappendix ,
+}
+\tl_new:N \l__studium_cref_type_tl
+\cs_new_protected:Npn \__studium_cref_label:n #1 {
+  \cs_if_exist:NT \cref@constructprefix {
+    \bool_if:NTF \l_studium_annex_bool
+      { \prop_get:NnNF \c__studium_cref_annex_types_prop {#1} \l__studium_cref_type_tl
+          { \prop_get:NnNF \c__studium_cref_types_prop {#1} \l__studium_cref_type_tl
+              { \tl_set:Nn \l__studium_cref_type_tl {#1} } } }
+      { \prop_get:NnNF \c__studium_cref_types_prop {#1} \l__studium_cref_type_tl
+          { \tl_set:Nn \l__studium_cref_type_tl {#1} } }
+    \tl_clear:N \l__studium_cref_prefix_tl
+    \__studium_cref_prefix:n {#1}
+    \protected@edef \cref@currentlabel {
+      [ \l__studium_cref_type_tl ] [ \int_use:c { c@ #1 } ]
+      [ \l__studium_cref_prefix_tl ] \@currentlabel
+    }
+  }
+}
+% The numbers of the counters that reset <counter>, outermost first ("2,3" for
+% the figures of section 2.3): cleveref only knows the standard counters, and
+% needs them to group numbers into ranges (1.1 and 2.1 are not consecutive).
+\tl_new:N \l__studium_cref_prefix_tl
+\clist_const:Nn \c__studium_cref_parents_clist {
+  stufigure , figure , stutable , table ,
+  stusubsubsection , subsubsection , stusubsection , subsection ,
+  stusection , section , stuchapter , chapter , stupart , part ,
+}
+\cs_new_protected:Npn \__studium_cref_prefix:n #1 {
+  \clist_map_inline:Nn \c__studium_cref_parents_clist {
+    \cref@isinresetlist {#1} {##1}
+    \legacy_if:nT { @cref@inresetlist } {
+      \tl_put_left:Ne \l__studium_cref_prefix_tl {
+        \int_use:c { c@ ##1 }
+        \tl_if_empty:NF \l__studium_cref_prefix_tl { , }
+      }
+      \clist_map_break:n { \__studium_cref_prefix:n {##1} }
+    }
+  }
+}
+\cs_new_protected:Npn \__studium_cref_setup: {
+  \prop_map_inline:Nn \c__studium_cref_types_prop { \crefalias {##1} {##2} }
+  \cs_if_exist:NF \cref@program@name@preamble {
+    \crefname { program } { program } { programs }
+    \Crefname { program } { Program } { Programs }
+  }
+}
+\IfPackageLoadedTF { cleveref }
+  { \AddToHook { begindocument / before } { \__studium_cref_setup: } }
+  { \AddToHook { package / cleveref / after } { \__studium_cref_setup: } }
 \cs_new_protected:Npn \studium_label_name:nn #1#2 {
   \protected@edef \@currentlabel { \use:c { #1 name } }
   \label {#2}

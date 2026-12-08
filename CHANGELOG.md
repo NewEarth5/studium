@@ -215,6 +215,25 @@ merged in, and its section is removed from `ROADMAP.md`.
 
 Standard floats and references (roadmap 0.8.1).
 
+### cleveref works with studium's labels
+
+- With `cleveref` loaded, the labels made by studium (objects and headings)
+  are written with cleveref's type of the matching LaTeX object
+  (`figure`, `subfigure`, `table`, `subtable`, `equation`, `part`,
+  `chapter`, `section`, `subsection`, `subsubsection`; `appendix`,
+  `subappendix`, `subsubappendix` inside `stuannex`), with the numbers of
+  the counters that reset them, so `\cref`/`\Cref` give the name and
+  group numbers into ranges only within one chapter. `\crefalias` is set
+  for every studium counter. New type `program` named program/programs
+  unless the document sets `\crefname{program}`.
+- `studium-core.sty`: `\__studium_cref_label:n` (called by
+  `\studium_label:nn`), `\__studium_cref_prefix:n`,
+  `\__studium_cref_setup:` (hook `package/cleveref/after`, or
+  `begindocument/before` when cleveref came first).
+- Test `compat-cleveref` rewritten (types written, `\cref`/`\Cref`,
+  several labels across chapters, annex, `\sturef`); manual: section
+  Cross-references.
+
 ### Tests: logs independent of the LaTeX version
 
 - `l3build-normalise.lua` (point 8): after l3build's own normalisation,

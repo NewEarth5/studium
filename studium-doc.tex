@@ -836,6 +836,12 @@ The names follow the language of the document (the language files of
 language, and Russian). The key \opt{zref-clever}\texttt{=\{...\}} sets
 \pkg{zref-clever} itself (\cs{zcsetup}).
 
+With \pkg{cleveref}, \cs{cref} and \cs{Cref} also work on the labels of
+studium\since{0.8.1}: they get the type of the matching \LaTeX{} object
+(figure, table, chapter, section, \dots; appendix for the levels of an
+annex), and programs are named ``program'' unless the document sets
+\cs{crefname}\texttt{\{program\}}.
+
 The objects of studium have labels with the prefix of their type:
 \begin{center}
 \small
