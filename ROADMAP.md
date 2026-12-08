@@ -68,7 +68,7 @@ directly.
 | `studium-contrib.sty` | leaf | contributions table | core, title, pict2e |
 | `studium-report.cls` | class | standard scientific report | `studium` |
 | `studium-thesis.cls` | class | thesis | `studium` |
-| `studium-kreport.cls` | class | presentation report, built on the report class | `studium` |
+| `studium-showcase.cls` | class | presentation report, built on the report class | `studium` |
 | `studium-beamer.cls` | class | beamer + the studium theme | core, title, refs, code, math, units, glossary |
 | `beamerthemestudium.sty` | theme | the same look for `\documentclass{beamer}` | core, title |
 
@@ -93,7 +93,7 @@ page, structure and look**, with its own rules and features.
 | 0.8.5 | Independent columns, data files and plots |
 | 0.8.6 | Mathematics, theorems, values, glossary and nomenclature; thesis class created |
 | 0.8.7 | Bibliography, title data, contributions, index, report and thesis front matter |
-| 0.8.8 | Checks, draft mode, counts, large documents, callouts; kreport class created |
+| 0.8.8 | Checks, draft mode, counts, large documents, callouts; showcase class created |
 | 0.8.9 | Beamer class; every class tested with every module |
 | 0.9.0 | User manual, README, editor support |
 | 0.9.5 | Tagged PDF and accessibility |
@@ -184,7 +184,7 @@ page, structure and look**, with its own rules and features.
 - [ ] Annexes on `\appendix` and `stuannex`: letters, page numbering as chosen in 0.7.5; numbering continues across annexes inserted in the middle
   - [ ] `stuannex` is the studium annex in every class, built on `\appendix` + the class's chapter or section level (`\appendix` + `\chapter` keeps working)
   - [ ] Every annex starts on a new page by default (`annex={newpage=true}`)
-- [ ] Chapter heading styles in every class: `chapter-style=classic|bar|number|minimal` (report and thesis default `classic`, kreport `bar`); more styles as named styles, without touching titlesec
+- [ ] Chapter heading styles in every class: `chapter-style=classic|bar|number|minimal` (report and thesis default `classic`, showcase `bar`); more styles as named styles, without touching titlesec
 - [ ] `\markboth` in headings so `\leftmark`/`\rightmark` work
 
 ### Package and class
@@ -222,7 +222,7 @@ page, structure and look**, with its own rules and features.
 
 - [ ] Fonts in one place: `fonts={caption=, chapter=, section=, pagehead=, source=, ...}` in `\stusetup`; the class `font` option takes the same list, one entry per element
 
-- [ ] Colour scheme keys in core (every class): main, accent and contrast colours, used for links in screen mode and by every class; derivation from the main colour (methods of the kreport item) in pure l3color/l3fp; lightness and saturation fixed by default, adjustable with `accent-lightness=` and `contrast-lightness=`
+- [ ] Colour scheme keys in core (every class): main, accent and contrast colours, used for links in screen mode and by every class; derivation from the main colour (methods of the showcase item) in pure l3color/l3fp; lightness and saturation fixed by default, adjustable with `accent-lightness=` and `contrast-lightness=`
 
 - [ ] Dates: `date={style=iso|long|short}` for every date printed (title page, revisions, `\studate{2027-01-10}`), per language
 
@@ -404,7 +404,7 @@ page, structure and look**, with its own rules and features.
   - [ ] People from the title data (initials typed once)
   - [ ] Roles `\stunewrole{<role>}{name=, symbol=}`; defaults lead (filled dot), equal (half-filled dot), support (empty dot), review (circle of three dashes with gaps equal to the dashes, one dash at the top); legend under the table
   - [ ] CRediT roles: `\stucredit{software={lead=MK}, ...}` (or `credit={...}` on sections), printed as the third group, only the CRediT roles in use, names translated
-  - [ ] Symbols drawn with pict2e (no TikZ, no font needed): identical in any text font, scale with the font size, take colours (class colours in kreport)
+  - [ ] Symbols drawn with pict2e (no TikZ, no font needed): identical in any text font, scale with the font size, take colours (class colours in showcase)
   - [ ] Summary per person `\stucontributionsummary{<person>}{<text>}`, under the table or as a last column; generated summary of each person's roles with `summary=numbers|titles` (section numbers or titles)
   - [ ] Works anywhere, including in `stuannex`
 
@@ -435,7 +435,7 @@ page, structure and look**, with its own rules and features.
 
 ---
 
-## 0.8.8 Checks, draft mode, counts, callouts; kreport class
+## 0.8.8 Checks, draft mode, counts, callouts; showcase class
 
 ### Package
 
@@ -478,12 +478,12 @@ page, structure and look**, with its own rules and features.
 
 - [ ] Plain callouts (black frame, no colour); plain theorems
 
-### Kreport class (new)
+### Showcase class (new)
 
-- [ ] `studium-kreport.cls`: presentation report, "to sell", built on the studium report class (same sectioning, headers and lists code; kreport only adds its look) + the same modules
+- [ ] `studium-showcase.cls`: presentation report, "to sell", built on the studium report class (same sectioning, headers and lists code; showcase only adds its look) + the same modules
 - [ ] Colour scheme (keys in core since 0.8.3): main, accent and contrast colours (optional second accent), set by hand or derived from the main colour with `method=complementary|split-complementary|analogous|triadic|monochrome`; the contrast colour follows the method (a very light tint of the accent hue, or very dark with `contrast=dark`); text colour on each one picked from its luminance (readable contrast)
 - [ ] Profile colours, logos
-- [ ] Kreport l3build configuration, smoke test and demo
+- [ ] Showcase l3build configuration, smoke test and demo
 - [ ] Themes: `theme=<name>` sets fonts (serif or sans), colour scheme and heading style; profiles can pick a theme
 - [ ] Document status in the header: DRAFT, FOR REVIEW, FINAL, CONFIDENTIAL, with version and date from the revisions
 - [ ] Header and footer on every page with part/chapter name and number, page number, logo
@@ -540,7 +540,7 @@ page, structure and look**, with its own rules and features.
 - [ ] README.md for users: purpose, author and contact, licence, requirements, install
 - [ ] One `.cwl` per module
 - [ ] VS Code snippets for LaTeX Workshop next to the `.cwl` files
-- [ ] Templates as starter folders (`main.tex`, `values.tex`, `results.csv`, `references.bib`, `figures/`, `annexes/`) for report, thesis, kreport and beamer, in the CTAN zip
+- [ ] Templates as starter folders (`main.tex`, `values.tex`, `results.csv`, `references.bib`, `figures/`, `annexes/`) for report, thesis, showcase and beamer, in the CTAN zip
   - [ ] A `latexmkrc` (biber, the right number of runs, shell-escape only when minted needs it) and a LaTeX Workshop recipe in `.vscode/settings.json`
 - [ ] Object keys (label, style, source, notes, alt, landscape, reveal, placement) documented once, each command listing only its own keys
 - [ ] Remove documentation.txt (replaced by the manual)
