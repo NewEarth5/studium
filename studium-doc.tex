@@ -299,7 +299,7 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
 
 \begin{syntax}
 \textbackslash usepackage[\meta{keys}]\{studium\}
-\textbackslash stusetup\marg{keys}
+\textbackslash stusetup\oarg{setting}\marg{keys}
 \end{syntax}
 
 \begin{keys}
@@ -338,6 +338,10 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
 \cs{stusetup} accepts every key except \opt{modules}, \opt{lang} and the
 keys of packages that have no setup command (these can only be given when
 loading; giving them later is an error). An unknown key is an error.
+With \meta{setting}, the keys are those of that setting, which is not
+repeated\since{0.8.0}: \verb|\stusetup[position]{figure=h, table=b}| is
+\verb|\stusetup{position={figure=h, table=b}}|, and
+\verb|\stusetup[figure]{position=H, path=fig/}| sets two figure settings.
 
 \subsection{Module settings}\label{sec:module-settings}\since{0.8.0}
 

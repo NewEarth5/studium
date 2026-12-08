@@ -14,6 +14,14 @@ yet, with the version that should address them).
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 (no compatibility layer before 1.0).
 
+### `\stusetup[<setting>]` (roadmap 0.8.0)
+
+- `\stusetup` takes an optional setting: the keys are then those of that
+  setting, which is not repeated. `\stusetup[position]{figure=h, table=b}`
+  is `\stusetup{position={figure=h, table=b}}`; any key that takes keys
+  works (`paths`, `toc`, `size`, `ref`, a module: `\stusetup[figure]{...}`).
+- New test `pkg-stusetup-setting`.
+
 ### Speed and messages (roadmap 0.8.0, "Faster commands", "Clearer messages")
 - **Faster**: no regular expression in code that runs at every call.
   `\sturef` 3-4x faster, each line of the lists of figures/tables/... about

@@ -717,9 +717,13 @@
   { bib={...} } { path }
 \studium_keys_unknown:nnn { studium / module / units }
   { units={...} } { system }
-% \stusetup{<keys>}: the options of studium after loading.
-\NewDocumentCommand \stusetup { m } {
-  \keys_set:nn { studium } {#1}
+% \stusetup[<setting>]{<keys>}: the options of studium after loading; with
+% <setting>, the keys are those of that setting (\stusetup[position]{figure=h}
+% is \stusetup{position={figure=h}}).
+\NewDocumentCommand \stusetup { o m } {
+  \IfNoValueTF {#1}
+    { \keys_set:nn { studium } {#2} }
+    { \keys_set:nn { studium } { #1 = {#2} } }
 }
 \ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

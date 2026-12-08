@@ -50,6 +50,7 @@
 \thestusubsection#Sn
 \thestusubsubsection#Sn
 \stusetup{options}#Sn
+\stusetup[setting]{options}#Sn
 \stuinclude[options]{path}#Sn
 \stufigure[options]{path}[short caption]{caption}[placement]#Sn
 \stufigure*[options]{path}{caption}[placement]#Sn

@@ -95,7 +95,7 @@
 %     A value containing a command (fontsize=\small) cannot be a class option:      %
 %     use \stusetup.                                                                %
 %                                                                                   %
-% \stusetup{<keys>}                                                                 %
+% \stusetup[<setting>]{<keys>}                                                      %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Sets the options of studium after loading: paths, position, toc, size,        %
@@ -107,6 +107,9 @@
 %     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
 %     (\ExecuteQuoteOptions), bookmark (\bookmarksetup), siunitx (\sisetup).        %
 %     lang and the other packages can only be set when loading (error).             %
+%     With <setting> (since 0.8.0), the keys are those of that setting:             %
+%     \stusetup[position]{figure=h, table=b} = \stusetup{position={figure=h,        %
+%     table=b}}.                                                                    %
 %     Module settings (since 0.8.0): the settings of one module together, when      %
 %     loading or with \stusetup; they set the same values as paths, position and    %
 %     size (the last key given wins):                                               %
