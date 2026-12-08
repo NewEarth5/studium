@@ -14,7 +14,7 @@ THE: part=[1] chapter=[1.2] section=[1.2.0] subsection=[1.2.0] subsubsection=[1.
 [3
  <./images/tall.png (PNG copy)>] [4
 ]
-<images/square.jpg, id=43, 200.75pt x 200.75pt>
+<images/square.jpg, id=42, 200.75pt x 200.75pt>
 File: images/square.jpg Graphic file (type jpg)
 <use images/square.jpg>
 [5
@@ -24,7 +24,7 @@ COUNTERS: part=2, chapter=7, section=1, subsection=0, subsubsection=0, figure=1,
 REF fig:wide: number=[1.1] page=[2] anchor=[stufigure.1.1]
 REF tab:t1: number=[1.1] page=[2] anchor=[stutable.1.1]
 REF fig:tall: number=[1.2] page=[3] anchor=[stufigure.1.2]
-REF eq:e1: number=[{1.1}] page=[3] anchor=[AMS.4]
+REF eq:e1: number=[1.1] page=[3] anchor=[equation.1.1]
 REF fig:square: number=[2.1] page=[5] anchor=[stufigure.2.1]
 [6
 ]

@@ -108,7 +108,7 @@ page, structure and look**, with its own rules and features.
 - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix (from 0.8.0: floats and equations here, sectioning in 0.8.2)
 - [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
 - [ ] Standard `\listoffigures`, `\listoftables`, list of listings
-- [ ] Equations on the standard `equation` counter (`\eqref` and `align` work)
+- [x] Equations on the standard `equation` counter (`\eqref` and `align` work)
 - [ ] Reference names from the counter (`\@currentcounter`), labels kept as typed
 - [x] `studium-refs` built on zref-clever (replaces cleveref); `\sturef` a thin wrapper around `\zcref`; `labelhook` so every `\label` is also a zref label
 - [ ] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content

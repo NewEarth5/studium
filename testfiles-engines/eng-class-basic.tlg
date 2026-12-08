@@ -54,7 +54,7 @@ REF chap:c: number=[1] page=[1] anchor=[stuchapter.1]
 REF fig:wide: number=[1.1] page=[1] anchor=[stufigure.1.1]
 REF fig:plot: number=[1.2] page=[1] anchor=[stufigure.1.2]
 REF tab:t: number=[1.1] page=[1] anchor=[stutable.1.1]
-REF eq:e: number=[{1.1}] page=[1] anchor=[AMS.4]
+REF eq:e: number=[1.1] page=[1] anchor=[equation.1.1]
 REF code:py:hello: number=[1.1] page=[1] anchor=[stuprogram.1.1]
 ============================================================
 TEST 1: Typeset text
@@ -78,3 +78,4 @@ l. ...
 <./images/wide.png><./svg-inkscape/plot_svg-tex.pdf>] [2]
 (eng-class-basic.aux)
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.

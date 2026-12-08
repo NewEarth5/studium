@@ -1792,6 +1792,18 @@
         \use:e { \exp_not:N \counterwithin* { stu ##1 } { \l__studium_object_reset_tl } }
       }
     }
+    % With studium-math, the counter equation is stuequation (same register):
+    % its name is in the reset list too, for zref-clever (ranges).
+    \cs_if_exist:NT \l__studium_equation_name_tl {
+      \tl_if_empty:NF \g__studium_object_reset_tl {
+        \use:e { \exp_not:N \counterwithout* { equation } { \g__studium_object_reset_tl } }
+      }
+      \tl_if_empty:NF \l__studium_object_reset_tl {
+        \use:e { \exp_not:N \counterwithin* { equation } { \l__studium_object_reset_tl } }
+      }
+      % hyperref redefines \theHequation in \counterwithin: studium's number.
+      \cs_gset:Npn \theHequation { \thestuequation }
+    }
     \tl_gset_eq:NN \g__studium_object_reset_tl \l__studium_object_reset_tl
   }
 }

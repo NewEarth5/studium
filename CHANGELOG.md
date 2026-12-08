@@ -13,6 +13,20 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Equations on the standard counter (roadmap 0.8.1)
+
+- `stuequation` is amsmath's `equation` (around `aligned`), no longer
+  `equation*` with `\tag`. The counter `stuequation` is the counter
+  `equation` (same register) and `\theequation` is studium's number, so
+  `equation`, `align`, `gather` and `stuequation` share one numbering,
+  `\eqref` works and anchors are `equation.<number>` (were `AMS.<n>`).
+- `label=` is a `\label` inside the equation (type equation for
+  zref-clever); a `\label` written in the body works too.
+- The counter `equation` is reset with the objects at the highest level;
+  zref-clever is told so (`counterresetby`), and the studium levels are
+  `counterresetters`, so ranges stay within one chapter (`Figures 1.3 to 2.1`
+  can no longer happen).
+
 ### Cross-document references (roadmap 0.8.1)
 
 - `ref={docs={<name>=<file>}}` (preamble only) reads the `.aux` file of

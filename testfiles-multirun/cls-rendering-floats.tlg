@@ -97,7 +97,7 @@ Completed box being shipped out [1]
 .......\vbox(37.07065+32.07065)x341.43307
 ........\pdfdest name{stufigure.1.1} xyz
 ........\penalty 10000
-........\write1{\zref@newlabel{fig:wide}{\default{1.1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stufigure}\thecounter{1.1}\zc@type{figure}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{stufigure.1.1}}}
+........\write1{\zref@newlabel{fig:wide}{\default{1.1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stufigure}\thecounter{1.1}\zc@type{figure}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{1}{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{stufigure.1.1}}}
 ........\write1{\newlabel{fig:wide}{{1.1}{\thepage }{}{stufigure.1.1}{}}}
 ........\glue(\parskip) 0.0
 ........\glue(\parskip) 0.0
@@ -289,7 +289,7 @@ Completed box being shipped out [1]
 .......\vbox(21.09998+16.09996)x341.43307
 ........\pdfdest name{stutable.1.1} xyz
 ........\penalty 10000
-........\write1{\zref@newlabel{tab:t}{\default{1.1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stutable}\thecounter{1.1}\zc@type{table}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{stutable.1.1}}}
+........\write1{\zref@newlabel{tab:t}{\default{1.1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stutable}\thecounter{1.1}\zc@type{table}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{1}{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{stutable.1.1}}}
 ........\write1{\newlabel{tab:t}{{1.1}{\thepage }{}{stutable.1.1}{}}}
 ........\glue(\parskip) 0.0
 ........\glue(\parskip) 0.0
@@ -413,7 +413,15 @@ Completed box being shipped out [1]
 ....\glue(\baselineskip) 3.5
 ....\hbox(8.5+3.5)x239.07744, shifted 216.16667
 .....\hbox(8.5+3.5)x22.91077, display
-......\pdfdest name{stuequation.1.1} xyz
+......\penalty 10000
+......\hbox(0.0+0.0)x0.0
+......\hbox(0.0+0.0)x0.0
+.......\mathon
+.......\hbox(0.0+0.0)x0.0, shifted -12.0
+........\pdfdest name{equation.1.1} xyz
+........\penalty 10000
+.......\mathoff
+......\hbox(0.0+0.0)x0.0
 ......\hbox(0.0+0.0)x0.0
 ......\vbox(8.5+3.5)x22.91077
 .......\hbox(8.39996+3.60004)x22.91077
@@ -452,23 +460,18 @@ Completed box being shipped out [1]
 ..........\kern -10.0
 .........\mathoff
 ........\glue(\tabskip) 0.0
-......\write1{\@writefile{stuloe}{\protect \contentsline {stuequation}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {Equation}}{\thepage }{stuequation.1.1}\protected@file@percent }}
+......\write1{\@writefile{stuloe}{\protect \contentsline {stuequation}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {Equation}}{\thepage }{equation.1.1}\protected@file@percent }}
 .....\kern195.61613
 .....\hbox(7.49817+2.49939)x20.55054, display
 ......\hbox(7.49817+2.49939)x20.55054
 .......\T1/cmr/m/n/10 (
-.......\penalty 10000
-.......\hbox(0.0+0.0)x0.0
-........\hbox(0.0+0.0)x0.0, shifted -12.0
-.........\pdfdest name{AMS.3} xyz
-.........\penalty 10000
 .......\T1/cmr/m/n/10 1
 .......\T1/cmr/m/n/10 .
 .......\T1/cmr/m/n/10 1
 .......\kern 0.0
 .......\T1/cmr/m/n/10 )
-......\write1{\zref@newlabel{eq:e}{\default{{1.1}}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuequation}\thecounter{1.1}\zc@type{equation}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{AMS.3}}}
-......\write1{\newlabel{eq:e}{{{1.1}}{\thepage }{}{AMS.3}{}}}
+......\write1{\zref@newlabel{eq:e}{\default{1.1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{equation}\thecounter{1.1}\zc@type{equation}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{1}{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{equation.1.1}}}
+......\write1{\newlabel{eq:e}{{1.1}{\thepage }{}{equation.1.1}{}}}
 ....\penalty 0
 ....\glue(\belowdisplayshortskip) 6.0 plus 3.0 minus 3.0
 ....\glue 0.0 plus 1.0fil

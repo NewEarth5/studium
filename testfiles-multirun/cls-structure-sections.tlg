@@ -26,7 +26,7 @@ REF sec:two: number=[2] page=[1] anchor=[stusection.2]
 REF subsubsec:twoAi: number=[2.1.1] page=[1] anchor=[stusubsubsection.2.1.1]
 REF fig:wide: number=[1.1] page=[1] anchor=[stufigure.1.1]
 REF fig:tall: number=[2.1] page=[1] anchor=[stufigure.2.1]
-REF eq:e1: number=[{1.1}] page=[1] anchor=[AMS.2]
+REF eq:e1: number=[1.1] page=[1] anchor=[equation.1.1]
 [1
  <./images/wide.png (PNG copy)> <./images/tall.png (PNG copy)>]
 (cls-structure-sections.aux)

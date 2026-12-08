@@ -1,7 +1,8 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 REF thm: number=[1] page=[1] anchor=[theorem.1]
-REF eq:th: number=[{1.1}] page=[1] anchor=[AMS.1]
+REF eq:th: number=[1.1] page=[1] anchor=[equation.1.1]
 [1
 ]
 (compat-amsthm-enumitem.aux)
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.

@@ -75,7 +75,7 @@ l. ...
 .\pdfendlink
 .\T1/cmr/m/n/10 ,
 .\glue 3.33252 plus 2.08282 minus 0.88867
-.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.4}
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.1}
 .\pdfcolorstack 0 push {0 g 0 G}
 .\T1/cmr/m/n/10 E
 .\T1/cmr/m/n/10 q
@@ -223,7 +223,7 @@ l. ...
 l. ...
 > \box...=
 \hbox(7.49817+2.49939)x127.08008
-.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.4}
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.1}
 .\pdfcolorstack 0 push {0 g 0 G}
 .\T1/cmr/m/n/10 E
 .\T1/cmr/m/n/10 q

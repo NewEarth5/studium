@@ -62,9 +62,26 @@
     stusubsection = section , stusubsubsection = section ,
   } ,
   nameinlink = true ,
+  % The levels of studium reset the numbers of the objects: ranges only
+  % within one chapter (or section, ...), sub-objects within their object.
+  counterresetters = {
+    stupart , stuchapter , stusection , stusubsection , stusubsubsection ,
+    stufigure , stutable ,
+  } ,
 }
 % The key zref-clever={...} of studium, after the defaults above.
 \__studium_package_setup:nv { zref-clever } { l__studium_package_zref-clever_tl }
+% The class's \chapter also resets the counter equation (and comes first in
+% zref-clever's resetters): the level of studium that resets it is given
+% explicitly, once it is known.
+\AddToHook { begindocument / end } {
+  \tl_if_empty:NF \g__studium_object_reset_tl {
+    \use:e {
+      \exp_not:N \zcsetup
+        { counterresetby = { equation = \g__studium_object_reset_tl } }
+    }
+  }
+}
 % The names of the types program and annex in every language of studium (they
 % follow studium's words: "Annex", not zref-clever's "Appendix").
 % \__studium_ref_names:nnnnnn {<language>} {<type>} {<gender>} {<Name-sg>}

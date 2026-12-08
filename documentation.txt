@@ -584,6 +584,10 @@
 %     Creates an environment to write math equations.                               %
 %     You can also align equations with the '&' symbol.                             %
 %     stuequation is always numbered; stuequation* is not numbered.                 %
+%     Since 0.8.1 stuequation is LaTeX's equation (amsmath): it shares its          %
+%     counter with equation, align and gather (numbered as the objects of           %
+%     studium, e.g. 1.2), \eqref works and a \label inside the environment          %
+%     is a label of the equation.                                                   %
 %     [<keys>] is read only when "[" touches \begin{stuequation} (no space and      %
 %     no line break between them); a bracket after a space or a line break is       %
 %     part of the formula, e.g. a commutator [A, B] = AB - BA.                      %

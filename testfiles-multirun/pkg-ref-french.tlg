@@ -69,7 +69,7 @@ l. ...
 > \box...=
 \hbox(8.56377+2.49939)x71.51031
 .\T1/cmr/m/n/10 (
-.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.3}
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.1}
 .\pdfcolorstack 0 push {0 g 0 G}
 .\T1/cmr/m/n/10 ^^c9
 .\T1/cmr/m/n/10 q
@@ -357,7 +357,7 @@ l. ...
 eq:e ->
 > \box...=
 \hbox(8.56377+2.49939)x63.73444
-.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.3}
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.1}
 .\pdfcolorstack 0 push {0 g 0 G}
 .\T1/cmr/m/n/10 ^^c9
 .\T1/cmr/m/n/10 q

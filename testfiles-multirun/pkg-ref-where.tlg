@@ -23,7 +23,7 @@ TEST 1: Same page and next page
 .\T1/cmr/m/n/10 1
 .\pdfcolorstack 0 pop
 .\pdfendlink
-.\write1{\zref@newlabel{studium@here@1}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.1}}}
+.\write1{\zref@newlabel{studium@here@1}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.1}}}
 ! OK.
 \SHOWKEEP #1->\setbox \z@ \hbox {#1}\showbox \z@ 
                                                  \par \noindent \box \z@ \par 
@@ -45,7 +45,7 @@ l. ...
 .\T1/cmr/m/n/10 2
 .\pdfcolorstack 0 pop
 .\pdfendlink
-.\write1{\zref@newlabel{studium@here@2}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.1}}}
+.\write1{\zref@newlabel{studium@here@2}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.1}}}
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 o
 .\T1/cmr/m/n/10 n
@@ -92,7 +92,7 @@ TEST 2: Previous page, objects on several pages
 .\T1/cmr/m/n/10 1
 .\pdfcolorstack 0 pop
 .\pdfendlink
-.\write1{\zref@newlabel{studium@here@3}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.2}}}
+.\write1{\zref@newlabel{studium@here@3}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.2}}}
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 o
 .\T1/cmr/m/n/10 n
@@ -149,7 +149,7 @@ l. ...
 .\T1/cmr/m/n/10 2
 .\pdfcolorstack 0 pop
 .\pdfendlink
-.\write1{\zref@newlabel{studium@here@4}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.2}}}
+.\write1{\zref@newlabel{studium@here@4}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.2}}}
 ! OK.
 \SHOWKEEP #1->\setbox \z@ \hbox {#1}\showbox \z@ 
                                                  \par \noindent \box \z@ \par 
@@ -176,7 +176,7 @@ TEST 3: Other page, where=auto, where=false, invalid value
 .\T1/cmr/m/n/10 1
 .\pdfcolorstack 0 pop
 .\pdfendlink
-.\write1{\zref@newlabel{studium@here@5}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.2}}}
+.\write1{\zref@newlabel{studium@here@5}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.2}}}
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 o
 .\T1/cmr/m/n/10 n
@@ -209,7 +209,7 @@ l. ...
 .\T1/cmr/m/n/10 2
 .\pdfcolorstack 0 pop
 .\pdfendlink
-.\write1{\zref@newlabel{studium@here@6}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.2}}}
+.\write1{\zref@newlabel{studium@here@6}{\default{1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{stuchapter}\thecounter{1}\zc@type{chapter}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{figure.caption.2}}}
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 o
 .\T1/cmr/m/n/10 n

@@ -73,6 +73,18 @@
 \keys_define:nn { studium / equation* } {
   name.meta:nn = { studium / equation } { name = {#1} },
 }
+% Equations on the standard counter (0.8.1): the counter stuequation is the
+% counter equation of LaTeX (the same register), \theequation is studium's
+% number, so equation, align, gather and \eqref share the numbering.
+% stuequation is an amsmath equation (its anchor and \label are LaTeX's).
+\cs_gset_eq:NN \c@stuequation \c@equation
+\cs_gset:Npn \theequation { \thestuequation }
+\AddToHook { begindocument } {
+  % hyperref: anchors equation.<number> (unique: studium's number, not
+  % \thechapter of the class).
+  \cs_gset:Npn \theHequation { \thestuequation }
+}
+\int_new:N \g__studium_equation_star_int
 \NewDocumentEnvironment { __studium_equation } { m m } {
   \bool_set_false:N \l__studium_equation_name_bool
   \bool_if:nTF {#1} {
@@ -82,12 +94,21 @@
     \keys_set:nn { studium / equation* } {#2}
   }
   \UseHook { stu/equation/before }
-  \begin { equation* }
-    \bool_if:nT {#1} { \__studium_object_start:nnn { stuequation } { eq } { } }
+  \bool_if:nTF {#1} {
+    \begin { equation }
+    \tl_if_empty:NF \l__studium_object_label_tl {
+      \tl_set:Nn \@currentcounter { equation }
+      \use:e { \exp_not:N \label { eq : \exp_not:V \l__studium_object_label_tl } }
+    }
+  } {
+    \begin { equation* }
+    % Its own anchor, for its line in the list of equations.
+    \int_gincr:N \g__studium_equation_star_int
+    \studium_anchor_name:n { stuequation* . \int_use:N \g__studium_equation_star_int }
+  }
     \begin { aligned } [ c ]
 } {
     \end { aligned }
-    \bool_if:nT {#1} { \tag { \thestuequation } }
     \bool_if:NT \l__studium_equation_name_bool {
       \bool_if:nTF {#1} {
         \__studium_list_add:nV { stuequation } \l__studium_equation_name_tl
@@ -97,7 +118,7 @@
         }
       }
     }
-  \end { equation* }
+  \bool_if:nTF {#1} { \end { equation } } { \end { equation* } }
   \UseHook { stu/equation/after }
 }
 \NewDocumentEnvironment { stuequation } { !O{} } {

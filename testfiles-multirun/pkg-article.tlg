@@ -13,7 +13,7 @@ THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[] figure=[2] sub
 FLAGS: part=F, chapter=F, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=stusubsubsection
 REF fig:wide: number=[1] page=[1] anchor=[stufigure.1]
 REF tab:t: number=[1] page=[1] anchor=[stutable.1]
-REF eq:e: number=[{1}] page=[1] anchor=[AMS.3]
+REF eq:e: number=[1] page=[1] anchor=[equation.1]
 REF fig:grp:b: number=[2.b] page=[2] anchor=[stusubfigure.2.b]
 ============================================================
 TEST 1: References
