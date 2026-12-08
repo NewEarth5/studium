@@ -21,7 +21,7 @@
 \NeedsTeXFormat{%                                  % TeX format need                %
   LaTeX2e%                                         % - Name                         %
 }[%                                                %                                %
-  2023-11-01%                                      % - Oldest tested (TeX Live 2023)%
+  2024-06-01%                                      % - Oldest tested (TeX Live 2024)%
 ]                                                  %                                %
 \ProvidesClass{%                                   % Class information              %
   studium-report%                                        % - Name                   %

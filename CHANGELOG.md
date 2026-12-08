@@ -72,6 +72,9 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   packages it needs; the options go to the first module loaded (a later
   module warns and ignores its own: use `\stusetup`).
 - A command of a module that is not loaded is an error naming the module.
+- **Minimum LaTeX 2024-06-01** (roadmap 0.8.0): `\NeedsTeXFormat` in every
+  file; the CI job "Oldest LaTeX" typesets the demos with TeX Live 2024
+  (was 2023). MiKTeX and TeX Live 2024 or later are supported.
 - **One `\val`** (roadmap 0.8.0, "Naming"): `\val[num]{g}` (the number),
   `\val[unit]{g}` (the unit), `\val[name]{g}` (the name) and `\val[pm]{g}`
   (with the uncertainty) replace `\valnum`, `\valunit` and

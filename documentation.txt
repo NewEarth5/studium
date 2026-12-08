@@ -200,7 +200,7 @@
 %       11pt or 12pt, text={fontfamily=...} a known family (otherwise an error and  %
 %       cmr).                                                                       %
 %     - Unknown keys of every command are errors (since 0.7.5).                     %
-%     - The oldest LaTeX tested is 2023-11-01 (TeX Live 2023).                      %
+%     - The oldest LaTeX tested is 2024-06-01 (TeX Live 2024).                      %
 %     - Messages added in 0.8.0:                                                    %
 %       - Unknown option of any command: an error that names the command, suggests  %
 %         the closest valid option ("Did you mean 'width'?", for a misspelling of   %
