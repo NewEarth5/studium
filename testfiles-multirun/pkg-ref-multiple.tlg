@@ -1,0 +1,663 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+(pkg-ref-multiple.stutoc
+[1
+]
+<images/wide.png, id=22, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+)
+[1
+ <./images/wide.png (PNG copy)>] [1]
+============================================================
+TEST 1: One label of each type
+============================================================
+> \box...=
+\hbox(6.8872+1.94397)x44.32251
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+0.0)x40.26794
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stutable.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 T
+.\kern-0.83313
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 b
+.\T1/cmr/m/n/10 l
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(7.49817+2.49939)x63.73444
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.6}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 E
+.\T1/cmr/m/n/10 q
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 )
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+1.94397)x54.07013
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuprogram.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 P
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 m
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+1.94397)x43.90594
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuchapter.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 C
+.\T1/cmr/m/n/10 h
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 p
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 r
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+0.0)x47.76611
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stusection.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 S
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 c
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+0.0)x39.1571
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuchapter.A}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 A
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 x
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 A
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+0.0)x46.93298
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stusection.A.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 A
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 x
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 A
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+0.0)x28.60413
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{Item.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 I
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 m
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+0.0)x38.93494
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stucontents}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 C
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\kern-0.27771
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 n
+.\kern-0.27771
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 s
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+============================================================
+TEST 2: Several labels
+============================================================
+> \box...=
+\hbox(6.8872+1.94397)x83.81287
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.2}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+1.94397)x102.69714
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.3}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 3
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.4}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 4
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+1.94397)x76.5924
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 o
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.4}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 4
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+1.94397)x107.36267
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stutable.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 T
+.\kern-0.83313
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 b
+.\T1/cmr/m/n/10 l
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(7.49817+2.49939)x219.47418
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.2}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.6}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 E
+.\T1/cmr/m/n/10 q
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 )
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stutable.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 T
+.\kern-0.83313
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 b
+.\T1/cmr/m/n/10 l
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+1.94397)x114.44427
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuchapter.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 C
+.\T1/cmr/m/n/10 h
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 p
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 r
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stusection.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 S
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 c
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(7.49817+2.49939)x111.00067
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.6}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 E
+.\T1/cmr/m/n/10 q
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 )
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 (
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.7}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 )
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+============================================================
+TEST 3: Prefix and see
+============================================================
+> \box...=
+\hbox(7.49817+2.49939)x91.58875
+.\T1/cmr/m/n/10 (
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.2}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 )
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+1.94397)x99.97559
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.3}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 3
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+============================================================
+TEST 4: Unknown labels
+============================================================
+studium issue (warning, page 1): studium/ref-suggest: fig:x
+Package studium Warning: Reference 'fig:x' is undefined. Did you mean
+(studium)                \sturef{fig:a}?
+LaTeX Warning: Reference `fig:x' on page A-1 undefined on input line ....
+> \box...=
+\hbox(6.9011+0.0)x10.85846
+.\hbox(6.9011+0.0)x10.85846
+..\T1/cmr/bx/n/10 ?
+..\T1/cmr/bx/n/10 ?
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+studium issue (warning, page 1): studium/ref-suggest: fig:x
+Package studium Warning: Reference 'fig:x' is undefined. Did you mean
+(studium)                \sturef{fig:a}?
+LaTeX Warning: Reference `fig:x' on page A-1 undefined on input line ....
+> \box...=
+\hbox(6.9011+1.94397)x77.95319
+.\hbox(6.9011+0.0)x10.85846
+..\T1/cmr/bx/n/10 ?
+..\T1/cmr/bx/n/10 ?
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+[1
+]
+(pkg-ref-multiple.aux)
+studium: 0 error(s), 2 warning(s) (lines 'studium issue' above).
+LaTeX Warning: There were undefined references.

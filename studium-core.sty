@@ -351,7 +351,7 @@
 %                                                  % multirow, siunitx, subcaption, %
 %                                                  % svg,                           %
 %                                                  % tabularx, tcolorbox, upgreek,  %
-%                                                  % xurl, xcolor                   %
+%                                                  % xurl, xcolor, zref-clever      %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \stusetup{<keys>} sets the same keys after loading.  A package key there          %
 % goes through the setup command of the package (\hypersetup, \geometry, ...);      %
@@ -592,7 +592,8 @@
 \clist_set:Nn \l__studium_package_load_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
   float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
-  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
+  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
+  zref-clever
 }
 \prop_const_from_keyval:Nn \c__studium_package_setup_prop {
   biblatex = \ExecuteBibliographyOptions ,
@@ -609,6 +610,7 @@
   subcaption = \captionsetup [ sub ] ,
   svg = \svgsetup ,
   tcolorbox = \tcbset ,
+  zref-clever = \zcsetup ,
 }
 \msg_new:nnn { studium } { package-load-only } {
   The~options~of~the~package~'#1'~can~only~be~given~when~studium~is~
@@ -634,7 +636,8 @@
 \clist_map_inline:nn {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
+  zref-clever
 } {
   \tl_new:c { l__studium_package_ #1 _tl }
   \keys_define:nn { studium } {
@@ -731,7 +734,8 @@
 % the key <package>={...} of studium.  A package loaded before studium gets         %
 % the defaults and the key through its setup command (\hypersetup, ...), or, if    %
 % it has none, a second \RequirePackage (LaTeX's "Option clash" if they differ).    %
-% minted (loaded by tcolorbox) is set with \setminted after loading.                %
+% minted (loaded by tcolorbox) is set with \setminted after loading, zref-clever  %
+% with \zcsetup (studium-refs).                                                     %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
 \tl_new:N \l__studium_package_user_tl
@@ -758,7 +762,9 @@
     \cs_undefine:c { @raw@opt@ #1 .sty }
     \__studium_package_pass:nn {#1} {#2}
     \__studium_package_pass:nV {#1} \l__studium_package_user_tl
-    \str_if_eq:nnF {#1} { minted } {
+    % minted and zref-clever take no load-time options: their key is given
+    % to \setminted or \zcsetup after loading.
+    \clist_if_in:nnF { minted , zref-clever } {#1} {
       \__studium_package_pass:nv {#1} { l__studium_package_ #1 _tl }
     }
   }
@@ -834,16 +840,19 @@
   bib = { biblatex , csquotes } ,
   units = { siunitx } ,
   chem = { mhchem } ,
+  refs = { zref-clever } ,
 }
 \clist_const:Nn \c__studium_package_prepare_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
+  zref-clever
 }
 \clist_const:Nn \c__studium_package_order_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
   float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
-  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
+  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
+  zref-clever
 }
 % The defaults of studium for each package.
 \cs_new:Npn \__studium_package_defaults:n #1 {
@@ -1822,6 +1831,7 @@
 % \studium_anchor:n {<counter>} anchor <counter>.\the<counter>                      %
 % \studium_anchor_name:n {<name>} anchor <name>                                     %
 % \studium_label:nn {<counter>} {<label>} label whose text is \the<counter>         %
+%     (and whose counter is <counter>, for zref-clever: see studium-refs)           %
 % \studium_label_name:nn {<word>} {<label>} label whose text is \<word>name         %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_new_protected:Npn \studium_anchor:n #1 {
@@ -1834,7 +1844,10 @@
 }
 \cs_new_protected:Npn \studium_label:nn #1#2 {
   \protected@edef \@currentlabel { \use:c { the #1 } }
-  \label {#2}
+  \tl_set:Nn \@currentcounter {#1}
+  \cs_if_exist:NTF \__studium_ref_label:nn
+    { \__studium_ref_label:nn {#1} {#2} }
+    { \label {#2} }
 }
 \cs_generate_variant:Nn \studium_label:nn { nV , ne }
 \cs_new_protected:Npn \studium_label_name:nn #1#2 {

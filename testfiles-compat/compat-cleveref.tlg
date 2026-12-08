@@ -47,7 +47,6 @@ TEST 2: \sturef still works
 .\T1/cmr/m/n/10 1
 .\T1/cmr/m/n/10 .
 .\T1/cmr/m/n/10 1
-.\hbox(0.0+0.0)x0.0
 .\pdfcolorstack 0 pop
 .\pdfendlink
 ! OK.

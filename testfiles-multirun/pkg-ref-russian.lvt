@@ -1,0 +1,25 @@
+% pkg-ref-russian: \sturef in Russian (0.8.1): zref-clever 0.4.3 has no
+% Russian, studium declares it (names, separators).
+\input{regression-test}
+\documentclass[text={lang=russian}, paths={code=code/}]{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\stuchapter[label=c]{Chapter}
+\stufigure[label=a]{wide.png}{First.}
+\stufigure[label=b]{wide.png}{Second.}
+\begin{stutable}[label=t]{c}{Table.}
+  x \\
+\end{stutable}
+\stuprogram[label=prog]{hello.py}{python}{Program.}
+\begin{stuannex}
+\stuchapter[label=ac]{Annex chapter}
+\end{stuannex}
+\TEST{References}{%
+  \SHOWTEXT{\sturef{fig:a}}%
+  \SHOWTEXT{\sturef{fig:a,fig:b,tab:t}}%
+  \SHOWTEXT{\sturef{chap:c}}%
+  \SHOWTEXT{\sturef{code:py:prog}}%
+  \SHOWTEXT{\sturef{ann:chap:ac}}%
+}
+\end{document}

@@ -92,6 +92,7 @@ Completed box being shipped out [1]
 ....\glue 0.0
 ....\pdfdest name{stucontents} xyz
 ....\penalty 10000
+....\write1{\zref@newlabel{toc}{\default{Contents}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{}\thecounter{}\zc@type{}\zc@cntval{0}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{stucontents}}}
 ....\write1{\newlabel{toc}{{Contents}{\thepage }{}{stucontents}{}}}
 ....\glue 20.0
 ....\glue(\parskip) 0.0 plus 1.0

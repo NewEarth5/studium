@@ -23,6 +23,7 @@
 #include:xcolor
 #include:hyperref
 #include:siunitx
+#include:zref-clever
 
 # Internal commands
 \stupartbox[alignment]{number}#i
@@ -57,8 +58,8 @@
 \stuincludeprogram[options]{path}{language}#Sn
 \stuprogram[options]{path}{language}[short caption]{caption}[placement]#Sn
 \stuprogram*[options]{path}{language}{caption}[placement]#Sn
-\sturef[options]{label}#Sr
-\stuseeref[options]{label}#Sr
+\sturef[options]{labellist}#Sr
+\stuseeref[options]{labellist}#Sr
 
 # Environments
 \begin{stuequation}[options]#\math

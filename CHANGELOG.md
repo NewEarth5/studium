@@ -13,6 +13,32 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### References on zref-clever, several labels and ranges (roadmap 0.8.1)
+
+- `studium-refs` loads zref-clever; `\sturef` and `\stuseeref` call `\zcref`.
+  The name comes from the counter of the object (zref-clever `countertype`:
+  `stufigure` is a figure, `stuprogram` a program, ...), no longer from the
+  label prefix; every label of studium in an annex has the type annex.
+  `\studium_label:nn` sets `\@currentcounter` (and zref-clever's current
+  counter, also inside amsmath environments).
+- Several labels: `\sturef{fig:a,fig:b,tab:t}` gives "Figures 1.1 and 1.2 and
+  Table 1.1"; three or more consecutive numbers become a range ("Figures 1.1
+  to 1.4"). Names and numbers are one link (`nameinlink`), names capitalised
+  (`cap`), as before; `prefix=` and the "see" of `\stuseeref` are no longer
+  part of the link.
+- Equations now read "Equation (1.1)" (zref-clever's equation type).
+- Names of the types program and annex in all eight languages of studium;
+  Russian (no zref-clever language file in 0.4.3) declared with its names
+  and separators.
+- New package key `zref-clever={...}` (given to `\zcsetup`, as zref-clever
+  takes no load-time options).
+- Removed: the warning for an unknown label prefix (`ref-type-unknown`): any
+  label now has a type. The "Did you mean ...?" suggestions stay, for each
+  label of the list.
+- Tests: new `pkg-ref-multiple`, `pkg-ref-russian` (multirun); the reference
+  tests show the typeset text instead of spying on `\hyperref`.
+- Removed stray `.tlg.orig` files from `testfiles-multirun` (separate commit).
+
 ### Equation keys only when the bracket touches (roadmap 0.8.1)
 
 - `stuequation` and `stuequation*` read `[keys]` only when `[` directly follows
