@@ -15,6 +15,22 @@ Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
 from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
 merged in, and its section is removed from `ROADMAP.md`.
 
+### Tests: logs on recent LaTeX (MiKTeX)
+
+- `l3build-normalise.lua` (point 8): marks in box dumps (LaTeX 2025 writes
+  `\__mark_value:nn`, no legacy `\mark`, a penalty between marks; older
+  versions `\prg_do_nothing:` for an empty mark), lineno's
+  `\def\@LN@column` writes, glue of a few sp, package versions kept by
+  older l3build (`1.9` -> `v...`). A `runsystem(...)` line wrapped inside
+  "executed" (MiKTeX's LuaTeX) no longer leaves `xecuted.` in the log.
+- `compat-fancyhdr`: the section is on the page after the chapter. On the
+  chapter's page, recent LaTeX gives `\rightmark` the chapter's empty right
+  mark (the first one on the page), as for report.cls.
+- `pkg-hooks`: the equation test starts a new page (the page break depended
+  on the LaTeX version).
+- `pkg-code-engine`: checks that tcolorbox's skins library is not loaded,
+  not TikZ (recent tcolorbox versions load TikZ themselves).
+
 ### Standard sectioning commands (roadmap 0.8.2, first part)
 
 - `\part`, `\chapter`, `\section`, `\subsection`, `\subsubsection` are

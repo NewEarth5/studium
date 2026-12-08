@@ -42,6 +42,8 @@
   \proc{A}(x)
   \end{stupseudocode}%
 }
+% A new page: where the page breaks depends on the LaTeX version.
+\clearpage
 \TEST{Equation}{%
   \begin{stuequation}
     a = b

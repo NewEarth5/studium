@@ -69,8 +69,7 @@ Completed box being shipped out [1]
 ....\glue 22.37216
 ....\glue 0.0
 ....\marks1{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1\hskip 1em\relax Bar style}}
-....\marks2{\prg_do_nothing: }
-....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1\hskip 1em\relax Bar style}}{}}
+....\marks2{}
 ....\pdfdest name{stuchapter.1} xyz
 ....\penalty 10000
 ....\write1{\@writefile{toc}{\protect \contentsline {chapter}{\protect \numberline {1}Bar style}{\thepage }{stuchapter.1}\protected@file@percent }}
@@ -176,8 +175,7 @@ Completed box being shipped out [2]
 ....\glue 27.96529
 ....\glue 0.0
 ....\marks1{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 2\hskip 1em\relax Number style}}
-....\marks2{\prg_do_nothing: }
-....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 2\hskip 1em\relax Number style}}{}}
+....\marks2{}
 ....\pdfdest name{stuchapter.2} xyz
 ....\penalty 10000
 ....\write1{\@writefile{toc}{\protect \contentsline {chapter}{\protect \numberline {2}Number style}{\thepage }{stuchapter.2}\protected@file@percent }}
@@ -273,8 +271,7 @@ Completed box being shipped out [3]
 ....\glue 7.9181
 ....\glue 0.0
 ....\marks1{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 3\hskip 1em\relax Minimal style}}
-....\marks2{\prg_do_nothing: }
-....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 3\hskip 1em\relax Minimal style}}{}}
+....\marks2{}
 ....\pdfdest name{stuchapter.3} xyz
 ....\penalty 10000
 ....\write1{\@writefile{toc}{\protect \contentsline {chapter}{\protect \numberline {3}Minimal style}{\thepage }{stuchapter.3}\protected@file@percent }}
@@ -368,8 +365,7 @@ Completed box being shipped out [4]
 ....\glue 7.9181
 ....\glue 0.0
 ....\marks1{\protect \foreignlanguage {british}{\protect \bbl@restore@actives Starred minimal}}
-....\marks2{\prg_do_nothing: }
-....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives Starred minimal}}{}}
+....\marks2{}
 ....\pdfdest name{stuchapter*.1} xyz
 ....\penalty 10000
 ....\glue(\parskip) 0.0 plus 1.0

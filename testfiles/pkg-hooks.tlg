@@ -63,15 +63,16 @@ HOOK caption
 HOOK caption
 HOOK pseudocode/after
 ============================================================
+[1
+ <./images/wide.png (PNG copy)>]
 ============================================================
 TEST 7: Equation
 ============================================================
 HOOK equation/before
-[1
- <./images/wide.png (PNG copy)>]
 HOOK equation/after
 ============================================================
-[2]
+[2
+]
 (pkg-hooks.aux)
 LaTeX Warning: There were undefined references.
 Package biblatex Warning: Please (re)run Biber on the file:

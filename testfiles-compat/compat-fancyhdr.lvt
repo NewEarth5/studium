@@ -1,6 +1,8 @@
 % compat-fancyhdr: fancyhdr page style with marks.  The chapter sets
 % \markboth{<number> <title>}{}, the section \markright (0.8.2); \leftmark and
-% \rightmark read the marks of the page shipped last.  Starred headings set
+% \rightmark read the marks of the page shipped last.  The section is on the
+% page after the chapter: on the chapter's page, \rightmark is the first right
+% mark, the chapter's empty one (recent LaTeX).  Starred headings set
 % the title alone; short= replaces the title.  The marks go through
 % \chaptermark and \sectionmark (0.8.2): studium's look stays after loading
 % fancyhdr, and a redefinition by the document wins (test 2).
@@ -17,6 +19,8 @@
 \begin{document}
 \START
 \chapter{Chapter}
+Text.
+\clearpage
 \section[short=Short]{Section with a long title}
 Text.
 \clearpage
@@ -24,6 +28,8 @@ Text.
 \renewcommand\chaptermark[1]{\markboth{CH: #1}{}}
 \renewcommand\sectionmark[1]{\markright{SEC: \thesection\ #1}}
 \chapter{Other}
+Text.
+\clearpage
 \section{Second}
 Text.
 \clearpage

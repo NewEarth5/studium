@@ -16,8 +16,11 @@
 \START
 \TEST{Engine and packages}{%
   \TYPE{engine: \csname g__studium_code_engine_tl\endcsname}%
-  \@for\x:=tcolorbox,listings,minted,fvextra,tikz\do{%
+  \@for\x:=tcolorbox,listings,minted,fvextra\do{%
     \@ifpackageloaded{\x}{\TYPE{\x: loaded}}{\TYPE{\x: not loaded}}}%
+  % (recent versions of tcolorbox load TikZ themselves: only its skins library
+  % is checked)
+  \TYPE{tcolorbox skins: \ifdefined\tcbsettowidthofnode loaded\else not loaded\fi}%
 }
 \TEST{Listings typeset with listings}{%
   \setbox0\vbox{\hsize=\textwidth
