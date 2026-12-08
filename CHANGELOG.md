@@ -9,9 +9,12 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
-## [0.8.1] - unreleased (branch `v0.8.1`)
+## [0.8.1] - 2026-12-08
 
 Standard floats and references (roadmap 0.8.1).
+
+Same date and version (2026/12/08 V0.8.1) in every package, the class and
+the manual.
 
 ### cleveref works with studium's labels
 
