@@ -1908,23 +1908,26 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% Page numbering %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \pagenumbering records the name of the style, so that the class can ask           %
-% which style is in use (the characters of \thepage are ambiguous: "i" is a         %
-% roman numeral and a letter). stualph: a, ..., z, aa, ab, ... (no limit).          %
+% \studium_if_pagenumbering:n {<style>}: is \thepage the one \pagenumbering         %
+% {<style>} sets (\csname @<style>\endcsname\c@page; LaTeX's initial                %
+% \arabic{page} counts as arabic)? \pagenumbering itself is not redefined           %
+% (0.8.2). stualph: a, ..., z, aa, ab, ... (no limit).                              %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\str_new:N \g__studium_pagenumbering_str
-\str_gset:Nn \g__studium_pagenumbering_str { arabic }
-\NewCommandCopy \__studium_pagenumbering:n \pagenumbering
-\RenewDocumentCommand \pagenumbering { m } {
-  \str_gset:Nn \g__studium_pagenumbering_str {#1}
-  \__studium_pagenumbering:n {#1}
-}
 \prg_new_conditional:Npnn \studium_if_pagenumbering:n #1 { p , T , F , TF } {
-  \str_if_eq:VnTF \g__studium_pagenumbering_str {#1} {
-    \prg_return_true:
-  } {
-    \prg_return_false:
-  }
+  \bool_lazy_or:nnTF
+    {
+      \str_if_eq_p:ee { \cs_replacement_spec:N \thepage }
+        { \tl_to_str:n { \csname @#1\endcsname \c@page } }
+    }
+    {
+      \bool_lazy_and_p:nn { \str_if_eq_p:nn {#1} { arabic } }
+        {
+          \str_if_eq_p:ee { \cs_replacement_spec:N \thepage }
+            { \tl_to_str:n { \arabic { page } } }
+        }
+    }
+    { \prg_return_true: }
+    { \prg_return_false: }
 }
 \cs_new:Npn \@stualph #1 { \int_to_alph:n {#1} }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

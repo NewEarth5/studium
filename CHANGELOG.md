@@ -14,6 +14,14 @@ yet, with the version that should address them).
 Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
 from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
 
+### `\pagenumbering` no longer redefined (roadmap 0.8.2)
+
+- studium-core no longer replaces `\pagenumbering` to record the style.
+  `\studium_if_pagenumbering:n {<style>}` now compares `\thepage` with what
+  `\pagenumbering{<style>}` sets (`\csname @<style>\endcsname\c@page`;
+  LaTeX's initial `\arabic{page}` counts as arabic), so a `\pagenumbering`
+  redefined by another package or class keeps working. All logs unchanged.
+
 ### Language and svg dependencies (roadmap 0.8.2, "Dependencies only when needed")
 
 - babel is not loaded when the document loaded babel or polyglossia before

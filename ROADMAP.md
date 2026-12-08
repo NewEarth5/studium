@@ -145,7 +145,7 @@ Open items of 0.8.1, carried into 0.8.2 (they wait for decisions).
   - [x] babel not loaded when babel or polyglossia already is; language from the class options
   - [ ] biblatex style as an option; `\addbibresource` left to the user or a key
   - [ ] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
-  - [ ] `\pagenumbering` no longer redefined
+  - [x] `\pagenumbering` no longer redefined
 
 ---
 
