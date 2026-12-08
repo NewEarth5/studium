@@ -5,20 +5,20 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stuloe}
+\SHOWLIST{loe}
 \stulistofequations
 \stuchapter{Equations}
 \begin{stuequation}[label=first, name=First equation]
   E = mc^2
 \end{stuequation}
-\begin{stuequation*}[name=Equation without label. Second sentence.]
+\begin{stuequation*}
   a = b
 \end{stuequation*}
 \begin{stuequation}[label=aligned, name=Aligned equation]
   x &= 1 \\
   y &= 2
 \end{stuequation}
-\begin{stuequation}[label=star]
+\begin{stuequation}[label=star, name=Starred label. Second sentence.]
   c = d
 \end{stuequation}
 \begin{stuequation*}

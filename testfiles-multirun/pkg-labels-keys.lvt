@@ -9,9 +9,9 @@
 \hbadness=10000
 \begin{document}
 \START
-\SHOWLIST{stulof}
-\SHOWLIST{stulot}
-\SHOWLIST{stulop}
+\SHOWLIST{lof}
+\SHOWLIST{lot}
+\SHOWLIST{lop}
 \stutableofcontents
 \stulistoffigures
 \stulistoftables

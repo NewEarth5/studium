@@ -7,10 +7,10 @@
 \begin{document}
 \START
 \SHOWLIST{stutoc}
-\SHOWLIST{stulof}
-\SHOWLIST{stulot}
-\SHOWLIST{stulop}
-\SHOWLIST{stuloe}
+\SHOWLIST{lof}
+\SHOWLIST{lot}
+\SHOWLIST{lop}
+\SHOWLIST{loe}
 \stutableofcontents
 \stulistoffigures
 \stulistoftables*

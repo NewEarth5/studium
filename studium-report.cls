@@ -412,6 +412,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% REQUIRED PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DESCRIPTION %%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% modules={!<module>} (0.8.0): a module the class needs stays loaded.
+\msg_new:nnn { studium-report } { module-required } {
+  The~class~needs~the~module~'#1':~'!#1'~in~modules={...}~is~ignored.
+}
+\clist_map_inline:Nn \c__studium_report_modules_clist {
+  \exp_args:NV \clist_if_in:nnT \l__studium_report_modules_tl { !#1 } {
+    \msg_warning:nnn { studium-report } { module-required } {#1}
+  }
+}
 \use:e {                                           %                                %
   \exp_not:N \RequirePackage [                     % My custom package              %
     modules = { \exp_not:V \l__studium_report_modules_tl ,      % - Modules: the chosen    %
@@ -1289,17 +1298,17 @@
 }
 \prop_const_from_keyval:Nn \c__studium_report_listof_names_prop {
   stucontents = stutoc,
-  stulistfigure = stulof,
-  stulisttable = stulot,
-  stulistprogram = stulop,
-  stulistequation = stuloe
+  stulistfigure = lof,
+  stulisttable = lot,
+  stulistprogram = lop,
+  stulistequation = loe
 }
 \prop_const_from_keyval:Nn \c__studium_report_listof_extensions_prop {
   stutoc = toc,
-  stulof = lof,
-  stulot = lot,
-  stulop = lop,
-  stuloe = loe
+  lof = lof,
+  lot = lot,
+  lop = lop,
+  loe = loe
 }
 \cs_new_protected:Npn \__studium_report_listof:nn #1#2 {
   \group_begin:
@@ -1309,6 +1318,11 @@
     \__studium_report_front_heading:n { \use:c { #2 name } }
     \__studium_report_front_label:ne {#2} { \prop_item:Ne \c__studium_report_listof_extensions_prop { \prop_item:Nn \c__studium_report_listof_names_prop {#2} } }
     \addvspace { 20pt }
+    % The lines of LaTeX's figure and table entries (also those of a figure
+    % with \caption) in the look of studium (0.8.1).
+    \cs_set:Npn \numberline ##1 { \makebox [ 3.5em ] [l] {##1} }
+    \cs_set_eq:NN \l@figure \l@stufigure
+    \cs_set_eq:NN \l@table \l@stutable
     \@starttoc {\prop_item:Nn \c__studium_report_listof_names_prop {#2}}
     \IfBooleanF {#1} {
       \studium_add_to_toc:ee { \studium_highest_level: } { \exp_not:c { #2 name } }

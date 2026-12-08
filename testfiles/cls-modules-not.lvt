@@ -1,0 +1,13 @@
+% cls-modules-not: modules={!<module>} with the class (roadmap 0.8.0): a
+% module the class needs (bib) stays loaded, with a warning; another one
+% (units) is not loaded.
+\input{regression-test}
+\documentclass[modules={!bib, !units}]{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\TEST{Loaded}{%
+  \TYPE{biblatex: \IfPackageLoadedTF{biblatex}{yes}{no},
+    siunitx: \IfPackageLoadedTF{siunitx}{yes}{no}}%
+}
+\END

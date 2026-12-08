@@ -19,7 +19,7 @@ File: images/wide.png Graphic file (type png)
 <images/tall.png, id=29, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
-THE: part=[] chapter=[1] section=[1.1] subsection=[1.1.1] subsubsection=[1.1.1.1] figure=[1.2] subfigure=[1.2.] table=[1.1] program=[1.0] equation=[1.0]
+THE: part=[] chapter=[1] section=[1.1] subsection=[1.1.1] subsubsection=[1.1.1.1] figure=[1.2] subfigure=[1.2] table=[1.1] program=[1.0] equation=[1.0]
 [1
  <./images/wide.png (PNG copy)> <./images/tall.png (PNG copy)>]
 COUNTERS: part=0, chapter=2, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=2 (2)

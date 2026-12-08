@@ -1,0 +1,34 @@
+% cls-standard-lists (0.8.1): the studium floats use LaTeX's counters and
+% files.  \stufigure and a figure with \caption share the counter figure
+% (1.1, 1.2) and the file .lof; \stulistoffigures shows both in the studium
+% look, \listoffigures in the look of the class; the same for tables.
+\input{regression-test}
+\documentclass{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\SHOWLIST{lof}
+\SHOWLIST{lot}
+\stulistoffigures
+\stulistoftables
+\stuchapter{Floats}
+\stufigure[label=one, width=0.3]{wide.png}{Studium figure}
+\begin{figure}[h]
+  \centering
+  \rule{1cm}{1cm}
+  \caption{Plain figure}\label{fig:plain}
+\end{figure}
+\stufigure[label=two, width=0.2]{tall.png}{Second studium figure}
+\begin{stutable}[label=t]{c}{Studium table}
+  a
+\end{stutable}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{c}b\end{tabular}
+  \caption{Plain table}
+\end{table}
+\SHOWREF{fig:one}\SHOWREF{fig:plain}\SHOWREF{fig:two}
+\TEST{Counters}{\TYPE{figure=\the\value{figure}, stufigure=\the\value{stufigure},
+  table=\the\value{table}, \thefigure, \thetable}}
+\listoffigures
+\end{document}

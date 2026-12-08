@@ -1,13 +1,13 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- pkg-program.stulop (start) ---------
-(pkg-program.stulop)
+-------- pkg-program.lop (start) ---------
+(pkg-program.lop)
 \contentsline {stuprogram}{\makebox [3.5em][l]{1.1}\stucleanfirstline {A short Python program.}}{1}{stuprogram.1.1}%[nl]
 \contentsline {stuprogram}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Short.}}{1}{stuprogram.1.2}%[nl]
 \contentsline {stuprogram}{\makebox [3.5em][l]{1.3}\stucleanfirstline {A long program, typeset in the text flow.}}{2}{stuprogram.1.3}%[nl]
 \contentsline {stuprogram}{\makebox [3.5em][l]{1.5}\stucleanfirstline {Lines 3 to 5.}}{4}{stuprogram.1.5}%[nl]
--------- pkg-program.stulop (end) -----------
-(pkg-program.stulop
+-------- pkg-program.lop (end) -----------
+(pkg-program.lop
 [1
 ]
 [1

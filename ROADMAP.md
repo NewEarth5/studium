@@ -101,20 +101,6 @@ page, structure and look**, with its own rules and features.
 
 ---
 
-## 0.8.1 Standard floats and references (rest)
-
-Open items of 0.8.1, carried into 0.8.2 (they wait for decisions).
-
-### Package
-
-- [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix (from 0.8.0: floats and equations here, sectioning in 0.8.2)
-- [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
-- [ ] Standard `\listoffigures`, `\listoftables`, list of listings
-- [ ] Reference names from the counter (`\@currentcounter`), labels kept as typed
-- [ ] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content
-
----
-
 ## 0.8.2 Standard sectioning and dependencies
 
 ### Report class

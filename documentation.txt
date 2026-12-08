@@ -45,6 +45,10 @@
 %     bibliography=false (since 0.8.2, package and class, only when loading):       %
 %     no bibliography, so the module bib (biblatex, csquotes) is not loaded,        %
 %     even with modules=all; \stubibliography is then an error.                     %
+%     A module marked ! is left out (since 0.8.0): modules={!chem, !bib} loads      %
+%     every module but chem and bib. The items are read in order; a list that       %
+%     starts with ! starts from all; modules={floats, math, !table} loads figure    %
+%     and math.  With the class, a module it needs stays loaded (warning).          %
 %     Each module can also be loaded alone, without studium.sty:                    %
 %       \usepackage{studium-table}                                                  %
 %     - studium-core: options, messages, words, sectioning levels, numbering,       %
@@ -101,7 +105,7 @@
 %     A value containing a command (fontsize=\small) cannot be a class option:      %
 %     use \stusetup.                                                                %
 %                                                                                   %
-% \stusetup{<keys>}                                                                 %
+% \stusetup[<setting>]{<keys>}                                                      %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Sets the options of studium after loading: paths, position, toc, size,        %
@@ -117,6 +121,9 @@
 %     (\documentclass[french]{article}) is used instead of british; when            %
 %     babel or polyglossia is loaded before studium, studium does not load          %
 %     babel and lang is ignored (warning).                                          %
+%     With <setting> (since 0.8.0), the keys are those of that setting:             %
+%     \stusetup[position]{figure=h, table=b} = \stusetup{position={figure=h,        %
+%     table=b}}.                                                                    %
 %     Module settings (since 0.8.0): the settings of one module together, when      %
 %     loading or with \stusetup; they set the same values as paths, position and    %
 %     size (the last key given wins):                                               %
@@ -173,10 +180,9 @@
 %       not allowed). Declaring a name again warns and replaces it.                 %
 %     \stuvalues{<file>}: reads a file of \stuvalue lines (the values file).        %
 %     \val[<keys>]{<name>}: recall a value (number and unit); keys num (the         %
-%       number only), unit (the unit only), name (the name), pm (with the           %
-%       uncertainty) (since 0.8.0, replacing \valnum, \valunit and                  %
-%       \val[uncertainty]). \valname and \valsymbol (in math) give the name and     %
-%       the symbol.                                                                 %
+%       number only), unit (the unit only), name (the name), symbol (the symbol,    %
+%       in math), pm (with the uncertainty) (since 0.8.0: one command, replacing    %
+%       \valnum, \valunit, \valname, \valsymbol and \val[uncertainty]).             %
 %     Keys of \stuqty and \val:                                                     %
 %     - system=<SI|imperial|<system>|none>: overrides the option units=;            %
 %     - display=converted|original|both (both: converted, then the original in      %
@@ -349,6 +355,11 @@
 %     do not add that line.                                                         %
 %     Their labels are fixed: 'toc', 'lof', 'lot', 'lop' and 'loe' (the first       %
 %     one of each kind). \sturef{lof} writes "List of Figures".                     %
+%     Since 0.8.1 figures and tables use LaTeX's counters (figure, table) and       %
+%     files (.lof, .lot, in the format of \caption): a figure with \caption is      %
+%     numbered with them and listed by \stulistoffigures (studium look);            %
+%     \listoffigures also works (look of the class). Programs and equations         %
+%     use .lop and .loe.                                                            %
 %                                                                                   %
 % \stubibliography                                                                  %
 % \stubibliography*                                                                 %
@@ -490,6 +501,8 @@
 %                             size={subfigure=...}).                                %
 %                             'label=<label>' gives this subfigure the label        %
 %                             fig:<label> instead of fig:<group>:<letter>.          %
+%                             A subfigure is numbered 1.4b (since 0.8.1;            %
+%                             before: 1.4.b).                                       %
 %     - <file>: name of the image with the extension (.svg, .png, .jpeg, ...).      %
 %               File must be located in the folder set by the class option          %
 %               'images'.                                                           %
@@ -587,7 +600,7 @@
 %                                                                                   %
 % \begin{stuequation}[label=<label>, name=<name>, sub]                              %
 % \end{stuequation}                                                                 %
-% \begin{stuequation*}[name=<name>]                                                 %
+% \begin{stuequation*}                                                              %
 % \end{stuequation*}                                                                %
 %   Description:                                                                    %
 %   ------------                                                                    %
@@ -598,6 +611,8 @@
 %     counter with equation, align and gather (numbered as the objects of           %
 %     studium, e.g. 1.2), \eqref works and a \label inside the environment          %
 %     is a label of the equation.                                                   %
+%     Since 0.8.1 that \label gets the prefix eq: (\label{u} is eq:u;               %
+%     \label{eq:u} stays as typed).                                                 %
 %     [<keys>] is read only when "[" touches \begin{stuequation} (no space and      %
 %     no line break between them); a bracket after a space or a line break is       %
 %     part of the formula, e.g. a commutator [A, B] = AB - BA.                      %
@@ -608,9 +623,10 @@
 %                   number per line (1.2a, 1.2b, ...); label= labels the            %
 %                   group (1.2), a \label on a line labels that line,               %
 %                   \notag leaves a line without number.                            %
-%     - name=<name> (optional): adds a line in the list of equations (without       %
-%                               a number for stuequation*). Without it, the         %
-%                               equation is not listed.                             %
+%     - name=<name> (optional, stuequation only): adds a line in the list of        %
+%                               equations. Without it, the equation is not          %
+%                               listed. stuequation* is never listed (since         %
+%                               0.8.1: name= is an error).                          %
 %                                                                                   %
 % \begin{stutable}[<options>]{<columns>}[<short>]{<caption>}[<position>]            %
 % \end{stutable}                                                                    %
@@ -662,6 +678,8 @@
 %     sorted and grouped by type: "Figures 1.1 and 1.3", "Figures 1.1 to 1.4"       %
 %     (three or more consecutive numbers), "Figure 1.1 and Table 1.1". Names        %
 %     and numbers are links. \stuseeref adds "see" ("see Figure 1.2").              %
+%     Since 0.8.1 the prefix and "see" are inside the link (one label:              %
+%     "see Figure 1.2" is one link).                                                %
 %     \Sturef starts a sentence: its first name is capitalised and no name is       %
 %     abbreviated.                                                                  %
 %     The names follow the language (zref-clever's language files; studium          %

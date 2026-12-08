@@ -15,7 +15,7 @@ l. ...
 TEST 2: After two chapters: unchanged until the next run
 ============================================================
 FLAGS: part=T, chapter=F, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=stupart
-THE: part=[0] chapter=[0] section=[0] subsection=[0] subsubsection=[0] figure=[0.0] subfigure=[0.0.] table=[0.0] program=[0.0] equation=[0.0]
+THE: part=[0] chapter=[0] section=[0] subsection=[0] subsubsection=[0] figure=[0.0] subfigure=[0.0] table=[0.0] program=[0.0] equation=[0.0]
 ============================================================
 [2
 ]

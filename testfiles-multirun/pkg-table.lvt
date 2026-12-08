@@ -11,7 +11,7 @@
 \let\rowcolors\SPYrowcolors
 \begin{document}
 \START
-\SHOWLIST{stulot}
+\SHOWLIST{lot}
 \stulistoftables
 \stuchapter{Tables}
 \begin{stutable}[label=default]{|c|c|}{Default keys.}

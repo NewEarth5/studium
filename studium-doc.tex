@@ -244,6 +244,12 @@ loaded alone, without \file{studium.sty}:
 \usepackage[modules={figure, math}]{studium}
 \usepackage{studium-table}
 \end{code}
+A module marked \texttt{!} is left out\since{0.8.0}: \verb|modules={!chem, !bib}|
+loads every module but \pkg{chem} and \pkg{bib}. The items are read in
+order: a list that starts with \texttt{!} starts from \texttt{all}, and
+\verb|modules={floats, math, !table}| loads \pkg{figure} and \pkg{math}.
+With \pkg{studium-report}, a module the class needs (\pkg{figure},
+\pkg{bib}) stays loaded, with a warning.
 
 \begin{center}
 \small
@@ -299,7 +305,7 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
 
 \begin{syntax}
 \textbackslash usepackage[\meta{keys}]\{studium\}
-\textbackslash stusetup\marg{keys}
+\textbackslash stusetup\oarg{setting}\marg{keys}
 \end{syntax}
 
 \begin{keys}
@@ -347,6 +353,10 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
 \cs{stusetup} accepts every key except \opt{modules}, \opt{lang} and the
 keys of packages that have no setup command (these can only be given when
 loading; giving them later is an error). An unknown key is an error.
+With \meta{setting}, the keys are those of that setting, which is not
+repeated\since{0.8.0}: \verb|\stusetup[position]{figure=h, table=b}| is
+\verb|\stusetup{position={figure=h, table=b}}|, and
+\verb|\stusetup[figure]{position=H, path=fig/}| sets two figure settings.
 
 \subsection{Module settings}\label{sec:module-settings}\since{0.8.0}
 
@@ -549,6 +559,9 @@ See \sturef{fig:wide}.
 \texttt{label=}\meta{label}, the figure is \texttt{fig:}\meta{label} and its
 subfigures \texttt{fig:}\meta{label}\texttt{:a}, \texttt{:b}, \dots;
 without a label they have none. \opt{short} works as for \cs{stufigure}.
+A subfigure is numbered with its letter right after the number of the
+figure\since{0.8.1}: 1.4b. Its own \texttt{label=} (\texttt{fig:}\meta{label})
+follows its content when the subfigures are reordered.
 
 \cs{stusubfigure} has the options \opt{width}, \opt{height}, \opt{base} and
 \opt{natural} of \cs{stufigure}, relative to the subfigure (\texttt{width=1}
@@ -698,7 +711,7 @@ Pseudocode written with the commands of \pkg{clrscode3e} (\cs{li},
 \section{Equations}\label{sec:equations}
 \begin{syntax}
 \textbackslash begin\{stuequation\}[label=\meta{label}, name=\meta{name}, sub] ... \textbackslash end\{stuequation\}
-\textbackslash begin\{stuequation*\}[name=\meta{name}] ... \textbackslash end\{stuequation*\}
+\textbackslash begin\{stuequation*\} ... \textbackslash end\{stuequation*\}
 \end{syntax}
 An equation, possibly on several lines aligned with \texttt{\&} and
 separated by \verb|\\|. \env{stuequation} is numbered (one number for the
@@ -706,7 +719,10 @@ whole block); \env{stuequation*} is not. \env{stuequation} is \LaTeX's
 \env{equation}\since{0.8.1}: it shares its counter with \env{equation},
 \env{align} and \env{gather} (numbered as the other objects, for example
 1.2), \verb|\eqref| works and a \verb|\label| inside it labels the
-equation. The keys are read only when the
+equation, with the prefix \texttt{eq:} like \texttt{label=}\since{0.8.1}
+(\verb|\label{u}| gives \texttt{eq:u}; \verb|\label{eq:u}| stays as
+typed). \env{stuequation*} is never in the list of equations and takes no
+keys\since{0.8.1}. The keys are read only when the
 bracket touches \verb|\begin{stuequation}| (no space and no line break between
 them): a bracket after a space or a line break belongs to the formula, so
 \verb|\begin{stuequation}| followed by a new line starting with
@@ -714,8 +730,8 @@ them): a bracket after a space or a line break belongs to the formula, so
 \begin{keys}
   \item[label=\meta{label}] the label \texttt{eq:}\meta{label}
     (\env{stuequation} only).
-  \item[name=\meta{name}] adds a line to the list of equations (without a
-    number for \env{stuequation*}). Without it, the equation is not listed.
+  \item[name=\meta{name}] (\env{stuequation} only) adds a line to the list
+    of equations. Without it, the equation is not listed.
   \item[sub] (\env{stuequation} only)\since{0.8.1} an equation group: one
     number per line (1.2a, 1.2b, \dots); \texttt{label=} labels the group
     (1.2), a \verb|\label| on a line labels that line and \verb|\notag|
@@ -744,6 +760,8 @@ counter of the object (figure, table, equation, program, part, chapter,
 section; any label of studium in an annex is an annex), not from the label,
 so a \cs{label} after a standard counter (an \env{enumerate} item, a
 \cs{section} of another class) works too. Names and numbers are links.
+The prefix and ``see'' are part of the link\since{0.8.1}: with one label,
+``see Figure~1.2'' is a single link.
 
 Several labels, separated by commas, are sorted and grouped by type; three
 or more consecutive numbers become a range:
@@ -832,7 +850,6 @@ option \opt{units} of the document, or of the key \opt{system}.
 \textbackslash stuvalue\oarg{keys}\marg{name}\marg{number or expression}\marg{unit}
 \textbackslash stuvalues\marg{file}
 \textbackslash val\oarg{keys}\marg{name}
-\textbackslash valname\marg{name} \ \textbackslash valsymbol\marg{name}
 \end{syntax}
 \cs{stuvalue} declares a value. Its keys are
 \texttt{uncertainty=}\meta{number}, \texttt{symbol=}\meta{math} and
@@ -845,9 +862,8 @@ numbers, not text). Declaring a name again warns and replaces it.
 
 \cs{val} recalls the number and the unit; with the key \opt{num} only the
 number (\verb|\val[num]{g}|), with \opt{unit} only the unit, with
-\opt{name} the name; \opt{pm} also shows the uncertainty
-(\verb|\val[pm]{g}|).\since{0.8.0} \cs{valname} gives the name and
-\cs{valsymbol} the symbol (in math).
+\opt{name} the name, with \opt{symbol} the symbol (in math); \opt{pm}
+also shows the uncertainty (\verb|\val[pm]{g}|).\since{0.8.0}
 
 \subsection{Keys of \cs{stuqty} and \cs{val}}
 \begin{keys}
@@ -900,8 +916,8 @@ In the new system, \meta{number in target} $=$ \meta{number} $\times$
   {g}{9.81}{\metre\per\second\squared}
 \stuvalue[symbol=m]{m}{2.50}{\kilogram}
 \stuvalue[symbol=F]{F}{m * g}{\newton}
-The \valname{g} $\valsymbol{g} = \val[pm]{g}$ gives
-$\valsymbol{F} = \val{F}$ (\val[system=imperial]{F}).
+The \val[name]{g} $\val[symbol]{g} = \val[pm]{g}$ gives
+$\val[symbol]{F} = \val{F}$ (\val[system=imperial]{F}).
 
 \DeclareSIUnit\dyne{dyn}
 \stunewunitsystem{cgs}{\metre = {\centi\metre, 100},
@@ -1208,6 +1224,16 @@ classes, so headers made with fancyhdr can show them.
 Each starts a new page and adds a line to the table of contents; the starred
 forms (\cs{stuabstract*}, \dots) do not. The fixed labels are given at the
 first use only. \verb|\sturef{lof}| writes ``List of Figures''.
+
+The figures and tables of studium use \LaTeX's counters and files\since{0.8.1}:
+\cs{stufigure} steps the counter \texttt{figure} and writes its line to
+\file{\textbackslash jobname.lof} as \cs{caption} does (\texttt{table} and
+\file{.lot} for tables). A \env{figure} with \cs{caption} is numbered in the
+same sequence and appears in \cs{stulistoffigures}, in the look of
+studium; \cs{listoffigures} also works, in the look of the class.
+Programs and equations have their own files, \file{.lop} and \file{.loe}.
+The commands and environments of studium keep their names: they change the
+standard floats too much to replace \env{figure} and \env{table}.
 
 \subsection{Annexes}\label{sec:annexes}
 \begin{syntax}

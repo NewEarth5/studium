@@ -259,7 +259,7 @@ Completed box being shipped out [1]
 .........\glue(\rightskip) 0.0
 ........\glue 0.0
 ........\pdfcolorstack 0 pop
-........\write1{\@writefile{stulof}{\protect \contentsline {stufigure}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {A figure caption that is long enough to wrap onto a second line of text in the caption box.}}{\thepage }{stufigure.1.1}\protected@file@percent }}
+........\write1{\@writefile{lof}{\protect \contentsline {figure}{\protect \numberline {1.1}\stucleanfirstline {A figure caption that is long enough to wrap onto a second line of text in the caption box.}}{\thepage }{stufigure.1.1}\protected@file@percent }}
 .......\penalty 10000
 .......\glue(\parfillskip) 0.0
 .......\glue(\rightskip) 0.0 plus 1.0fil
@@ -393,7 +393,7 @@ Completed box being shipped out [1]
 .........\glue(\rightskip) 0.0
 ........\glue 0.0
 ........\pdfcolorstack 0 pop
-........\write1{\@writefile{stulot}{\protect \contentsline {stutable}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {A table.}}{\thepage }{stutable.1.1}\protected@file@percent }}
+........\write1{\@writefile{lot}{\protect \contentsline {table}{\protect \numberline {1.1}\stucleanfirstline {A table.}}{\thepage }{stutable.1.1}\protected@file@percent }}
 .......\penalty 10000
 .......\glue(\parfillskip) 0.0
 .......\glue(\rightskip) 0.0 plus 1.0fil
@@ -463,7 +463,7 @@ Completed box being shipped out [1]
 ..........\kern -10.0
 .........\mathoff
 ........\glue(\tabskip) 0.0
-......\write1{\@writefile{stuloe}{\protect \contentsline {stuequation}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {Equation}}{\thepage }{equation.1.1}\protected@file@percent }}
+......\write1{\@writefile{loe}{\protect \contentsline {stuequation}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {Equation}}{\thepage }{equation.1.1}\protected@file@percent }}
 .....\kern195.61613
 .....\hbox(7.49817+2.49939)x20.55054, display
 ......\hbox(7.49817+2.49939)x20.55054

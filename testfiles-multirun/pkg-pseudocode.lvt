@@ -7,7 +7,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stulop}
+\SHOWLIST{lop}
 \stulistofprograms
 \stuchapter{Pseudocode}
 \begin{stupseudocode}[label=insertion]{Insertion sort. Second sentence.}

@@ -102,7 +102,7 @@ TEST 6: Initial state
 ============================================================
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 FLAGS: part=F, chapter=F, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=stusubsubsection
-THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[] figure=[0] subfigure=[0.] table=[0] program=[0] equation=[0]
+THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[] figure=[0] subfigure=[0] table=[0] program=[0] equation=[0]
 ============================================================
 ============================================================
 TEST 7: Font encoding and page geometry

@@ -11,8 +11,9 @@ yet, with the version that should address them).
 
 ## [0.8.2] - unreleased (branch `v0.8.2`)
 
-Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
-from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
+Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
+from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
+merged in, and its section is removed from `ROADMAP.md`.
 
 ### Polish of the 0.8.2 work
 
@@ -85,9 +86,59 @@ from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
   can still set another version.
 - New tests `pkg-lang-classoption`, `pkg-babel-preloaded`.
 
-## [0.8.1] - unreleased (branch `v0.8.1`, incomplete)
+## [0.8.1] - unreleased (branch `v0.8.1`)
 
 Standard floats and references (roadmap 0.8.1).
+
+### Studium floats on LaTeX's counters and files (roadmap 0.8.1)
+
+Alex's question: can studium use LaTeX's counters and files (`.lof` instead
+of `.stulof`) and keep its look? Yes. The compromise kept here: the studium
+commands keep their names and look, and share LaTeX's counters and files.
+
+- `stufigure` and `stutable` are the counters `figure` and `table` of the
+  class (the same registers, as `stuequation` is `equation` since 0.8.1);
+  `\thefigure`/`\thetable` are studium's numbers and `\theHfigure`/
+  `\theHtable` give unique hyperref anchors.
+- Their list lines go to `\jobname.lof` and `\jobname.lot` in LaTeX's
+  format (`\contentsline{figure}{\numberline{1.2}...}`) instead of `.stulof`
+  and `.stulot`. A plain `figure` with `\caption` is numbered in the same
+  sequence and appears in `\stulistoffigures` (studium look:
+  `\l@figure` and `\numberline` are set to studium's inside the list);
+  `\listoffigures` works too, in the look of the class.
+- Programs and equations: `.lop` and `.loe` (were `.stulop`, `.stuloe`).
+- New test `cls-standard-lists`; the tests that show a list file read the
+  new names.
+
+### Sub-floats numbered 1.4b (roadmap 0.8.1, "Sub-floats labelled the LaTeX way")
+
+- Sub-figures and sub-tables are numbered with the letter right after the
+  number of the float: 1.4b (before: 1.4.b), in references and anchors.
+- Each sub-figure and sub-table already takes its own `label=` (`fig:<label>`,
+  `tab:<label>`), so a reference follows its content when the sub-floats are
+  reordered; the automatic `fig:<group>:<letter>` stays for those without one.
+- New test `pkg-subfig-number`; logs that show sub-float numbers updated.
+
+### "see" and the prefix inside the link (roadmap 0.8.1)
+
+- `\sturef[prefix=...]` and `\stuseeref`: the prefix and "see" are now part
+  of the link. With one label, "see Figure 1.2" is a single link (the
+  reference is typeset by `\zcref[nohyperref]` inside `\hyperref`); with
+  several, the prefix is linked to the first label, next to the link of its
+  name.
+- Logs of the reference tests show the link starting before the prefix.
+
+### Equation labels keep their prefix; `stuequation*` never listed (roadmap 0.8.1)
+
+- A `\label` typed inside `stuequation` (also on a line of a group) gets the
+  prefix `eq:` like `label=`: `\label{u}` gives `eq:u`; `\label{eq:u}` stays
+  as typed. Labels of every object keep their prefix (Alex's decision:
+  labels are not kept as typed).
+- `stuequation*` is never in the list of equations: `name=` is now the error
+  `equation-star-name`, and its anchor `stuequation*.<n>` (only used by its
+  list line) is removed.
+- New test `pkg-equation-prefix`; `pkg-equation` and `demo-stuequation` no
+  longer give `name=` to `stuequation*`.
 
 ### Equation groups (roadmap 0.8.1)
 
@@ -194,6 +245,34 @@ Standard floats and references (roadmap 0.8.1).
 
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 (no compatibility layer before 1.0).
+
+### `modules={!<module>}` (roadmap 0.8.0)
+
+- A module marked `!` is left out: `modules={!chem, !bib}` loads every
+  module but chem and bib (before, leaving one out meant listing all the
+  others). Items are read in order; a list that starts with `!` starts from
+  `all`; removing `figure` or `table` keeps the other one of `floats`; an
+  unknown module after `!` is the usual `module-unknown` error.
+- studium-report: a module the class needs (`figure`, `bib`) stays loaded,
+  with the warning `module-required`.
+- New tests `pkg-modules-not`, `cls-modules-not`.
+
+### One `\val` (roadmap 0.8.0)
+
+- `\valname{<name>}` and `\valsymbol{<name>}` are removed: `\val[name]{<name>}`
+  gives the name and the new key `\val[symbol]{<name>}` the symbol (in
+  math). `\val` is now the only command that recalls a value (with `num`,
+  `unit`, `name`, `symbol`, `pm`).
+- Manual, `documentation.txt`, `demo-units`, `studium.cwl`, test `pkg-units`
+  and `cls-doc-interface` updated.
+
+### `\stusetup[<setting>]` (roadmap 0.8.0)
+
+- `\stusetup` takes an optional setting: the keys are then those of that
+  setting, which is not repeated. `\stusetup[position]{figure=h, table=b}`
+  is `\stusetup{position={figure=h, table=b}}`; any key that takes keys
+  works (`paths`, `toc`, `size`, `ref`, a module: `\stusetup[figure]{...}`).
+- New test `pkg-stusetup-setting`.
 
 ### Speed and messages (roadmap 0.8.0, "Faster commands", "Clearer messages")
 - **Faster**: no regular expression in code that runs at every call.

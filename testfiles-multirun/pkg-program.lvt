@@ -11,7 +11,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stulop}
+\SHOWLIST{lop}
 \stulistofprograms
 \stuchapter{Programs}
 \stuprogram[label=hello]{hello.py}{python}{A short Python program.}

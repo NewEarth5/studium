@@ -11,7 +11,7 @@
 \newcommand\SHOWSUB{\typeout{SUBTABLE: table=\the\c@stutable, subtable=\the\c@stusubtable}}
 \begin{document}
 \START
-\SHOWLIST{stulot}
+\SHOWLIST{lot}
 \stulistoftables
 \stuchapter{Subtables}
 \begin{stusubtab}[label=two]{Two sub-tables.}

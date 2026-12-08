@@ -49,6 +49,7 @@
 % A single label of a word (abst, intro, toc, lof, lot, lop, loe, bib) gives the    %
 % word alone, linked.                                                               %
 % \stuseeref[prefix=<text>]{<labels>}: the same, preceded by babel's \seename.      %
+% The prefix and "see" are inside the link (one label: "see Figure 3" is one link). %
 % The counters of studium have the types of the standard counters (stufigure is     %
 % a figure, ...), a program is a "program", every studium label in an annex an      %
 % "annex".                                                                          %
@@ -341,11 +342,35 @@
     \seq_map_inline:Nn \c__studium_ref_words_seq { \__studium_ref_word:nn ##1 }
   }
   \tl_if_empty:NTF \l__studium_ref_word_tl {
-    #1
     \__studium_ref_options:
-    \use:e {
-      \exp_not:N \zcref [ \exp_not:V \l__studium_ref_options_tl ]
-        { \exp_not:V \l__studium_ref_labels_clist }
+    % The prefix ("see" of \stuseeref) is inside the link (0.8.1): one label,
+    % one link "see Figure 3"; several labels, the prefix is linked to the
+    % first one, next to the link of its name.
+    % (An undefined label: as before, \zcref warns once.)
+    \bool_lazy_and:nnTF
+      { \int_compare_p:nNn { \clist_count:N \l__studium_ref_labels_clist } = { 1 } }
+      { \cs_if_exist_p:c { r@ \clist_item:Nn \l__studium_ref_labels_clist { 1 } } }
+    {
+      \use:e {
+        \exp_not:N \hyperref [ \clist_item:Nn \l__studium_ref_labels_clist { 1 } ] {
+          \exp_not:n {#1}
+          \exp_not:N \zcref [ \exp_not:V \l__studium_ref_options_tl , nohyperref ]
+            { \exp_not:V \l__studium_ref_labels_clist }
+        }
+      }
+    } {
+      \tl_if_blank:nF {#1} {
+        \cs_if_exist:cTF { r@ \clist_item:Nn \l__studium_ref_labels_clist { 1 } } {
+          \use:e {
+            \exp_not:N \hyperref [ \clist_item:Nn \l__studium_ref_labels_clist { 1 } ]
+              { \exp_not:n {#1} }
+          }
+        } {#1}
+      }
+      \use:e {
+        \exp_not:N \zcref [ \exp_not:V \l__studium_ref_options_tl ]
+          { \exp_not:V \l__studium_ref_labels_clist }
+      }
     }
     \str_if_eq:VnT \l__studium_ref_where_tl { auto } { \__studium_ref_where: }
   } {

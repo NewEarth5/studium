@@ -1,0 +1,48 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: position
+============================================================
+VAR l__studium_position_figure_tl=[h]
+VAR l__studium_position_table_tl=[b]
+VAR l__studium_path_images_tl=[images/]
+VAR l__studium_path_code_tl=[code/]
+============================================================
+============================================================
+TEST 2: paths
+============================================================
+VAR l__studium_position_figure_tl=[htbp]
+VAR l__studium_position_table_tl=[htbp]
+VAR l__studium_path_images_tl=[fig/]
+VAR l__studium_path_code_tl=[src/]
+============================================================
+============================================================
+TEST 3: module
+============================================================
+VAR l__studium_position_figure_tl=[H]
+VAR l__studium_position_table_tl=[htbp]
+VAR l__studium_path_images_tl=[img/]
+VAR l__studium_path_code_tl=[code/]
+============================================================
+============================================================
+TEST 4: without the optional argument
+============================================================
+VAR l__studium_position_figure_tl=[t]
+VAR l__studium_position_table_tl=[htbp]
+VAR l__studium_path_images_tl=[images/]
+VAR l__studium_path_code_tl=[code/]
+============================================================
+============================================================
+TEST 5: unknown key
+============================================================
+studium issue (error, page 1): studium/key-unknown: postion
+! Package studium Error: Unknown option 'postion' for figure={...}. Did you
+(studium)                mean 'position'? Valid options: position, size,
+(studium)                subsize, path.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================

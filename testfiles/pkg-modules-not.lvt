@@ -1,0 +1,31 @@
+% pkg-modules-not: modules={!<module>} (roadmap 0.8.0).  Items are read in
+% order; a list that starts with ! starts from all; removing figure or table
+% removes floats; an unknown module after ! is the usual error.
+\input{regression-test}
+\documentclass{article}
+\usepackage[modules={!chem, !bib}]{studium}
+\input{mytest-helpers}
+\ExplSyntaxOn
+\cs_new_protected:Npn \SHOWMODULES #1 {
+  \__studium_modules_set:n {#1}
+  \TYPE { modules = {#1} ~ -> ~ [ \clist_use:Nn \l__studium_modules_clist { , } ] }
+}
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{Loaded}{%
+  \TYPE{biblatex: \IfPackageLoadedTF{biblatex}{yes}{no},
+    mhchem: \IfPackageLoadedTF{mhchem}{yes}{no},
+    siunitx: \IfPackageLoadedTF{siunitx}{yes}{no}}%
+}
+\TEST{Lists}{%
+  \SHOWMODULES{!chem, !bib}%
+  \SHOWMODULES{floats, math, !table}%
+  \SHOWMODULES{! figure}%
+  \SHOWMODULES{!floats, figure}%
+  \SHOWMODULES{all, !units}%
+}
+\TEST{Unknown}{%
+  \SHOWMODULES{!chemistry}%
+}
+\END
