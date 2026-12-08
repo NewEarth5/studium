@@ -3,38 +3,219 @@ Don't change this file in any respect.
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+[1
+ <./images/wide.png (PNG copy)>]
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+[2
+]
 ============================================================
-TEST 1: \cref on package labels
+TEST 1: Types written for cleveref
 ============================================================
-LaTeX Warning: cref reference format for label type `stufigure' undefined on input line ....
+CREF chap:c: [[chapter][1][0]1]
+CREF sec:s: [[section][1][0,1]1.1]
+CREF fig:wide: [[figure][1][0,1]1.1]
+CREF fig:w2: [[figure][2][0,1]1.2]
+CREF tab:t: [[table][1][0,1]1.1]
+CREF fig:w3: [[figure][1][0,2]2.1]
+CREF ann:chap:a: [[appendix][1][0]A]
+CREF ann:sec:as: [[subappendix][1][0,1]A.1]
+============================================================
+============================================================
+TEST 2: \cref and \Cref on package labels
+============================================================
 > \box...=
-\hbox(6.9011+0.0)x26.96564
-.\hbox(6.9011+0.0)x10.85846
-..\T1/cmr/bx/n/10 ?
-..\T1/cmr/bx/n/10 ?
+\hbox(6.8872+1.94397)x29.43726
+.\T1/cmr/m/n/10 ^^\ (ligature fi)
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 .
 .\penalty 10000
 .\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
 .\T1/cmr/m/n/10 1
 .\T1/cmr/m/n/10 .
 .\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
-LaTeX Warning: cref reference format for label type `stuchapter' undefined on input line ....
 > \box...=
-\hbox(6.9011+0.0)x19.18976
-.\hbox(6.9011+0.0)x10.85846
-..\T1/cmr/bx/n/10 ?
-..\T1/cmr/bx/n/10 ?
+\hbox(6.8872+1.94397)x43.90594
+.\T1/cmr/m/n/10 C
+.\T1/cmr/m/n/10 h
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 p
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 r
 .\penalty 10000
 .\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuchapter.1}
+.\pdfcolorstack 0 push {0 g 0 G}
 .\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+0.0)x37.76855
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 b
+.\T1/cmr/m/n/10 l
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stutable.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.63332+0.0)x46.1554
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 c
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stusection.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 ============================================================
 ============================================================
-TEST 2: \sturef still works
+TEST 3: Several labels
+============================================================
+> \box...=
+\hbox(6.8872+1.94397)x68.92761
+.\T1/cmr/m/n/10 ^^\ (ligature fi)
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 .
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.2}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.8872+1.94397)x106.69617
+.\T1/cmr/m/n/10 ^^\ (ligature fi)
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 .
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.2}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.2.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.2.2}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+============================================================
+TEST 4: Annex
+============================================================
+> \box...=
+\hbox(6.8872+1.94397)x50.82092
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 p
+.\T1/cmr/m/n/10 p
+.\kern0.27771
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 x
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuchapter.A}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 A
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+============================================================
+TEST 5: \sturef still works
 ============================================================
 > \box...=
 \hbox(6.8872+1.94397)x44.32251
@@ -58,6 +239,5 @@ TEST 2: \sturef still works
 l. ...
 ============================================================
 [1
- <./images/wide.png (PNG copy)>]
+]
 (compat-cleveref.aux)
-LaTeX Warning: There were undefined references.
