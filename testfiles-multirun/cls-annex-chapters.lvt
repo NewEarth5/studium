@@ -4,15 +4,15 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stuchapter[label=m]{Main}
-\stusection{Main section}
+\SHOWLIST{toc}
+\tableofcontents
+\chapter[label=m]{Main}
+\section{Main section}
 \begin{stuannex}
-\stuchapter[label=a1]{Annex one}
-\stusection[label=as]{Annex section, not in the TOC (annexdepth=0)}
+\chapter[label=a1]{Annex one}
+\section[label=as]{Annex section, not in the TOC (annexdepth=0)}
 \SHOWTHE
-\stuchapter[label=a2]{Annex two}
+\chapter[label=a2]{Annex two}
 \SHOWTHE
 \end{stuannex}
 \SHOWREF{chap:m}\SHOWREF{ann:chap:a1}\SHOWREF{ann:sec:as}\SHOWREF{ann:chap:a2}

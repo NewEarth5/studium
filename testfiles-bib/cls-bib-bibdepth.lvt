@@ -5,9 +5,9 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stuchapter{Chapter}
+\SHOWLIST{toc}
+\tableofcontents
+\chapter{Chapter}
 \cite{art1,book1,web1}
 \stubibliography
 \end{document}

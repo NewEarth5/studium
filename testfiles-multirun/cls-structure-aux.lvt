@@ -4,9 +4,9 @@
 % lines \studium@structure of both files as the previous run left them,
 % then the flags: after three runs nothing asks for another run.
 \begin{filecontents*}[overwrite]{\jobname-inc.tex}
-\stuchapter{Included chapter}
-\stusection{Included section}
-\stusubsection{Included subsection}
+\chapter{Included chapter}
+\section{Included section}
+\subsection{Included subsection}
 \end{filecontents*}
 \input{regression-test}
 \documentclass{studium-report}
@@ -35,15 +35,15 @@
 \begin{document}
 \START
 \SHOWSTRUCTURE
-\stuchapter{One}
-\stusection{One one}
-\stusection{One two}
-\stuchapter{Two}
-\stusection{Two one}
-\stusection{Two two}
+\chapter{One}
+\section{One one}
+\section{One two}
+\chapter{Two}
+\section{Two one}
+\section{Two two}
 \include{\jobname-inc}
-\stuchapter{Three}
-\stusection{Three one}
+\chapter{Three}
+\section{Three one}
 \SHOWFLAGS
 \SHOWTHE
 \end{document}

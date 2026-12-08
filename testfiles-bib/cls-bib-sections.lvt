@@ -7,9 +7,9 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stusection{Section}
+\SHOWLIST{toc}
+\tableofcontents
+\section{Section}
 Citations: \cite{art1,book1,coll1,man1,thesis1,ref1,rep1,web1,pat1,misc1,proc1}.
 \SHOWCOUNTERS
 \stubibliography

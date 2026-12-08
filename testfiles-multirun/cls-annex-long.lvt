@@ -5,16 +5,16 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Main}
+\chapter{Main}
 \begin{stuannex}
-\stuchapter[label=long]{Long annex}
+\chapter[label=long]{Long annex}
 \SHOWCOUNTERS
 \count255=0
 \loop\advance\count255 by 1
   Page \the\count255.\newpage
 \ifnum\count255<30 \repeat
 \SHOWCOUNTERS
-\stuchapter[label=after]{After the long annex}
+\chapter[label=after]{After the long annex}
 \end{stuannex}
 \SHOWREF{ann:chap:long}\SHOWREF{ann:chap:after}
 \end{document}

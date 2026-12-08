@@ -5,8 +5,8 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stutableofcontents
-\stuchapter{Chapter}
+\tableofcontents
+\chapter{Chapter}
 Some text that is long enough to be justified with protrusion and expansion
 active, so that microtype has something to do on this line.
 \stufigure{wide.png}{Figure.}

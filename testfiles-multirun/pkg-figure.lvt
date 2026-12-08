@@ -6,8 +6,8 @@
 \begin{document}
 \START
 \SHOWLIST{lof}
-\stulistoffigures
-\stuchapter{Figures}
+\listoffigures
+\chapter{Figures}
 \stufigure{wide.png}{Default size (height=0.2).}
 \stufigure[width=0.5]{tall.png}[Short caption.]{Long caption, with a comma. And a second sentence.}
 \stufigure[height=0.1, width=0.3]{square.jpg}{Both sizes given.}[t]

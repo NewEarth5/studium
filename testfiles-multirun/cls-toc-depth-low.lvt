@@ -7,10 +7,10 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stusubsection{First subsection}
-\stusubsubsection{Not in the TOC (depth 1)}
-\stusubsection{Second subsection}
+\SHOWLIST{toc}
+\tableofcontents
+\subsection{First subsection}
+\subsubsection{Not in the TOC (depth 1)}
+\subsection{Second subsection}
 \SHOWFLAGS
 \end{document}

@@ -12,8 +12,8 @@
 \begin{document}
 \START
 \SHOWLIST{lop}
-\stulistofprograms
-\stuchapter{Programs}
+\listofprograms
+\chapter{Programs}
 \stuprogram[label=hello]{hello.py}{python}{A short Python program.}
 \stuprogram[label=short, bgcol=white, numbgcol=gray!20]{short.c}{c}[Short.]{Options and short caption. Second sentence.}
 \clearpage

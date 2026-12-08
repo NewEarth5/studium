@@ -5,12 +5,12 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stupart{Main}
+\SHOWLIST{toc}
+\tableofcontents
+\part{Main}
 \cite{art1}
 \begin{stuannex}
-\stupart{Annex}
+\part{Annex}
 Text.
 \end{stuannex}
 \SHOWCOUNTERS

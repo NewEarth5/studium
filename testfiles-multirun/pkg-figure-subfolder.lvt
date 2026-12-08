@@ -6,7 +6,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Subfolders}
+\chapter{Subfolders}
 \stufigure{diagrams/flow.png}{An image in a subfolder.}
 \stufigure{diagrams/mesh.v2.jpg}{A name with two dots.}
 \SHOWREF{fig:flow}\SHOWREF{fig:mesh.v2}

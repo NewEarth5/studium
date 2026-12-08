@@ -8,8 +8,8 @@
 \begin{document}
 \START
 \SHOWLIST{loe}
-\stulistofequations
-\stuchapter{Equations}
+\listofequations
+\chapter{Equations}
 \begin{stuequation}
   u = 1 \label{u}
 \end{stuequation}

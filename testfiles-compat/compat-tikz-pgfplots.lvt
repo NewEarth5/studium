@@ -6,7 +6,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Plots}
+\chapter{Plots}
 \begin{figure}[h]
   \centering
   \begin{tikzpicture}

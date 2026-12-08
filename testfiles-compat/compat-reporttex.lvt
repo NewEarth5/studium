@@ -14,8 +14,8 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stutableofcontents
-\stuchapter[label=c]{Chapitre}
+\tableofcontents
+\chapter[label=c]{Chapitre}
 Texte\footnote{Une note.} avec \enquote{guillemets} et \qty{14.4}{\meter\per\second}.
 \begin{itemize}\item Un \item Deux\end{itemize}
 \stufigure{wide.png}{Vitesse de \qty{0.1}{\meter\per\second}.}

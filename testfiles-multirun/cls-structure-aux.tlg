@@ -9,8 +9,7 @@ cls-structure-aux-inc.aux: \studium@structure {subsection}
 [1
 ] [2
 ]
-(cls-structure-aux-inc.tex
-)
+(cls-structure-aux-inc.tex)
 [3
 ]
 FLAGS: part=F, chapter=T, section=T, subsection=T, subsubsection=F, annex=F, bib=F, highest=stuchapter

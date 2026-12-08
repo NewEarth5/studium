@@ -15,6 +15,38 @@ Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
 from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
 merged in, and its section is removed from `ROADMAP.md`.
 
+### Standard sectioning commands (roadmap 0.8.2, first part)
+
+- `\part`, `\chapter`, `\section`, `\subsection`, `\subsubsection` are
+  studium's: `\stupart`, `\stuchapter`, ... are removed. Same keys as
+  before (`label=`, `number=`, `short=`, `name=` for parts) plus `toc=` (the
+  same as `short=`); an optional argument without `=` is the short title, as
+  in LaTeX (`\section[Short]{Long}`).
+- The TOC is LaTeX's `.toc` file: lines `\contentsline{<level>}{\numberline
+  {<number>}<title>}`, typeset by `\l@part`, `\l@chapter`, ... in the look
+  of studium (the number box `\stu<level>box`). hyperref makes the PDF
+  bookmarks from them. The `.stutoc` file is gone.
+- `\tableofcontents`, `\listoffigures`, `\listoftables`, `\listofprograms`,
+  `\listofequations` replace `\stutableofcontents`, `\stulistoffigures`, ...
+  (same starred forms and fixed labels).
+- The headings below chapter use LaTeX's `\@startsection` (starred: studium
+  keeps its counters, TOC lines and marks): LaTeX's spacing and page-break
+  penalties. A heading with less than five lines of room left goes to the
+  next page.
+- `\thechapter`, `\thesection`, ... are studium's numbers, and LaTeX's
+  counters follow studium's (`\value{chapter}`); a `\label` after a
+  numbered heading gets its number.
+- New class option `structure=auto|part|chapter|section`: the highest level
+  (numbering from it) without reading the source.
+- The source scan (first run without `.aux`) looks for `\part`, `\chapter`,
+  ... and only runs with the class (`\g_studium_sectioning_bool`): a
+  document with the package alone keeps its own `\section` numbering.
+- Fix: the warning `code-engine-listings` now names the reason (the
+  argument was not expanded).
+- Tests: every `\stu<level>` and `\stulistof...` renamed; `\SHOWLIST{toc}`
+  shows the `.toc` file; `cls-rendering-headings` and `cls-rendering-floats`
+  have new box dumps (the headings are built differently).
+
 ### Page layout and link look moved to the class (roadmap 0.8.2)
 
 - `studium.sty` no longer loads geometry by itself: only when the key

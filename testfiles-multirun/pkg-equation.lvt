@@ -6,8 +6,8 @@
 \begin{document}
 \START
 \SHOWLIST{loe}
-\stulistofequations
-\stuchapter{Equations}
+\listofequations
+\chapter{Equations}
 \begin{stuequation}[label=first, name=First equation]
   E = mc^2
 \end{stuequation}

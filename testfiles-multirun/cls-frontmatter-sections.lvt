@@ -6,18 +6,18 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
+\SHOWLIST{toc}
 \SHOWCOUNTERS
 \stuabstract
 Abstract text.
 \SHOWCOUNTERS
-\stutableofcontents
+\tableofcontents
 \SHOWCOUNTERS
 \stuintroduction
 Introduction text.
 \SHOWCOUNTERS
 \SHOWTHE
-\stusection[label=main]{Main section}
+\section[label=main]{Main section}
 \SHOWCOUNTERS
 \stuintroduction*
 \SHOWCOUNTERS

@@ -141,6 +141,9 @@
     } ,
   }
 }
+% structure=auto|part|chapter|section (0.8.2): the highest level, which the
+% numbering starts from; auto: found in the .aux file or in the source.
+\tl_new:N \l__studium_report_structure_tl
 \keys_define:nn { studium-report } {
   text.code:n = { \keys_set:no { studium-report / text } {#1} },
   paths.tl_set:N = \l__studium_report_paths_tl,
@@ -149,6 +152,9 @@
   size.tl_set:N = \l__studium_report_size_tl ,
   units.tl_set:N = \l__studium_report_units_tl ,
   sectioning.code:n = { \__studium_report_sectioning_set:o {#1} },
+  structure.choices:nn = { auto , part , chapter , section }
+    { \tl_set_eq:NN \l__studium_report_structure_tl \l_keys_choice_tl } ,
+  structure.initial:n = auto ,
   modules.tl_set:N = \l__studium_report_modules_tl ,
   modules.initial:n = all ,
 }
@@ -572,18 +578,61 @@
   subsection = -1em,
   subsubsection = -1em,
 }
+% The levels below chapter use LaTeX's \@startsection (starred: the counters,
+% TOC line and marks are studium's), so the page-break penalties and the
+% spacing are LaTeX's (0.8.2).  Before every heading, the page must have room
+% for the heading and a few lines of text, or the heading goes to the next
+% page (\__studium_report_needspace:).
+\prop_const_from_keyval:Nn \c__studium_report_heading_skip_prop {
+  section = { { -3.5ex plus -1ex minus -0.2ex } { 2.3ex plus 0.2ex } } ,
+  subsection = { { -3.25ex plus -1ex minus -0.2ex } { 1.5ex plus 0.2ex } } ,
+  subsubsection = { { -3.25ex plus -1ex minus -0.2ex } { 1.5ex plus 0.2ex } } ,
+}
+\dim_new:N \l__studium_report_needspace_dim
+\cs_new_protected:Npn \__studium_report_needspace: {
+  \par
+  \dim_compare:nNnT \pagegoal < \maxdimen {
+    \dim_set:Nn \l__studium_report_needspace_dim { \pagegoal - \pagetotal }
+    \dim_compare:nNnT { 5 \baselineskip } > \l__studium_report_needspace_dim {
+      \dim_compare:nNnT \l__studium_report_needspace_dim > \c_zero_dim { \vfil }
+      \penalty -10000
+    }
+  }
+}
 \cs_new_protected:Npn \__studium_report_heading:nnn #1#2#3 {
+  \str_if_eq:nnTF {#1} { chapter } {
+    \__studium_report_chapter_heading:nn {#2} {#3}
+  } {
+    \__studium_report_clearpage:n {#1}
+    \__studium_report_needspace:
+    \group_begin:
+      \UseHook { stu/#1/before }
+      \use:e {
+        \exp_not:N \@startsection {#1} { \int_eval:n { \studium_level_index:n {#1} - 1 } }
+          { \c_zero_dim }
+          \prop_item:Nn \c__studium_report_heading_skip_prop {#1}
+          { \exp_not:N \normalfont \prop_item:Nn \c__studium_report_heading_font_prop {#1} }
+      } *
+      {
+        \tl_if_empty:nTF {#2} {#3}
+          { \@hangfrom { #2 \hspace { 1em } } #3 }
+      }
+    \group_end:
+  }
+}
+\cs_new_protected:Npn \__studium_report_chapter_heading:nn #1#2 {
   \group_begin:
     \vspace { 4em }
-    \__studium_report_clearpage:n {#1}
-    \UseHook { stu/#1/before }
+    \__studium_report_clearpage:n { chapter }
+    \__studium_report_needspace:
+    \UseHook { stu/chapter/before }
     \setlength { \parindent } { 0cm }
     \vspace { -3em }
-    \prop_item:Nn \c__studium_report_heading_font_prop {#1}
-    \tl_if_empty:nF {#2} { #2 \hspace { 1em } }
-    #3 \\
-    \vspace { \prop_item:Nn \c__studium_report_heading_after_prop {#1} }
+    \prop_item:Nn \c__studium_report_heading_font_prop { chapter }
+    \tl_if_empty:nTF {#1} {#2} { \@hangfrom { #1 \hspace { 1em } } #2 }
     \par
+    \nobreak
+    \vspace { 1em }
   \group_end:
 }
 \cs_new_protected:Npn \__studium_report_part_heading:nn #1#2 {
@@ -1118,9 +1167,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% SECTIONING %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \stupart(*)[name=<word>, number=<n>, label=<label>, short=<TOC text>]{<title>}    %
-% \stuchapter(*), \stusection(*), \stusubsection(*), \stusubsubsection(*)           %
-%     [number=<n>, label=<label>, short=<TOC text>]{<title>}                        %
+% \part(*)[name=<word>, number=<n>, label=<label>, toc=<TOC text>]{<title>}        %
+% \chapter(*), \section(*), \subsection(*), \subsubsection(*)                      %
+%     [number=<n>, label=<label>, toc=<TOC text>]{<title>} or [<TOC text>]{<title>} %
+%     (short= is toc=; the standard commands are studium's since 0.8.2)             %
 % *: unnumbered and not in the TOC. Labels: part:, chap:, sec:, subsec:,            %
 % subsubsec: (ann:<prefix>: in an annex). Inside a stuannex environment the         %
 % parts are named \stuannexname and the pages are numbered A-1, A-2, ...           %
@@ -1147,16 +1197,18 @@
     \bool_set_true:N \l__studium_report_section_short_bool
     \tl_set:Nn \l__studium_report_section_short_tl {#1}
   },
+  toc.meta:n = { short = {#1} } ,
 }
 \studium_keys_unknown:nnn { studium-report / section }
-  { a~sectioning~command~(\iow_char:N \\stuchapter,~\iow_char:N \\stusection,~...) }
-  { label , number , short }
+  { a~sectioning~command~(\iow_char:N \\chapter,~\iow_char:N \\section,~...) }
+  { label , number , short , toc }
 \bool_new:N \l__studium_report_section_short_bool
 \tl_new:N \l__studium_report_section_short_tl
 \keys_define:nn { studium-report / part } {
   number.meta:nn = { studium-report / section } { number = {#1} },
   label.meta:nn = { studium-report / section } { label = {#1} },
   short.meta:nn = { studium-report / section } { short = {#1} },
+  toc.meta:nn = { studium-report / section } { short = {#1} },
   name.code:n = {
     \bool_set_true:N \l__studium_report_section_name_bool
     \tl_set:Nn \l__studium_report_section_givenname_tl {#1}
@@ -1215,6 +1267,11 @@
       { stu #1 * . \int_use:N \g__studium_report_star_int }
   } {
     \studium_anchor:n { stu #1 }
+    % LaTeX's counter follows (packages read \value{chapter}), and a \label
+    % written after the heading gets its number (0.8.2).
+    \setcounter {#1} { \value { stu #1 } }
+    \protected@edef \@currentlabel { \use:c { thestu #1 } }
+    \tl_set:Nn \@currentcounter { stu #1 }
   }
   \bool_if:NT \l__studium_report_section_label_bool {
     \tl_set:Ne \l__studium_report_section_fulllabel_tl {
@@ -1231,8 +1288,8 @@
       \tl_set:Nn \l__studium_report_section_short_tl {#3}
     }
     \studium_add_to_toc:nn {#1} {
-      \use:c { stu #1 box } [l] { \l__studium_report_section_numtext_tl }
-      \hspace { 1em } \l__studium_report_section_short_tl
+      \protect \numberline { \l__studium_report_section_numtext_tl }
+      \l__studium_report_section_short_tl
     }
   }
 }
@@ -1245,20 +1302,33 @@
     \tl_set:Nn \l__studium_report_section_numtext_tl { \use:c { thestu #1 } }
   }
 }
-\NewDocumentCommand \stupart { s O{} m } {
-  \__studium_report_section:nnnn { part } {#1} {#3} {#2}
+% The standard commands are studium's (0.8.2; \stupart, \stuchapter, ...
+% are removed): \chapter(*)[<keys> or <short title>]{<title>}.  An optional
+% argument containing = is read as keys, otherwise it is the short title of
+% the TOC (and of the marks), as in LaTeX.
+\cs_new_protected:Npn \__studium_report_section_opt:nnnn #1#2#3#4 {
+  \IfNoValueTF {#3} {
+    \__studium_report_section:nnnn {#1} {#2} {#4} { }
+  } {
+    \tl_if_in:nnTF {#3} { = } {
+      \__studium_report_section:nnnn {#1} {#2} {#4} {#3}
+    } {
+      \__studium_report_section:nnnn {#1} {#2} {#4} { short = {#3} }
+    }
+  }
 }
-\NewDocumentCommand \stuchapter { s O{} m } {
-  \__studium_report_section:nnnn { chapter } {#1} {#3} {#2}
+\clist_map_inline:Nn \c_studium_levels_clist {
+  \exp_args:Nc \RenewDocumentCommand {#1} { s o m } {
+    \__studium_report_section_opt:nnnn {#1} {##1} {##2} {##3}
+  }
+  % LaTeX's number is studium's.
+  \cs_gset:cpn { the #1 } { \use:c { thestu #1 } }
 }
-\NewDocumentCommand \stusection { s O{} m } {
-  \__studium_report_section:nnnn { section } {#1} {#3} {#2}
-}
-\NewDocumentCommand \stusubsection { s O{} m } {
-  \__studium_report_section:nnnn { subsection } {#1} {#3} {#2}
-}
-\NewDocumentCommand \stusubsubsection { s O{} m } {
-  \__studium_report_section:nnnn { subsubsection } {#1} {#3} {#2}
+\bool_gset_true:N \g_studium_sectioning_bool
+% structure=<level>: the highest level is known, the source is not read.
+\str_if_eq:VnF \l__studium_report_structure_tl { auto } {
+  \bool_gset_false:N \g_studium_sectioning_bool
+  \exp_args:NV \studium_level_set_used:n \l__studium_report_structure_tl
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% FRONT MATTER %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1267,9 +1337,9 @@
 % \stuintroduction(*) unnumbered introduction, at the highest level used, starts    %
 %     the arabic page numbering; label intro                                        %
 % (the labels abst and intro are given at the first use only)                       %
-% \stutableofcontents(*) label toc                                                  %
-% \stulistoffigures(*), \stulistoftables(*), \stulistofprograms(*),                 %
-% \stulistofequations(*) labels lof, lot, lop, loe (first use only)                 %
+% \tableofcontents(*) label toc                                                     %
+% \listoffigures(*), \listoftables(*), \listofprograms(*),                          %
+% \listofequations(*) labels lof, lot, lop, loe (first use only)                    %
 % *: no line in the table of contents.                                              %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_new_protected:Npn \__studium_report_front_pagenumbering: {
@@ -1305,14 +1375,14 @@
   }
 }
 \prop_const_from_keyval:Nn \c__studium_report_listof_names_prop {
-  stucontents = stutoc,
+  stucontents = toc,
   stulistfigure = lof,
   stulisttable = lot,
   stulistprogram = lop,
   stulistequation = loe
 }
 \prop_const_from_keyval:Nn \c__studium_report_listof_extensions_prop {
-  stutoc = toc,
+  toc = toc,
   lof = lof,
   lot = lot,
   lop = lop,
@@ -1325,6 +1395,9 @@
     \__studium_report_front_pagenumbering:
     \__studium_report_front_heading:n { \use:c { #2 name } }
     \__studium_report_front_label:ne {#2} { \prop_item:Ne \c__studium_report_listof_extensions_prop { \prop_item:Nn \c__studium_report_listof_names_prop {#2} } }
+    % The lines are not normal text: no \@afterheading of a section heading.
+    \@nobreakfalse
+    \tex_everypar:D { }
     \addvspace { 20pt }
     % The lines of LaTeX's figure and table entries (also those of a figure
     % with \caption) in the look of studium (0.8.1).
@@ -1338,27 +1411,30 @@
   \group_end:
   \clearpage
 }
-\NewDocumentCommand \stutableofcontents { s } {
+% The standard names (0.8.2; \stutableofcontents, \stulistoffigures, ... are
+% removed): \tableofcontents, \listoffigures, \listoftables, and
+% \listofprograms, \listofequations.
+\RenewDocumentCommand \tableofcontents { s } {
   \__studium_report_listof:nn {#1} { stucontents }
 }
-\NewDocumentCommand \stulistoffigures { s } {
+\RenewDocumentCommand \listoffigures { s } {
   \__studium_report_listof:nn {#1} { stulistfigure }
 }
-\NewDocumentCommand \stulistoftables { s } {
+\RenewDocumentCommand \listoftables { s } {
   \__studium_report_listof:nn {#1} { stulisttable }
 }
-\NewDocumentCommand \stulistofprograms { s } {
+\DeclareDocumentCommand \listofprograms { s } {
   \__studium_report_listof:nn {#1} { stulistprogram }
 }
-\NewDocumentCommand \stulistofequations { s } {
+\DeclareDocumentCommand \listofequations { s } {
   \__studium_report_listof:nn {#1} { stulistequation }
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% TABLE OF CONTENTS LINES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \l@stu<level>(*){<text>}{<page>}: a line of the TOC, indented by 1em for each     %
-% level used above it (* : no indent, no extra space). Lines of the lists           %
-% (\l@stufigure, ...) are unindented section lines "<Word> <number> <text>".        %
+% \l@<level>{<text>}{<page>}: a line of the TOC, indented by 1em for each level     %
+% used above it. Lines of the lists (\l@stufigure, ...) are unindented section      %
+% lines "<Word> <number> <text>".                                                   %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \dim_new:N \l__studium_report_toc_indent_dim
 \cs_new_protected:Npn \__studium_report_toc_line:nnnnnnn #1#2#3#4#5#6#7 {
@@ -1401,32 +1477,47 @@
     \par
   \group_end:
 }
-\NewDocumentCommand \l@stupart { s m m } {
-  \__studium_report_toc_line:nnnnnnn {#1} {#2} {#3} { part } { \bfseries \large } { 20pt } { above }
+% The TOC is LaTeX's file (.toc, 0.8.2): \l@<level>{\numberline{<number>}
+% <text>}{<page>}; \numberline puts the number in a box as wide as the widest
+% number of the level (\stu<level>box).
+\prop_const_from_keyval:Nn \c__studium_report_toc_style_prop {
+  part = { { \bfseries \large } { 20pt } { above } } ,
+  chapter = { { \bfseries \normalsize } { 10pt } { above } } ,
+  section = { { \normalsize } { } { above } } ,
+  subsection = { { \normalsize } { } { always } } ,
+  subsubsection = { { \normalsize } { } { always } } ,
 }
-\NewDocumentCommand \l@stuchapter { s m m } {
-  \__studium_report_toc_line:nnnnnnn {#1} {#2} {#3} { chapter } { \bfseries \normalsize } { 10pt } { above }
+\cs_new_protected:Npn \__studium_report_toc_entry:nnnn #1#2#3#4 {
+  \group_begin:
+    \cs_set:Npn \numberline ##1 { \use:c { stu #2 box } [l] {##1} \hspace { 1em } }
+    \use:e {
+      \exp_not:N \__studium_report_toc_line:nnnnnnn \exp_not:n { {#1} {#3} {#4} {#2} }
+      \prop_item:Nn \c__studium_report_toc_style_prop {#2}
+    }
+  \group_end:
 }
-\NewDocumentCommand \l@stusection { s m m } {
-  \__studium_report_toc_line:nnnnnnn {#1} {#2} {#3} { section } { \normalsize } { } { above }
+\clist_map_inline:Nn \c_studium_levels_clist {
+  \cs_gset_protected:cpn { l@ #1 } ##1##2 {
+    \__studium_report_toc_entry:nnnn { \BooleanFalse } {#1} {##1} {##2}
+  }
 }
-\NewDocumentCommand \l@stusubsection { s m m } {
-  \__studium_report_toc_line:nnnnnnn {#1} {#2} {#3} { subsection } { \normalsize } { } { always }
+% The lines of the lists: unindented section lines "<Word> <number> <text>".
+% (\numberline is set by the list itself: a 3.5em box.)
+\cs_new_protected:Npn \__studium_report_list_entry:nnn #1#2#3 {
+  \__studium_report_toc_line:nnnnnnn { \BooleanTrue } { #1 \space #2 } {#3}
+    { section } { \normalsize } { } { above }
 }
-\NewDocumentCommand \l@stusubsubsection { s m m } {
-  \__studium_report_toc_line:nnnnnnn {#1} {#2} {#3} { subsubsection } { \normalsize } { } { always }
+\cs_new_protected:cpn { l@stufigure } #1#2 {
+  \__studium_report_list_entry:nnn { \stufigurename } {#1} {#2}
 }
-\NewDocumentCommand \l@stufigure { m m } {
-  \l@stusection* { \stufigurename \space #1 } {#2}
+\cs_new_protected:cpn { l@stutable } #1#2 {
+  \__studium_report_list_entry:nnn { \stutablename } {#1} {#2}
 }
-\NewDocumentCommand \l@stutable { m m } {
-  \l@stusection* { \stutablename \space #1 } {#2}
+\cs_new_protected:cpn { l@stuequation } #1#2 {
+  \__studium_report_list_entry:nnn { \stuequationname } {#1} {#2}
 }
-\NewDocumentCommand \l@stuequation { m m } {
-  \l@stusection* { \stuequationname \space #1 } {#2}
-}
-\NewDocumentCommand \l@stuprogram { m m } {
-  \l@stusection* { \stuprogramname \space #1 } {#2}
+\cs_new_protected:cpn { l@stuprogram } #1#2 {
+  \__studium_report_list_entry:nnn { \stuprogramname } {#1} {#2}
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% BIBLIOGRAPHY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

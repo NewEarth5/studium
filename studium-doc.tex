@@ -208,14 +208,14 @@ A complete report with the class:
 
 \begin{document}
 \stumaketitle
-\stutableofcontents
+\tableofcontents
 \stuintroduction
 This report studies ... (\sturef{fig:setup}).
 
-\stuchapter[label=method]{Method}
+\chapter[label=method]{Method}
 \stufigure{setup.png}{The experimental set-up.}
 
-\stuchapter{Results}
+\chapter{Results}
 \begin{stutable}[label=results]{lc}{Measured drag coefficients.}
   Re & $C_D$ \\
   100 & 1.4 \\
@@ -453,7 +453,7 @@ option (\LaTeX\ expands class options): give it with \cs{stusetup}.
 All commands follow the same rules, so that knowing one is knowing them all.
 \begin{itemize}
   \item \textbf{Labels and settings are keys} in the first optional
-    argument: \verb|\stusection[label=method]{Method}|. No command has a
+    argument: \verb|\section[label=method]{Method}|. No command has a
     mandatory label.
   \item An optional argument may sit between two mandatory ones, as in
     \LaTeX: \verb|\stufigure{plot.png}[Short]{Long caption.}|.
@@ -1223,16 +1223,29 @@ typesets it.
 
 \subsection{Sectioning}\label{sec:sectioning}
 \begin{syntax}
-\textbackslash stupart\oarg{keys}\marg{title} \ \textbackslash stuchapter\oarg{keys}\marg{title}
-\textbackslash stusection\oarg{keys}\marg{title} \ \textbackslash stusubsection\oarg{keys}\marg{title}
-\textbackslash stusubsubsection\oarg{keys}\marg{title}
-\textbackslash stupart*\marg{title} ... \textbackslash stusubsubsection*\marg{title}
+\textbackslash part\oarg{keys}\marg{title} \ \textbackslash chapter\oarg{keys}\marg{title}
+\textbackslash section\oarg{keys}\marg{title} \ \textbackslash subsection\oarg{keys}\marg{title}
+\textbackslash subsubsection\oarg{keys}\marg{title}
+\textbackslash chapter\oarg{short title}\marg{title}
+\textbackslash part*\marg{title} ... \textbackslash subsubsection*\marg{title}
 \end{syntax}
-A heading with a line in the table of contents. The numbering adapts to the
+The standard sectioning commands are those of studium\since{0.8.2} (they
+replace \cs{stupart}, \cs{stuchapter}, \dots, which are removed). An
+optional argument containing \texttt{=} is read as keys; otherwise it is
+the short title of the table of contents, as in \LaTeX.
+A heading with a line in the table of contents (\LaTeX's
+\file{.toc} file, so the PDF bookmarks follow it). The numbering adapts to the
 levels the document uses: a report without parts numbers its chapters 1, 2,
 \dots; a report with sections only numbers them 1, 2, \dots{} (when the
-levels used change, a warning asks for one more run). The starred forms are
-not numbered and not in the table of contents.
+levels used change, a warning asks for one more run). The levels used are
+found in the \file{.aux} file, or on the first run in the source (the
+\cs{part}, \cs{chapter}, \dots{} it contains); the class option
+\texttt{structure=part|chapter|section} gives the highest level instead
+(default \texttt{auto}). The starred forms are not numbered and not in the
+table of contents. A \cs{label} after a numbered heading works as with the
+standard classes. The headings below chapter use \LaTeX's
+\cs{@startsection}, and a heading that would leave fewer than about three
+lines below it on the page goes to the next page.
 The headings set the marks of the page styles\since{0.8.2}: the first level
 of the document (chapter, or section without chapters) sets \cs{leftmark}
 to its number and title, the level below \cs{rightmark}, as in the standard
@@ -1242,9 +1255,9 @@ classes, so headers made with fancyhdr can show them.
     (\texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},
     \texttt{subsubsec:}; \texttt{ann:}\meta{prefix} in an annex).
   \item[number=\meta{n}] the number of this heading (the next ones follow).
-  \item[short=\meta{text}] the text of the table of contents and of the
-    page headers.
-  \item[name=\meta{word}] (\cs{stupart} only) replaces the word ``Part''.
+  \item[toc=\meta{text}] the text of the table of contents and of the
+    page headers (\texttt{short=} is the same key).
+  \item[name=\meta{word}] (\cs{part} only) replaces the word ``Part''.
 \end{keys}
 
 \subsection{Front matter}\label{sec:front}
@@ -1254,23 +1267,25 @@ classes, so headers made with fancyhdr can show them.
   \item[\textbackslash stuintroduction] an unnumbered introduction on a new
     page, at the highest level used; starts the main page numbering; label
     \texttt{intro}.
-  \item[\textbackslash stutableofcontents] the table of contents; label
+  \item[\textbackslash tableofcontents] the table of contents; label
     \texttt{toc}.
-  \item[\textbackslash stulistoffigures, \textbackslash stulistoftables,
-    \textbackslash stulistofprograms, \textbackslash stulistofequations]
+  \item[\textbackslash listoffigures, \textbackslash listoftables,
+    \textbackslash listofprograms, \textbackslash listofequations]
     the lists; labels \texttt{lof}, \texttt{lot}, \texttt{lop},
     \texttt{loe}.
 \end{keys}
 Each starts a new page and adds a line to the table of contents; the starred
 forms (\cs{stuabstract*}, \dots) do not. The fixed labels are given at the
-first use only. \verb|\sturef{lof}| writes ``List of Figures''.
+first use only. \verb|\sturef{lof}| writes ``List of Figures''. These are
+the standard names\since{0.8.2} (\cs{stutableofcontents}, \dots{} are
+removed).
 
 The figures and tables of studium use \LaTeX's counters and files\since{0.8.1}:
 \cs{stufigure} steps the counter \texttt{figure} and writes its line to
 \file{\textbackslash jobname.lof} as \cs{caption} does (\texttt{table} and
 \file{.lot} for tables). A \env{figure} with \cs{caption} is numbered in the
-same sequence and appears in \cs{stulistoffigures}, in the look of
-studium; \cs{listoffigures} also works, in the look of the class.
+same sequence and appears in \cs{listoffigures}, in the look of
+studium.
 Programs and equations have their own files, \file{.lop} and \file{.loe}.
 The commands and environments of studium keep their names: they change the
 standard floats too much to replace \env{figure} and \env{table}.
@@ -1281,7 +1296,7 @@ standard floats too much to replace \env{figure} and \env{table}.
 \end{syntax}
 The sectioning commands inside the environment create annexes, numbered A,
 B, \dots, labelled \texttt{ann:}\meta{prefix}\texttt{:}\meta{label}
-(\verb|\stupart[label=details]| gives \texttt{ann:part:details}), with their
+(\verb|\part[label=details]| gives \texttt{ann:part:details}), with their
 own page numbering (option \texttt{pagenumbering=\{annex=...\}}) and page
 breaks (option \texttt{sectioning=\{annex=...\}}). The counters of the main
 matter are restored at the end. The depth of the annexes in the table of

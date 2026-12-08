@@ -54,18 +54,18 @@ TEST 3: Class commands and environments (manual section 17)
 \stuimage: ok
 \stulogo: ok
 \stumaketitle: ok
-\stupart: ok
-\stuchapter: ok
-\stusection: ok
-\stusubsection: ok
-\stusubsubsection: ok
+\part: ok
+\chapter: ok
+\section: ok
+\subsection: ok
+\subsubsection: ok
 \stuabstract: ok
 \stuintroduction: ok
-\stutableofcontents: ok
-\stulistoffigures: ok
-\stulistoftables: ok
-\stulistofprograms: ok
-\stulistofequations: ok
+\tableofcontents: ok
+\listoffigures: ok
+\listoftables: ok
+\listofprograms: ok
+\listofequations: ok
 \stubibliography: ok
 stuannex: ok
 ============================================================
@@ -260,6 +260,7 @@ studium-report/text: ok
 studium-report/layout: ok
 studium-report/pagenumbering: ok
 studium-report/sectioning: ok
+studium-report/structure: ok
 studium-report/amsmath: ok
 studium-report/amsfonts: ok
 studium-report/amssymb: ok
@@ -302,9 +303,11 @@ studium-report/maketitle/margins: ok
 studium-report/section/number: ok
 studium-report/section/label: ok
 studium-report/section/short: ok
+studium-report/section/toc: ok
 studium-report/part/number: ok
 studium-report/part/label: ok
 studium-report/part/short: ok
+studium-report/part/toc: ok
 studium-report/part/name: ok
 ============================================================
 (cls-doc-interface.aux)

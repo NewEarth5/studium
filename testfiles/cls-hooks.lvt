@@ -17,7 +17,7 @@
 \START
 \TEST{Title page}{\stumaketitle}
 \TEST{Headings}{%
-  \stupart{P}\stuchapter{C}\stusection{S}\stusubsection{SS}\stusubsubsection{SSS}%
+  \part{P}\chapter{C}\section{S}\subsection{SS}\subsubsection{SSS}%
 }
 \TEST{Bibliography}{\stubibliography}
 \end{document}

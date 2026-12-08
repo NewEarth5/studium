@@ -577,12 +577,13 @@
       \__studium_code_engine_auto:nn { \c_sys_shell_escape_int } { \l_tmpa_int }
     }
     \str_if_eq:VnT \g__studium_code_engine_tl { listings } {
-      \studium_warning:nnn { studium } { code-engine-listings } {
+      \tl_set:Ne \l_tmpa_tl {
         \int_case:nnF { \c_sys_shell_escape_int } {
           { 0 } { no~shell~escape }
           { 2 } { restricted~shell~escape,~minted~\int_use:N \l_tmpa_int }
         } { minted~not~found }
       }
+      \studium_warning:nnV { studium } { code-engine-listings } \l_tmpa_tl
     }
   } {
     \tl_gset_eq:NN \g__studium_code_engine_tl \l__studium_code_engine_tl
@@ -1705,8 +1706,9 @@
 %   the whole run (a level that is no longer used is reset).                        %
 % - Without it (first run, deleted .aux file), the source of the document is read   %
 %   at \begin{document} (\jobname.tex and the files it \input's, \include's or      %
-%   \subfile's) and every \stupart, \stuchapter, ... found outside comments counts as %
-%   used: the numbering is right from the first run, and a document without         %
+%   \subfile's) and every \part, \chapter, ... found outside comments counts as      %
+%   used (only when a class gives studium the sectioning, \g_studium_sectioning_bool, %
+%   and only with structure=auto): the numbering is right from the first run, and a document without         %
 %   bibliography is final after two runs instead of three. A level used without     %
 %   being found counts as used from its first registration on.                      %
 % - At the end, if the levels registered differ from the levels in use at           %
@@ -1740,6 +1742,9 @@
   \bool_new:c { g__studium_ #1 _seen_bool }
 }
 \bool_new:N \g__studium_structure_known_bool
+% true when a class gives studium the sectioning (studium-report): only then is
+% the source scanned (a document with the package alone keeps its own \section).
+\bool_new:N \g_studium_sectioning_bool
 \int_new:N \g__studium_highest_int
 \int_gset:Nn \g__studium_highest_int { 5 }
 \seq_new:N \g__studium_aux_main_seq
@@ -1811,9 +1816,10 @@
   \legacy_if:nT { @filesw } {
     \iow_now:Nn \@mainaux { \studium@structure { } }
   }
-  \bool_if:NF \g__studium_structure_known_bool {
-    \exp_args:NV \__studium_scan_file:n \c_sys_jobname_str
-  }
+  \bool_lazy_and:nnT
+    { \g_studium_sectioning_bool }
+    { ! \g__studium_structure_known_bool }
+    { \exp_args:NV \__studium_scan_file:n \c_sys_jobname_str }
   \clist_map_inline:Nn \c_studium_levels_clist {
     \bool_gset_eq:cc {
       g__studium_ ##1 _start_bool
@@ -1829,10 +1835,11 @@
 %%%%%% Scan of the source %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Each file is read once, line by line as a string (braces and catcodes do not      %
-% matter). Only the lines containing "\stu", "\input", "\include" or "\subfile"     %
-% are examined: the part after an unescaped % is removed, the line is split at      %
-% every "\stu", and a piece starting with a level name not followed by a letter     %
-% marks that level as used (\stuchapterbox is not \stuchapter). The files given     %
+% matter). Only the lines containing "\part", "\chapter", "\section",             %
+% "\subsection", "\subsubsection", "\input", "\include" or "\subfile" are         %
+% examined: the part after an unescaped % is removed, the line is split at every    %
+% "\", and a piece starting with a level name not followed by a letter marks that  %
+% level as used (\chaptermark is not \chapter). The files given     %
 % to \input, \include and \subfile are read after the current one (a stream         %
 % reads one file at a time). No regular expression is used: they are about a        %
 % hundred times slower on long documents.                                           %
@@ -1845,7 +1852,15 @@
 \str_new:N \l__studium_scan_line_str
 \str_new:N \l__studium_scan_piece_str
 \bool_new:N \l__studium_scan_bool
-\str_const:Ne \c__studium_scan_stu_str { \c_backslash_str stu }
+\str_const:Ne \c__studium_scan_stu_str { \c_backslash_str }
+% The sectioning commands are the standard ones (0.8.2): \part, \chapter, ...
+\clist_const:Ne \c__studium_scan_levels_clist {
+  \c_backslash_str \tl_to_str:n { part } ,
+  \c_backslash_str \tl_to_str:n { chapter } ,
+  \c_backslash_str \tl_to_str:n { section } ,
+  \c_backslash_str \tl_to_str:n { subsection } ,
+  \c_backslash_str \tl_to_str:n { subsubsection }
+}
 \str_const:Ne \c__studium_scan_percent_str { \c_percent_str }
 \str_const:Nn \c__studium_scan_letters_str {
   abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
@@ -1882,8 +1897,12 @@
       \bool_set_true:N \l__studium_scan_bool \clist_map_break:
     }
   }
-  \exp_args:NNV \tl_if_in:NnT \l__studium_scan_line_str \c__studium_scan_stu_str {
-    \bool_set_true:N \l__studium_scan_bool
+  \bool_if:NF \l__studium_scan_bool {
+    \clist_map_inline:Nn \c__studium_scan_levels_clist {
+      \tl_if_in:NnT \l__studium_scan_line_str {##1} {
+        \bool_set_true:N \l__studium_scan_bool \clist_map_break:
+      }
+    }
   }
   \bool_if:NT \l__studium_scan_bool {
     \exp_args:NNV \tl_if_in:NnT \l__studium_scan_line_str \c__studium_scan_percent_str {
@@ -2121,7 +2140,7 @@
   } > {
     \__studium_toc_limit:
   } {
-    \addcontentsline { stutoc } { stu #1 } {#2}
+    \addcontentsline { toc } {#1} {#2}
   }
 }
 \cs_generate_variant:Nn \studium_add_to_toc:nn { e }

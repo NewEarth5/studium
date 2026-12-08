@@ -15,7 +15,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Chapter}
+\chapter{Chapter}
 \nocite{*}
 \stubibliography
 \TEST{Numbers, in printed order}{%

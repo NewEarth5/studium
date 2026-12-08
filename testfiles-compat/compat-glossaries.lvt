@@ -8,7 +8,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Acronyms}
+\chapter{Acronyms}
 First use: \gls{cfd}. Second use: \gls{cfd}.
 \stufigure{wide.png}{A \gls{cfd} figure.}
 \SHOWREF{fig:wide}

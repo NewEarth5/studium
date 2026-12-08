@@ -5,13 +5,13 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter[label=one]{One}
+\chapter[label=one]{One}
 Text.
 \stubibliography
 \begin{stuannex}
-\stuchapter[label=a]{A}
+\chapter[label=a]{A}
 Text.
-\stuchapter[label=b]{B}
+\chapter[label=b]{B}
 Text.
 \end{stuannex}
 \SHOWREF{chap:one}\SHOWREF{bib}\SHOWREF{ann:chap:a}\SHOWREF{ann:chap:b}

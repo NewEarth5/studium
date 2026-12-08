@@ -4,11 +4,11 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stusubsubsection[label=f]{First}
+\SHOWLIST{toc}
+\tableofcontents
+\subsubsection[label=f]{First}
 \stufigure{wide.png}{A figure.}
-\stusubsubsection[label=s]{Second}
+\subsubsection[label=s]{Second}
 \stufigure{tall.png}{Another figure.}
 \SHOWTHE
 \SHOWFLAGS

@@ -12,8 +12,8 @@
 \begin{document}
 \START
 \SHOWLIST{lot}
-\stulistoftables
-\stuchapter{Subtables}
+\listoftables
+\chapter{Subtables}
 \begin{stusubtab}[label=two]{Two sub-tables.}
   \begin{stusubtable}{cc}[First]{0.5}
     a & b \\ c & d \\

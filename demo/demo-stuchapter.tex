@@ -1,22 +1,22 @@
-% demo-stuchapter.tex -- \stuchapter
+% demo-stuchapter.tex -- \chapter
 \documentclass[sectioning={chapter=nobreak}]{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{\string\stuchapter}{Chapter heading. Floats and equations are
+\demoheader{\string\chapter}{Chapter heading. Floats and equations are
 numbered within chapters when chapters are the highest level.}
-\stusection*{Syntax}
+\section*{Syntax}
 \begin{demosyntax}
-\stuchapter[number=<n>, label=<label>, short=<TOC text>]{<title>}   % label: chap:<label>
-\stuchapter*{<title>}                              % unnumbered, not in TOC
+\chapter[number=<n>, label=<label>, short=<TOC text>]{<title>}   % label: chap:<label>
+\chapter*{<title>}                              % unnumbered, not in TOC
 \end{demosyntax}
-\stutableofcontents*
+\tableofcontents*
 \begin{demo}
-\stuchapter[label=first]{Numbered chapter}
+\chapter[label=first]{Numbered chapter}
 \stufigure[height=0.06]{wide.png}{Figure numbered within the chapter.}[H]
 \end{demo}
 \begin{demo}
-\stuchapter[number=7, label=seven]{Forced number}
-\stuchapter*{Unnumbered chapter}
+\chapter[number=7, label=seven]{Forced number}
+\chapter*{Unnumbered chapter}
 See \sturef{chap:first}, \sturef{chap:seven}, \sturef{fig:wide}.
 \end{demo}
 \end{document}

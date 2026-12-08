@@ -6,10 +6,10 @@
 sectioning level is lettered (A, B, ...), pages are numbered A-1, A-2, ...
 and labels take the prefix \texttt{ann:}.}
 
-\stusection*{Syntax}
+\section*{Syntax}
 \begin{demosyntax}
 \begin{stuannex}
-  \stuchapter[label=<label>]{<title>}     % -> Annex A, label ann:chap:<label>
+  \chapter[label=<label>]{<title>}     % -> Annex A, label ann:chap:<label>
   ...
 \end{stuannex}
 \end{demosyntax}
@@ -22,15 +22,15 @@ continues the lettering. Annex pages are numbered A-1, A-2, \dots, B-1,
 \texttt{annex=\{chapter=nobreak, section=break\}}) and
 \texttt{toc=\{annexdepth=...\}} control page breaks and TOC depth.}
 
-\stutableofcontents*
-\stuchapter{Main matter}
+\tableofcontents*
+\chapter{Main matter}
 Main text.
 \begin{demo}
 \begin{stuannex}
-\stuchapter[label=first]{First annex}
-\stusection{A section of the annex}
+\chapter[label=first]{First annex}
+\section{A section of the annex}
 Annex text.
-\stuchapter[label=second]{Second annex}
+\chapter[label=second]{Second annex}
 Text.
 \end{stuannex}
 Back in the main matter: \sturef{ann:chap:first}, \sturef{ann:chap:second}.

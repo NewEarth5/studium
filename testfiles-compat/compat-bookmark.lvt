@@ -6,9 +6,9 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stutableofcontents
-\stupart{Part}
-\stuchapter{Chapter}
-\stusection{Section}
+\tableofcontents
+\part{Part}
+\chapter{Chapter}
+\section{Section}
 \makeatletter\TYPE{bookmark loaded: \ifdefined\bookmarksetup yes\else no\fi}\makeatother
 \end{document}

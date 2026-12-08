@@ -12,12 +12,12 @@
 \SHOWLIST{lof}
 \SHOWLIST{lot}
 \SHOWLIST{lop}
-\stutableofcontents
-\stulistoffigures
-\stulistoftables
-\stulistofprograms
-\stulistofequations
-\stuchapter{Objects}
+\tableofcontents
+\listoffigures
+\listoftables
+\listofprograms
+\listofequations
+\chapter{Objects}
 % Figures: automatic label, the same image again with label=, short=.
 \stufigure{wide.png}{Automatic label.}
 \stufigure[label=again, short=Short key, height=0.05]{wide.png}[Short arg]{Same image, label key.}

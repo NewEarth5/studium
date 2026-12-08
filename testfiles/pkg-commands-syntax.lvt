@@ -8,7 +8,7 @@
 \hbadness=10000
 \begin{document}
 \START
-\stuchapter{Syntax}
+\chapter{Syntax}
 \TEST{Unknown keys}{%
   \stufigure[foo=1, height=0.05]{wide.png}{Caption.}%
   \begin{stutable}[foo]{c}{Caption.}
@@ -26,7 +26,7 @@
   \begin{stuequation*}[label=x]
     a = b
   \end{stuequation*}
-  \stusection[foo=1]{Title}%
+  \section[foo=1]{Title}%
   \sturef[foo=1]{fig:wide}%
 }
 \TEST{Title-page keys}{%

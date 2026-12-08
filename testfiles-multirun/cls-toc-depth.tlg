@@ -1,15 +1,16 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-toc-depth.stutoc (start) ---------
-(cls-toc-depth.stutoc)
-\contentsline {stupart}{Contents}{i}{stucontents}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Part 1}\hspace {1em}P}{1}{stupart.1}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{1.1}\hspace {1em}C (depth 1, listed)}{2}{stuchapter.1.1}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Annex A}\hspace {1em}AP}{A-1}{stupart.A}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{A.1}\hspace {1em}AC (depth 1, listed)}{A-2}{stuchapter.A.1}%[nl]
-\contentsline {stusection}{\stusectionbox [l]{A.1.1}\hspace {1em}AS (depth 2, listed: annexdepth=2)}{A-2}{stusection.A.1.1}%[nl]
--------- cls-toc-depth.stutoc (end) -----------
-(cls-toc-depth.stutoc
+-------- cls-toc-depth.toc (start) ---------
+(cls-toc-depth.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {part}{Contents}{i}{stucontents}%[nl]
+\contentsline {part}{\numberline {Part 1}P}{1}{stupart.1}%[nl]
+\contentsline {chapter}{\numberline {1.1}C (depth 1, listed)}{2}{stuchapter.1.1}%[nl]
+\contentsline {part}{\numberline {Annex A}AP}{A-1}{stupart.A}%[nl]
+\contentsline {chapter}{\numberline {A.1}AC (depth 1, listed)}{A-2}{stuchapter.A.1}%[nl]
+\contentsline {section}{\numberline {A.1.1}AS (depth 2, listed: annexdepth=2)}{A-2}{stusection.A.1.1}%[nl]
+-------- cls-toc-depth.toc (end) -----------
+(cls-toc-depth.toc
 [1
 ] [1
 ]

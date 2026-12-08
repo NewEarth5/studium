@@ -6,7 +6,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Maths}
+\chapter{Maths}
 \begin{theorem}\label{thm}
   A theorem with an equation:
   \begin{stuequation}[label=th]

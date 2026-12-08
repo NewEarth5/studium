@@ -1,19 +1,20 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-annex-parts.stutoc (start) ---------
-(cls-annex-parts.stutoc)
-\contentsline {stupart}{Contents}{i}{stucontents}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Part 1}\hspace {1em}Main one}{1}{stupart.1}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{1.1}\hspace {1em}Main chapter}{2}{stuchapter.1.1}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Part 2}\hspace {1em}Main two}{3}{stupart.2}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{2.1}\hspace {1em}Main two chapter}{4}{stuchapter.2.1}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Annex A}\hspace {1em}First annex}{A-1}{stupart.A}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{A.1}\hspace {1em}Annex chapter}{A-2}{stuchapter.A.1}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Annex B}\hspace {1em}Second annex}{B-1}{stupart.B}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Part 3}\hspace {1em}Back in the main matter}{5}{stupart.3}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Annex C}\hspace {1em}Third annex}{C-1}{stupart.C}%[nl]
--------- cls-annex-parts.stutoc (end) -----------
-(cls-annex-parts.stutoc
+-------- cls-annex-parts.toc (start) ---------
+(cls-annex-parts.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {part}{Contents}{i}{stucontents}%[nl]
+\contentsline {part}{\numberline {Part 1}Main one}{1}{stupart.1}%[nl]
+\contentsline {chapter}{\numberline {1.1}Main chapter}{2}{stuchapter.1.1}%[nl]
+\contentsline {part}{\numberline {Part 2}Main two}{3}{stupart.2}%[nl]
+\contentsline {chapter}{\numberline {2.1}Main two chapter}{4}{stuchapter.2.1}%[nl]
+\contentsline {part}{\numberline {Annex A}First annex}{A-1}{stupart.A}%[nl]
+\contentsline {chapter}{\numberline {A.1}Annex chapter}{A-2}{stuchapter.A.1}%[nl]
+\contentsline {part}{\numberline {Annex B}Second annex}{B-1}{stupart.B}%[nl]
+\contentsline {part}{\numberline {Part 3}Back in the main matter}{5}{stupart.3}%[nl]
+\contentsline {part}{\numberline {Annex C}Third annex}{C-1}{stupart.C}%[nl]
+-------- cls-annex-parts.toc (end) -----------
+(cls-annex-parts.toc
 [1
 ] [1
 ]

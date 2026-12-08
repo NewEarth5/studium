@@ -22,7 +22,7 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     - Labels and other settings are given as keys in the first optional           %
-%       argument: \stusection[label=method]{Method}. No command has a mandatory     %
+%       argument: \section[label=method]{Method}. No command has a mandatory        %
 %       label, and an empty mandatory argument never means "nothing".               %
 %     - An optional argument may sit between two mandatory ones, as in LaTeX        %
 %       (\stufigure{<file>}[<short>]{<caption>}).                                   %
@@ -121,7 +121,7 @@
 %     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
 %     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
 %     minted (\setminted), tcolorbox (\tcbset), enumitem (\setlist), graphicx       %
-%     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
+%     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes           %
 %     (\ExecuteQuoteOptions), bookmark (\bookmarksetup), siunitx (\sisetup).        %
 %     lang and the other packages can only be set when loading (error).             %
 %     lang (since 0.8.2): without it, a language given as a class option            %
@@ -309,14 +309,18 @@
 %     The starred form does not add a line in the table of contents.                %
 %     The first introduction has the label 'intro' (\sturef{intro}).                %
 %                                                                                   %
-% \stupart[<keys>]{<title>}                                                         %
-% \stuchapter[<keys>]{<title>}                                                      %
-% \stusection[<keys>]{<title>}                                                      %
-% \stusubsection[<keys>]{<title>}                                                   %
-% \stusubsubsection[<keys>]{<title>}                                                %
+% \part[<keys>]{<title>}                                                            %
+% \chapter[<keys>]{<title>}                                                         %
+% \section[<keys>]{<title>}                                                         %
+% \subsection[<keys>]{<title>}                                                      %
+% \subsubsection[<keys>]{<title>}                                                   %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a sectioning title and adds a line in the table of contents.          %
+%     Creates a sectioning title and adds a line in the table of contents           %
+%     (LaTeX's .toc file, so the PDF bookmarks follow). Since 0.8.2 the standard    %
+%     commands are studium's (\stupart, \stuchapter, ... are removed). The highest  %
+%     level used is read from the .aux file, or from the source on the first run;   %
+%     class option structure=part|chapter|section gives it instead (default auto).  %
 %     Parts and chapters start on a new page (class option 'sectioning').           %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
@@ -325,15 +329,17 @@
 %                        level: part:, chap:, sec:, subsec:, subsubsec:             %
 %                        (ann:<prefix> inside stuannex).                            %
 %       - number=<n>: sets the number of this title (the next ones follow).         %
-%       - short=<text>: text used in the table of contents and the page headers.    %
-%       - name=<word> (\stupart only): replaces the word "Part".                    %
+%       - toc=<text> (or short=<text>): text used in the table of contents and      %
+%         the page headers. An optional argument without = is that text, as in      %
+%         LaTeX: \section[Short]{Long title}.                                       %
+%       - name=<word> (\part only): replaces the word "Part".                       %
 %     - <title>: text containing the title.                                         %
 %                                                                                   %
-% \stupart*{<title>}                                                                %
-% \stuchapter*{<title>}                                                             %
-% \stusection*{<title>}                                                             %
-% \stusubsection*{<title>}                                                          %
-% \stusubsubsection*{<title>}                                                       %
+% \part*{<title>}                                                                   %
+% \chapter*{<title>}                                                                %
+% \section*{<title>}                                                                %
+% \subsection*{<title>}                                                             %
+% \subsubsection*{<title>}                                                          %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an unnumbered title that is not in the table of contents.             %
@@ -351,25 +357,25 @@
 %       - annex={part=..., chapter=..., section=..., subsection=...,                %
 %         subsubsection=...}: those levels only;                                    %
 %       - a level not given breaks as in the main matter.                           %
-%     The highest level of an annex always starts a new page.                      %
+%     The highest level of an annex always starts a new page.                       %
 %                                                                                   %
-% \stutableofcontents                                                               %
-% \stulistoffigures                                                                 %
-% \stulistoftables                                                                  %
-% \stulistofprograms                                                                %
-% \stulistofequations                                                               %
+% \tableofcontents                                                                  %
+% \listoffigures                                                                    %
+% \listoftables                                                                     %
+% \listofprograms                                                                   %
+% \listofequations                                                                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates the table of contents or a list on a new blank page, with a line      %
-%     in the table of contents. The starred forms (\stutableofcontents*, ...)       %
+%     in the table of contents. The starred forms (\tableofcontents*, ...)          %
 %     do not add that line.                                                         %
 %     Their labels are fixed: 'toc', 'lof', 'lot', 'lop' and 'loe' (the first       %
 %     one of each kind). \sturef{lof} writes "List of Figures".                     %
 %     Since 0.8.1 figures and tables use LaTeX's counters (figure, table) and       %
 %     files (.lof, .lot, in the format of \caption): a figure with \caption is      %
-%     numbered with them and listed by \stulistoffigures (studium look);            %
-%     \listoffigures also works (look of the class). Programs and equations         %
-%     use .lop and .loe.                                                            %
+%     numbered with them and listed by \listoffigures (studium look). Programs      %
+%     and equations use .lop and .loe. Since 0.8.2 these are the standard names     %
+%     (\stutableofcontents, \stulistoffigures, ... are removed).                    %
 %                                                                                   %
 % \stubibliography                                                                  %
 % \stubibliography*                                                                 %

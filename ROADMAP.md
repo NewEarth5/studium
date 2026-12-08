@@ -106,13 +106,13 @@ page, structure and look**, with its own rules and features.
 ### Report class
 
 - [ ] Sectioning on the standard commands
-  - [ ] `\part`, `\chapter`, `\section`, ... keep their syntax (`*`, `[short]`, `{title}`); an optional argument containing `=` is read as keys: `\chapter[label=intro, toc={Short}]{Title}`
-  - [ ] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working
-  - [ ] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings
-  - [ ] Numbering from the highest level used: `structure=auto|part|chapter|section` (default auto); the source scan only for auto
-  - [ ] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
-  - [ ] Keep headings off the bottom of a page with a minimum of lines after them
-- [ ] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line, `label=`)
+  - [x] `\part`, `\chapter`, `\section`, ... keep their syntax (`*`, `[short]`, `{title}`); an optional argument containing `=` is read as keys: `\chapter[label=intro, toc={Short}]{Title}`
+  - [ ] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working (done: `.toc`, bookmarks, hyperref, `\label`; left: `\chaptermark`/`\sectionmark` hooks, tagging)
+  - [ ] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings (done: section levels on `\@startsection`; left: chapter and part, with the chapter styles)
+  - [x] Numbering from the highest level used: `structure=auto|part|chapter|section` (default auto); the source scan only for auto
+  - [x] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
+  - [x] Keep headings off the bottom of a page with a minimum of lines after them
+- [x] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line; the labels stay fixed: `toc`, `lof`, ...)
 - [ ] `\frontmatter`, `\mainmatter`, `\backmatter` (book names); automatic switch when the user does not write them
 - [ ] Annexes on `\appendix` and `stuannex`: letters, page numbering as chosen in 0.7.5; numbering continues across annexes inserted in the middle
   - [ ] `stuannex` is the studium annex in every class, built on `\appendix` + the class's chapter or section level (`\appendix` + `\chapter` keeps working)

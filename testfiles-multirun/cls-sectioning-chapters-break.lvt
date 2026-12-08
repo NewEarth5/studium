@@ -5,11 +5,11 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter[label=c1]{C1}
+\chapter[label=c1]{C1}
 Text.
-\stusection[label=s1]{S1}
+\section[label=s1]{S1}
 Text.
-\stusection[label=s2]{S2}
-\stuchapter[label=c2]{C2}
+\section[label=s2]{S2}
+\chapter[label=c2]{C2}
 \SHOWREF{chap:c1}\SHOWREF{sec:s1}\SHOWREF{sec:s2}\SHOWREF{chap:c2}
 \end{document}

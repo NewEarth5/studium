@@ -1,12 +1,13 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-toc-depth-low.stutoc (start) ---------
-(cls-toc-depth-low.stutoc)
-\contentsline {stusubsection}{Contents}{i}{stucontents}%[nl]
-\contentsline {stusubsection}{\stusubsectionbox [l]{1}\hspace {1em}First subsection}{1}{stusubsection.1}%[nl]
-\contentsline {stusubsection}{\stusubsectionbox [l]{2}\hspace {1em}Second subsection}{1}{stusubsection.2}%[nl]
--------- cls-toc-depth-low.stutoc (end) -----------
-(cls-toc-depth-low.stutoc
+-------- cls-toc-depth-low.toc (start) ---------
+(cls-toc-depth-low.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {subsection}{Contents}{i}{stucontents}%[nl]
+\contentsline {subsection}{\numberline {1}First subsection}{1}{stusubsection.1}%[nl]
+\contentsline {subsection}{\numberline {2}Second subsection}{1}{stusubsection.2}%[nl]
+-------- cls-toc-depth-low.toc (end) -----------
+(cls-toc-depth-low.toc
 [1
 ]
 FLAGS: part=F, chapter=F, section=F, subsection=T, subsubsection=T, annex=F, bib=F, highest=stusubsection

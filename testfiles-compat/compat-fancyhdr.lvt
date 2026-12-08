@@ -14,8 +14,8 @@
 \makeatletter
 \begin{document}
 \START
-\stuchapter{Chapter}
-\stusection[short=Short]{Section with a long title}
+\chapter{Chapter}
+\section[short=Short]{Section with a long title}
 Text.
 \clearpage
 \TEST{Marks}{\protected@edef\x{leftmark=[\leftmark] rightmark=[\rightmark]}\TYPE{\detokenize\expandafter{\x}}}

@@ -1,12 +1,13 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-bib-bibdepth.stutoc (start) ---------
-(cls-bib-bibdepth.stutoc)
-\contentsline {stuchapter}{Contents}{i}{stucontents}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{1}\hspace {1em}Chapter}{1}{stuchapter.1}%[nl]
-\contentsline {stuchapter}{Bibliography}{2}{Bibliography}%[nl]
--------- cls-bib-bibdepth.stutoc (end) -----------
-(cls-bib-bibdepth.stutoc)
+-------- cls-bib-bibdepth.toc (start) ---------
+(cls-bib-bibdepth.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {chapter}{Contents}{i}{stucontents}%[nl]
+\contentsline {chapter}{\numberline {1}Chapter}{1}{stuchapter.1}%[nl]
+\contentsline {chapter}{Bibliography}{2}{Bibliography}%[nl]
+-------- cls-bib-bibdepth.toc (end) -----------
+(cls-bib-bibdepth.toc)
 [1
 ] [1
 ]

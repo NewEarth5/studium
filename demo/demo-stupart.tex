@@ -1,24 +1,24 @@
-% demo-stupart.tex -- \stupart
+% demo-stupart.tex -- \part
 \documentclass{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{\string\stupart}{Part heading (new page by default). When
+\demoheader{\string\part}{Part heading (new page by default). When
 parts are used, chapters are numbered within parts (1.1, 1.2, ...).}
-\stusection*{Syntax}
+\section*{Syntax}
 \begin{demosyntax}
-\stupart[number=<n>, name=<word>, label=<label>, short=<TOC text>]{<title>}   % part:<label>
-\stupart*{<title>}                                          % unnumbered, not in TOC
+\part[number=<n>, name=<word>, label=<label>, short=<TOC text>]{<title>}   % part:<label>
+\part*{<title>}                                          % unnumbered, not in TOC
 \end{demosyntax}
-\stutableofcontents*
+\tableofcontents*
 \begin{demo}
-\stupart[label=one]{First part}
-\stuchapter{A chapter of the first part}
+\part[label=one]{First part}
+\chapter{A chapter of the first part}
 \end{demo}
 \begin{demo}
-\stupart[name=Book, number=5, label=five]{Second part}
+\part[name=Book, number=5, label=five]{Second part}
 See \sturef{part:one} and \sturef{part:five}.
 \end{demo}
 \begin{demo}
-\stupart*{Unnumbered part}
+\part*{Unnumbered part}
 \end{demo}
 \end{document}

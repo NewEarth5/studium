@@ -8,13 +8,13 @@
 \START
 \stuabstract
 Abstract.
-\stuchapter[label=one]{One}
+\chapter[label=one]{One}
 Text.
 \stubibliography
 \begin{stuannex}
-\stuchapter[label=a]{A}
+\chapter[label=a]{A}
 Text.
-\stuchapter[label=b]{B}
+\chapter[label=b]{B}
 Text.
 \end{stuannex}
 \SHOWREF{abst}\SHOWREF{chap:one}\SHOWREF{bib}

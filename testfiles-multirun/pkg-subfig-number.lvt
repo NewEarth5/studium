@@ -6,7 +6,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Figures}
+\chapter{Figures}
 \begin{stusubfig}[label=grp]{Group}
   \stusubfigure{tall.png}[Tall]{0.45}
   \stusubfigure[label=wide]{wide.png}[Wide]{0.45}

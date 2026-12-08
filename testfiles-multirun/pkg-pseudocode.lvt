@@ -8,8 +8,8 @@
 \begin{document}
 \START
 \SHOWLIST{lop}
-\stulistofprograms
-\stuchapter{Pseudocode}
+\listofprograms
+\chapter{Pseudocode}
 \begin{stupseudocode}[label=insertion]{Insertion sort. Second sentence.}
 \proc{Insertion-Sort}(A)
 \li \For $j \gets 2$ \To $\attrib{A}{length}$

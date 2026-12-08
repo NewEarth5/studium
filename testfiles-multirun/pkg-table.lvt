@@ -12,8 +12,8 @@
 \begin{document}
 \START
 \SHOWLIST{lot}
-\stulistoftables
-\stuchapter{Tables}
+\listoftables
+\chapter{Tables}
 \begin{stutable}[label=default]{|c|c|}{Default keys.}
   a & b \\ c & d \\
 \end{stutable}

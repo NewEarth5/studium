@@ -48,9 +48,9 @@
 \TEST{Class commands and environments (manual section 17)}{%
   \DOCCOMMANDS{stucourse, stuaddprofessor, stuaddassistant, stuaddauthor,
     stutitle, stusubtitle, stuacademicyear, studate, stuimage, stulogo,
-    stumaketitle, stupart, stuchapter, stusection, stusubsection,
-    stusubsubsection, stuabstract, stuintroduction, stutableofcontents,
-    stulistoffigures, stulistoftables, stulistofprograms, stulistofequations,
+    stumaketitle, part, chapter, section, subsection,
+    subsubsection, stuabstract, stuintroduction, tableofcontents,
+    listoffigures, listoftables, listofprograms, listofequations,
     stubibliography}%
   \DOCENVIRONMENTS{stuannex}%
 }
@@ -107,7 +107,7 @@
 }
 \TEST{Class options and keys (manual section 17)}{%
   \DOCKEYS{studium-report}{modules, bibliography, figure, table, floats, code, bib, ref,
-    text, layout, pagenumbering, sectioning, amsmath,
+    text, layout, pagenumbering, sectioning, structure, amsmath,
     amsfonts, amssymb, newtxtext, newtxmath, lmodern}%
   \DOCKEYS{studium-report/text}{fontsize, fontfamily, lang}%
   \DOCKEYS{studium-report/layout}{paper, margins, sides, spacing, mode}%
@@ -121,7 +121,7 @@
   \DOCKEYS{studium-report/author}{gender, id}%
   \DOCKEYS{studium-report/title}{underline}%
   \DOCKEYS{studium-report/maketitle}{style, margins}%
-  \DOCKEYS{studium-report/section}{number, label, short}%
-  \DOCKEYS{studium-report/part}{number, label, short, name}%
+  \DOCKEYS{studium-report/section}{number, label, short, toc}%
+  \DOCKEYS{studium-report/part}{number, label, short, toc, name}%
 }
 \end{document}

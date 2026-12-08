@@ -1,5 +1,5 @@
 % cls-heading-star-anchor: a starred heading after a numbered one has its own
-% anchor stu<level>*.<n> (0.8.2); before, \stuchapter* reused stuchapter.1
+% anchor stu<level>*.<n> (0.8.2); before, \chapter* reused stuchapter.1
 % (pdfTeX warning "destination with the same identifier").  A label in a
 % starred heading points to that anchor.
 \input{regression-test}
@@ -8,12 +8,12 @@
 \makeatletter
 \begin{document}
 \START
-\stuchapter{Numbered}
+\chapter{Numbered}
 \TEST{numbered}{\TYPE{\@currentHref}}
-\stuchapter*{Unnumbered}
+\chapter*{Unnumbered}
 \TEST{starred chapter}{\TYPE{\@currentHref}}
-\stusection*{Unnumbered section}
+\section*{Unnumbered section}
 \TEST{starred section}{\TYPE{\@currentHref}}
-\stuchapter*{Again}
+\chapter*{Again}
 \TEST{second starred chapter}{\TYPE{\@currentHref}}
 \end{document}

@@ -6,9 +6,9 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stutableofcontents
-\stuchapter[label=c]{Chapter}
-\stusection[label=s]{Section}
+\tableofcontents
+\chapter[label=c]{Chapter}
+\section[label=s]{Section}
 \stufigure[label=a]{wide.png}{First.}
 \stufigure[label=b]{wide.png}{Second.}
 \stufigure[label=c]{wide.png}{Third.}
@@ -27,8 +27,8 @@
   \item\label{item}Item.
 \end{enumerate}
 \begin{stuannex}
-\stuchapter[label=ac]{Annex chapter}
-\stusection[label=as]{Annex section}
+\chapter[label=ac]{Annex chapter}
+\section[label=as]{Annex section}
 \end{stuannex}
 \TEST{One label of each type}{%
   \SHOWTEXT{\sturef{fig:a}}%
