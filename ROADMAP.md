@@ -118,8 +118,8 @@ page, structure and look**, with its own rules and features.
   - [x] Groups (`studium-floats`) only load their leaves; no groups of groups
   - [x] Commands of a module that is not loaded give an error naming the module
   - [x] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
-  - [ ] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
-  - [ ] Class `modules=` key: each class declares the modules it needs, and class options stop reaching every module (loading only floats, math, refs, bib, units: about -15% per run)
+  - [x] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
+  - [x] Class `modules=` key: each class declares the modules it needs, and class options stop reaching every module (loading only floats, math, refs, bib, units: about -15% per run)
   - [x] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
   - [x] Fix: placement `H` without the code module (only minted loaded the float package, so `[H]` gave "Unknown float option `H'"): `studium-floatbase` loads float; l3build test with `[H]` for each float module loaded alone (figure, table, code)
 

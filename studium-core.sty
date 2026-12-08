@@ -383,7 +383,6 @@
   size.code:n = {
     \__studium_size_option:o {#1}
   },
-  units.tl_set:N = \l__studium_units_tl,
 }
 \keys_define:nn { studium / paths } {
   images.tl_set:N = \l__studium_path_images_tl,
@@ -515,6 +514,82 @@
     #1 .code:n = { \__studium_package_key:nn {#1} {##1} } ,
   }
 }
+% Module settings: <module>={<keys>}, as a load option or with \stusetup,
+% gathers the settings of one module (the same variables as the keys paths,
+% position and size above, which set several modules at once):
+%   figure={position=, size={...}, subsize={...}, path=}
+%   table={position=}
+%   floats={position=}                    (figure and table)
+%   code={position=<p> or {program=, pseudocode=}, size={...}, path=}
+%   bib={path=}
+%   units={system=}                       (units=<system> is short for it)
+% A module key may be given before its module is loaded.
+\cs_new_protected:Npn \__studium_module_key:nn #1#2 {
+  \keys_set:nn { studium / module / #1 } {#2}
+}
+\keys_define:nn { studium } {
+  figure.code:n = \__studium_module_key:nn { figure } {#1} ,
+  table.code:n = \__studium_module_key:nn { table } {#1} ,
+  floats.code:n = \__studium_module_key:nn { floats } {#1} ,
+  code.code:n = \__studium_module_key:nn { code } {#1} ,
+  bib.code:n = \__studium_module_key:nn { bib } {#1} ,
+  units.code:n = {
+    \tl_if_in:nnTF {#1} { = }
+      { \__studium_module_key:nn { units } {#1} }
+      { \tl_set:Nn \l__studium_units_tl {#1} }
+  } ,
+}
+\keys_define:nn { studium / module / figure } {
+  position.code:n = \__studium_position_store:nn { figure } {#1} ,
+  size.code:n = \__studium_size_option:n { figure = {#1} } ,
+  subsize.code:n = \__studium_size_option:n { subfigure = {#1} } ,
+  path.tl_set:N = \l__studium_path_images_tl ,
+}
+\keys_define:nn { studium / module / table } {
+  position.code:n = \__studium_position_store:nn { table } {#1} ,
+}
+\keys_define:nn { studium / module / floats } {
+  position.code:n = {
+    \__studium_position_store:nn { figure } {#1}
+    \__studium_position_store:nn { table } {#1}
+  } ,
+}
+\keys_define:nn { studium / module / code } {
+  position.code:n = {
+    \tl_if_in:nnTF {#1} { = }
+      { \keys_set:nn { studium / module / code / position } {#1} }
+      {
+        \__studium_position_store:nn { program } {#1}
+        \__studium_position_store:nn { pseudocode } {#1}
+      }
+  } ,
+  size.code:n = \__studium_size_option:n { program = {#1} } ,
+  path.tl_set:N = \l__studium_path_code_tl ,
+}
+\keys_define:nn { studium / module / code / position } {
+  program.code:n = \__studium_position_store:nn { program } {#1} ,
+  pseudocode.code:n = \__studium_position_store:nn { pseudocode } {#1} ,
+}
+\keys_define:nn { studium / module / bib } {
+  path.tl_set:N = \l__studium_path_sources_tl ,
+}
+\keys_define:nn { studium / module / units } {
+  system.tl_set:N = \l__studium_units_tl ,
+}
+\studium_keys_unknown:nnn { studium / module / figure }
+  { figure={...} } { position , size , subsize , path }
+\studium_keys_unknown:nnn { studium / module / table }
+  { table={...} } { position }
+\studium_keys_unknown:nnn { studium / module / floats }
+  { floats={...} } { position }
+\studium_keys_unknown:nnn { studium / module / code }
+  { code={...} } { position , size , path }
+\studium_keys_unknown:nnn { studium / module / code / position }
+  { code={position={...}} } { program , pseudocode }
+\studium_keys_unknown:nnn { studium / module / bib }
+  { bib={...} } { path }
+\studium_keys_unknown:nnn { studium / module / units }
+  { units={...} } { system }
 % \stusetup{<keys>}: the options of studium after loading.
 \NewDocumentCommand \stusetup { m } {
   \keys_set:nn { studium } {#1}
@@ -777,6 +852,10 @@
 % to studium-core), then the packages: those of the chosen modules when
 % studium.sty loads the core, else those of the core only.
 \ProcessKeyOptions [ studium ]
+% A later \RequirePackage{studium-core} (every module does it) would process
+% the class options again (LaTeX calls the option handler of the package):
+% the options are only processed here.
+\cs_gset_protected:cpn { opt@handler@studium-core.sty } { }
 \cs_if_exist:NTF \studium@main { \__studium_main_load: } { \__studium_load:n { } }
 \ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

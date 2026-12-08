@@ -99,7 +99,7 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Sets the options of studium after loading: paths, position, toc, size,        %
-%     units,                                                                        %
+%     units, the module settings (figure, table, floats, code, bib, units),         %
 %     and the package keys, which go through the setup command of the package:      %
 %     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
 %     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
@@ -107,6 +107,17 @@
 %     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
 %     (\ExecuteQuoteOptions), bookmark (\bookmarksetup), siunitx (\sisetup).        %
 %     lang and the other packages can only be set when loading (error).             %
+%     Module settings (since 0.8.0): the settings of one module together, when      %
+%     loading or with \stusetup; they set the same values as paths, position and    %
+%     size (the last key given wins):                                               %
+%       \stusetup{figure={position=H, size={height=0.3}}, bib={path=refs/main.bib}} %
+%     - figure={position=, size={...}, subsize={...}, path=<images folder>}         %
+%     - table={position=}                                                           %
+%     - floats={position=} (figures and tables)                                     %
+%     - code={position=<p> or {program=, pseudocode=}, size={...}, path=<code       %
+%       folder>}                                                                    %
+%     - bib={path=<file.bib>}                                                       %
+%     - units={system=} (units=<system> is short for it)                            %
 %                                                                                   %
 % Hooks                                                                             %
 %   Description:                                                                    %
@@ -218,6 +229,11 @@
 % Layout and page numbering (class options)                                         %
 %   Description:                                                                    %
 %   ------------                                                                    %
+%     modules={<list>} (since 0.8.0): the modules of studium, as for the package    %
+%     (default all); the class always adds figure (title page images) and bib       %
+%     (\stubibliography). The class options (module settings included) reach        %
+%     studium once, through the class.                                              %
+%                                                                                   %
 %     layout={...}:                                                                 %
 %       - paper=a4|a5|b5|letter|legal|executive (default a4);                       %
 %       - margins=<length> (every margin) or margins={top=..., bottom=...,          %
@@ -383,7 +399,6 @@
 %     The defaults keep the base given with them: size={base=cm} does not make      %
 %     'height=0.2' a height of 0.2cm; size={base=cm, figure={height=5}} does        %
 %     give a height of 5cm.                                                         %
-%                                                                                   %
 %                                                                                   %
 % \stufigure[<options>]{<file>}[<short>]{<caption>}[<position>]                     %
 % \stufigure*[<options>]{<file>}{<caption>}[<position>]                             %

@@ -69,6 +69,7 @@
 }
 \TEST{Package options (manual section 4)}{%
   \DOCKEYS{studium}{modules, lang, paths, position, toc, size, units,
+    figure, table, floats, code, bib,
     adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,
     enumitem, float, fontenc, geometry, graphicx, hyperref, mhchem, minted,
     multirow, siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl,
@@ -77,6 +78,13 @@
   \DOCKEYS{studium/position}{figure, table, program, pseudocode}%
   \DOCKEYS{studium/toc}{depth, annexdepth, bibdepth}%
   \DOCKEYS{studium/size}{base, gap, figure, subfigure, program}%
+  \DOCKEYS{studium/module/figure}{position, size, subsize, path}%
+  \DOCKEYS{studium/module/table}{position}%
+  \DOCKEYS{studium/module/floats}{position}%
+  \DOCKEYS{studium/module/code}{position, size, path}%
+  \DOCKEYS{studium/module/code/position}{program, pseudocode}%
+  \DOCKEYS{studium/module/bib}{path}%
+  \DOCKEYS{studium/module/units}{system}%
 }
 \TEST{Keys of the commands (manual sections 5 to 12)}{%
   \DOCKEYS{studium/object}{label, short}%
@@ -94,7 +102,8 @@
   \DOCKEYS{studium/unitsystem}{offset}%
 }
 \TEST{Class options and keys (manual section 17)}{%
-  \DOCKEYS{studium-report}{text, layout, pagenumbering, sectioning, amsmath,
+  \DOCKEYS{studium-report}{modules, figure, table, floats, code, bib,
+    text, layout, pagenumbering, sectioning, amsmath,
     amsfonts, amssymb, newtxtext, newtxmath, lmodern}%
   \DOCKEYS{studium-report/text}{fontsize, fontfamily, lang}%
   \DOCKEYS{studium-report/layout}{paper, margins, sides, spacing, mode}%

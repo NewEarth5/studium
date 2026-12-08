@@ -126,6 +126,11 @@ studium/position: ok
 studium/toc: ok
 studium/size: ok
 studium/units: ok
+studium/figure: ok
+studium/table: ok
+studium/floats: ok
+studium/code: ok
+studium/bib: ok
 studium/adjustbox: ok
 studium/amsmath: ok
 studium/babel: ok
@@ -166,6 +171,19 @@ studium/size/gap: ok
 studium/size/figure: ok
 studium/size/subfigure: ok
 studium/size/program: ok
+studium/module/figure/position: ok
+studium/module/figure/size: ok
+studium/module/figure/subsize: ok
+studium/module/figure/path: ok
+studium/module/table/position: ok
+studium/module/floats/position: ok
+studium/module/code/position: ok
+studium/module/code/size: ok
+studium/module/code/path: ok
+studium/module/code/position/program: ok
+studium/module/code/position/pseudocode: ok
+studium/module/bib/path: ok
+studium/module/units/system: ok
 ============================================================
 ============================================================
 TEST 6: Keys of the commands (manual sections 5 to 12)
@@ -207,6 +225,12 @@ studium/unitsystem/offset: ok
 ============================================================
 TEST 7: Class options and keys (manual section 17)
 ============================================================
+studium-report/modules: ok
+studium-report/figure: ok
+studium-report/table: ok
+studium-report/floats: ok
+studium-report/code: ok
+studium-report/bib: ok
 studium-report/text: ok
 studium-report/layout: ok
 studium-report/pagenumbering: ok

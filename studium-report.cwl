@@ -96,3 +96,11 @@ label=
 short=
 name=
 #endkeyvals
+#keyvals:\documentclass/studium-report#c
+modules={%<list%>}
+figure={%<position=,size=,subsize=,path=%>}
+table={%<position=%>}
+floats={%<position=%>}
+code={%<position=,size=,path=%>}
+bib={%<path=%>}
+#endkeyvals

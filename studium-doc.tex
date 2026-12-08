@@ -327,7 +327,10 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
     and the default sizes of figures and programs (section~\ref{sec:sizes}).
   \item[units=\meta{system}] the unit system of \cs{stuqty} and \cs{val}:
     \texttt{SI}, \texttt{imperial}, a system of your own, or \texttt{none}
-    (the default: as typed). See section~\ref{sec:units}.
+    (the default: as typed). See section~\ref{sec:units}. Short for
+    \texttt{units=\{system=\meta{system}\}}.
+  \item[\meta{module}=\marg{keys}] the settings of one module, gathered
+    (section~\ref{sec:module-settings}).
   \item[\meta{package}=\marg{options}] options of a package that studium
     loads (section~\ref{sec:package-keys}).
 \end{keys}
@@ -335,6 +338,35 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
 \cs{stusetup} accepts every key except \opt{modules}, \opt{lang} and the
 keys of packages that have no setup command (these can only be given when
 loading; giving them later is an error). An unknown key is an error.
+
+\subsection{Module settings}\label{sec:module-settings}\since{0.8.0}
+
+The settings of a module can also be given together, under the name of the
+module, when loading or with \cs{stusetup}. They set the same values as
+\opt{paths}, \opt{position} and \opt{size}, which set several modules at
+once; the last key given wins. A module key may be given before its module
+is loaded, and an unknown key in it is an error.
+\begin{code}
+\stusetup{
+  figure={position=H, size={height=0.3}, subsize={width=0.5}, path=fig/},
+  code={position={program=t, pseudocode=b}, path=src/},
+  bib={path=refs/main.bib},
+}
+\end{code}
+\begin{keys}
+  \item[figure=\{position=, size=, subsize=, path=\}] placement of figures,
+    default size of figures and of subfigures (section~\ref{sec:sizes}),
+    images folder (as \texttt{paths=\{images=...\}}).
+  \item[table=\{position=\}] placement of tables.
+  \item[floats=\{position=\}] placement of figures and tables.
+  \item[code=\{position=, size=, path=\}] placement of programs and
+    pseudocode (one value, or \texttt{\{program=, pseudocode=\}}), default
+    size of programs, code folder.
+  \item[bib=\{path=\}] the bibliography file (as
+    \texttt{paths=\{sources=...\}}).
+  \item[units=\{system=\}] the unit system (as \texttt{units=\meta{system}}).
+\end{keys}
+The other modules have no settings yet.
 
 \subsection{Options of the loaded packages}\label{sec:package-keys}
 
@@ -922,6 +954,18 @@ also a class option.
 \end{code}
 
 \subsection{Class options}\label{sec:class-options}
+
+The class accepts the options of studium (section~\ref{sec:options},
+module settings included) and the keys below. \opt{modules} chooses the
+modules of studium as for the package (default \texttt{all}); the class
+always adds those it needs itself (\pkg{studium-figure} for the title page
+images, \pkg{studium-bib} for \cs{stubibliography}):
+\begin{code}
+\documentclass[modules={floats, math, refs, units}]{studium-report}
+\end{code}
+Loading only the modules a document uses makes each compilation faster
+(about 15\,\% for a report without programs) and, without the code module,
+needs no \texttt{-shell-escape}.\since{0.8.0}
 
 \paragraph{\texttt{text=\{...\}}}
 \begin{keys}

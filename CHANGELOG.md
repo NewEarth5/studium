@@ -45,6 +45,11 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   empty, not an undefined, option list.
 - `\stucleanline{A \textbf{bold} caption.}` stopped with "TeX capacity
   exceeded" (the text is now expanded with `\protected@edef`).
+- The class options were processed a second time by studium-core each time
+  a module was loaded (LaTeX calls the option handler of a package that is
+  required again): with `studium.sty`, a class option `lang=` or `modules=`
+  gave one "can only be given when studium is loaded" error per module.
+  studium-core now processes its options once.
 - Placement `H` without the code module (roadmap 0.8.0): only minted
   loaded the float package, so `\stufigure{...}{...}[H]` with
   `modules={figure}` (or studium-figure / studium-table alone) gave
@@ -67,6 +72,17 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   packages it needs; the options go to the first module loaded (a later
   module warns and ignores its own: use `\stusetup`).
 - A command of a module that is not loaded is an error naming the module.
+- **Module settings** (roadmap 0.8.0): `<module>={...}` as a load option or
+  with `\stusetup` gathers the settings of one module:
+  `figure={position=, size=, subsize=, path=}`, `table={position=}`,
+  `floats={position=}`, `code={position=, size=, path=}`, `bib={path=}`,
+  `units={system=}` (`units=<system>` still works). They set the same
+  values as `paths=`, `position=` and `size=`. Test `pkg-options-modules`.
+- **Class key `modules={...}`** (roadmap 0.8.0): the class loads only the
+  chosen modules plus those it needs itself (figure for the title page
+  images, bib for `\stubibliography`); the module settings are also class
+  options. With `modules={floats,math,refs,units}` a report compiles about
+  15 % faster and without `-shell-escape`. Test `cls-modules`.
 - bbm, upgreek -> studium-math; multirow -> studium-table; mhchem ->
   studium-chem; enumitem -> studium.sty only.
 - Hooks are declared by their module (`stu/figure/...` in studium-figure,

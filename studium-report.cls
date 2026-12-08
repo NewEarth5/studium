@@ -114,6 +114,10 @@
 \tl_new:N \l__studium_report_toc_tl
 \tl_new:N \l__studium_report_size_tl
 \tl_new:N \l__studium_report_units_tl
+% modules={...}: the modules of studium to load (default all); the class
+% always adds those it needs itself (\c__studium_report_modules_clist).
+\tl_new:N \l__studium_report_modules_tl
+\clist_const:Nn \c__studium_report_modules_clist { figure , bib }
 \clist_const:Nn \c__studium_report_sectioning_clist {
   part,
   chapter,
@@ -145,6 +149,16 @@
   size.tl_set:N = \l__studium_report_size_tl ,
   units.tl_set:N = \l__studium_report_units_tl ,
   sectioning.code:n = { \__studium_report_sectioning_set:o {#1} },
+  modules.tl_set:N = \l__studium_report_modules_tl ,
+  modules.initial:n = all ,
+}
+% The module settings <module>={...} of studium are passed on to it.
+\clist_map_inline:nn { figure , table , floats , code , bib } {
+  \keys_define:nn { studium-report } {
+    #1 .code:n = {
+      \tl_put_right:Nn \l__studium_report_packages_tl { #1 = {##1} , }
+    } ,
+  }
 }
 \keys_define:nn { studium-report / text } {
   fontsize.choices:nn = { 10pt , 11pt , 12pt } {
@@ -400,6 +414,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \use:e {                                           %                                %
   \exp_not:N \RequirePackage [                     % My custom package              %
+    modules = { \exp_not:V \l__studium_report_modules_tl ,      % - Modules: the chosen    %
+      \exp_not:V \c__studium_report_modules_clist } ,          %   ones and the class's   %
     lang = { \exp_not:V \l__studium_report_text_lang_tl },    % - Language option        %
     paths = { \exp_not:V \l__studium_report_paths_tl },       % - Folder paths           %
     position = { \exp_not:V \l__studium_report_position_tl }, % - Float placement        %

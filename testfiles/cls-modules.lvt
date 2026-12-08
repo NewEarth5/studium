@@ -1,0 +1,35 @@
+% cls-modules: class key modules={...} (roadmap 0.8.0): only the chosen
+% modules are loaded, plus those the class needs itself (figure, bib); the
+% class options no longer reach studium-core a second time through the
+% modules (before: "The option 'modules' can only be given when studium is
+% loaded" once per module); module settings <module>={...} as class options.
+\input{regression-test}
+\documentclass[modules={math}, figure={position=H}, code={path=src/},
+  text={lang=french}]{studium-report}
+\input{mytest-helpers}
+\makeatletter
+\ExplSyntaxOn
+\NewDocumentCommand \SHOWLOADED { } {
+  \clist_map_inline:nn {
+    studium-floatbase, studium-figure, studium-table, studium-code,
+    studium-math, studium-refs, studium-bib, studium-units, studium-chem,
+    minted, tcolorbox, siunitx, biblatex
+  } { \IfPackageLoadedTF {##1} { \TYPE { LOADED ~ ##1 } } { } }
+}
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{Modules}{%
+  \SHOWVAR{l__studium_report_modules_tl}
+  \SHOWVAR{l__studium_modules_clist}
+  \SHOWLOADED
+}
+\TEST{Module settings and language}{%
+  \SHOWVAR{l__studium_position_figure_tl}
+  \SHOWVAR{l__studium_path_code_tl}
+  \SHOWVAR{l__studium_lang_tl}
+}
+\TEST{A command of a module that is not loaded}{%
+  \stuprogram{hello.py}{python}{Caption.}%
+}
+\END

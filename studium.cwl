@@ -191,4 +191,13 @@ name=
 #keyvals:\usepackage/studium#c,\stusetup
 units=#SI,imperial,none
 siunitx={%<options%>}
+figure={%<position=,size=,subsize=,path=%>}
+table={%<position=%>}
+floats={%<position=%>}
+code={%<position=,size=,path=%>}
+bib={%<path=%>}
+float={%<options%>}
+#endkeyvals
+#keyvals:\usepackage/studium#c
+modules={%<list%>}
 #endkeyvals
