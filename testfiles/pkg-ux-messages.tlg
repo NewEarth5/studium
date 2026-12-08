@@ -196,7 +196,8 @@ studium issue (error, page 1): studium/key-unknown: numcl
 ! Package studium Error: Unknown option 'numcl' for \stuprogram or
 (studium)                \stuincludeprogram. Did you mean 'numcol'? Valid
 (studium)                options: label, short, width, base, bgcol,
-(studium)                framecol, numcol, numbgcol, numwidth, minted.
+(studium)                framecol, numcol, numbgcol, numwidth, minted,
+(studium)                listings.
 Type <return> to continue.
  ...                                              
 l. ...

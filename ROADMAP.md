@@ -123,10 +123,10 @@ page, structure and look**, with its own rules and features.
 ### Package and class
 
 - [ ] Dependencies only when needed
-  - [ ] `code=minted|listings|auto` (auto: minted when it can run, i.e. minted 3 under the default restricted shell-escape or full shell-escape; otherwise listings, with one warning saying how to get minted or silence it)
+  - [x] `code=minted|listings|auto` (as `code={engine=...}`; auto: minted when it can run, i.e. minted 3 under the default restricted shell-escape or full shell-escape; otherwise listings, with one warning saying how to get minted or silence it)
   - [x] svg, chemmacros, mhchem, bbm, upgreek only with their module or option (svg: `figure={svg=auto|true|false}`, auto from the previous compile; bbm and upgreek left to the document)
   - [x] svg with `inkscapeversion` set, so `inkscape -V` is not run at every compile when Inkscape is missing
-  - [ ] Listing boxes without tcolorbox `skins`/TikZ (plain `colback`/border design), and the listing stack (tcolorbox, minted, fvextra) only with the code module
+  - [x] Listing boxes without tcolorbox `skins`/TikZ (plain `colback`/border design), and the listing stack (tcolorbox, minted, fvextra) only with the code module
   - [x] biblatex only when a bibliography is used (`bibliography=false` or the bib module not loaded)
   - [x] babel not loaded when babel or polyglossia already is; language from the class options
   - [x] biblatex style as an option; `\addbibresource` left to the user or a key

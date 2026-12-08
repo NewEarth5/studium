@@ -1,0 +1,38 @@
+% pkg-code-engine: code={engine=listings} (0.8.2) typesets the programs with
+% listings instead of minted (no shell escape needed): minted is not loaded,
+% the listing options come from listings={...}, the line numbers (and their
+% background, drawn line by line when numbgcol differs from bgcol) are the
+% same.  The choice of engine=auto for each shell escape and minted version,
+% and the key being load-only.
+\input{regression-test}
+\documentclass{article}
+\usepackage[paths={code=code/}, code={engine=listings}]{studium}
+\input{mytest-helpers}
+\makeatletter
+\ExplSyntaxOn
+\cs_new:Npn \AUTO #1#2 { \__studium_code_engine_auto:nn {#1} {#2} }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{Engine and packages}{%
+  \TYPE{engine: \csname g__studium_code_engine_tl\endcsname}%
+  \@for\x:=tcolorbox,listings,minted,fvextra,tikz\do{%
+    \@ifpackageloaded{\x}{\TYPE{\x: loaded}}{\TYPE{\x: not loaded}}}%
+}
+\TEST{Listings typeset with listings}{%
+  \setbox0\vbox{\hsize=\textwidth
+    \stuincludeprogram{hello.py}{python}%
+    \stuincludeprogram[listings={firstline=2, lastline=3}, numbgcol=gray!20]{short.c}{c}}%
+  \TYPE{box height > 0: \ifdim\ht0>0pt yes\else no\fi}%
+  \stuprogram[label=hello]{hello.py}{python}{A program.}%
+  \TYPE{float listing: \ifdefined\listing defined\else undefined\fi}%
+  \clearpage
+}
+\TEST{engine=auto: shell escape (0 none, 1 full, 2 restricted) x minted version}{%
+  \TYPE{0/2: \AUTO{0}{2}, 0/3: \AUTO{0}{3}, 1/0: \AUTO{1}{0}, 1/2: \AUTO{1}{2},
+    2/0: \AUTO{2}{0}, 2/2: \AUTO{2}{2}, 2/3: \AUTO{2}{3}}%
+}
+\TEST{engine is load-only}{%
+  \stusetup{code={engine=minted}}%
+}
+\END

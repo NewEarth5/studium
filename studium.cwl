@@ -120,6 +120,7 @@ numwidth=
 width=
 base=
 minted={%<options%>}
+listings={%<options%>}
 #endkeyvals
 #keyvals:\begin{stuequation}
 label=
@@ -205,7 +206,7 @@ siunitx={%<options%>}
 figure={%<position=,size=,subsize=,path=,svg=%>}
 table={%<position=%>}
 floats={%<position=%>}
-code={%<position=,size=,path=%>}
+code={%<position=,size=,path=,engine=%>}
 bib={%<path=,style=%>}
 float={%<options%>}
 #endkeyvals

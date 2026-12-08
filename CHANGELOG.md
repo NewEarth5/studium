@@ -15,6 +15,28 @@ Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
 from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
 merged in, and its section is removed from `ROADMAP.md`.
 
+### Code engine and plain listing boxes (roadmap 0.8.2)
+
+- New code setting `code={engine=minted|listings|auto}` (only when
+  loading). `minted`: Pygments, as before. `listings`: the listings package
+  through tcolorbox's `listings` library, no shell escape; the float
+  `listing` (list `.lol`) is then defined by studium. `auto` (default):
+  minted when it can run (full shell escape and minted installed, or the
+  restricted shell escape with minted 3, whose `latexminted` is allowed
+  there); otherwise listings, with the warning `code-engine-listings` that
+  says how to get minted (`engine=listings` silences it). The version of
+  minted is read from the first lines of `minted.sty`.
+- minted (and fvextra) is only loaded with the minted engine; tcolorbox gets
+  `breakable` and the engine library (no more `skins`).
+- The listing box is a plain tcolorbox (standard engine, no `enhanced`, no
+  TikZ overlay): same colours, frame, rounded corners and sizes. The
+  background of the line numbers (`numbgcol`) is drawn by each number
+  (`\studium@programnumber`), only when it differs from `bgcol`.
+- New program key `listings={...}` (options of listings for that listing);
+  `minted={...}` only applies to the minted engine. `firstline`/`lastline`
+  of either are read for the height estimate.
+- New test `pkg-code-engine`.
+
 ### svg, bbm and upgreek only when needed (roadmap 0.8.2)
 
 - The svg package is no longer always loaded with the figures: new figure

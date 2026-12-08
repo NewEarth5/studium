@@ -525,6 +525,69 @@
   value.choices:nn = { auto , true , false }
     { \tl_set_eq:NN \l__studium_svg_tl \l_keys_choice_tl } ,
 }
+% code={engine=minted|listings|auto}: the listings of the module code are made
+% with minted (Pygments, needs shell escape) or listings (pure TeX) (0.8.2).
+% auto (default): minted when it can run, i.e. with full shell escape, or
+% with the restricted one (the default of TeX distributions) when minted 3 is
+% installed (its latexminted is allowed there); otherwise listings, with the
+% warning code-engine-listings.  Only when loading.  The engine chosen is
+% \g__studium_code_engine_tl (minted or listings).
+\tl_new:N \l__studium_code_engine_tl
+\tl_set:Nn \l__studium_code_engine_tl { auto }
+\tl_new:N \g__studium_code_engine_tl
+\keys_define:nn { studium / code-engine } {
+  value.choices:nn = { auto , minted , listings }
+    { \tl_set_eq:NN \l__studium_code_engine_tl \l_keys_choice_tl } ,
+}
+\msg_new:nnn { studium } { code-engine-listings } {
+  minted~cannot~run~here~(#1):~the~programs~are~typeset~with~listings.~
+  To~get~minted,~compile~with~-shell-escape~(or~install~minted~3,~which~
+  the~restricted~shell~escape~allows);~to~keep~listings~without~this~
+  warning,~load~studium~with~code={engine=listings}.
+}
+\ior_new:N \g__studium_code_ior
+% The major version of the minted installed (0 when there is none, 2 when
+% its version cannot be read).
+\cs_new_protected:Npn \__studium_code_minted_major:N #1 {
+  \int_zero:N #1
+  \ior_open:NnT \g__studium_code_ior { minted.sty } {
+    \int_set:Nn #1 { 2 }
+    \ior_str_map_inline:Nn \g__studium_code_ior {
+      \regex_extract_once:nnNT { \[ \d{4}/\d\d/\d\d \s+ v(\d+) } {##1}
+        \l_tmpa_seq {
+          \int_set:Nn #1 { \seq_item:Nn \l_tmpa_seq { 2 } }
+          \ior_map_break:
+        }
+    }
+    \ior_close:N \g__studium_code_ior
+  }
+}
+% \__studium_code_engine_auto:nn {<shell escape: 0 none, 1 full, 2 restricted>}
+%   {<major version of minted>}: the engine auto chooses (expandable).
+\cs_new:Npn \__studium_code_engine_auto:nn #1#2 {
+  \int_case:nnF {#1} {
+    { 1 } { \int_compare:nNnTF {#2} > { 0 } { minted } { listings } }
+    { 2 } { \int_compare:nNnTF {#2} > { 2 } { minted } { listings } }
+  } { listings }
+}
+\cs_new_protected:Npn \__studium_code_engine_resolve: {
+  \str_if_eq:VnTF \l__studium_code_engine_tl { auto } {
+    \__studium_code_minted_major:N \l_tmpa_int
+    \tl_gset:Ne \g__studium_code_engine_tl {
+      \__studium_code_engine_auto:nn { \c_sys_shell_escape_int } { \l_tmpa_int }
+    }
+    \str_if_eq:VnT \g__studium_code_engine_tl { listings } {
+      \studium_warning:nnn { studium } { code-engine-listings } {
+        \int_case:nnF { \c_sys_shell_escape_int } {
+          { 0 } { no~shell~escape }
+          { 2 } { restricted~shell~escape,~minted~\int_use:N \l_tmpa_int }
+        } { minted~not~found }
+      }
+    }
+  } {
+    \tl_gset_eq:NN \g__studium_code_engine_tl \l__studium_code_engine_tl
+  }
+}
 % \__studium_svg_if_wanted:T {<code>}: svg=true, or svg=auto and the .aux file
 % of the previous compile says that an .svg image was included.
 \cs_new_protected:Npn \__studium_svg_if_wanted:T #1 {
@@ -706,7 +769,7 @@
 %   figure={position=, size={...}, subsize={...}, path=, svg=}
 %   table={position=}
 %   floats={position=}                    (figure and table)
-%   code={position=<p> or {program=, pseudocode=}, size={...}, path=}
+%   code={position=<p> or {program=, pseudocode=}, size={...}, path=, engine=}
 %   bib={path=}
 %   units={system=}                       (units=<system> is short for it)
 %   ref={name=, capitalise=, where=, docs={<name>=<file>}}
@@ -762,6 +825,13 @@
   } ,
   size.code:n = \__studium_size_option:n { program = {#1} } ,
   path.tl_set:N = \l__studium_path_code_tl ,
+  engine.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \studium_error:nnnn { studium } { option-load-only } { code={engine} } {#1}
+    } {
+      \keys_set:nn { studium / code-engine } { value = {#1} }
+    }
+  } ,
 }
 \keys_define:nn { studium / module / code / position } {
   program.code:n = \__studium_position_store:nn { program } {#1} ,
@@ -812,7 +882,7 @@
 \studium_keys_unknown:nnn { studium / module / floats }
   { floats={...} } { position }
 \studium_keys_unknown:nnn { studium / module / code }
-  { code={...} } { position , size , path }
+  { code={...} } { position , size , path , engine }
 \studium_keys_unknown:nnn { studium / module / code / position }
   { code={position={...}} } { program , pseudocode }
 \studium_keys_unknown:nnn { studium / module / bib }
@@ -977,7 +1047,7 @@
       urlcolor = black , citecolor = black ,
     }
     { mhchem } { version = 4 , }
-    { tcolorbox } { breakable , skins , minted , }
+    { tcolorbox } { breakable , \tl_use:N \g__studium_code_engine_tl , }
     { xcolor } { table , dvipsnames , }
   }
 }
@@ -1018,7 +1088,10 @@
       { \prop_item:Nn \c__studium_module_packages_prop {##1} }
   }
   \clist_if_in:NnT \l__studium_load_needed_clist { tcolorbox } {
-    \clist_put_right:Nn \l__studium_load_needed_clist { minted }
+    \seq_if_in:NnF \g__studium_load_done_seq { tcolorbox }
+      { \__studium_code_engine_resolve: }
+    \str_if_eq:VnT \g__studium_code_engine_tl { minted }
+      { \clist_put_right:Nn \l__studium_load_needed_clist { minted } }
   }
   % svg with the module figure, when wanted (key svg=).
   \clist_if_in:nnT {#1} { figure } {
@@ -1070,7 +1143,7 @@
   \seq_map_inline:Nn \l__studium_package_preloaded_seq {
     \__studium_package_preloaded:nn ##1
   }
-  \clist_if_in:NnT \l__studium_load_needed_clist { tcolorbox } {
+  \clist_if_in:NnT \l__studium_load_needed_clist { minted } {
     \seq_if_in:NnF \g__studium_load_done_seq { minted } {
       \__studium_package_setup:nn { minted } { style = bw , }
       \__studium_package_setup:nv { minted } { l__studium_package_minted_tl }

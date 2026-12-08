@@ -102,6 +102,6 @@ bibliography#true,false
 figure={%<position=,size=,subsize=,path=,svg=%>}
 table={%<position=%>}
 floats={%<position=%>}
-code={%<position=,size=,path=%>}
+code={%<position=,size=,path=,engine=%>}
 bib={%<path=,style=%>}
 #endkeyvals

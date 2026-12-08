@@ -82,7 +82,7 @@
   \DOCKEYS{studium/module/figure}{position, size, subsize, path, svg}%
   \DOCKEYS{studium/module/table}{position}%
   \DOCKEYS{studium/module/floats}{position}%
-  \DOCKEYS{studium/module/code}{position, size, path}%
+  \DOCKEYS{studium/module/code}{position, size, path, engine}%
   \DOCKEYS{studium/module/code/position}{program, pseudocode}%
   \DOCKEYS{studium/module/bib}{path, style}%
   \DOCKEYS{studium/module/units}{system}%
@@ -94,7 +94,7 @@
   \DOCKEYS{studium/table}{firstrow, contrastcol, defaultcol, oddcol, evencol}%
   \DOCKEYS{studium/subtable}{base}%
   \DOCKEYS{studium/program}{bgcol, framecol, numcol, numbgcol, numwidth,
-    width, base, minted}%
+    width, base, minted, listings}%
   \DOCKEYS{studium/equation}{name, sub}%
   \DOCKEYS{studium/equation*}{name}%
   \DOCKEYS{studium/ref}{prefix, name, capitalise, where, doc}%

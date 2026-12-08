@@ -164,10 +164,12 @@ cannot be shown that way (a document has only one class); the folder
 \begin{itemize}
   \item \LaTeX\ 2024-06-01 or newer (TeX Live 2024 or a recent MiKTeX).
     pdf\LaTeX, Lua\LaTeX\ and Xe\LaTeX\ are supported.
-  \item \texttt{-shell-escape}, only for the module \pkg{studium-code}
-    (\pkg{minted} runs Pygments) and for \file{.svg} images (the \pkg{svg}
-    package runs Inkscape). Pygments comes as \texttt{pygmentize} or, from
-    TeX Live 2024, as \texttt{latexminted}.
+  \item \texttt{-shell-escape}, only for \file{.svg} images (the \pkg{svg}
+    package runs Inkscape) and for the programs of the module
+    \pkg{studium-code} typeset with \pkg{minted} (Pygments). minted~3
+    (\texttt{latexminted}, TeX Live 2024 or newer) runs under the default
+    restricted shell escape; without it, the programs are typeset with
+    \pkg{listings} (\texttt{code=\{engine=...\}}, section~\ref{sec:code}).
   \item biber, only for the bibliography (module \pkg{studium-bib}).
 \end{itemize}
 
@@ -388,9 +390,11 @@ is loaded, and an unknown key in it is an error.
     (\texttt{svg=\{...\}} alone stays the options of the \pkg{svg} package).
   \item[table=\{position=\}] placement of tables.
   \item[floats=\{position=\}] placement of figures and tables.
-  \item[code=\{position=, size=, path=\}] placement of programs and
+  \item[code=\{position=, size=, path=, engine=\}] placement of programs and
     pseudocode (one value, or \texttt{\{program=, pseudocode=\}}), default
-    size of programs, code folder.
+    size of programs, code folder, and the engine of the listings
+    (\texttt{minted}, \texttt{listings} or \texttt{auto}, only when
+    loading, section~\ref{sec:code})\since{0.8.2}.
   \item[bib=\{path=, style=\}] the bibliography folders and files, a comma list (as
     \texttt{paths=\{sources=...\}}); empty: none is added, write
     \cs{addbibresource} yourself\since{0.8.2}. \texttt{style=} is the
@@ -420,8 +424,8 @@ The options of a package, from the weakest to the strongest, are:
     \texttt{a4paper, margin=2.5cm}; \pkg{biblatex} \texttt{backend=biber,
     style=numeric}; \pkg{caption} \texttt{format=plain, labelfont=bf,
     justification=justified}; \pkg{minted} \texttt{style=bw}; \pkg{xcolor}
-    \texttt{table, dvipsnames}; \pkg{tcolorbox} \texttt{breakable, skins,
-    minted}; \pkg{mhchem} \texttt{version=4}; \pkg{svg}
+    \texttt{table, dvipsnames}; \pkg{tcolorbox} \texttt{breakable} and
+    \texttt{minted} or \texttt{listings} (the engine); \pkg{mhchem} \texttt{version=4}; \pkg{svg}
     \texttt{inkscapeversion=1} (no \texttt{inkscape -V} at every compile);
     \pkg{zref-clever}
     \texttt{nameinlink} (\pkg{minted} and \pkg{zref-clever} take no
@@ -662,9 +666,25 @@ lines up the bottom rows). The options of \env{stusubtable} are
 % ================================================================= programs
 \section{Programs and pseudocode}\label{sec:code}
 
-These commands belong to the module \pkg{studium-code}, which uses
-\pkg{minted}: compile with \texttt{-shell-escape}. (This manual does not
-load the module, so the examples below are not typeset.)
+These commands belong to the module \pkg{studium-code}. (This manual does
+not load the module, so the examples below are not typeset.) The listings
+are plain \pkg{tcolorbox} boxes (no TikZ \texttt{skins}\since{0.8.2}),
+typeset by one of two engines, chosen when loading with
+\texttt{code=\{engine=...\}}\since{0.8.2}:
+\begin{keys}
+  \item[engine=minted] \pkg{minted} (Pygments): the best highlighting,
+    needs shell escape (full, or the restricted default with minted~3).
+  \item[engine=listings] \pkg{listings}: pure \TeX, no shell escape, fewer
+    languages and plainer highlighting.
+  \item[engine=auto] (default) \pkg{minted} when it can run (full shell
+    escape, or restricted shell escape with minted~3), otherwise
+    \pkg{listings}, with a warning that says how to get \pkg{minted};
+    \texttt{engine=listings} silences it.
+\end{keys}
+The line numbers, colours, sizes and captions are the same with both.
+With \pkg{listings}, a wrapped line has no number, so the background of the
+numbers (\opt{numbgcol}) has a gap there; this is also the case with
+\pkg{minted}.
 
 \subsection{A program: \cs{stuprogram} and \cs{stuincludeprogram}}
 \begin{syntax}
@@ -679,7 +699,8 @@ listed in the list of programs. Its label is
 (\texttt{code:py:hello} for \file{hello.py}), or
 \texttt{code:}\meta{extension}\texttt{:}\meta{label} with \opt{label}.
 \meta{language} is a Pygments language (\texttt{c}, \texttt{python},
-\texttt{java}, \dots). \cs{stuincludeprogram} gives the listing alone,
+\texttt{java}, \dots), or a \pkg{listings} language with
+\texttt{engine=listings} (the common ones have the same name). \cs{stuincludeprogram} gives the listing alone,
 without float or caption.
 \begin{keys}
   \item[label, short] see section~\ref{sec:rules}.
@@ -691,7 +712,11 @@ without float or caption.
   \item[width=\meta{size}] the width of the listing, centred; default the
     width of the line (\verb|size={program=...}|).
   \item[base=\meta{base}] how the sizes are read.
-  \item[minted=\marg{options}] options of \pkg{minted} for this listing.
+  \item[minted=\marg{options}] options of \pkg{minted} for this listing
+    (engine \texttt{minted}).
+  \item[listings=\marg{options}] options of \pkg{listings} for this
+    listing (engine \texttt{listings})\since{0.8.2}. The options of the
+    other engine are ignored, so a document can give both.
 \end{keys}
 
 \begin{code}

@@ -66,7 +66,7 @@
 %       adjustbox, graphicx, svg (only for .svg images, figure={svg=}).             %
 %     - studium-table: stutable, stusubtab, stusubtable; multirow, tabularx.        %
 %     - studium-code: \stuincludeprogram, \stuprogram, stupseudocode;               %
-%       tcolorbox (minted).                                                         %
+%       tcolorbox (minted or listings).                                             %
 %     - studium-math: stuequation; amsmath.                                         %
 %     - studium-refs: \sturef, \stuseeref; zref-clever, zref-xr.                    %
 %     - studium-bib: bibliography categories; biblatex, csquotes.                   %
@@ -94,7 +94,8 @@
 %         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
 %         caption: format=plain, labelfont=bf, justification=justified;             %
 %         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
-%         skins, minted; mhchem: version=4; svg: inkscapeversion=1 (no              %
+%         minted or listings (the engine); mhchem: version=4; svg:                  %
+%         inkscapeversion=1 (no                                                     %
 %         'inkscape -V' at every compile); zref-clever: nameinlink;                 %
 %         minted and zref-clever take no load-time options: their key goes          %
 %         to \setminted or \zcsetup);                                               %
@@ -569,7 +570,14 @@
 %                             'numwidth=' (a size, or 'auto'), 'width=' (a size:    %
 %                             the width of the listing, centred; by default the     %
 %                             width of the line), 'base=' (see "Sizes"), or         %
-%                             'minted={<minted options>}'.                          %
+%                             'minted={<minted options>}' (engine minted),          %
+%                             'listings={<listings options>}' (engine listings,     %
+%                             since 0.8.2).                                         %
+%     The engine is chosen when loading with code={engine=minted|listings|auto}     %
+%     (since 0.8.2): auto (default) uses minted when it can run (full shell         %
+%     escape, or the restricted one with minted 3), otherwise listings with a       %
+%     warning (engine=listings silences it). The boxes are plain tcolorbox          %
+%     boxes (no skins/TikZ).                                                        %
 %     - <file>: name of the file with the extension (.c, .py, .java, ...).          %
 %               File must be located in the folder set by the class option          %
 %               'code'.                                                             %

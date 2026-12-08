@@ -182,6 +182,7 @@ studium/module/floats/position: ok
 studium/module/code/position: ok
 studium/module/code/size: ok
 studium/module/code/path: ok
+studium/module/code/engine: ok
 studium/module/code/position/program: ok
 studium/module/code/position/pseudocode: ok
 studium/module/bib/path: ok
@@ -215,6 +216,7 @@ studium/program/numwidth: ok
 studium/program/width: ok
 studium/program/base: ok
 studium/program/minted: ok
+studium/program/listings: ok
 studium/equation/name: ok
 studium/equation/sub: ok
 studium/equation*/name: ok

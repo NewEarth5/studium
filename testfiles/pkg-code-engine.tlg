@@ -1,0 +1,50 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Engine and packages
+============================================================
+engine: listings
+tcolorbox: loaded
+listings: loaded
+minted: not loaded
+fvextra: not loaded
+tikz: not loaded
+============================================================
+============================================================
+TEST 2: Listings typeset with listings
+============================================================
+(../lstlang1.sty
+File: lstlang1.sty ....-..-.. 1.9 listings language file
+)
+(code/hello.py
+(../lstlang1.sty
+File: lstlang1.sty ....-..-.. 1.9 listings language file
+)
+(../lstmisc.sty
+File: lstmisc.sty ....-..-.. 1.9 (Carsten Heinz)
+)
+(code/short.c)
+box height > 0: yes
+(code/hello.py)
+float listing: defined
+[1
+]
+============================================================
+============================================================
+TEST 3: engine=auto: shell escape (0 none, 1 full, 2 restricted) x minted version
+============================================================
+0/2: listings, 0/3: listings, 1/0: listings, 1/2: minted, 2/0: listings, 2/2: listings, 2/3: minted
+============================================================
+============================================================
+TEST 4: engine is load-only
+============================================================
+studium issue (error, page 2): studium/option-load-only: code={engine}
+! Package studium Error: The option 'code={engine}' can only be given when
+(studium)                studium is loaded: 'minted' is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
