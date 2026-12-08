@@ -9,11 +9,14 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
-## [0.8.2] - unreleased (branch `v0.8.2`)
+## [0.8.2] - 2026-12-09
 
 Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
 from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
 merged in, and its section is removed from `ROADMAP.md`.
+
+Same date and version (2026/12/09 V0.8.2) in every package, the class and
+the manual.
 
 ### Tests: logs on recent LaTeX (MiKTeX)
 

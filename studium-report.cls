@@ -26,7 +26,7 @@
 \ProvidesClass{%                                   % Class information              %
   studium-report%                                        % - Name                   %
 }[%                                                %                                %
-  2026/12/08 V0.8.1 %                              % - Version (the space before %  %
+  2026/12/09 V0.8.2 %                              % - Version (the space before %  %
   Custom Report Class by Alexandre Lindsey%        %   ends the version number)     %
 ]                                                  %                                %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
