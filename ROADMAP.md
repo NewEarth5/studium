@@ -106,7 +106,7 @@ page, structure and look**, with its own rules and features.
 ### Package
 
 - [x] Floats and equations keep their studium names (`\stufigure`, `stutable`, `\stuprogram`, `stuequation`): they change the standard behaviour too much to share its names (sectioning: 0.8.2)
-- [ ] The studium floats on LaTeX's counters and files: `stufigure` and `stutable` share the `figure` and `table` counters (as `stuequation` shares `equation`) and write to `.lof`/`.lot` in the standard format; `\stulistoffigures` keeps the studium look, `\listoffigures` the class look, and a plain `figure` with `\caption` appears in both; programs and equations use `.lop`/`.loe`
+- [x] The studium floats on LaTeX's counters and files: `stufigure` and `stutable` share the `figure` and `table` counters (as `stuequation` shares `equation`) and write to `.lof`/`.lot` in the standard format; `\stulistoffigures` keeps the studium look, `\listoffigures` the class look, and a plain `figure` with `\caption` appears in both; programs and equations use `.lop`/`.loe`
 - [x] Equations on the standard `equation` counter (`\eqref` and `align` work)
 - [x] Reference names from the counter (`\@currentcounter`); typed labels keep their prefix (`label=x` gives `fig:x`), also a `\label` typed inside `stuequation` (`eq:`)
 - [x] `studium-refs` built on zref-clever (replaces cleveref); `\sturef` a thin wrapper around `\zcref`; `labelhook` so every `\label` is also a zref label

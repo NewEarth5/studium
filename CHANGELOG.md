@@ -13,6 +13,26 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Studium floats on LaTeX's counters and files (roadmap 0.8.1)
+
+Alex's question: can studium use LaTeX's counters and files (`.lof` instead
+of `.stulof`) and keep its look? Yes. The compromise kept here: the studium
+commands keep their names and look, and share LaTeX's counters and files.
+
+- `stufigure` and `stutable` are the counters `figure` and `table` of the
+  class (the same registers, as `stuequation` is `equation` since 0.8.1);
+  `\thefigure`/`\thetable` are studium's numbers and `\theHfigure`/
+  `\theHtable` give unique hyperref anchors.
+- Their list lines go to `\jobname.lof` and `\jobname.lot` in LaTeX's
+  format (`\contentsline{figure}{\numberline{1.2}...}`) instead of `.stulof`
+  and `.stulot`. A plain `figure` with `\caption` is numbered in the same
+  sequence and appears in `\stulistoffigures` (studium look:
+  `\l@figure` and `\numberline` are set to studium's inside the list);
+  `\listoffigures` works too, in the look of the class.
+- Programs and equations: `.lop` and `.loe` (were `.stulop`, `.stuloe`).
+- New test `cls-standard-lists`; the tests that show a list file read the
+  new names.
+
 ### Sub-floats numbered 1.4b (roadmap 0.8.1, "Sub-floats labelled the LaTeX way")
 
 - Sub-figures and sub-tables are numbered with the letter right after the

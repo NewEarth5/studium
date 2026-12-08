@@ -1,12 +1,12 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- pkg-pseudocode.stulop (start) ---------
-(pkg-pseudocode.stulop)
+-------- pkg-pseudocode.lop (start) ---------
+(pkg-pseudocode.lop)
 \contentsline {stuprogram}{\makebox [3.5em][l]{1.1}\stucleanfirstline {Insertion sort. Second sentence.}}{1}{stuprogram.1.1}%[nl]
 \contentsline {stuprogram}{\makebox [3.5em][l]{1.4}\stucleanfirstline {A program after the pseudocode.}}{1}{stuprogram.1.4}%[nl]
 \contentsline {stuprogram}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Short caption}}{2}{stuprogram.1.2}%[nl]
--------- pkg-pseudocode.stulop (end) -----------
-(pkg-pseudocode.stulop
+-------- pkg-pseudocode.lop (end) -----------
+(pkg-pseudocode.lop
 [1
 ]
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=4, equation=0, annex=0, page=1 (1)

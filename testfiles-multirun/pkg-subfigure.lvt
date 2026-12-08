@@ -12,7 +12,7 @@
 \hbadness=10000
 \begin{document}
 \START
-\SHOWLIST{stulof}
+\SHOWLIST{lof}
 \stulistoffigures
 \stuchapter{Subfigures}
 \begin{stusubfig}[label=two]{Two subfigures.}

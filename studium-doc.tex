@@ -1206,6 +1206,16 @@ Each starts a new page and adds a line to the table of contents; the starred
 forms (\cs{stuabstract*}, \dots) do not. The fixed labels are given at the
 first use only. \verb|\sturef{lof}| writes ``List of Figures''.
 
+The figures and tables of studium use \LaTeX's counters and files\since{0.8.1}:
+\cs{stufigure} steps the counter \texttt{figure} and writes its line to
+\file{\textbackslash jobname.lof} as \cs{caption} does (\texttt{table} and
+\file{.lot} for tables). A \env{figure} with \cs{caption} is numbered in the
+same sequence and appears in \cs{stulistoffigures}, in the look of
+studium; \cs{listoffigures} also works, in the look of the class.
+Programs and equations have their own files, \file{.lop} and \file{.loe}.
+The commands and environments of studium keep their names: they change the
+standard floats too much to replace \env{figure} and \env{table}.
+
 \subsection{Annexes}\label{sec:annexes}
 \begin{syntax}
 \textbackslash begin\{stuannex\} ... \textbackslash end\{stuannex\}

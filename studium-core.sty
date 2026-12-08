@@ -1478,6 +1478,28 @@
 \newcounter{stutable}                               %                               %
 \newcounter{stusubtable}[stutable]                   %                              %
 \newcounter{stuannex}                               % Annex blocks                  %
+\ExplSyntaxOn
+% LaTeX's counters and files (0.8.1): stufigure and stutable are the counters
+% figure and table of the class (the same registers, as stuequation is
+% equation), \thefigure and \thetable studium's numbers, and their lines go to
+% \jobname.lof and \jobname.lot in the standard format, so a figure with
+% \caption and \listoffigures work with the studium floats.
+\clist_map_inline:nn { figure , table } {
+  \cs_if_exist:cT { c@ #1 } {
+    \cs_gset_eq:cc { c@stu #1 } { c@ #1 }
+    \cs_gset:cpn { the #1 } { \use:c { thestu #1 } }
+  }
+}
+\AddToHook { begindocument } {
+  % hyperref: anchors figure.<number> of a figure with \caption (unique:
+  % studium's number).
+  \clist_map_inline:nn { figure , table } {
+    \cs_if_exist:cT { c@ #1 } {
+      \cs_gset:cpn { theH #1 } { \use:c { thestu #1 } }
+    }
+  }
+}
+\ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% SECTIONING LEVELS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2282,14 +2304,27 @@
 \cs_new:Npn \__studium_caption_label:n #1 {
   \textbf { \csname #1 name \endcsname \space \use:c { the #1 } \c_colon_str } \hspace { 0.75em }
 }
+% The list files (0.8.1: LaTeX's .lof and .lot, then .lop and .loe).  Figures
+% and tables are written as LaTeX writes them (\contentsline{figure}
+% {\numberline{<number>}<text>}), read by \listoffigures and by the lists of
+% studium-report; programs and equations keep their own entries.
 \prop_const_from_keyval:Nn \c__studium_listof_prop {
-  stufigure = stulof,
-  stutable = stulot,
-  stuequation = stuloe,
-  stuprogram = stulop,
+  stufigure = lof,
+  stutable = lot,
+  stuequation = loe,
+  stuprogram = lop,
 }
 \cs_new_protected:Npn \__studium_list_add:nn #1#2 {
-  \addcontentsline {\prop_item:Nn \c__studium_listof_prop {#1}} {#1} { \makebox [ 3.5em ] [l] { \use:c { the #1 } } \stucleanfirstline {#2} }
+  \str_case:nnF {#1} {
+    { stufigure } { \__studium_list_add_standard:nnn { lof } { figure } {#2} }
+    { stutable } { \__studium_list_add_standard:nnn { lot } { table } {#2} }
+  } {
+    \addcontentsline {\prop_item:Nn \c__studium_listof_prop {#1}} {#1} { \makebox [ 3.5em ] [l] { \use:c { the #1 } } \stucleanfirstline {#2} }
+  }
+}
+\cs_new_protected:Npn \__studium_list_add_standard:nnn #1#2#3 {
+  \addcontentsline {#1} {#2}
+    { \protect \numberline { \use:c { thestu #2 } } \stucleanfirstline {#3} }
 }
 \cs_generate_variant:Nn \__studium_list_add:nn { ne , nV }
 \ExplSyntaxOff

@@ -345,6 +345,11 @@
 %     do not add that line.                                                         %
 %     Their labels are fixed: 'toc', 'lof', 'lot', 'lop' and 'loe' (the first       %
 %     one of each kind). \sturef{lof} writes "List of Figures".                     %
+%     Since 0.8.1 figures and tables use LaTeX's counters (figure, table) and       %
+%     files (.lof, .lot, in the format of \caption): a figure with \caption is      %
+%     numbered with them and listed by \stulistoffigures (studium look);            %
+%     \listoffigures also works (look of the class). Programs and equations         %
+%     use .lop and .loe.                                                            %
 %                                                                                   %
 % \stubibliography                                                                  %
 % \stubibliography*                                                                 %

@@ -5,7 +5,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stulof}
+\SHOWLIST{lof}
 \stulistoffigures
 \stuchapter{Figures}
 \stufigure{wide.png}{Default size (height=0.2).}

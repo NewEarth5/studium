@@ -1255,17 +1255,17 @@
 }
 \prop_const_from_keyval:Nn \c__studium_report_listof_names_prop {
   stucontents = stutoc,
-  stulistfigure = stulof,
-  stulisttable = stulot,
-  stulistprogram = stulop,
-  stulistequation = stuloe
+  stulistfigure = lof,
+  stulisttable = lot,
+  stulistprogram = lop,
+  stulistequation = loe
 }
 \prop_const_from_keyval:Nn \c__studium_report_listof_extensions_prop {
   stutoc = toc,
-  stulof = lof,
-  stulot = lot,
-  stulop = lop,
-  stuloe = loe
+  lof = lof,
+  lot = lot,
+  lop = lop,
+  loe = loe
 }
 \cs_new_protected:Npn \__studium_report_listof:nn #1#2 {
   \group_begin:
@@ -1275,6 +1275,11 @@
     \__studium_report_front_heading:n { \use:c { #2 name } }
     \__studium_report_front_label:ne {#2} { \prop_item:Ne \c__studium_report_listof_extensions_prop { \prop_item:Nn \c__studium_report_listof_names_prop {#2} } }
     \addvspace { 20pt }
+    % The lines of LaTeX's figure and table entries (also those of a figure
+    % with \caption) in the look of studium (0.8.1).
+    \cs_set:Npn \numberline ##1 { \makebox [ 3.5em ] [l] {##1} }
+    \cs_set_eq:NN \l@figure \l@stufigure
+    \cs_set_eq:NN \l@table \l@stutable
     \@starttoc {\prop_item:Nn \c__studium_report_listof_names_prop {#2}}
     \IfBooleanF {#1} {
       \studium_add_to_toc:ee { \studium_highest_level: } { \exp_not:c { #2 name } }

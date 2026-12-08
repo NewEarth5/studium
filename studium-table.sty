@@ -63,7 +63,11 @@
 \ExplSyntaxOn
 \cs_new_protected:Npn \__studium_subtable:nnnnnn #1#2#3#4#5#6 {
   \__studium_sub_start:nn {#1} {#4}
+  % subcaption steps the counter table of the float at its first subtable; it is
+  % studium's counter (0.8.1), stepped by the group itself: put it back.
+  \int_set:Nn \l__studium_sub_counter_int { \value { table } }
   \begin { subtable } [#5] { \l__studium_sub_width_dim }
+    \int_gset:Nn \c@table { \l__studium_sub_counter_int }
     \UseHook { stu/subtable/before }
     \__studium_object_keys:n {#1}
     \keys_set:nV { studium / subtable } \l__studium_object_rest_clist

@@ -7,7 +7,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stuloe}
+\SHOWLIST{loe}
 \stulistofequations
 \stuchapter{Equations}
 \begin{stuequation}

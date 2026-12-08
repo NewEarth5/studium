@@ -1,12 +1,13 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- pkg-subfigure.stulof (start) ---------
-(pkg-subfigure.stulof)
-\contentsline {stufigure}{\makebox [3.5em][l]{1.1}\stucleanfirstline {Two subfigures.}}{1}{stufigure.1.1}%[nl]
-\contentsline {stufigure}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Short}}{2}{stufigure.1.2}%[nl]
-\contentsline {stufigure}{\makebox [3.5em][l]{1.4}\stucleanfirstline {A normal figure after the groups.}}{3}{stufigure.1.4}%[nl]
--------- pkg-subfigure.stulof (end) -----------
-(pkg-subfigure.stulof
+-------- pkg-subfigure.lof (start) ---------
+(pkg-subfigure.lof)
+\babel@toc {british}{}\relax[nl]
+\contentsline {figure}{\numberline {1.1}\stucleanfirstline {Two subfigures.}}{1}{stufigure.1.1}%[nl]
+\contentsline {figure}{\numberline {1.2}\stucleanfirstline {Short}}{2}{stufigure.1.2}%[nl]
+\contentsline {figure}{\numberline {1.4}\stucleanfirstline {A normal figure after the groups.}}{3}{stufigure.1.4}%[nl]
+-------- pkg-subfigure.lof (end) -----------
+(pkg-subfigure.lof
 [1
 ]
 <images/wide.png, id=20, 301.125pt x 100.375pt>

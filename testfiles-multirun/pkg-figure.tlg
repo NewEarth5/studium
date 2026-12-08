@@ -1,13 +1,14 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- pkg-figure.stulof (start) ---------
-(pkg-figure.stulof)
-\contentsline {stufigure}{\makebox [3.5em][l]{1.1}\stucleanfirstline {Default size (height=0.2).}}{1}{stufigure.1.1}%[nl]
-\contentsline {stufigure}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Short caption.}}{2}{stufigure.1.2}%[nl]
-\contentsline {stufigure}{\makebox [3.5em][l]{1.3}\stucleanfirstline {Both sizes given.}}{3}{stufigure.1.3}%[nl]
-\contentsline {stufigure}{\makebox [3.5em][l]{1.5}\stucleanfirstline {Caption with \textbf {bold} and math $x^2$. Second sentence.}}{3}{stufigure.1.5}%[nl]
--------- pkg-figure.stulof (end) -----------
-(pkg-figure.stulof
+-------- pkg-figure.lof (start) ---------
+(pkg-figure.lof)
+\babel@toc {british}{}\relax[nl]
+\contentsline {figure}{\numberline {1.1}\stucleanfirstline {Default size (height=0.2).}}{1}{stufigure.1.1}%[nl]
+\contentsline {figure}{\numberline {1.2}\stucleanfirstline {Short caption.}}{2}{stufigure.1.2}%[nl]
+\contentsline {figure}{\numberline {1.3}\stucleanfirstline {Both sizes given.}}{3}{stufigure.1.3}%[nl]
+\contentsline {figure}{\numberline {1.5}\stucleanfirstline {Caption with \textbf {bold} and math $x^2$. Second sentence.}}{3}{stufigure.1.5}%[nl]
+-------- pkg-figure.lof (end) -----------
+(pkg-figure.lof
 [1
 ]
 <images/wide.png, id=25, 301.125pt x 100.375pt>
