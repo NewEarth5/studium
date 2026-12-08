@@ -120,10 +120,11 @@
 %       folder>}                                                                    %
 %     - bib={path=<file.bib>}                                                       %
 %     - units={system=} (units=<system> is short for it)                            %
-%     - ref={name=full|abbrev, capitalise=true|false|start} (since 0.8.1): the      %
-%       names written by \sturef: "Figure 3" or "Fig. 3"; capitalised, in           %
-%       lowercase, or capitalised at the start of the reference only                %
-%       (default: name=full, capitalise=true).                                      %
+%     - ref={name=full|abbrev, capitalise=true|false|start, where=auto|none}        %
+%       (since 0.8.1): the names written by \sturef: "Figure 3" or "Fig. 3";        %
+%       capitalised, in lowercase, or capitalised at the start of the               %
+%       reference only; where=auto adds the page ("on the next page") to            %
+%       every reference (default: name=full, capitalise=true, where=none).          %
 %                                                                                   %
 % Hooks                                                                             %
 %   Description:                                                                    %
@@ -628,9 +629,9 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \sturef[prefix=<text>, name=<n>, capitalise=<c>]{<label>,<label>,...}             %
-% \Sturef[prefix=<text>, name=<n>, capitalise=<c>]{<label>,<label>,...}             %
-% \stuseeref[prefix=<text>, name=<n>, capitalise=<c>]{<label>,<label>,...}          %
+% \sturef[prefix=, name=, capitalise=, where]{<label>,<label>,...}                  %
+% \Sturef[prefix=, name=, capitalise=, where]{<label>,<label>,...}                  %
+% \stuseeref[prefix=, name=, capitalise=, where]{<label>,<label>,...}               %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     References one or more labels with the name of each object before its         %
@@ -659,6 +660,12 @@
 %                                    lowercase, or only the first one               %
 %                                    capitalised (default: the option               %
 %                                    ref={capitalise=...}, true).                   %
+%     - where or where=true|false (optional): adds the page of the objects          %
+%                                    after the reference: "on the next page",       %
+%                                    "on the previous page", "on page 12";          %
+%                                    nothing on the same page or when the           %
+%                                    objects are on different pages (one            %
+%                                    more run). Default: ref={where=...}.           %
 %     - <label>: one or more labels, separated by commas.                           %
 %                The labels can be 'abst' for the abstract, 'intro' for the         %
 %                introduction, 'toc', 'lof', 'lot', 'lop', 'loe' for the table      %

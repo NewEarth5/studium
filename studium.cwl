@@ -148,6 +148,7 @@ base=
 prefix=
 name=#full,abbrev
 capitalise=#true,false,start
+where=#true,false
 #endkeyvals
 
 # Values and units

@@ -65,7 +65,8 @@
     stupatentsname, stuprofessormname, stuprofessorfname,
     stuprofessormpname, stuprofessorfpname, stuassistantmname,
     stuassistantfname, stuassistantmpname, stuassistantfpname,
-    stuauthormname, stuauthorfname, stuauthormpname, stuauthorfpname}%
+    stuauthormname, stuauthorfname, stuauthormpname, stuauthorfpname,
+    sturefnextpagename, sturefprevpagename, sturefpagename}%
 }
 \TEST{Package options (manual section 4)}{%
   \DOCKEYS{studium}{modules, lang, paths, position, toc, size, units,
@@ -85,7 +86,7 @@
   \DOCKEYS{studium/module/code/position}{program, pseudocode}%
   \DOCKEYS{studium/module/bib}{path}%
   \DOCKEYS{studium/module/units}{system}%
-  \DOCKEYS{studium/module/ref}{name, capitalise}%
+  \DOCKEYS{studium/module/ref}{name, capitalise, where}%
 }
 \TEST{Keys of the commands (manual sections 5 to 12)}{%
   \DOCKEYS{studium/object}{label, short}%
@@ -96,7 +97,7 @@
     width, base, minted}%
   \DOCKEYS{studium/equation}{name}%
   \DOCKEYS{studium/equation*}{name}%
-  \DOCKEYS{studium/ref}{prefix, name, capitalise}%
+  \DOCKEYS{studium/ref}{prefix, name, capitalise, where}%
   \DOCKEYS{studium/qty}{system, display, precision, difference, uncertainty,
     siunitx}%
   \DOCKEYS{studium/value}{uncertainty, symbol, name}%

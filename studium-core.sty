@@ -653,7 +653,7 @@
 %   code={position=<p> or {program=, pseudocode=}, size={...}, path=}
 %   bib={path=}
 %   units={system=}                       (units=<system> is short for it)
-%   ref={name=, capitalise=}              (names of \sturef)
+%   ref={name=, capitalise=, where=}      (names and pages of \sturef)
 % A module key may be given before its module is loaded.
 \cs_new_protected:Npn \__studium_module_key:nn #1#2 {
   \keys_set:nn { studium / module / #1 } {#2}
@@ -708,18 +708,23 @@
 \keys_define:nn { studium / module / units } {
   system.tl_set:N = \l__studium_units_tl ,
 }
-% ref={name=full|abbrev, capitalise=true|false|start}: the names written by
-% \sturef ("Figure 3", "Fig. 3"; "Figure", "figure", or capitalised at the
-% start of the reference only); also keys of \sturef itself.
+% ref={name=full|abbrev, capitalise=true|false|start, where=auto|none}: the
+% names written by \sturef ("Figure 3", "Fig. 3"; "Figure", "figure", or
+% capitalised at the start of the reference only) and the page of the object
+% after it ("on the next page"); also keys of \sturef itself.
 \tl_new:N \l__studium_ref_name_tl
 \tl_set:Nn \l__studium_ref_name_tl { full }
 \tl_new:N \l__studium_ref_capitalise_tl
 \tl_set:Nn \l__studium_ref_capitalise_tl { true }
+\tl_new:N \l__studium_ref_where_tl
+\tl_set:Nn \l__studium_ref_where_tl { none }
 \keys_define:nn { studium / module / ref } {
   name.choices:nn = { full , abbrev }
     { \tl_set_eq:NN \l__studium_ref_name_tl \l_keys_choice_tl } ,
   capitalise.choices:nn = { true , false , start }
     { \tl_set_eq:NN \l__studium_ref_capitalise_tl \l_keys_choice_tl } ,
+  where.choices:nn = { auto , none }
+    { \tl_set_eq:NN \l__studium_ref_where_tl \l_keys_choice_tl } ,
 }
 \studium_keys_unknown:nnn { studium / module / figure }
   { figure={...} } { position , size , subsize , path }
@@ -736,7 +741,7 @@
 \studium_keys_unknown:nnn { studium / module / units }
   { units={...} } { system }
 \studium_keys_unknown:nnn { studium / module / ref }
-  { ref={...} } { name , capitalise }
+  { ref={...} } { name , capitalise , where }
 % \stusetup{<keys>}: the options of studium after loading.
 \NewDocumentCommand \stusetup { m } {
   \keys_set:nn { studium } {#1}
@@ -1066,6 +1071,9 @@
 }
 \ExplSyntaxOff
 \studium@definewords{english}{  %
+  refnextpage   = on the next page,
+  refprevpage   = on the previous page,
+  refpage       = on page,
   equation      = Equation,
   acyear        = Academic year,
   books         = Books,
@@ -1099,6 +1107,9 @@
   authorfp      = Authors,
 }
 \studium@definewords{german}{  %
+  refnextpage   = auf der nächsten Seite,
+  refprevpage   = auf der vorherigen Seite,
+  refpage       = auf Seite,
   equation      = Gleichung,
   acyear        = Akademisches Jahr,
   part          = Teil,
@@ -1133,6 +1144,9 @@
   authorfp      = Autorinnen,
 }
 \studium@definewords{french}{  %
+  refnextpage   = à la page suivante,
+  refprevpage   = à la page précédente,
+  refpage       = à la page,
   equation      = Équation,
   acyear        = Année académique,
   part          = Partie,
@@ -1169,6 +1183,9 @@
   listtable     = Liste des tables,
 }
 \studium@definewords{dutch}{  %
+  refnextpage   = op de volgende pagina,
+  refprevpage   = op de vorige pagina,
+  refpage       = op pagina,
   equation      = Vergelijking,
   acyear        = Academiejaar,
   part          = Deel,
@@ -1203,6 +1220,9 @@
   authorfp      = Auteurs,
 }
 \studium@definewords{spanish}{  %
+  refnextpage   = en la página siguiente,
+  refprevpage   = en la página anterior,
+  refpage       = en la página,
   equation      = Ecuación,
   acyear        = Año académico,
   part          = Parte,
@@ -1237,6 +1257,9 @@
   authorfp      = Autoras,
 }
 \studium@definewords{italian}{  %
+  refnextpage   = alla pagina seguente,
+  refprevpage   = alla pagina precedente,
+  refpage       = a pagina,
   equation      = Equazione,
   acyear        = Anno accademico,
   part          = Parte,
@@ -1271,6 +1294,9 @@
   authorfp      = Autrici,
 }
 \studium@definewords{portuguese}{  %
+  refnextpage   = na página seguinte,
+  refprevpage   = na página anterior,
+  refpage       = na página,
   equation      = Equação,
   acyear        = Ano acadêmico,
   part          = Parte,
@@ -1305,6 +1331,9 @@
   authorfp      = Autoras,
 }
 \studium@definewords{russian}{  %
+  refnextpage   = на следующей странице,
+  refprevpage   = на предыдущей странице,
+  refpage       = на странице,
   equation      = Уравнение,
   acyear        = Учебный год,
   part          = Часть,

@@ -141,6 +141,50 @@
   \label {#2}
   \zcsetup { currentcounter , reftype }
 }
+% \sturef[where] (or ref={where=auto}): the page of the objects after the
+% reference when they are all on the same page and it is not the page of the
+% reference: "on the next page", "on the previous page" or "on page 12".  The
+% page of the reference comes from a zref label written at its place (one
+% more run, as for any label).
+\int_new:N \g__studium_ref_here_int
+\int_new:N \l__studium_ref_here_int
+\int_new:N \l__studium_ref_there_int
+\tl_new:N \l__studium_ref_here_tl
+\bool_new:N \l__studium_ref_samepage_bool
+\cs_new_protected:Npn \__studium_ref_where: {
+  \int_gincr:N \g__studium_ref_here_int
+  \tl_set:Ne \l__studium_ref_here_tl
+    { studium@here@ \int_use:N \g__studium_ref_here_int }
+  \exp_args:NV \zref@label \l__studium_ref_here_tl
+  \int_set:Nn \l__studium_ref_here_int
+    { \zref@extractdefault { \l__studium_ref_here_tl } { abspage } { 0 } }
+  \int_set:Nn \l__studium_ref_there_int {
+    \zref@extractdefault
+      { \clist_item:Nn \l__studium_ref_labels_clist { 1 } } { abspage } { 0 }
+  }
+  \bool_set_true:N \l__studium_ref_samepage_bool
+  \clist_map_inline:Nn \l__studium_ref_labels_clist {
+    \int_compare:nNnF
+      { \zref@extractdefault {##1} { abspage } { 0 } } = \l__studium_ref_there_int
+      { \bool_set_false:N \l__studium_ref_samepage_bool \clist_map_break: }
+  }
+  \bool_lazy_all:nT {
+    { \l__studium_ref_samepage_bool }
+    { \int_compare_p:nNn \l__studium_ref_here_int > { 0 } }
+    { \int_compare_p:nNn \l__studium_ref_there_int > { 0 } }
+    { ! \int_compare_p:nNn \l__studium_ref_here_int = \l__studium_ref_there_int }
+  } {
+    \c_space_tl
+    \int_case:nnF { \l__studium_ref_there_int - \l__studium_ref_here_int } {
+      { 1 } { \sturefnextpagename }
+      { -1 } { \sturefprevpagename }
+    } {
+      \sturefpagename \nobreakspace
+      \zref@extractdefault
+        { \clist_item:Nn \l__studium_ref_labels_clist { 1 } } { page } { ?? }
+    }
+  }
+}
 % The words: a label that is one of these types gives the word alone.
 \seq_const_from_clist:Nn \c__studium_ref_words_seq {
   { abst } { \stuabstractname } ,
@@ -170,10 +214,14 @@
   name.code:n = \keys_set:nn { studium / module / ref } { name = {#1} } ,
   capitalise.code:n =
     \keys_set:nn { studium / module / ref } { capitalise = {#1} } ,
+  where.choice: ,
+  where / true.code:n = \tl_set:Nn \l__studium_ref_where_tl { auto } ,
+  where / false.code:n = \tl_set:Nn \l__studium_ref_where_tl { none } ,
+  where.default:n = true ,
 }
 \studium_keys_unknown:nnn { studium / ref }
   { \iow_char:N \\sturef~or~\iow_char:N \\stuseeref }
-  { prefix , name , capitalise }
+  { prefix , name , capitalise , where }
 % \Sturef: at the start of a sentence, capitalised and never abbreviated.
 \bool_new:N \l__studium_ref_start_bool
 \NewDocumentCommand \sturef { O{} m } {
@@ -227,6 +275,7 @@
       \exp_not:N \zcref [ \exp_not:V \l__studium_ref_options_tl ]
         { \exp_not:V \l__studium_ref_labels_clist }
     }
+    \str_if_eq:VnT \l__studium_ref_where_tl { auto } { \__studium_ref_where: }
   } {
     \use:e {
       \exp_not:N \hyperref [ \clist_item:Nn \l__studium_ref_labels_clist { 1 } ]

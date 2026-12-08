@@ -365,7 +365,7 @@ is loaded, and an unknown key in it is an error.
   \item[bib=\{path=\}] the bibliography file (as
     \texttt{paths=\{sources=...\}}).
   \item[units=\{system=\}] the unit system (as \texttt{units=\meta{system}}).
-  \item[ref=\{name=, capitalise=\}] the names written by \cs{sturef}
+  \item[ref=\{name=, capitalise=, where=\}] the names and pages written by \cs{sturef}
     (section~\ref{sec:refs})\since{0.8.1}.
 \end{keys}
 The other modules have no settings yet.
@@ -742,6 +742,12 @@ for the whole document with the option
   \item[name=full|abbrev] ``Figure~3'' or ``Fig.~3'' (default \texttt{full}).
   \item[capitalise=true|false|start] capitalised names, names in
     lowercase, or only the first name capitalised (default \texttt{true}).
+  \item[where] (\texttt{where=true|false}) adds the page of the objects
+    after the reference: ``Figure~3 on the next page'', ``on the previous
+    page'', ``on page~12'', nothing on the same page or when the objects
+    are on different pages. The option \texttt{ref=\{where=auto\}} does it
+    for every reference (default \texttt{where=none}). It needs one more
+    run, as any label.
 \end{keys}
 A name and its number are always kept together (non-breaking space).
 
@@ -953,7 +959,10 @@ already translates are \pkg{babel}'s: \cs{stucontentsname},
 \cs{stuannexname}, \cs{stuacyearname}, the bibliography categories
 (\cs{stuarticlesname}, \cs{stubooksname}, \cs{stucollectionsname},
 \cs{stumanualsname}, \cs{stuthesesname}, \cs{stureferencesname},
-\cs{stureportsname}, \cs{stuwebsitesname}, \cs{stupatentsname}) and the
+\cs{stureportsname}, \cs{stuwebsitesname}, \cs{stupatentsname}), the
+pages of \cs{sturef} (\cs{sturefnextpagename}, \cs{sturefprevpagename},
+\cs{sturefpagename}: ``on the next page'', ``on the previous page'', ``on
+page'') and the
 roles of the title page (\cs{stuprofessormname}, \cs{stuprofessorfname},
 \cs{stuprofessormpname}, \cs{stuprofessorfpname}, and the same for
 \texttt{assistant} and \texttt{author}: \texttt{m}/\texttt{f} for one man or

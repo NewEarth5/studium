@@ -13,6 +13,18 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Position-aware references (roadmap 0.8.1)
+
+- `\sturef[where]{...}` (also `\Sturef`, `\stuseeref`) adds the page of the
+  objects: "Figure 3 on the next page", "on the previous page", "on page 12";
+  nothing on the same page, nor when the objects are on different pages.
+  `ref={where=auto}` does it for every reference (default `where=none`).
+- The page of the reference comes from a zref label written at its place
+  (`studium@here@<n>`), compared with the absolute page of the objects.
+- New words `\sturefnextpagename`, `\sturefprevpagename`, `\sturefpagename`
+  in the eight languages.
+- New test `pkg-ref-where` (multirun).
+
 ### Reference names and `\Sturef` (roadmap 0.8.1)
 
 - New option `ref={name=full|abbrev, capitalise=true|false|start}` (package,
