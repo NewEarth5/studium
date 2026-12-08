@@ -7,7 +7,7 @@ pages, adaptive sectioning, annexes, table of contents and lists,
 bibliography by category).
 
 Current version: **0.8.2** (in development on the `v0.8.2` branch; last
-release 0.8.0, 2026-12-08). See [CHANGELOG.md](CHANGELOG.md) and the roadmap in
+release 0.8.1, 2026-12-08). See [CHANGELOG.md](CHANGELOG.md) and the roadmap in
 [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
