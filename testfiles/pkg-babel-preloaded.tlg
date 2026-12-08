@@ -1,0 +1,17 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Language and words
+============================================================
+language=ngerman
+NAMES-1: contents=[Inhaltsverzeichnis] lof=[Abbildungsverzeichnis] lot=[Tabellenverzeichnis] bib=[Literatur] abstract=[Zusammenfassung] chapter=[Kapitel] part=[Teil] figure=[Abbildung] table=[Tabelle]
+NAMES-2: equation=[Gleichung] acyear=[Akademisches Jahr] books=[B^^c3^^bccher] articles=[Artikel] collections=[Sammlungen] manuals=[Handb^^c3^^bccher] theses=[Abschlussarbeiten] references=[Referenzen] reports=[Berichte] websites=[Webseiten] patents=[Patente]
+NAMES-3: program=[Programm] lop=[Programmliste] loe=[Gleichungsverzeichnis] introduction=[Einleitung] section=[Abschnitt] subsection=[Unterabschnitt] subsubsection=[Unterunterabschnitt] annex=[Anhang] see=[siehe]
+NAMES-4: professor=[Professor|Professorin|Professoren|Professorinnen] assistant=[Assistent|Assistentin|Assistenten|Assistentinnen] author=[Autor|Autorin|Autoren|Autorinnen]
+============================================================
+(pkg-babel-preloaded.aux)
+studium: 0 error(s), 1 warning(s) (lines 'studium issue' above).
+LaTeX Warning: There were undefined references.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                pkg-babel-preloaded
+(biblatex)                and rerun LaTeX afterwards.

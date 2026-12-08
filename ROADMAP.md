@@ -139,10 +139,10 @@ Open items of 0.8.1, carried into 0.8.2 (they wait for decisions).
 - [ ] Dependencies only when needed
   - [ ] `code=minted|listings|auto` (auto: minted when it can run, i.e. minted 3 under the default restricted shell-escape or full shell-escape; otherwise listings, with one warning saying how to get minted or silence it)
   - [ ] svg, chemmacros, mhchem, bbm, upgreek only with their module or option
-  - [ ] svg with `inkscapeversion` set, so `inkscape -V` is not run at every compile when Inkscape is missing
+  - [x] svg with `inkscapeversion` set, so `inkscape -V` is not run at every compile when Inkscape is missing
   - [ ] Listing boxes without tcolorbox `skins`/TikZ (plain `colback`/border design), and the listing stack (tcolorbox, minted, fvextra) only with the code module
   - [ ] biblatex only when a bibliography is used (`bibliography=false` or the bib module not loaded)
-  - [ ] babel not loaded when babel or polyglossia already is; language from the class options
+  - [x] babel not loaded when babel or polyglossia already is; language from the class options
   - [ ] biblatex style as an option; `\addbibresource` left to the user or a key
   - [ ] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
   - [ ] `\pagenumbering` no longer redefined

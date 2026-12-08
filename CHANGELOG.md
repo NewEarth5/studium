@@ -14,6 +14,20 @@ yet, with the version that should address them).
 Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
 from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
 
+### Language and svg dependencies (roadmap 0.8.2, "Dependencies only when needed")
+
+- babel is not loaded when the document loaded babel or polyglossia before
+  studium (no option clash, polyglossia works); `lang=` is then ignored with
+  the warning `babel-preloaded`.
+- Without `lang=`, the languages given as class options
+  (`\documentclass[french]{article}`) are babel's: studium passes no
+  language (before, `british` was added and became the main language). A
+  class option is taken for a language when babel has `<option>.ldf`.
+- svg is loaded with `inkscapeversion=1`, so `inkscape -V` is not run at every
+  compile (it failed slowly when Inkscape is missing). The key `svg={...}`
+  can still set another version.
+- New tests `pkg-lang-classoption`, `pkg-babel-preloaded`.
+
 ## [0.8.1] - unreleased (branch `v0.8.1`, incomplete)
 
 Standard floats and references (roadmap 0.8.1).

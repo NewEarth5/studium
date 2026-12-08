@@ -308,7 +308,11 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
   \item[lang=\meta{languages}] the \pkg{babel} languages of the document,
     the last one being the main language; default \texttt{british}. Only
     when loading. The words of studium exist in eight languages
-    (section~\ref{sec:words}).
+    (section~\ref{sec:words}). Without \opt{lang}, a language given as a
+    class option (\verb|\documentclass[french]{article}|) is used instead
+    of \texttt{british}\since{0.8.2}. When the document loads \pkg{babel}
+    or \pkg{polyglossia} itself before studium, studium does not load
+    \pkg{babel} and \opt{lang} is ignored (with a warning).
   \item[paths=\{images=\meta{dir/}, code=\meta{dir/}, sources=\meta{file.bib}\}]
     where images, program files and the bibliography are; defaults
     \file{images/}, \file{code/} and \file{sources/sources.bib}. The folders
@@ -390,7 +394,9 @@ The options of a package, from the weakest to the strongest, are:
     style=numeric}; \pkg{caption} \texttt{format=plain, labelfont=bf,
     justification=justified}; \pkg{minted} \texttt{style=bw}; \pkg{xcolor}
     \texttt{table, dvipsnames}; \pkg{tcolorbox} \texttt{breakable, skins,
-    minted}; \pkg{mhchem} \texttt{version=4}; \pkg{zref-clever}
+    minted}; \pkg{mhchem} \texttt{version=4}; \pkg{svg}
+    \texttt{inkscapeversion=1} (no \texttt{inkscape -V} at every compile);
+    \pkg{zref-clever}
     \texttt{nameinlink} (\pkg{minted} and \pkg{zref-clever} take no
     load-time options: their key goes to \cs{setminted} or \cs{zcsetup});
   \item the options given before with \verb|\PassOptionsToPackage|;

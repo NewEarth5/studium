@@ -476,6 +476,9 @@
 \ExplSyntaxOff
 \ExplSyntaxOn
 \tl_new:N  \l__studium_lang_tl
+\bool_new:N \l__studium_lang_given_bool
+\tl_set:Nn \l__studium_lang_tl { british }
+\bool_new:N \l__studium_lang_global_bool
 \bool_new:N \g__studium_loaded_bool
 \tl_new:N  \l__studium_path_images_tl
 \tl_new:N  \l__studium_path_code_tl
@@ -495,9 +498,9 @@
       \studium_error:nnnn { studium } { option-load-only } { lang } {#1}
     } {
       \tl_set:Ne \l__studium_lang_tl {#1}
+      \bool_set_true:N \l__studium_lang_given_bool
     }
   },
-  lang.initial:n = british ,
   paths.code:n = {
     \keys_set:no { studium / paths } {#1}
   },
@@ -887,7 +890,8 @@
         \exp_not:V \l__studium_fontenc_defaults_tl
       }
     }
-    { babel } { \l__studium_lang_tl }
+    { babel } { \bool_if:NF \l__studium_lang_global_bool { \l__studium_lang_tl } }
+    { svg } { inkscapeversion = 1 , }
     { biblatex } { backend = biber , style = numeric , }
     { caption } { format = plain , labelfont = bf , justification = justified , }
     { geometry } { a4paper , margin = 2.5cm , }
@@ -904,7 +908,30 @@
 \clist_new:N \l__studium_load_needed_clist
 \clist_new:N \l__studium_load_now_clist
 \seq_new:N \g__studium_load_done_seq
+% Without lang=, the languages among the class options (\documentclass[french]
+% {article}) are babel's: babel reads them itself, so studium passes none (a
+% class option is a language when babel has a <option>.ldf file).
+\cs_new_protected:Npn \__studium_lang_from_class: {
+  \bool_if:NF \l__studium_lang_given_bool {
+    \clist_map_inline:Nn \@classoptionslist {
+      \tl_if_in:nnF {##1} { = } {
+        \file_if_exist:nT { ##1 .ldf } {
+          \bool_if:NF \l__studium_lang_global_bool {
+            \tl_clear:N \l__studium_lang_tl
+            \bool_set_true:N \l__studium_lang_global_bool
+          }
+          \tl_put_right:Nn \l__studium_lang_tl { ##1 , }
+        }
+      }
+    }
+  }
+}
+\msg_new:nnn { studium } { babel-preloaded } {
+  #1~is~already~loaded:~studium~does~not~load~babel,~and~lang=#2~is~
+  ignored~(choose~the~language~with~#1).
+}
 \cs_new_protected:Npn \__studium_load:n #1 {
+  \__studium_lang_from_class:
   \tl_if_in:NnTF \l__studium_lang_tl { russian }
     { \tl_set:Nn \l__studium_fontenc_defaults_tl { T2A , T1 } }
     { \tl_set:Nn \l__studium_fontenc_defaults_tl { T1 } }
@@ -915,6 +942,20 @@
   }
   \clist_if_in:NnT \l__studium_load_needed_clist { tcolorbox } {
     \clist_put_right:Nn \l__studium_load_needed_clist { minted }
+  }
+  % babel or polyglossia already loaded by the document: no babel from studium.
+  \seq_if_in:NnF \g__studium_load_done_seq { babel } {
+    \clist_map_inline:nn { babel , polyglossia } {
+      \IfPackageLoadedTF {##1} {
+        \clist_remove_all:Nn \l__studium_load_needed_clist { babel }
+        \seq_gput_right:Nn \g__studium_load_done_seq { babel }
+        \bool_if:NT \l__studium_lang_given_bool {
+          \studium_warning:nnnV { studium } { babel-preloaded } {##1}
+            \l__studium_lang_tl
+        }
+        \clist_map_break:
+      } { }
+    }
   }
   \clist_clear:N \l__studium_load_now_clist
   \seq_clear:N \l__studium_package_preloaded_seq

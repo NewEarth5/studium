@@ -82,7 +82,8 @@
 %         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
 %         caption: format=plain, labelfont=bf, justification=justified;             %
 %         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
-%         skins, minted; mhchem: version=4; zref-clever: nameinlink;                %
+%         skins, minted; mhchem: version=4; svg: inkscapeversion=1 (no              %
+%         'inkscape -V' at every compile); zref-clever: nameinlink;                 %
 %         minted and zref-clever take no load-time options: their key goes          %
 %         to \setminted or \zcsetup);                                               %
 %       - the options passed with \PassOptionsToPackage{...}{<package>} before;     %
@@ -109,6 +110,10 @@
 %     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
 %     (\ExecuteQuoteOptions), bookmark (\bookmarksetup), siunitx (\sisetup).        %
 %     lang and the other packages can only be set when loading (error).             %
+%     lang (since 0.8.2): without it, a language given as a class option            %
+%     (\documentclass[french]{article}) is used instead of british; when            %
+%     babel or polyglossia is loaded before studium, studium does not load          %
+%     babel and lang is ignored (warning).                                          %
 %     Module settings (since 0.8.0): the settings of one module together, when      %
 %     loading or with \stusetup; they set the same values as paths, position and    %
 %     size (the last key given wins):                                               %

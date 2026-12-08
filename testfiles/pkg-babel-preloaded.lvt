@@ -1,0 +1,15 @@
+% pkg-babel-preloaded: babel loaded by the document before studium (0.8.2):
+% studium does not load it again (no option clash), lang= is ignored with a
+% warning, the words follow babel's language.
+\input{regression-test}
+\documentclass{report}
+\usepackage[ngerman]{babel}
+\usepackage[lang=french]{studium}
+\input{mytest-helpers}
+\begin{document}
+\START
+\TEST{Language and words}{%
+  \TYPE{language=\languagename}%
+  \SHOWNAMES
+}
+\end{document}
