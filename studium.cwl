@@ -149,6 +149,7 @@ prefix=
 name=#full,abbrev
 capitalise=#true,false,start
 where=#true,false
+doc=
 #endkeyvals
 
 # Values and units

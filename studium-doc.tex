@@ -263,7 +263,7 @@ loaded alone, without \file{studium.sty}:
     \env{stupseudocode} & tcolorbox, minted, clrscode3e, caption, float,
     subcaption \\
   \pkg{studium-math} & \env{stuequation} & amsmath, bbm, upgreek \\
-  \pkg{studium-refs} & \cs{sturef}, \cs{stuseeref} & zref-clever \\
+  \pkg{studium-refs} & \cs{sturef}, \cs{stuseeref} & zref-clever, zref-xr \\
   \pkg{studium-bib} & bibliography by category & biblatex, csquotes \\
   \pkg{studium-units} & values and units & siunitx \\
   \pkg{studium-chem} & chemistry & mhchem \\
@@ -365,7 +365,7 @@ is loaded, and an unknown key in it is an error.
   \item[bib=\{path=\}] the bibliography file (as
     \texttt{paths=\{sources=...\}}).
   \item[units=\{system=\}] the unit system (as \texttt{units=\meta{system}}).
-  \item[ref=\{name=, capitalise=, where=\}] the names and pages written by \cs{sturef}
+  \item[ref=\{name=, capitalise=, where=, docs=\}] the names, pages and other documents of \cs{sturef}
     (section~\ref{sec:refs})\since{0.8.1}.
 \end{keys}
 The other modules have no settings yet.
@@ -748,6 +748,12 @@ for the whole document with the option
     are on different pages. The option \texttt{ref=\{where=auto\}} does it
     for every reference (default \texttt{where=none}). It needs one more
     run, as any label.
+  \item[doc=\meta{name}] the labels of another document (slides referring
+    to a thesis, a report to its annex volume): ``(thesis, Table~4.2)'',
+    without link. The document is declared in the preamble with
+    \texttt{ref=\{docs=\{\meta{name}=\meta{file}\}\}}, where \meta{file} is
+    its path without \texttt{.aux} (read with \pkg{zref-xr}); compile it
+    first.
 \end{keys}
 A name and its number are always kept together (non-breaking space).
 

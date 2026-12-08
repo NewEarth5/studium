@@ -191,6 +191,7 @@ studium/module/units/system: ok
 studium/module/ref/name: ok
 studium/module/ref/capitalise: ok
 studium/module/ref/where: ok
+studium/module/ref/docs: ok
 ============================================================
 ============================================================
 TEST 6: Keys of the commands (manual sections 5 to 12)
@@ -221,6 +222,7 @@ studium/ref/prefix: ok
 studium/ref/name: ok
 studium/ref/capitalise: ok
 studium/ref/where: ok
+studium/ref/doc: ok
 studium/qty/system: ok
 studium/qty/display: ok
 studium/qty/precision: ok

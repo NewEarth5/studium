@@ -653,7 +653,8 @@
 %   code={position=<p> or {program=, pseudocode=}, size={...}, path=}
 %   bib={path=}
 %   units={system=}                       (units=<system> is short for it)
-%   ref={name=, capitalise=, where=}      (names and pages of \sturef)
+%   ref={name=, capitalise=, where=, docs={<name>=<file>}}
+%                                         (names, pages, other documents)
 % A module key may be given before its module is loaded.
 \cs_new_protected:Npn \__studium_module_key:nn #1#2 {
   \keys_set:nn { studium / module / #1 } {#2}
@@ -718,6 +719,7 @@
 \tl_set:Nn \l__studium_ref_capitalise_tl { true }
 \tl_new:N \l__studium_ref_where_tl
 \tl_set:Nn \l__studium_ref_where_tl { none }
+\prop_new:N \l__studium_ref_docs_prop
 \keys_define:nn { studium / module / ref } {
   name.choices:nn = { full , abbrev }
     { \tl_set_eq:NN \l__studium_ref_name_tl \l_keys_choice_tl } ,
@@ -725,6 +727,7 @@
     { \tl_set_eq:NN \l__studium_ref_capitalise_tl \l_keys_choice_tl } ,
   where.choices:nn = { auto , none }
     { \tl_set_eq:NN \l__studium_ref_where_tl \l_keys_choice_tl } ,
+  docs.code:n = { \prop_put_from_keyval:Nn \l__studium_ref_docs_prop {#1} } ,
 }
 \studium_keys_unknown:nnn { studium / module / figure }
   { figure={...} } { position , size , subsize , path }
@@ -741,7 +744,7 @@
 \studium_keys_unknown:nnn { studium / module / units }
   { units={...} } { system }
 \studium_keys_unknown:nnn { studium / module / ref }
-  { ref={...} } { name , capitalise , where }
+  { ref={...} } { name , capitalise , where , docs }
 % \stusetup{<keys>}: the options of studium after loading.
 \NewDocumentCommand \stusetup { m } {
   \keys_set:nn { studium } {#1}
@@ -785,8 +788,8 @@
     \__studium_package_pass:nn {#1} {#2}
     \__studium_package_pass:nV {#1} \l__studium_package_user_tl
     % minted and zref-clever take no load-time options: their key is given
-    % to \setminted or \zcsetup after loading.
-    \clist_if_in:nnF { minted , zref-clever } {#1} {
+    % to \setminted or \zcsetup after loading (zref-xr has no key).
+    \clist_if_in:nnF { minted , zref-clever , zref-xr } {#1} {
       \__studium_package_pass:nv {#1} { l__studium_package_ #1 _tl }
     }
   }
@@ -862,19 +865,19 @@
   bib = { biblatex , csquotes } ,
   units = { siunitx } ,
   chem = { mhchem } ,
-  refs = { zref-clever } ,
+  refs = { zref-clever , zref-xr } ,
 }
 \clist_const:Nn \c__studium_package_prepare_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
   siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
-  zref-clever
+  zref-clever, zref-xr
 }
 \clist_const:Nn \c__studium_package_order_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
   float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
   subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
-  zref-clever
+  zref-clever, zref-xr
 }
 % The defaults of studium for each package.
 \cs_new:Npn \__studium_package_defaults:n #1 {

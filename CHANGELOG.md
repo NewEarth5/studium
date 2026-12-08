@@ -13,6 +13,18 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Cross-document references (roadmap 0.8.1)
+
+- `ref={docs={<name>=<file>}}` (preamble only) reads the `.aux` file of
+  another document with zref-xr (labels imported with the prefix
+  `<name>:`); `\sturef[doc=<name>]{...}` gives "(thesis, Table 4.2)",
+  several labels and names as usual, without link.
+- Unknown document: error with "Did you mean ...?"; `docs=` after the
+  preamble: error.
+- studium-refs also loads zref-xr (no package key: it has no options).
+- New test `pkg-ref-doc` (multirun; the other `.aux` is written by
+  `filecontents`).
+
 ### Position-aware references (roadmap 0.8.1)
 
 - `\sturef[where]{...}` (also `\Sturef`, `\stuseeref`) adds the page of the

@@ -1,0 +1,144 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: References to the other document
+============================================================
+> \box...=
+\hbox(7.49817+2.49939)x78.703
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 h
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\T1/cmr/m/n/10 T
+.\kern-0.83313
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 b
+.\T1/cmr/m/n/10 l
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 )
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(7.49817+2.49939)x122.24792
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 h
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 )
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(7.49817+2.49939)x82.75757
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 h
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\T1/cmr/m/n/10 F
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 e
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 )
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+============================================================
+TEST 2: Errors
+============================================================
+studium issue (error, page 1): studium/ref-doc-unknown: thesi
+! Package studium Error: Unknown document 'thesi' in \sturef[doc=thesi]. Did
+(studium)                you mean 'thesis'? Declare it in the preamble with
+(studium)                ref={docs={thesi=<file>}}.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+> \box...=
+\hbox(0.0+0.0)x0.0
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+LaTeX Warning: Reference `thesis:tab:zz' on page 1 undefined on input line ....
+> \box...=
+\hbox(7.49817+2.49939)x49.29352
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 h
+.\T1/cmr/m/n/10 e
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 s
+.\T1/cmr/m/n/10 ,
+.\glue 3.33252 plus 2.08282 minus 0.88867
+.\hbox(6.9011+0.0)x10.85846
+..\T1/cmr/bx/n/10 ?
+..\T1/cmr/bx/n/10 ?
+.\T1/cmr/m/n/10 )
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+studium issue (error, page 1): studium/ref-docs-preamble: x=y
+! Package studium Error: ref={docs={...}} can only be given in the preamble:
+(studium)                'x=y' is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+(pkg-ref-doc.aux)
+studium: 2 error(s), 0 warning(s) (lines 'studium issue' above).
+LaTeX Warning: There were undefined references.

@@ -56,7 +56,7 @@
 %     - studium-code: \stuincludeprogram, \stuprogram, stupseudocode;               %
 %       tcolorbox (minted).                                                         %
 %     - studium-math: stuequation; amsmath, bbm, upgreek.                           %
-%     - studium-refs: \sturef, \stuseeref; zref-clever.                             %
+%     - studium-refs: \sturef, \stuseeref; zref-clever, zref-xr.                    %
 %     - studium-bib: bibliography categories; biblatex, csquotes.                   %
 %     - studium-units: values and units; siunitx.                                   %
 %     - studium-chem: mhchem.                                                       %
@@ -124,7 +124,9 @@
 %       (since 0.8.1): the names written by \sturef: "Figure 3" or "Fig. 3";        %
 %       capitalised, in lowercase, or capitalised at the start of the               %
 %       reference only; where=auto adds the page ("on the next page") to            %
-%       every reference (default: name=full, capitalise=true, where=none).          %
+%       every reference (default: name=full, capitalise=true, where=none);          %
+%       docs={<name>=<file>, ...} (preamble only) declares other documents          %
+%       for \sturef[doc=<name>] (<file>: path of their .aux, without .aux).         %
 %                                                                                   %
 % Hooks                                                                             %
 %   Description:                                                                    %
@@ -629,9 +631,9 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \sturef[prefix=, name=, capitalise=, where]{<label>,<label>,...}                  %
-% \Sturef[prefix=, name=, capitalise=, where]{<label>,<label>,...}                  %
-% \stuseeref[prefix=, name=, capitalise=, where]{<label>,<label>,...}               %
+% \sturef[prefix=, name=, capitalise=, where, doc=]{<label>,<label>,...}            %
+% \Sturef[prefix=, name=, capitalise=, where, doc=]{<label>,<label>,...}            %
+% \stuseeref[prefix=, name=, capitalise=, where, doc=]{<label>,...}                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     References one or more labels with the name of each object before its         %
@@ -666,6 +668,9 @@
 %                                    nothing on the same page or when the           %
 %                                    objects are on different pages (one            %
 %                                    more run). Default: ref={where=...}.           %
+%     - doc=<name> (optional): the labels of another document declared with         %
+%                              ref={docs={<name>=<file>}}: "(thesis, Table          %
+%                              4.2)", without link.                                 %
 %     - <label>: one or more labels, separated by commas.                           %
 %                The labels can be 'abst' for the abstract, 'intro' for the         %
 %                introduction, 'toc', 'lof', 'lot', 'lop', 'loe' for the table      %

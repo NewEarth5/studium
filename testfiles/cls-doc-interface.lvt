@@ -86,7 +86,7 @@
   \DOCKEYS{studium/module/code/position}{program, pseudocode}%
   \DOCKEYS{studium/module/bib}{path}%
   \DOCKEYS{studium/module/units}{system}%
-  \DOCKEYS{studium/module/ref}{name, capitalise, where}%
+  \DOCKEYS{studium/module/ref}{name, capitalise, where, docs}%
 }
 \TEST{Keys of the commands (manual sections 5 to 12)}{%
   \DOCKEYS{studium/object}{label, short}%
@@ -97,7 +97,7 @@
     width, base, minted}%
   \DOCKEYS{studium/equation}{name}%
   \DOCKEYS{studium/equation*}{name}%
-  \DOCKEYS{studium/ref}{prefix, name, capitalise, where}%
+  \DOCKEYS{studium/ref}{prefix, name, capitalise, where, doc}%
   \DOCKEYS{studium/qty}{system, display, precision, difference, uncertainty,
     siunitx}%
   \DOCKEYS{studium/value}{uncertainty, symbol, name}%

@@ -218,15 +218,17 @@
   where / true.code:n = \tl_set:Nn \l__studium_ref_where_tl { auto } ,
   where / false.code:n = \tl_set:Nn \l__studium_ref_where_tl { none } ,
   where.default:n = true ,
+  doc.tl_set:N = \l__studium_ref_doc_tl ,
 }
 \studium_keys_unknown:nnn { studium / ref }
   { \iow_char:N \\sturef~or~\iow_char:N \\stuseeref }
-  { prefix , name , capitalise , where }
+  { prefix , name , capitalise , where , doc }
 % \Sturef: at the start of a sentence, capitalised and never abbreviated.
 \bool_new:N \l__studium_ref_start_bool
 \NewDocumentCommand \sturef { O{} m } {
   \group_begin:
     \bool_set_false:N \l__studium_ref_start_bool
+    \tl_clear:N \l__studium_ref_doc_tl
     \tl_clear:N \l__studium_ref_prefix_tl
     \keys_set:nn { studium / ref } {#1}
     \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
@@ -235,6 +237,7 @@
 \NewDocumentCommand \Sturef { O{} m } {
   \group_begin:
     \bool_set_true:N \l__studium_ref_start_bool
+    \tl_clear:N \l__studium_ref_doc_tl
     \tl_clear:N \l__studium_ref_prefix_tl
     \keys_set:nn { studium / ref } {#1}
     \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
@@ -257,6 +260,58 @@
   }
 }
 \cs_new_protected:Npn \__studium_ref:nn #1#2 {
+  \tl_if_empty:NTF \l__studium_ref_doc_tl
+    { \__studium_ref_here:nn {#1} {#2} }
+    { \__studium_ref_doc:nn {#1} {#2} }
+}
+% \sturef[doc=<name>]{<labels>}: the labels of another document, declared with
+% ref={docs={<name>=<file>}} (its .aux file is read by zref-xr, with the
+% prefix "<name>:"): "(<name>, Table 4.2)", without link.
+\seq_new:N \g__studium_ref_docs_seq
+\msg_new:nnn { studium } { ref-doc-unknown } {
+  Unknown~document~'#1'~in~\iow_char:N \\sturef[doc=#1].#2~Declare~it~in~
+  the~preamble~with~ref={docs={#1=<file>}}.
+}
+\msg_new:nnn { studium } { ref-docs-preamble } {
+  ref={docs={...}}~can~only~be~given~in~the~preamble:~'#1'~is~ignored.
+}
+\AddToHook { begindocument / before } {
+  \prop_map_inline:Nn \l__studium_ref_docs_prop {
+    \seq_gput_right:Nn \g__studium_ref_docs_seq {#1}
+    \zexternaldocument [ #1 : ] {#2}
+  }
+}
+\AddToHook { begindocument } {
+  \keys_define:nn { studium / module / ref } {
+    docs.code:n =
+      \studium_error:nnnn { studium } { ref-docs-preamble } {#1} { } ,
+  }
+}
+\clist_new:N \l__studium_ref_doclabels_clist
+\cs_new_protected:Npn \__studium_ref_doc:nn #1#2 {
+  % The names are strings (keys of a property list).
+  \seq_if_in:NeTF \g__studium_ref_docs_seq { \tl_to_str:V \l__studium_ref_doc_tl } {
+    \clist_clear:N \l__studium_ref_doclabels_clist
+    \clist_map_inline:nn {#2} {
+      \clist_put_right:Ne \l__studium_ref_doclabels_clist
+        { \l__studium_ref_doc_tl : \tl_trim_spaces:n {##1} }
+    }
+    \__studium_ref_options:
+    #1 ( \l__studium_ref_doc_tl , ~
+    \use:e {
+      \exp_not:N \zcref
+        [ \exp_not:V \l__studium_ref_options_tl , nohyperref ]
+        { \exp_not:V \l__studium_ref_doclabels_clist }
+    }
+    )
+  } {
+    \studium_suggest_text:VN \l__studium_ref_doc_tl \g__studium_ref_docs_seq
+    \studium_error:nnVV { studium } { ref-doc-unknown }
+      \l__studium_ref_doc_tl \l_studium_suggest_tl
+  }
+}
+\cs_generate_variant:Nn \seq_if_in:NnTF { Ne }
+\cs_new_protected:Npn \__studium_ref_here:nn #1#2 {
   \clist_set:Nn \l__studium_ref_labels_clist {#2}
   \clist_map_inline:Nn \l__studium_ref_labels_clist { \__studium_ref_suggest:n {##1} }
   \tl_clear:N \l__studium_ref_word_tl
