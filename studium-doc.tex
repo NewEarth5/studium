@@ -1108,7 +1108,20 @@ listed.
 
 studium checks what it can, and explains the problem in the message:
 \begin{itemize}
-  \item an unknown key of any command or option is an error;
+  \item an unknown key of any command or option is an error that names the
+    command, lists the valid keys and suggests the closest one
+    (``Did you mean `width'?''); each unknown key is reported once;
+  \item an empty file name or language (\cs{stuinclude}, \cs{stufigure},
+    \cs{stusubfigure}, \cs{stuincludeprogram}, \cs{stuprogram}) is an
+    error, and the command is left out;
+  \item a missing image or program file is an error that names the folder
+    (\texttt{paths=\{images=...\}}, \texttt{paths=\{code=...\}}); a framed
+    placeholder takes its place, so the document still compiles;
+  \item an invalid size (\texttt{width=abc}) is an error naming the value,
+    and 0.5 is used;
+  \item \cs{sturef} warns about an unknown type prefix (once per type, with
+    the list of known types) and, for an undefined label, suggests a label
+    with a type prefix that exists (``Did you mean \cs{sturef}\{chap:intro\}?'');
   \item \opt{modules}, \opt{lang} or a package key that can only be given
     when loading, given with \cs{stusetup}, is an error; so is an unknown
     module;
@@ -1122,7 +1135,9 @@ studium checks what it can, and explains the problem in the message:
     are an error, and are left out;
   \item a command of a module that is not loaded is an error naming the
     module;
-  \item values: an unknown or invalid unit system, an unknown value, a value
+  \item values: a decimal comma is accepted (\texttt{9,81} is read as
+    9.81, except between the arguments of a function such as
+    \texttt{max(1,2)}); an unknown or invalid unit system, an unknown value, a value
     that is not a number, an invalid \opt{precision} and a missing values
     file are errors; declaring a value again is a warning;
   \item a missing bibliography file is a warning;

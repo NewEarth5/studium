@@ -22,14 +22,14 @@
 % The options go to studium-core (or are ignored, with a warning, when it is
 % already loaded).
 \@ifpackageloaded{studium-core}{%
-  \expandafter\ifx\csname @raw@opt@studium-math.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-math.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-math.sty\endcsname\@empty\else
     \PackageWarning{studium-math}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
-  \fi
+  \fi\fi
 }{%
-  \expandafter\ifx\csname @raw@opt@studium-math.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-math.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-math.sty\endcsname\@empty\else
     \expandafter\expandafter\expandafter\PassOptionsToPackage
     \expandafter\expandafter\expandafter{\csname @raw@opt@studium-math.sty\endcsname}{studium-core}%
-  \fi
+  \fi\fi
 }
 \RequirePackage{studium-core}[2026/12/07]
 \ExplSyntaxOn
@@ -65,6 +65,9 @@
     \tl_set:Nn \l__studium_equation_name_tl {#1}
   },
 }
+\studium_keys_unknown:nnn { studium / equation }
+  { the~stuequation~environment }
+  { label , name }
 \keys_define:nn { studium / equation* } {
   name.meta:nn = { studium / equation } { name = {#1} },
 }

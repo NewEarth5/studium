@@ -22,14 +22,14 @@
 % The options go to studium-core (or are ignored, with a warning, when it is
 % already loaded).
 \@ifpackageloaded{studium-core}{%
-  \expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\@empty\else
     \PackageWarning{studium-figure}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
-  \fi
+  \fi\fi
 }{%
-  \expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\@empty\else
     \expandafter\expandafter\expandafter\PassOptionsToPackage
     \expandafter\expandafter\expandafter{\csname @raw@opt@studium-figure.sty\endcsname}{studium-core}%
-  \fi
+  \fi\fi
 }
 \RequirePackage{studium-core}[2026/12/07]
 \ExplSyntaxOn
@@ -82,8 +82,14 @@
   natural.bool_set:N = \l__studium_size_natural_bool,
   natural.default:n = true,
 }
+\studium_keys_unknown:nnn { studium / include }
+  { \iow_char:N \\stuinclude,~\iow_char:N \\stufigure~or~\iow_char:N \\stusubfigure }
+  { label , short , width , height , base , natural }
 % \__studium_include:Nnn <default options> {<options>} {<file>}
 \cs_new_protected:Npn \__studium_include:Nnn #1#2#3 {
+  \__studium_include_check:nT {#3} { \__studium_include_aux:Nnn #1 {#2} {#3} }
+}
+\cs_new_protected:Npn \__studium_include_aux:Nnn #1#2#3 {
   \group_begin:
     \__studium_size_init:
     \keys_set:nn { studium / include } {#2}
@@ -125,6 +131,31 @@
 \NewDocumentCommand \stuinclude { O{} m } {
   \__studium_include:Nnn \l__studium_size_figure_tl {#1} {#2}
 }
+% A missing image: an error that names the folder, and a framed placeholder
+% (graphicx's own error and empty draft box said nothing about paths=).
+% A file name with an extension is checked; without one, graphicx tries its
+% extensions and reports itself.
+\msg_new:nnn { studium } { image-not-found } {
+  Image~'#1'~not~found~in~the~images~folder~'#2'~(option~
+  paths={images=...}):~a~placeholder~is~shown.
+}
+\cs_new_protected:Npn \__studium_include_missing:n #1 {
+  \fbox { \ttfamily \small missing~image:~\tl_to_str:n {#1} }
+}
+\cs_new_protected:Npn \__studium_include_check:nT #1#2 {
+  \studium_if_blank_error:nnnT { \c_backslash_str stuinclude } { file~name } {#1} {
+    \filename@parse {#1}
+    \cs_if_eq:NNTF \filename@ext \relax {#2} {
+      \file_if_exist:nTF { \l__studium_path_images_tl #1 } {#2} {
+        \msg_error:nnnV { studium } { image-not-found } {#1}
+          \l__studium_path_images_tl
+        \exp_args:Ne \__studium_include_missing:n { \l__studium_path_images_tl #1 }
+      }
+    }
+  }
+}
+\cs_generate_variant:Nn \msg_error:nnnn { nnnV }
+
 \cs_generate_variant:Nn \__studium_include:Nnn { NV }
 \NewDocumentCommand \stufigure { s O{} m O{#5} +m !O{\l__studium_position_figure_tl} } {
   \filename@parse {#3}

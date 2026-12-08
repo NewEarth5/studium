@@ -187,6 +187,24 @@
 %       cmr).                                                                       %
 %     - Unknown keys of every command are errors (since 0.7.5).                     %
 %     - The oldest LaTeX tested is 2023-11-01 (TeX Live 2023).                      %
+%     - Messages added in 0.8.0:                                                    %
+%       - Unknown option of any command: an error that names the command, suggests  %
+%         the closest valid option ("Did you mean 'width'?", for a misspelling of   %
+%         up to two letters) and lists the valid options. Each unknown option is    %
+%         reported once.                                                            %
+%       - Empty file name or language (\stuinclude, \stufigure, \stusubfigure,      %
+%         \stuincludeprogram, \stuprogram): an error; the command is left out.      %
+%       - Missing image or program file: an error naming the folder                 %
+%         (paths={images=...} or paths={code=...}) and a framed placeholder         %
+%         "missing image: <file>", so the document still compiles.                  %
+%       - Invalid size (width=abc): one error naming the value and what is          %
+%         accepted; 0.5 is used instead.                                            %
+%       - Invalid placement: an error naming the value and the letters accepted.    %
+%       - \stuvalue and \stuqty accept a decimal comma (9,81 is read as 9.81); in   %
+%         an expression such as max(1,2) the comma still separates the arguments.   %
+%       - \sturef: a warning (once per type) for an unknown type prefix, listing    %
+%         the known ones; for an undefined label, "Did you mean                     %
+%         \sturef{chap:intro}?" when a label with a type prefix exists.             %
 %                                                                                   %
 % \stuabstract                                                                      %
 % \stuabstract*                                                                     %

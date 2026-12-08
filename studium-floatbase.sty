@@ -22,14 +22,14 @@
 % The options go to studium-core (or are ignored, with a warning, when it is
 % already loaded).
 \@ifpackageloaded{studium-core}{%
-  \expandafter\ifx\csname @raw@opt@studium-floatbase.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-floatbase.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-floatbase.sty\endcsname\@empty\else
     \PackageWarning{studium-floatbase}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
-  \fi
+  \fi\fi
 }{%
-  \expandafter\ifx\csname @raw@opt@studium-floatbase.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-floatbase.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-floatbase.sty\endcsname\@empty\else
     \expandafter\expandafter\expandafter\PassOptionsToPackage
     \expandafter\expandafter\expandafter{\csname @raw@opt@studium-floatbase.sty\endcsname}{studium-core}%
-  \fi
+  \fi\fi
 }
 \RequirePackage{studium-core}[2026/12/07]
 \ExplSyntaxOn
@@ -79,7 +79,7 @@
 \ExplSyntaxOn
 \NewDocumentEnvironment { __studium_float } { m m } {
   \tl_set:Ne \l__studium_float_position_tl {#2}
-  \regex_match:NVTF \c__studium_position_regex \l__studium_float_position_tl {
+  \__studium_position_if_valid:VTF \l__studium_float_position_tl {
     \use:e { \exp_not:N \begin {#1} [ \l__studium_float_position_tl ] }
   } {
     \msg_error:nnVnn { studium } { position-invalid } \l__studium_float_position_tl

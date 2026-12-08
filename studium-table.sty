@@ -22,14 +22,14 @@
 % The options go to studium-core (or are ignored, with a warning, when it is
 % already loaded).
 \@ifpackageloaded{studium-core}{%
-  \expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\@empty\else
     \PackageWarning{studium-table}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
-  \fi
+  \fi\fi
 }{%
-  \expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\@empty\else
     \expandafter\expandafter\expandafter\PassOptionsToPackage
     \expandafter\expandafter\expandafter{\csname @raw@opt@studium-table.sty\endcsname}{studium-core}%
-  \fi
+  \fi\fi
 }
 \RequirePackage{studium-core}[2026/12/07]
 \ExplSyntaxOn
@@ -140,6 +140,9 @@
   evencol.tl_set:N = \l__studium_table_evencol_tl,
   evencol.initial:n = { },
 }
+\studium_keys_unknown:nnn { studium / table }
+  { the~stutable~environment }
+  { label , short , firstrow , oddcol , evencol , defaultcol , contrastcol }
 % \__studium_table:nnnnnn {<options>} {<columns>} {<short>|no value}
 %   {<caption>} {<placement>} {<rows>}: the tabular is typeset in a box first,
 %   so that the caption is as wide as the table (at least 0.75 \linewidth, as

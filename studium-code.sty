@@ -22,14 +22,14 @@
 % The options go to studium-core (or are ignored, with a warning, when it is
 % already loaded).
 \@ifpackageloaded{studium-core}{%
-  \expandafter\ifx\csname @raw@opt@studium-code.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-code.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-code.sty\endcsname\@empty\else
     \PackageWarning{studium-code}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
-  \fi
+  \fi\fi
 }{%
-  \expandafter\ifx\csname @raw@opt@studium-code.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-code.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-code.sty\endcsname\@empty\else
     \expandafter\expandafter\expandafter\PassOptionsToPackage
     \expandafter\expandafter\expandafter{\csname @raw@opt@studium-code.sty\endcsname}{studium-core}%
-  \fi
+  \fi\fi
 }
 \RequirePackage{studium-core}[2026/12/07]
 \ExplSyntaxOn
@@ -173,6 +173,9 @@
     \__studium_size_base_set:Nn \l__studium_size_local_base_tl {#1}
   },
 }
+\studium_keys_unknown:nnn { studium / program }
+  { \iow_char:N \\stuprogram~or~\iow_char:N \\stuincludeprogram }
+  { label , short , width , base , bgcol , framecol , numcol , numbgcol , numwidth , minted }
 \tl_new:N \l__studium_program_tcb_tl
 % true while \stuprogram puts the listing in a box (a float is centred by
 % itself; tcolorbox's "center" would make the box as wide as the line).
@@ -235,7 +238,27 @@
 \cs_new:Npn \__studium_program_digits:n #1 {
   \tl_count:e { \int_eval:n {#1} }
 }
+% A missing file: an error that names the code folder, and a framed placeholder
+% (minted otherwise stops with a Python traceback and two errors).
+\msg_new:nnn { studium } { program-not-found } {
+  Program~file~'#1'~not~found~in~the~code~folder~'#2'~(option~
+  paths={code=...}):~a~placeholder~is~shown.
+}
 \NewDocumentCommand \stuincludeprogram { O{} m m } {
+  \studium_if_blank_error:nnnT { \c_backslash_str stuincludeprogram } { file~name } {#2} {
+    \studium_if_blank_error:nnnT { \c_backslash_str stuincludeprogram } { language } {#3} {
+      \file_if_exist:nTF { \l__studium_path_code_tl #2 } {
+        \__studium_includeprogram:nnn {#1} {#2} {#3}
+      } {
+        \msg_error:nnnV { studium } { program-not-found } {#2} \l__studium_path_code_tl
+        \par \noindent
+        \fbox { \ttfamily \small missing~program:~\tl_to_str:n {#2} } \par
+      }
+    }
+  }
+}
+\cs_generate_variant:Nn \msg_error:nnnn { nnnV }
+\cs_new_protected:Npn \__studium_includeprogram:nnn #1#2#3 {
   \group_begin:
     \__studium_program_keys:n {#1}
     \__studium_program_options:
@@ -306,6 +329,8 @@
 \cs_new_protected:Npn \__studium_program_need_box:nn #1#2 {
   \bool_gset_true:N \g__studium_program_measure_bool
   \group_begin:
+    % The options are only read here: \stuincludeprogram reports them.
+    \bool_set_true:N \l__studium_keys_quiet_bool
     \__studium_program_keys:n {#1}
     \__studium_program_options:
     \bool_if:NT \l__studium_program_exact_bool {
@@ -345,6 +370,8 @@
         \bool_set_true:N \l__studium_program_boxed_bool
         \use:e { \exp_not:N \stuincludeprogram [ \exp_not:V \l__studium_object_rest_clist ] } {#4} {#5}
       }
+      % Its options were reported while the box was made.
+      \bool_set_true:N \l__studium_keys_quiet_bool
       \hbox_set:Nn \l__studium_content_box {
         \begin { minipage } [b] { \textwidth }
           \usebox \l__studium_program_box

@@ -22,14 +22,14 @@
 % The options go to studium-core (or are ignored, with a warning, when it is
 % already loaded).
 \@ifpackageloaded{studium-core}{%
-  \expandafter\ifx\csname @raw@opt@studium-units.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-units.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-units.sty\endcsname\@empty\else
     \PackageWarning{studium-units}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
-  \fi
+  \fi\fi
 }{%
-  \expandafter\ifx\csname @raw@opt@studium-units.sty\endcsname\relax\else
+  \expandafter\ifx\csname @raw@opt@studium-units.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-units.sty\endcsname\@empty\else
     \expandafter\expandafter\expandafter\PassOptionsToPackage
     \expandafter\expandafter\expandafter{\csname @raw@opt@studium-units.sty\endcsname}{studium-core}%
-  \fi
+  \fi\fi
 }
 \RequirePackage{studium-core}[2026/12/07]
 \ExplSyntaxOn
@@ -349,12 +349,13 @@
 \tl_new:N \l__studium_qty_uncertainty_tl
 \bool_new:N \l__studium_qty_difference_bool
 \bool_new:N \l__studium_qty_showunc_bool
+\regex_const:Nn \c__studium_qty_precision_regex { \A \s* [1-9] [0-9]* \s* \Z }
 \keys_define:nn { studium / qty } {
   system .tl_set:N = \l__studium_qty_system_tl ,
   display .choices:nn = { converted , original , both }
     { \tl_set_eq:NN \l__studium_qty_display_tl \l_keys_choice_tl } ,
   precision .code:n = {
-    \regex_match:nnTF { \A \s* [1-9] [0-9]* \s* \Z } {#1}
+    \regex_match:NnTF \c__studium_qty_precision_regex {#1}
       { \tl_set:Nn \l__studium_qty_precision_tl {#1} }
       {
         \msg_error:nnn { studium } { precision-invalid } {#1}
@@ -373,6 +374,9 @@
   } ,
   uncertainty .default:n = { } ,
 }
+\studium_keys_unknown:nnn { studium / qty }
+  { \iow_char:N \\stuqty~or~\iow_char:N \\val }
+  { system , display , precision , difference , siunitx , uncertainty }
 \cs_new_protected:Npn \__studium_qty_keys:n #1 {
   \tl_set_eq:NN \l__studium_qty_system_tl \l__studium_units_tl
   \tl_set:Nn \l__studium_qty_display_tl { converted }
@@ -385,12 +389,34 @@
 }
 % Significant figures of a number as typed: 5 -> 1, 5.00 -> 3, 0.0120 -> 3.
 \tl_new:N \l__studium_sigfig_tl
+% (No regular expression: the three inline \regex_replace calls were compiled
+% again at every quantity, about 3 ms each time.)  The digits before an e/E,
+% without the leading zeros, are counted.
+\int_new:N \l__studium_sigfig_int
+\bool_new:N \l__studium_sigfig_bool
 \cs_new_protected:Npn \__studium_sigfigs:nN #1#2 {
-  \tl_set:Ne \l__studium_sigfig_tl {#1}
-  \regex_replace_once:nnN { [eE] .* } { } \l__studium_sigfig_tl
-  \regex_replace_all:nnN { [^0-9] } { } \l__studium_sigfig_tl
-  \regex_replace_once:nnN { \A 0+ } { } \l__studium_sigfig_tl
-  \tl_set:Ne #2 { \int_max:nn { 1 } { \tl_count:N \l__studium_sigfig_tl } }
+  \int_zero:N \l__studium_sigfig_int
+  \bool_set_false:N \l__studium_sigfig_bool
+  \str_map_inline:en {#1} {
+    \str_case:nn {##1} {
+      { e } { \str_map_break: }
+      { E } { \str_map_break: }
+      { 0 } {
+        \bool_if:NT \l__studium_sigfig_bool
+          { \int_incr:N \l__studium_sigfig_int }
+      }
+      { 1 } { \__studium_sigfig_digit: } { 2 } { \__studium_sigfig_digit: }
+      { 3 } { \__studium_sigfig_digit: } { 4 } { \__studium_sigfig_digit: }
+      { 5 } { \__studium_sigfig_digit: } { 6 } { \__studium_sigfig_digit: }
+      { 7 } { \__studium_sigfig_digit: } { 8 } { \__studium_sigfig_digit: }
+      { 9 } { \__studium_sigfig_digit: }
+    }
+  }
+  \tl_set:Ne #2 { \int_max:nn { 1 } { \l__studium_sigfig_int } }
+}
+\cs_new_protected:Npn \__studium_sigfig_digit: {
+  \bool_set_true:N \l__studium_sigfig_bool
+  \int_incr:N \l__studium_sigfig_int
 }
 % \__studium_qty:nnnnN {<number>} {<unit>} {<uncertainty>} {<figures>} <cmd>:
 % the quantity with the keys already set; <figures>: empty for a number as
@@ -491,8 +517,13 @@
 \NewDocumentCommand \stuqty { O{} m m } {
   \group_begin:
     \__studium_qty_keys:n {#1}
-    \exp_args:NnnV \__studium_qty:nnnnN {#2} {#3}
-      \l__studium_qty_uncertainty_tl { } \qty
+    \tl_set:Nn \l__studium_value_comma_tl {#2}
+    \__studium_decimal_comma:N \l__studium_value_comma_tl
+    \use:e {
+      \exp_not:N \__studium_qty:nnnnN
+        { \exp_not:V \l__studium_value_comma_tl } { \exp_not:n {#3} }
+        { \exp_not:V \l__studium_qty_uncertainty_tl } { } \exp_not:N \qty
+    }
   \group_end:
 }
 %%%%%% Values %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -510,9 +541,19 @@
   symbol .tl_set:N = \l__studium_value_symbol_tl ,
   name .tl_set:N = \l__studium_value_name_tl ,
 }
+\studium_keys_unknown:nnn { studium / value }
+  { \iow_char:N \\stuvalue }
+  { uncertainty , symbol , name }
 \regex_const:Nn \c__studium_value_number_regex
   { \A \s* [+\-]? ( [0-9]+ \.? [0-9]* | \. [0-9]+ ) ( [eE] [+\-]? [0-9]+ )? \s* \Z }
 \regex_const:Nn \c__studium_value_name_regex { \A [A-Za-z\_] [A-Za-z0-9\_]* \Z }
+% Compiled once here: an inline \regex_..:nn.. is compiled again at every call
+% (an expression of n tokens compiled 2n + 1 regular expressions).
+\regex_const:Nn \c__studium_value_tokens_regex
+  { [0-9]* \.? [0-9]+ (?: [eE] [+\-]? [0-9]+ )? | [A-Za-z\_] [A-Za-z0-9\_]* | \S }
+\regex_const:Nn \c__studium_value_numstart_regex { \A [0-9.] }
+\regex_const:Nn \c__studium_value_operator_regex
+  { \A [\+\-\*\/\^\(\)\,\.\<\>\=\!\?\:\|\&] \Z }
 % Functions and constants of \fpeval allowed in an expression.
 \clist_const:Nn \c__studium_value_functions_clist {
   abs , exp , ln , sqrt , sin , cos , tan , cot , sec , csc , asin , acos ,
@@ -546,14 +587,29 @@
 }
 % The number of the value #1 from #2: a number as typed, or an expression
 % evaluated with \fp_eval:n.
+% A decimal comma (9,81) is read as a decimal point: before, 9,81 went to
+% \fp_eval:n and silently gave the tuple (9, 81).  Only a lone number: in an
+% expression the comma separates the arguments of max, min, ...
+\regex_const:Nn \c__studium_value_comma_regex
+  { \A \s* [+\-]? [0-9]+ \, [0-9]+ ( [eE] [+\-]? [0-9]+ )? \s* \Z }
+\tl_new:N \l__studium_value_comma_tl
+\cs_new_protected:Npn \__studium_decimal_comma:N #1 {
+  \regex_match:NVT \c__studium_value_comma_regex #1
+    { \tl_replace_once:Nnn #1 { , } { . } }
+}
+\cs_generate_variant:Nn \regex_match:NnT { NV }
 \cs_new_protected:Npn \__studium_value_number:nn #1#2 {
+  \tl_set:Nn \l__studium_value_comma_tl {#2}
+  \__studium_decimal_comma:N \l__studium_value_comma_tl
+  \exp_args:NnV \__studium_value_number_aux:nn {#1} \l__studium_value_comma_tl
+}
+\cs_new_protected:Npn \__studium_value_number_aux:nn #1#2 {
   \bool_set_true:N \l__studium_value_ok_bool
   \tl_clear:N \l__studium_value_figures_tl
   \regex_match:NnTF \c__studium_value_number_regex {#2} {
     \tl_set:Ne \l__studium_value_number_tl { \tl_trim_spaces:n {#2} }
   } {
-    \regex_extract_all:nnN
-      { [0-9]* \.? [0-9]+ (?: [eE] [+\-]? [0-9]+ )? | [A-Za-z\_] [A-Za-z0-9\_]* | \S }
+    \regex_extract_all:NnN \c__studium_value_tokens_regex
       {#2} \l__studium_value_tokens_seq
     \tl_clear:N \l__studium_value_number_tl
     \seq_map_inline:Nn \l__studium_value_tokens_seq {
@@ -567,7 +623,7 @@
 }
 \cs_new_protected:Npn \__studium_value_token:nnn #1#2#3 {
   \bool_if:NT \l__studium_value_ok_bool {
-    \regex_match:nnTF { \A [0-9.] } {#3} {
+    \regex_match:NnTF \c__studium_value_numstart_regex {#3} {
       \tl_put_right:Nn \l__studium_value_number_tl {#3}
     } {
       \regex_match:NnTF \c__studium_value_name_regex {#3} {
@@ -601,7 +657,7 @@
           }
         }
       } {
-        \regex_match:nnTF { \A [\+\-\*\/\^\(\)\,\.\<\>\=\!\?\:\|\&] \Z } {#3} {
+        \regex_match:NnTF \c__studium_value_operator_regex {#3} {
           \tl_put_right:Ne \l__studium_value_number_tl { \tl_to_str:n {#3} }
         } {
           \tl_if_blank:nF {#3} {

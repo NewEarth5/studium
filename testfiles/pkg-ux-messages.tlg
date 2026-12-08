@@ -1,0 +1,200 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Unknown options: closest valid option
+============================================================
+! Package studium Error: Unknown option 'widht' for \stuinclude, \stufigure or
+(studium)                \stusubfigure. Did you mean 'width'? Valid options:
+(studium)                label, short, width, height, base, natural.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+<images/wide.png, id=6, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+! Package studium Error: Unknown option 'sytem' for \stuqty or \val. Did you
+(studium)                mean 'system'? Valid options: system, display,
+(studium)                precision, difference, siunitx, uncertainty.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+QTY [] {5} {\metre }
+! Package studium Error: Unknown option 'symbl' for \stuvalue. Did you mean
+(studium)                'symbol'? Valid options: uncertainty, symbol, name.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package studium Error: Unknown option 'prefx' for \sturef or \stuseeref. Did
+(studium)                you mean 'prefix'? Valid options: prefix.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+LaTeX Warning: Hyper reference `fig:a' on page 1 undefined on input line ....
+LaTeX Warning: Reference `fig:a' on page 1 undefined on input line ....
+! Package studium Error: Unknown option 'zzzzzz' for \stuinclude, \stufigure
+(studium)                or \stusubfigure. Valid options: label, short,
+(studium)                width, height, base, natural.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+============================================================
+============================================================
+TEST 2: Empty file names
+============================================================
+! Package studium Error: The file name of \stuinclude is empty: the command is
+(studium)                left out.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package studium Error: The file name of \stuincludeprogram is empty: the
+(studium)                command is left out.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package studium Error: The language of \stuincludeprogram is empty: the
+(studium)                command is left out.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 3: Missing files: placeholder
+============================================================
+! Package studium Error: Image 'missing.png' not found in the images folder
+(studium)                'images/' (option paths={images=...}): a
+(studium)                placeholder is shown.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package studium Error: Program file 'missing.py' not found in the code
+(studium)                folder 'code/' (option paths={code=...}): a
+(studium)                placeholder is shown.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 4: Invalid sizes
+============================================================
+! Package studium Error: Invalid size 'abc' (width): a size is a number (a
+(studium)                fraction of the text width, 0.5) or a length (5cm,
+(studium)                0.3\linewidth). 0.5 is used.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+! Package studium Error: Invalid size 'wide' (height): a size is a number (a
+(studium)                fraction of the text height, 0.5) or a length (5cm,
+(studium)                0.3\linewidth). 0.5 is used.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+============================================================
+============================================================
+TEST 5: Decimal comma
+============================================================
+NUM [] {9.81}
+QTY [] {2.50} {\metre }
+QTY [round-mode=figures,round-precision=3,] {32.18503937007874} {\foot }
+NUM [] {2}
+============================================================
+============================================================
+TEST 6: Undefined references: suggestions
+============================================================
+Package studium Warning: Reference 'intro' is undefined. Did you mean
+(studium)                \sturef{chap:intro}?
+LaTeX Warning: Hyper reference `intro' on page 1 undefined on input line ....
+Package studium Warning: Reference 'figg:wide' is undefined. Did you mean
+(studium)                \sturef{fig:wide}?
+LaTeX Warning: Hyper reference `figg:wide' on page 1 undefined on input line ....
+LaTeX Warning: Reference `figg:wide' on page 1 undefined on input line ....
+Package studium Warning: Unknown reference type 'xyz' in \sturef{xyz:wide}:
+(studium)                the number is printed without a word. Known types:
+(studium)                fig, eq, tab, abst, intro, part, chap, sec, subsec,
+(studium)                subsubsec, code, ann, toc, lof, lot, lop, loe, bib.
+Package studium Warning: Reference 'xyz:wide' is undefined. Did you mean
+(studium)                \sturef{fig:wide}?
+LaTeX Warning: Hyper reference `xyz:wide' on page 1 undefined on input line ....
+LaTeX Warning: Reference `xyz:wide' on page 1 undefined on input line ....
+LaTeX Warning: Hyper reference `xyz:other' on page 1 undefined on input line ....
+LaTeX Warning: Reference `xyz:other' on page 1 undefined on input line ....
+LaTeX Warning: Hyper reference `fig:nothing' on page 1 undefined on input line ....
+LaTeX Warning: Reference `fig:nothing' on page 1 undefined on input line ....
+============================================================
+============================================================
+TEST 7: First sentence and final punctuation
+============================================================
+FIRST [First sentence here]
+LINE [First sentence here. Second one follows]
+FIRST [No punctuation at all]
+LINE [No punctuation at all]
+FIRST [Ends with dots]
+LINE [Ends with dots]
+FIRST [Question]
+LINE [Question? Yes. Done]
+FIRST [e.g]
+LINE [e.g. this is tricky. Next]
+FIRST [A \protect \textbf  {bold} caption with \protect \emph  {emphasis}]
+LINE [A \protect \textbf  {bold} caption with \protect \emph  {emphasis}. Second]
+FIRST [Trailing]
+LINE [Trailing]
+FIRST []
+LINE []
+============================================================
+============================================================
+TEST 8: Unknown option of stuprogram: reported once
+============================================================
+! Package studium Error: Unknown option 'numcl' for \stuprogram or
+(studium)                \stuincludeprogram. Did you mean 'numcol'? Valid
+(studium)                options: label, short, width, base, bgcol,
+(studium)                framecol, numcol, numbgcol, numwidth, minted.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+[1
+]
+============================================================

@@ -1085,6 +1085,9 @@
     \tl_set:Nn \l__studium_report_section_short_tl {#1}
   },
 }
+\studium_keys_unknown:nnn { studium-report / section }
+  { a~sectioning~command~(\iow_char:N \\stuchapter,~\iow_char:N \\stusection,~...) }
+  { label , number , short }
 \bool_new:N \l__studium_report_section_short_bool
 \tl_new:N \l__studium_report_section_short_tl
 \keys_define:nn { studium-report / part } {

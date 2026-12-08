@@ -123,21 +123,21 @@ page, structure and look**, with its own rules and features.
   - [x] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
   - [ ] Fix: placement `H` without the code module (only minted loaded the float package, so `[H]` gave "Unknown float option `H'"): `studium-floatbase` loads float; l3build test with `[H]` for each float module loaded alone (figure, table, code)
 
-- [ ] Faster commands (patch ready in the optimisation proposal, about -24% on the document body)
-  - [ ] No regular expression compiled per call: `\sturef` type prefix, `\stucleanline`/`\stucleanfirstline`, significant figures; the regexes still needed are compiled once
-  - [ ] `\sturef` exact label lookup first, prefix scan only when needed
+- [x] Faster commands (patch ready in the optimisation proposal, about -24% on the document body)
+  - [x] No regular expression compiled per call: `\sturef` type prefix, `\stucleanline`/`\stucleanfirstline`, significant figures; the regexes still needed are compiled once
+  - [x] `\sturef` exact label lookup first, prefix scan only when needed
 
-- [ ] Clearer messages (patch ready in the optimisation proposal; test `pkg-ux-messages`)
-  - [ ] Unknown option in any key family: error naming the command, "Did you mean ...?" and the list of valid options
-  - [ ] Empty mandatory argument: error instead of empty output
-  - [ ] Missing image or program file: error and a framed placeholder, so compilation goes on
-  - [ ] Invalid size or placement: error naming the value and what is accepted
-  - [ ] Decimal comma accepted in `\stuvalue` and `\stuqty` (`3,14`)
-  - [ ] `\sturef`: warning for an unknown type prefix (lists the known ones), "Did you mean ...?" for a near label
-  - [ ] Fix: the 17 "Options ignored" warnings on every document (empty option list taken as unknown options)
-  - [ ] Fix: `\stucleanline` crash on robust commands (`\textbf`)
-  - [ ] Fix: `\stuprogram` reports an unknown option twice
-  - [ ] List the new messages in documentation.txt
+- [x] Clearer messages (patch ready in the optimisation proposal; test `pkg-ux-messages`)
+  - [x] Unknown option in any key family: error naming the command, "Did you mean ...?" and the list of valid options
+  - [x] Empty mandatory argument: error instead of empty output
+  - [x] Missing image or program file: error and a framed placeholder, so compilation goes on
+  - [x] Invalid size or placement: error naming the value and what is accepted
+  - [x] Decimal comma accepted in `\stuvalue` and `\stuqty` (`3,14`)
+  - [x] `\sturef`: warning for an unknown type prefix (lists the known ones), "Did you mean ...?" for a near label
+  - [x] Fix: the 17 "Options ignored" warnings on every document (empty option list taken as unknown options)
+  - [x] Fix: `\stucleanline` crash on robust commands (`\textbf`)
+  - [x] Fix: `\stuprogram` reports an unknown option twice
+  - [x] List the new messages in documentation.txt
 
 - [ ] Issue core in `studium-core`: `\__stu_issue:nnn {<kind>}{<text>}{<page>}` used by every module to report problems (log only until 0.8.8); one shared "did you mean" function (edit distance) for keys, labels and later values, symbols, people and series
 - [ ] Performance script in `perf/`: load time of `studium` with all modules and compile time of the demos, recorded each version

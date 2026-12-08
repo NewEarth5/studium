@@ -14,6 +14,40 @@ yet, with the version that should address them).
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 (no compatibility layer before 1.0).
 
+### Speed and messages (roadmap 0.8.0, "Faster commands", "Clearer messages")
+- **Faster**: no regular expression in code that runs at every call.
+  `\sturef` 3-4x faster, each line of the lists of figures/tables/... about
+  30x faster, `\stuqty`/`\val` about 0.5 ms less each, size and placement
+  checks about 0.25 ms less each.  On a 38-page report: body about 25 %
+  faster, output unchanged.
+- **Unknown options** of `\stuinclude`, `\stufigure`, `\stusubfigure`,
+  `\stuprogram`, `\stuincludeprogram`, `stuequation`, `stutable`, `\sturef`,
+  `\stuqty`, `\val`, `\stuvalue` and the sectioning commands give an error
+  that lists the valid options and suggests the closest one
+  ("Did you mean 'width'?").
+- **Missing files**: a missing image or program file is an error that names
+  the folder (`paths=`), with a framed placeholder (before: graphicx's error,
+  or a Python traceback and two minted errors).
+- **Empty file name or language** (`\stufigure{}`, `\stuincludeprogram{}{python}`)
+  is an error: an empty mandatory argument never means "leave it out".
+- **Invalid size** (`width=abc`): one clear error, 0.5 used (before: six
+  low-level TeX errors).
+- **Decimal comma**: `\stuvalue{g}{9,81}{...}` and `\stuqty{9,81}{...}` read
+  9.81 (before: `\stuvalue` stored the tuple "(9, 81)" without any message).
+- **`\sturef`**: a warning for an unknown type (`xyz:...`), and for an
+  undefined label that exists with a type ("Reference 'intro' is undefined.
+  Did you mean \sturef{chap:intro}?").
+- The new messages are listed in `documentation.txt` ("Checks").
+
+### Fixed
+- Every document printed 17 warnings "Options ignored: studium-core is
+  already loaded" (one per module): a module loaded without options has an
+  empty, not an undefined, option list.
+- `\stucleanline{A \textbf{bold} caption.}` stopped with "TeX capacity
+  exceeded" (the text is now expanded with `\protected@edef`).
+- `\stuprogram` reported an unknown option two or three times (its options
+  are read to measure the listing, then to typeset it): now once.
+
 ### Split into modules
 - **One file per module** (roadmap 0.8.0, "Bundle layout"): `studium.sty`
   (main: `modules={...}`, default all; also loads geometry and enumitem),
