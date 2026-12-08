@@ -3,11 +3,11 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Defaults
 ============================================================
-VAR g__myreport_course_tl=[]
-VAR g__myreport_course_id_tl=[]
-VAR g__myreport_acyear_tl=[\mycurrentacyear ]
-VAR g__myreport_date_tl=[\today ]
-VAR g__myreport_title_underline_bool=[false]
+VAR g__studium_report_course_tl=[]
+VAR g__studium_report_course_id_tl=[]
+VAR g__studium_report_acyear_tl=[\stucurrentacyear ]
+VAR g__studium_report_date_tl=[\today ]
+VAR g__studium_report_title_underline_bool=[false]
 ============================================================
 ============================================================
 Empty title page, both styles, twice each
@@ -150,22 +150,22 @@ done
 ============================================================
 Stored values
 ============================================================
-VAR g__myreport_course_tl=[Course]
-VAR g__myreport_course_id_tl=[ID]
-VAR g__myreport_professor_seq=[\textsc {Prof}\space One | \textsc {Prof}\space Two]
-VAR g__myreport_professor_gender_seq=[f | f]
-VAR g__myreport_assistant_seq=[\textsc {Assist}\space One | \textsc {Assist}\space Two]
-VAR g__myreport_assistant_gender_seq=[m | f]
-VAR g__myreport_author_seq=[\textsc {Author}\space One | \textsc {Author}\space Two]
-VAR g__myreport_author_id_seq=[id1 | ]
-VAR g__myreport_author_gender_seq=[m | m]
-VAR g__myreport_title_tl=[Title]
-VAR g__myreport_title_underline_bool=[true]
-VAR g__myreport_subtitle_tl=[Subtitle]
-VAR g__myreport_date_tl=[Today]
-VAR g__myreport_acyear_tl=[2000-2001]
+VAR g__studium_report_course_tl=[Course]
+VAR g__studium_report_course_id_tl=[ID]
+VAR g__studium_report_professor_seq=[\textsc {Prof}\space One | \textsc {Prof}\space Two]
+VAR g__studium_report_professor_gender_seq=[f | f]
+VAR g__studium_report_assistant_seq=[\textsc {Assist}\space One | \textsc {Assist}\space Two]
+VAR g__studium_report_assistant_gender_seq=[m | f]
+VAR g__studium_report_author_seq=[\textsc {Author}\space One | \textsc {Author}\space Two]
+VAR g__studium_report_author_id_seq=[id1 | ]
+VAR g__studium_report_author_gender_seq=[m | m]
+VAR g__studium_report_title_tl=[Title]
+VAR g__studium_report_title_underline_bool=[true]
+VAR g__studium_report_subtitle_tl=[Subtitle]
+VAR g__studium_report_date_tl=[Today]
+VAR g__studium_report_acyear_tl=[2000-2001]
 ============================================================
-Geometry kept by \mymaketitle* and restored by \mymaketitle
+Geometry kept by \stumaketitle* and restored by \stumaketitle
 ============================================================
 before: 455.24411pt
 [1

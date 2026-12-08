@@ -3,14 +3,14 @@
 % (0.6.5 counted from the section level in that case, so toc={depth=0} left
 % out the subsections of a document that has no section).
 \input{regression-test}
-\documentclass[toc={depth=0}]{myreport}
+\documentclass[toc={depth=0}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mysubsection{First subsection}
-\mysubsubsection{Not in the TOC (depth 1)}
-\mysubsection{Second subsection}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stusubsection{First subsection}
+\stusubsubsection{Not in the TOC (depth 1)}
+\stusubsection{Second subsection}
 \SHOWFLAGS
 \end{document}

@@ -3,12 +3,12 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Keyed size values
 ============================================================
-VAR l__mypackage_size_base_tl=[mm]
-VAR l__mypackage_size_gap_tl=[2]
-VAR l__mypackage_size_gap_base_tl=[mm]
-VAR l__mypackage_size_figure_tl=[base=mm,height=5]
-VAR l__mypackage_size_subfigure_tl=[base=text,width=1]
-VAR l__mypackage_size_program_tl=[base=mm,width=0.8, base=text]
+VAR l__studium_size_base_tl=[mm]
+VAR l__studium_size_gap_tl=[2]
+VAR l__studium_size_gap_base_tl=[mm]
+VAR l__studium_size_figure_tl=[base=mm,height=5]
+VAR l__studium_size_subfigure_tl=[base=text,width=1]
+VAR l__studium_size_program_tl=[base=mm,width=0.8, base=text]
 ============================================================
 ============================================================
 TEST 2: Sizes that result

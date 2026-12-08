@@ -2,33 +2,33 @@
 % options at their default values, and defines its public interface.
 \input{regression-test}
 \documentclass{article}
-\usepackage{mypackage}
+\usepackage{studium}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 
 \TEST{Option values (defaults)}{%
-  \SHOWVAR{l__mypackage_lang_tl}
-  \SHOWVAR{l__mypackage_path_images_tl}
-  \SHOWVAR{l__mypackage_path_code_tl}
-  \SHOWVAR{l__mypackage_path_sources_tl}
-  \SHOWVAR{l__mypackage_position_figure_tl}
-  \SHOWVAR{l__mypackage_position_table_tl}
-  \SHOWVAR{l__mypackage_position_program_tl}
-  \SHOWVAR{l__mypackage_position_pseudocode_tl}
-  \SHOWVAR{l__mypackage_toc_depth_int}
-  \SHOWVAR{l__mypackage_toc_annexdepth_int}
-  \SHOWVAR{l__mypackage_toc_bibdepth_int}
+  \SHOWVAR{l__studium_lang_tl}
+  \SHOWVAR{l__studium_path_images_tl}
+  \SHOWVAR{l__studium_path_code_tl}
+  \SHOWVAR{l__studium_path_sources_tl}
+  \SHOWVAR{l__studium_position_figure_tl}
+  \SHOWVAR{l__studium_position_table_tl}
+  \SHOWVAR{l__studium_position_program_tl}
+  \SHOWVAR{l__studium_position_pseudocode_tl}
+  \SHOWVAR{l__studium_toc_depth_int}
+  \SHOWVAR{l__studium_toc_annexdepth_int}
+  \SHOWVAR{l__studium_toc_bibdepth_int}
 }
 
 \ExplSyntaxOn
 \TEST{Level~indices~(depth~0~=~highest~level~used)}{
-  \TYPE{part=\mypackage_level_index:n{part},~
-    chapter=\mypackage_level_index:n{chapter},~
-    section=\mypackage_level_index:n{section},~
-    subsection=\mypackage_level_index:n{subsection},~
-    subsubsection=\mypackage_level_index:n{subsubsection}}
+  \TYPE{part=\studium_level_index:n{part},~
+    chapter=\studium_level_index:n{chapter},~
+    section=\studium_level_index:n{section},~
+    subsection=\studium_level_index:n{subsection},~
+    subsubsection=\studium_level_index:n{subsubsection}}
 }
 \ExplSyntaxOff
 
@@ -42,19 +42,19 @@
 }
 
 \TEST{Public commands and environments are defined}{%
-  \@for\@tempa:=myinclude,myfigure,mysubfigure,myincludeprogram,myprogram,%
-    myref,myseeref,mycurrentacyear,mycleantext,mycleanline,%
-    mycleanfirstline,mylenmax,mylenmin,myhighestsec,%
-    mypartbox,mychapterbox,mysectionbox,mysubsectionbox,mysubsubsectionbox,%
-    mysubfig,mysubfig*,mysubtab,mysubtab*,mysubtable,myequation,myequation*,mytable,mytable*,mypseudocode,%
-    mypseudocode*,myannex\do{%
+  \@for\@tempa:=stuinclude,stufigure,stusubfigure,stuincludeprogram,stuprogram,%
+    sturef,stuseeref,stucurrentacyear,stucleantext,stucleanline,%
+    stucleanfirstline,stulenmax,stulenmin,stuhighestsec,%
+    stupartbox,stuchapterbox,stusectionbox,stusubsectionbox,stusubsubsectionbox,%
+    stusubfig,stusubfig*,stusubtab,stusubtab*,stusubtable,stuequation,stuequation*,stutable,stutable*,stupseudocode,%
+    stupseudocode*,stuannex\do{%
       \@ifundefined\@tempa{\TYPE{\@tempa: UNDEFINED}}{\TYPE{\@tempa: ok}}}%
 }
 
 \TEST{Former internal commands are no longer defined}{%
-  \@for\@tempa:=RegisterStructureUsage,myaddtotoc,myhyperanchor,mylabel,%
-    mybeginfloat,mydotfill,mytcbincludeprogram,ifGlobalMypartUsed,%
-    ifMyannexUsed,ifMybibUsed,mysubfigurelabel\do{%
+  \@for\@tempa:=RegisterStructureUsage,stuaddtotoc,stuhyperanchor,stulabel,%
+    stubeginfloat,studotfill,stutcbincludeprogram,ifGlobalMypartUsed,%
+    ifMyannexUsed,ifMybibUsed,stusubfigurelabel\do{%
       \@ifundefined\@tempa{\TYPE{\@tempa: undefined}}{\TYPE{\@tempa: DEFINED}}}%
 }
 

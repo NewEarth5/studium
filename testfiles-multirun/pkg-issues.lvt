@@ -1,0 +1,35 @@
+% pkg-issues: the issue core and the shared "Did you mean ...?" (roadmap
+% 0.8.0): every error and warning of studium is also written to the log as
+% "studium issue (<kind>, page <n>): <module>/<message>: <argument>";
+% suggestions for modules, values, unit systems and labels (read from the
+% .aux file).
+\input{regression-test}
+\documentclass{article}
+\usepackage[modules={figur, refs, units}]{studium}
+\stuvalue{gravity}{9.81}{\metre\per\second\squared}
+\ExplSyntaxOn
+\NewDocumentCommand \SHOWISSUES { } {
+  \TYPE { ISSUES ~ \seq_count:N \g_studium_issues_seq }
+  \seq_map_inline:Nn \g_studium_issues_seq { \TYPE { ISSUE ~ \tl_to_str:n {##1} } }
+}
+\ExplSyntaxOff
+\begin{document}
+\START
+\makeatletter
+\immediate\write\@auxout{\string\newlabel{fig:wide}{{1}{1}{}{}{}}}
+\immediate\write\@auxout{\string\newlabel{sec:method}{{2}{1}{}{}{}}}
+\makeatother
+\TEST{Values and unit systems}{%
+  \val{gravty}
+  \stuqty[system=imperil]{1}{\metre}
+  \stuqty[system=zzzzzzzz]{1}{\metre}
+}
+\TEST{Labels}{%
+  \sturef{fig:wid}
+  \sturef{sec:methd}
+  \sturef{fig:nothing-close}
+}
+\TEST{Issues recorded}{%
+  \SHOWISSUES
+}
+\END

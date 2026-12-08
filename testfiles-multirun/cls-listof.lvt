@@ -1,47 +1,47 @@
 % cls-listof: the lists of figures, tables, programs and equations, their
 % starred forms (not in the TOC) and their labels.
 \input{regression-test}
-\documentclass[paths={code=code/}]{myreport}
+\documentclass[paths={code=code/}]{studium-report}
 \usepackage{clrscode3e}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\SHOWLIST{mylof}
-\SHOWLIST{mylot}
-\SHOWLIST{mylop}
-\SHOWLIST{myloe}
-\mytableofcontents
-\mylistoffigures
-\mylistoftables*
-\mylistofprograms
-\mylistofequations*
+\SHOWLIST{stutoc}
+\SHOWLIST{stulof}
+\SHOWLIST{stulot}
+\SHOWLIST{stulop}
+\SHOWLIST{stuloe}
+\stutableofcontents
+\stulistoffigures
+\stulistoftables*
+\stulistofprograms
+\stulistofequations*
 \SHOWCOUNTERS
-\mychapter{Content}
-\myfigure{wide.png}[Short figure caption.]{Long figure caption. It has two sentences.}
-\myfigure*{tall.png}{Starred figure: not in the list.}
-\begin{mysubfig}[label=grp, short=Short group caption]{Group caption.}
-  \mysubfigure{wide.png}[Left]{0.45}
-  \mysubfigure{square.jpg}[Right]{0.45}
-\end{mysubfig}
-\begin{mytable}[label=t1]{ll}[Short table caption]{Table caption.}
+\stuchapter{Content}
+\stufigure{wide.png}[Short figure caption.]{Long figure caption. It has two sentences.}
+\stufigure*{tall.png}{Starred figure: not in the list.}
+\begin{stusubfig}[label=grp, short=Short group caption]{Group caption.}
+  \stusubfigure{wide.png}[Left]{0.45}
+  \stusubfigure{square.jpg}[Right]{0.45}
+\end{stusubfig}
+\begin{stutable}[label=t1]{ll}[Short table caption]{Table caption.}
   a & b \\
-\end{mytable}
-\begin{mytable*}[label=t2]{ll}{Starred table.}
+\end{stutable}
+\begin{stutable*}[label=t2]{ll}{Starred table.}
   a & b \\
-\end{mytable*}
-\myprogram[label=hello]{hello.py}{python}{A Python program.}
-\myprogram*[label=short]{short.c}{c}{Starred program.}
-\begin{mypseudocode}[label=algo]{Pseudocode.}
+\end{stutable*}
+\stuprogram[label=hello]{hello.py}{python}{A Python program.}
+\stuprogram*[label=short]{short.c}{c}{Starred program.}
+\begin{stupseudocode}[label=algo]{Pseudocode.}
 \proc{Test}(x)
 \li \Return x
-\end{mypseudocode}
-\begin{myequation}[label=e1, name=Named equation]
+\end{stupseudocode}
+\begin{stuequation}[label=e1, name=Named equation]
   E = mc^2
-\end{myequation}
-\begin{myequation}[label=e2]
+\end{stuequation}
+\begin{stuequation}[label=e2]
   a^2 + b^2 = c^2
-\end{myequation}
+\end{stuequation}
 \SHOWREF{toc}\SHOWREF{lof}\SHOWREF{lot}\SHOWREF{lop}
 \SHOWREF{loe}
 \end{document}

@@ -1,12 +1,12 @@
 % compat-tikz-pgfplots: TikZ/pgfplots pictures next to the package floats.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mychapter{Plots}
+\stuchapter{Plots}
 \begin{figure}[h]
   \centering
   \begin{tikzpicture}
@@ -15,6 +15,6 @@
     \end{axis}
   \end{tikzpicture}
 \end{figure}
-\myfigure{wide.png}{A package figure after a TikZ figure.}
+\stufigure{wide.png}{A package figure after a TikZ figure.}
 \SHOWREF{fig:wide}
 \end{document}

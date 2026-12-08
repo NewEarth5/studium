@@ -1,7 +1,7 @@
 % cls-font-qag: text={fontfamily=qag} must load the matching font package and
 % make qag the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=qag}]{myreport}
+\documentclass[text={fontfamily=qag}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

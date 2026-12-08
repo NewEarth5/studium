@@ -1,0 +1,244 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2024-06-01]
+\ProvidesPackage{studium-figure}[2026/12/08 V0.8.0 studium: figures, subfigures, images]
+% The options go to studium-core (or are ignored, with a warning, when it is
+% already loaded).
+\@ifpackageloaded{studium-core}{%
+  \expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\@empty\else
+    \PackageWarning{studium-figure}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
+  \fi\fi
+}{%
+  \expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-figure.sty\endcsname\@empty\else
+    \expandafter\expandafter\expandafter\PassOptionsToPackage
+    \expandafter\expandafter\expandafter{\csname @raw@opt@studium-figure.sty\endcsname}{studium-core}%
+  \fi\fi
+}
+\RequirePackage{studium-core}[2026/12/08]
+\ExplSyntaxOn
+\__studium_void_options:
+\ExplSyntaxOff
+\RequirePackage{studium-floatbase}[2026/12/08]
+\ExplSyntaxOn
+\__studium_load:n { figure }
+\ExplSyntaxOff
+\ExplSyntaxOn
+% Hooks of the objects of this module (see studium-floatbase.sty).
+\clist_map_inline:nn { figure , subfig , subfigure } {
+  \NewHook { stu / #1 / before }
+  \NewHook { stu / #1 / after }
+}
+\keys_define:nn { studium / subfig } { }
+\ExplSyntaxOff
+\ExplSyntaxOn
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% IMAGES AND FIGURES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \stuinclude[<options>]{<file>}  an image of the images folder (.svg:              %
+%     \includesvg); options: width=, height= (sizes, see SIZES), base=, natural.    %
+%     With both width= and height=, the image keeps its proportions and fits in     %
+%     the box.  Without size, the default size={figure=...} (height=0.2).           %
+% \stufigure(*)[<options>]{<file>}[<short>]{<caption>}[<placement>]                 %
+%     options: label= (default: the file name), short=, and those of \stuinclude.   %
+% \begin{stusubfig}[label=, short=]{<caption>}[<placement>] ... \end{stusubfig}     %
+% \begin{stusubfig*}[label=]{<caption>}[<placement>] ... \end{stusubfig*}           %
+%     no label without label=; subfigures fig:<label>:<a>.                          %
+% \stusubfigure[<options>]{<file>}[<caption>]{<width>}[<position>]                  %
+%     <width>: a size (with the base of <options>); with base=text it is a          %
+%     fraction of the space left in the row by the gaps between the subfigures      %
+%     (size={gap=...}, 1em): widths adding up to 1 fill the row exactly.  Rows      %
+%     end at \\, \newline or a blank line.  The image options are relative to the   %
+%     subfigure (default size={subfigure=...}: width=1).                            %
+%                                                                                   %
+% stusubfig reads its content twice: a first pass, where \stusubfigure only records %
+% its <width> (nothing is typeset, the box is thrown away), counts the              %
+% subfigures of each row; the second pass typesets them with their widths.          %
+% stusubtab and the stusubtable environment (see TABLES) work the same way.         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clist_new:N \l__studium_include_clist
+\keys_define:nn { studium / include } {
+  base.code:n = {
+    \__studium_size_base_set:Nn \l__studium_size_local_base_tl {#1}
+  },
+  height.tl_set:N = \l__studium_size_height_tl,
+  width.tl_set:N = \l__studium_size_width_tl,
+  natural.bool_set:N = \l__studium_size_natural_bool,
+  natural.default:n = true,
+}
+\studium_keys_unknown:nnn { studium / include }
+  { \iow_char:N \\stuinclude,~\iow_char:N \\stufigure~or~\iow_char:N \\stusubfigure }
+  { label , short , width , height , base , natural }
+% \__studium_include:Nnn <default options> {<options>} {<file>}
+\cs_new_protected:Npn \__studium_include:Nnn #1#2#3 {
+  \__studium_include_check:nT {#3} { \__studium_include_aux:Nnn #1 {#2} {#3} }
+}
+\cs_new_protected:Npn \__studium_include_aux:Nnn #1#2#3 {
+  \group_begin:
+    \__studium_size_init:
+    \keys_set:nn { studium / include } {#2}
+    \__studium_size_if_given:F {
+      \keys_set:nV { studium / include } #1
+    }
+    \clist_clear:N \l__studium_include_clist
+    \tl_if_empty:NF \l__studium_size_height_tl {
+      \studium_size_resolve:NVVn \l__studium_size_tmp_tl
+        \l__studium_size_local_base_tl \l__studium_size_height_tl { h }
+      \clist_put_right:Ne \l__studium_include_clist {
+        height = \exp_not:V \l__studium_size_tmp_tl
+      }
+    }
+    \tl_if_empty:NF \l__studium_size_width_tl {
+      \studium_size_resolve:NVVn \l__studium_size_tmp_tl
+        \l__studium_size_local_base_tl \l__studium_size_width_tl { w }
+      \clist_put_right:Ne \l__studium_include_clist {
+        width = \exp_not:V \l__studium_size_tmp_tl
+      }
+    }
+    \filename@parse {#3}
+    \str_if_eq:eeTF { \filename@ext } { svg } {
+      % svg keeps the proportions by itself (its option distort=false).
+      \tl_set:Nn \l__studium_size_tmp_tl { \includesvg }
+    } {
+      \tl_set:Nn \l__studium_size_tmp_tl { \includegraphics }
+      \int_compare:nNnT { \clist_count:N \l__studium_include_clist } = { 2 } {
+        \clist_put_right:Nn \l__studium_include_clist { keepaspectratio }
+      }
+    }
+    \use:e {
+      \exp_not:V \l__studium_size_tmp_tl
+      [ \clist_use:Nn \l__studium_include_clist { , } ]
+      { \exp_not:V \l__studium_path_images_tl \exp_not:n {#3} }
+    }
+  \group_end:
+}
+\NewDocumentCommand \stuinclude { O{} m } {
+  \__studium_include:Nnn \l__studium_size_figure_tl {#1} {#2}
+}
+% A missing image: an error that names the folder, and a framed placeholder
+% (graphicx's own error and empty draft box said nothing about paths=).
+% A file name with an extension is checked; without one, graphicx tries its
+% extensions and reports itself.
+\msg_new:nnn { studium } { image-not-found } {
+  Image~'#1'~not~found~in~the~images~folder~'#2'~(option~
+  paths={images=...}):~a~placeholder~is~shown.
+}
+\cs_new_protected:Npn \__studium_include_missing:n #1 {
+  \fbox { \ttfamily \small missing~image:~\tl_to_str:n {#1} }
+}
+\cs_new_protected:Npn \__studium_include_check:nT #1#2 {
+  \studium_if_blank_error:nnnT { \c_backslash_str stuinclude } { file~name } {#1} {
+    \filename@parse {#1}
+    \cs_if_eq:NNTF \filename@ext \relax {#2} {
+      \file_if_exist:nTF { \l__studium_path_images_tl #1 } {#2} {
+        \studium_error:nnnV { studium } { image-not-found } {#1}
+          \l__studium_path_images_tl
+        \exp_args:Ne \__studium_include_missing:n { \l__studium_path_images_tl #1 }
+      }
+    }
+  }
+}
+\cs_generate_variant:Nn \studium_error:nnnn { nnnV }
+
+\cs_generate_variant:Nn \__studium_include:Nnn { NV }
+\NewDocumentCommand \stufigure { s O{} m O{#5} +m !O{\l__studium_position_figure_tl} } {
+  \filename@parse {#3}
+  \begin { __studium_float } { figure } {#6}
+    \UseHook { stu/figure/before }
+    \__studium_object_keys:n {#2}
+    \centering
+    \sbox \l__studium_content_box {
+      \__studium_include:NVn \l__studium_size_figure_tl
+        \l__studium_object_rest_clist {#3}
+    }
+    \begin { minipage } { \stulenmax { \box_wd:N \l__studium_content_box } { 0.75 \linewidth } }
+      \centering
+      \__studium_object_start:nnn { stufigure } { fig } { \filename@base }
+      \usebox \l__studium_content_box
+      \caption* { \UseHook { stu/caption } \__studium_caption_label:n { stufigure } #5 }
+      \IfBooleanF {#1} {
+        \__studium_list_add:ne { stufigure } { \__studium_object_short:nn {#4} {#5} }
+      }
+    \end { minipage }
+    \UseHook { stu/figure/after }
+  \end { __studium_float }
+}
+% __studium_sub {<figure|table>} {<fig|tab>} {<keys>} {<listed: true|false>}
+%   {<caption>} {<placement>}: keys label= and short=; the sub-objects are
+%   labelled <prefix>:<label>:<letter> only when the group has a label.
+\ExplSyntaxOff
+\ExplSyntaxOn
+\NewDocumentEnvironment { stusubfig } { O{} +m !O{\l__studium_position_figure_tl} +b } {
+  \begin { __studium_sub } { figure } { fig } {#1} { \c_true_bool } {#2} {#3}
+    \__studium_sub_body:n {#4}
+  \end { __studium_sub }
+} { }
+\NewDocumentEnvironment { stusubfig* } { O{} +m !O{\l__studium_position_figure_tl} +b } {
+  \begin { __studium_sub } { figure } { fig } {#1} { \c_false_bool } {#2} {#3}
+    \__studium_sub_body:n {#4}
+  \end { __studium_sub }
+} { }
+\ExplSyntaxOff
+\ExplSyntaxOn
+\cs_new_protected:Npn \__studium_subfigure:nnnnn #1#2#3#4#5 {
+  \__studium_sub_start:nn {#1} {#4}
+  \begin { subfigure } [#5] { \l__studium_sub_width_dim }
+    \UseHook { stu/subfigure/before }
+    \__studium_object_keys:n {#1}
+    \centering
+    \sbox \l__studium_content_box {
+      \__studium_include:NVn \l__studium_size_subfigure_tl
+        \l__studium_object_rest_clist {#2}
+    }
+    \begin { minipage } [t] { \stulenmax { \box_wd:N \l__studium_content_box } { 0.75 \linewidth } }
+      \centering
+      \mode_leave_vertical:
+      \__studium_object_start:nnn { stusubfigure } { fig } {
+        \tl_if_empty:NF \l__studium_sub_label_tl {
+          \l__studium_sub_label_tl : \alph { stusubfigure }
+        }
+      }
+      \usebox \l__studium_content_box
+      \IfNoValueF {#3} {
+        \caption* { \UseHook { stu/subcaption } \textbf { ( \alph { stusubfigure } ) } \hspace { 0.75em } #3 }
+      }
+    \end { minipage }
+    \UseHook { stu/subfigure/after }
+  \end { subfigure }
+}
+\NewDocumentCommand \stusubfigure { O{} m +o m !O{t} } {
+  \bool_lazy_or:nnTF
+    { \str_if_eq_p:Vn \l__studium_sub_group_tl { fig } }
+    { \cs_if_exist_p:c { @captype } }
+  {
+    \bool_if:NTF \l__studium_sub_scan_bool {
+      \__studium_sub_record:nn {#1} {#4}
+    } {
+      \__studium_subfigure:nnnnn {#1} {#2} {#3} {#4} {#5}
+    }
+  } {
+    \bool_if:NF \l__studium_sub_scan_bool {
+      \studium_error:nnen { studium } { sub-outside }
+        { \c_backslash_str stusubfigure } { stusubfig }
+    }
+  }
+}
+% \__studium_subtable:nnnnnn {<options>} {<columns>} {<caption>} {<width>}
+%   {<position>} {<rows>}
+\ExplSyntaxOff

@@ -1,0 +1,36 @@
+% pkg-stusetup-setting: \stusetup[<setting>]{<keys>} (roadmap 0.8.0) is
+% \stusetup{<setting>={<keys>}}: a global setting (position, paths) or a
+% module (figure); an unknown key is the usual error, naming the setting.
+\input{regression-test}
+\documentclass{article}
+\usepackage{studium}
+\input{mytest-helpers}
+\makeatletter
+\newcommand\SHOWALL{%
+  \SHOWVAR{l__studium_position_figure_tl}
+  \SHOWVAR{l__studium_position_table_tl}
+  \SHOWVAR{l__studium_path_images_tl}
+  \SHOWVAR{l__studium_path_code_tl}
+}
+\begin{document}
+\START
+\TEST{position}{%
+  \stusetup[position]{figure=h, table=b}%
+  \SHOWALL
+}
+\TEST{paths}{%
+  \stusetup[paths]{images=fig/, code=src/}%
+  \SHOWALL
+}
+\TEST{module}{%
+  \stusetup[figure]{position=H, path=img/}%
+  \SHOWALL
+}
+\TEST{without the optional argument}{%
+  \stusetup{position={figure=t}}%
+  \SHOWALL
+}
+\TEST{unknown key}{%
+  \stusetup[figure]{postion=h}%
+}
+\END

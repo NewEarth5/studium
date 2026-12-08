@@ -1,12 +1,12 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- pkg-subfigure.mylof (start) ---------
-(pkg-subfigure.mylof)
-\contentsline {myfigure}{\makebox [3.5em][l]{1.1}\mycleanfirstline {Two subfigures.}}{1}{myfigure.1.1}%[nl]
-\contentsline {myfigure}{\makebox [3.5em][l]{1.2}\mycleanfirstline {Short}}{2}{myfigure.1.2}%[nl]
-\contentsline {myfigure}{\makebox [3.5em][l]{1.4}\mycleanfirstline {A normal figure after the groups.}}{3}{myfigure.1.4}%[nl]
--------- pkg-subfigure.mylof (end) -----------
-(pkg-subfigure.mylof
+-------- pkg-subfigure.stulof (start) ---------
+(pkg-subfigure.stulof)
+\contentsline {stufigure}{\makebox [3.5em][l]{1.1}\stucleanfirstline {Two subfigures.}}{1}{stufigure.1.1}%[nl]
+\contentsline {stufigure}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Short}}{2}{stufigure.1.2}%[nl]
+\contentsline {stufigure}{\makebox [3.5em][l]{1.4}\stucleanfirstline {A normal figure after the groups.}}{3}{stufigure.1.4}%[nl]
+-------- pkg-subfigure.stulof (end) -----------
+(pkg-subfigure.stulof
 [1
 ]
 <images/wide.png, id=20, 301.125pt x 100.375pt>
@@ -29,16 +29,16 @@ File: images/wide.png Graphic file (type png)
 File: images/sig.jpg Graphic file (type jpg)
 <use images/sig.jpg>
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=4, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
-REF fig:two: number=[1.1] page=[1] anchor=[myfigure.1.1]
-REF fig:two:a: number=[1.1.a] page=[1] anchor=[mysubfigure.1.1.a]
-REF fig:two:b: number=[1.1.b] page=[1] anchor=[mysubfigure.1.1.b]
-REF fig:three: number=[1.2] page=[2] anchor=[myfigure.1.2]
-REF fig:three:a: number=[1.2.a] page=[2] anchor=[mysubfigure.1.2.a]
-REF fig:three:b: number=[1.2.b] page=[2] anchor=[mysubfigure.1.2.b]
-REF fig:three:c: number=[1.2.c] page=[2] anchor=[mysubfigure.1.2.c]
-REF fig:star: number=[1.3] page=[3] anchor=[myfigure.1.3]
-REF fig:star:a: number=[1.3.a] page=[3] anchor=[mysubfigure.1.3.a]
-REF fig:sig: number=[1.4] page=[3] anchor=[myfigure.1.4]
+REF fig:two: number=[1.1] page=[1] anchor=[stufigure.1.1]
+REF fig:two:a: number=[1.1.a] page=[1] anchor=[stusubfigure.1.1.a]
+REF fig:two:b: number=[1.1.b] page=[1] anchor=[stusubfigure.1.1.b]
+REF fig:three: number=[1.2] page=[2] anchor=[stufigure.1.2]
+REF fig:three:a: number=[1.2.a] page=[2] anchor=[stusubfigure.1.2.a]
+REF fig:three:b: number=[1.2.b] page=[2] anchor=[stusubfigure.1.2.b]
+REF fig:three:c: number=[1.2.c] page=[2] anchor=[stusubfigure.1.2.c]
+REF fig:star: number=[1.3] page=[3] anchor=[stufigure.1.3]
+REF fig:star:a: number=[1.3.a] page=[3] anchor=[stusubfigure.1.3.a]
+REF fig:sig: number=[1.4] page=[3] anchor=[stufigure.1.4]
 [1
  <./images/wide.png (PNG copy)> <./images/tall.png (PNG copy)>] [2 <./images/square.jpg>] [3 <./images/sig.jpg>]
 (pkg-subfigure.aux)

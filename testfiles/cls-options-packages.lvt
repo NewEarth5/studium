@@ -1,10 +1,10 @@
-% cls-options-packages: the keys <package>={...} given to myreport are passed
-% on to mypackage; the keys of the packages loaded by the class itself
+% cls-options-packages: the keys <package>={...} given to studium-report are passed
+% on to studium; the keys of the packages loaded by the class itself
 % (amsmath, the font packages) reach them.
 \input{regression-test}
 \documentclass[hyperref={linkcolor=blue}, geometry={margin=2cm},
   biblatex={style=authoryear}, amsmath={fleqn}, text={fontfamily=lmr},
-  lmodern={nomath}]{myreport}
+  lmodern={nomath}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

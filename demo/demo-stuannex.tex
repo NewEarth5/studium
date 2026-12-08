@@ -1,0 +1,38 @@
+% demo-stuannex.tex -- the stuannex environment
+\documentclass[sectioning={chapter=nobreak, annex=nobreak}]{studium-report}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{stuannex}{Annexes: inside the environment the highest
+sectioning level is lettered (A, B, ...), pages are numbered A-1, A-2, ...
+and labels take the prefix \texttt{ann:}.}
+
+\stusection*{Syntax}
+\begin{demosyntax}
+\begin{stuannex}
+  \stuchapter[label=<label>]{<title>}     % -> Annex A, label ann:chap:<label>
+  ...
+\end{stuannex}
+\end{demosyntax}
+\demonote{The counters of the main matter are saved at the start of the
+environment and restored at the end; a second \texttt{stuannex} block
+continues the lettering. Annex pages are numbered A-1, A-2, \dots, B-1,
+\dots\ (\texttt{pagenumbering=\{annex=continue\}}: the main numbers go on;
+\texttt{annex=alph}: a, \dots, z, aa, \dots). The class options \texttt{sectioning=\{annex=...\}}
+(one value for every level, or per level:
+\texttt{annex=\{chapter=nobreak, section=break\}}) and
+\texttt{toc=\{annexdepth=...\}} control page breaks and TOC depth.}
+
+\stutableofcontents*
+\stuchapter{Main matter}
+Main text.
+\begin{demo}
+\begin{stuannex}
+\stuchapter[label=first]{First annex}
+\stusection{A section of the annex}
+Annex text.
+\stuchapter[label=second]{Second annex}
+Text.
+\end{stuannex}
+Back in the main matter: \sturef{ann:chap:first}, \sturef{ann:chap:second}.
+\end{demo}
+\end{document}

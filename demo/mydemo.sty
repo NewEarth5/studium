@@ -10,12 +10,12 @@
 % This work has the LPPL maintenance status `maintained'.
 % The Current Maintainer of this work is Alexandre Lindsey.
 %
-% This work consists of the files mypackage.sty, myreport.cls,
-% mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
 % (none).  The repository (demos, tests and build files) is under the same
 % license.
 %
-% mydemo.sty -- helpers for the demo documents of mypackage / myreport.
+% mydemo.sty -- helpers for the demo documents of studium / studium-report.
 %
 % Not part of the distributed package: it only formats the demos.
 %
@@ -26,7 +26,7 @@
 %   \begin{democode} ... \end{democode}           code box only
 %   \demonote{<text>}                             highlighted remark
 \NeedsTeXFormat{LaTeX2e}[2022-06-01]
-\ProvidesPackage{mydemo}[2026/10/10 V0.6.5 Demo helpers for mypackage and myreport]
+\ProvidesPackage{mydemo}[2026/10/10 V0.6.5 Demo helpers for studium and studium-report]
 \RequirePackage{tcolorbox}
 \tcbuselibrary{listings, skins, breakable}
 
@@ -50,7 +50,7 @@
 % Code box followed by the result of the code (the listing file written by
 % tcolorbox is \input after the box).  The "after" code still runs with
 % the options of the demo box, which boxes created by the code (e.g. the
-% listings of \myprogram) would inherit -- including "after" itself, an
+% listings of \stuprogram) would inherit -- including "after" itself, an
 % infinite loop -- hence the "reset".
 \NewTCBListing{demo}{ !O{} }{
   demo/base, title={Code},
@@ -69,13 +69,13 @@
     arc=0mm, left=3mm, right=3mm, top=2mm, bottom=2mm]
     {\Large\bfseries\ttfamily #1}\par\smallskip
     {\small #2}\par\smallskip
-    {\footnotesize\itshape Demo for mypackage/myreport \demoversion}
+    {\footnotesize\itshape Demo for studium/studium-report \demoversion}
   \end{tcolorbox}%
 }
 \makeatletter
 \newcommand\demoversion{%
   \expandafter\expandafter\expandafter\demo@version
-    \csname ver@mypackage.sty\endcsname\relax}
+    \csname ver@studium.sty\endcsname\relax}
 \def\demo@version#1 #2 #3\relax{#2}
 \makeatother
 \newcommand\demonote[1]{%

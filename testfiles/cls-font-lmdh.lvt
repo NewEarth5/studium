@@ -1,7 +1,7 @@
 % cls-font-lmdh: text={fontfamily=lmdh} must load the matching font package and
 % make lmdh the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=lmdh}]{myreport}
+\documentclass[text={fontfamily=lmdh}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

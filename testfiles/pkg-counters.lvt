@@ -1,18 +1,18 @@
-% pkg-counters: the \themy... representations depend on which sectioning
+% pkg-counters: the \thestu... representations depend on which sectioning
 % levels the document uses (flags normally set through the .aux file) and
 % on the annex mode.  Here the flags are set by hand.  The numbered objects
 % are numbered after the highest level used (the part when parts are used,
 % 0.7.5).
 \input{regression-test}
 \documentclass{article}
-\usepackage{mypackage}
+\usepackage{studium}
 \input{mytest-helpers}
 \makeatletter
 \newcommand\SETALL{%
-  \setcounter{mypart}{2}\setcounter{mychapter}{3}\setcounter{mysection}{4}%
-  \setcounter{mysubsection}{5}\setcounter{mysubsubsection}{6}%
-  \setcounter{myfigure}{7}\setcounter{mysubfigure}{2}%
-  \setcounter{mytable}{8}\setcounter{myprogram}{9}\setcounter{myequation}{10}}
+  \setcounter{stupart}{2}\setcounter{stuchapter}{3}\setcounter{stusection}{4}%
+  \setcounter{stusubsection}{5}\setcounter{stusubsubsection}{6}%
+  \setcounter{stufigure}{7}\setcounter{stusubfigure}{2}%
+  \setcounter{stutable}{8}\setcounter{stuprogram}{9}\setcounter{stuequation}{10}}
 \begin{document}
 \START
 \TEST{No level used}{\SETALL\SHOWTHE}
@@ -37,46 +37,46 @@
 \TEST{Annex mode, sections used}{\SETUSED{section}
   \SETANNEX\SETALL\SHOWTHE}
 \TEST{Counter resets}{%
-  \SETALL\stepcounter{mypart}\SHOWCOUNTERS
-  \SETALL\stepcounter{mychapter}\SHOWCOUNTERS
-  \SETALL\stepcounter{mysection}\SHOWCOUNTERS
-  \SETALL\stepcounter{mysubsection}\SHOWCOUNTERS
-  \SETALL\stepcounter{myfigure}\SHOWCOUNTERS
+  \SETALL\stepcounter{stupart}\SHOWCOUNTERS
+  \SETALL\stepcounter{stuchapter}\SHOWCOUNTERS
+  \SETALL\stepcounter{stusection}\SHOWCOUNTERS
+  \SETALL\stepcounter{stusubsection}\SHOWCOUNTERS
+  \SETALL\stepcounter{stufigure}\SHOWCOUNTERS
 }
-\TEST{myannex environment saves and restores the counters}{%
+\TEST{stuannex environment saves and restores the counters}{%
   \SETUSED{part}\SETUSED{chapter}
   \SETALL\SHOWCOUNTERS
-  \begin{myannex}%
+  \begin{stuannex}%
     \SHOWFLAGS\SHOWCOUNTERS
-    \stepcounter{mypart}\SHOWTHE
-  \end{myannex}%
+    \stepcounter{stupart}\SHOWTHE
+  \end{stuannex}%
   \SHOWFLAGS\SHOWCOUNTERS
-  \begin{myannex}%
-    \TYPE{second annex block continues at: \themypart}%
-    \stepcounter{mypart}\SHOWTHE
-  \end{myannex}%
+  \begin{stuannex}%
+    \TYPE{second annex block continues at: \thestupart}%
+    \stepcounter{stupart}\SHOWTHE
+  \end{stuannex}%
 }
-\TEST{Width boxes (\mypartbox and co.)}{%
+\TEST{Width boxes (\stupartbox and co.)}{%
   \SETUSED{part}\SETUSED{chapter}\SETUSED{section}
   \SETUSED{subsection}\SETUSED{subsubsection}
-  \setcounter{mypart}{1}\setcounter{mychapter}{1}\setcounter{mysection}{1}%
-  \setcounter{mysubsection}{1}\setcounter{mysubsubsection}{1}%
-  \setbox0\hbox{\mypartbox{\themypart}}\TYPE{part box: \the\wd0}%
-  \setbox0\hbox{\mychapterbox{\themychapter}}\TYPE{chapter box: \the\wd0}%
-  \setbox0\hbox{\mysectionbox{\themysection}}\TYPE{section box: \the\wd0}%
-  \setbox0\hbox{\mysubsectionbox{\themysubsection}}\TYPE{subsection box: \the\wd0}%
-  \setbox0\hbox{\mysubsubsectionbox{\themysubsubsection}}%
+  \setcounter{stupart}{1}\setcounter{stuchapter}{1}\setcounter{stusection}{1}%
+  \setcounter{stusubsection}{1}\setcounter{stusubsubsection}{1}%
+  \setbox0\hbox{\stupartbox{\thestupart}}\TYPE{part box: \the\wd0}%
+  \setbox0\hbox{\stuchapterbox{\thestuchapter}}\TYPE{chapter box: \the\wd0}%
+  \setbox0\hbox{\stusectionbox{\thestusection}}\TYPE{section box: \the\wd0}%
+  \setbox0\hbox{\stusubsectionbox{\thestusubsection}}\TYPE{subsection box: \the\wd0}%
+  \setbox0\hbox{\stusubsubsectionbox{\thestusubsubsection}}%
     \TYPE{subsubsection box: \the\wd0}%
-  \TYPE{counters unchanged: \themysubsubsection}%
+  \TYPE{counters unchanged: \thestusubsubsection}%
 }
-% Last: \__mypackage_object_reset: changes the counter resets globally.
+% Last: \__studium_object_reset: changes the counter resets globally.
 \TEST{Objects restart with the highest level used (0.7.5)}{%
-  \SETUSED{section}\csname __mypackage_object_reset:\endcsname
-  \SETALL\stepcounter{mysubsection}\SHOWCOUNTERS
-  \SETALL\stepcounter{mysection}\SHOWCOUNTERS
-  \SETALL\stepcounter{mychapter}\SHOWCOUNTERS
-  \SETUSED{part}\csname __mypackage_object_reset:\endcsname
-  \SETALL\stepcounter{mysection}\SHOWCOUNTERS
-  \SETALL\stepcounter{mypart}\SHOWCOUNTERS
+  \SETUSED{section}\csname __studium_object_reset:\endcsname
+  \SETALL\stepcounter{stusubsection}\SHOWCOUNTERS
+  \SETALL\stepcounter{stusection}\SHOWCOUNTERS
+  \SETALL\stepcounter{stuchapter}\SHOWCOUNTERS
+  \SETUSED{part}\csname __studium_object_reset:\endcsname
+  \SETALL\stepcounter{stusection}\SHOWCOUNTERS
+  \SETALL\stepcounter{stupart}\SHOWCOUNTERS
 }
 \end{document}

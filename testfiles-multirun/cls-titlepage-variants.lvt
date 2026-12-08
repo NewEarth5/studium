@@ -1,62 +1,62 @@
 % cls-titlepage-variants: the values stored by the title-page commands,
-% the defaults of an empty title page, \mymaketitle[margins=page] (keeps the
-% geometry), and calling \mymaketitle more than once.  The title-page
+% the defaults of an empty title page, \stumaketitle[margins=page] (keeps the
+% geometry), and calling \stumaketitle more than once.  The title-page
 % commands are used at top level (not inside \TEST groups), as in a
 % real document.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 \TEST{Defaults}{%
-  \SHOWVAR{g__myreport_course_tl} \SHOWVAR{g__myreport_course_id_tl}
-  \SHOWVAR{g__myreport_acyear_tl} \SHOWVAR{g__myreport_date_tl} \SHOWVAR{g__myreport_title_underline_bool}
+  \SHOWVAR{g__studium_report_course_tl} \SHOWVAR{g__studium_report_course_id_tl}
+  \SHOWVAR{g__studium_report_acyear_tl} \SHOWVAR{g__studium_report_date_tl} \SHOWVAR{g__studium_report_title_underline_bool}
 }
 \SEPARATOR
 \TYPE{Empty title page, both styles, twice each}
 \SEPARATOR
-\mymaketitle
-\mymaketitle[style=2]
-\mymaketitle[style=2]
-\mymaketitle
+\stumaketitle
+\stumaketitle[style=2]
+\stumaketitle[style=2]
+\stumaketitle
 \TYPE{done}
 \SEPARATOR
 \TYPE{Stored values}
 \SEPARATOR
-\mycourse[id=ID]{Course}
-\myaddprofessor[gender=f]{Prof}{One}
-\myaddprofessor[gender=f]{Prof}{Two}
-\myaddassistant{Assist}{One}
-\myaddassistant[gender=f]{Assist}{Two}
-\myaddauthor[id=id1]{Author}{One}
-\myaddauthor{Author}{Two}
-\mytitle{Title}
-\mysubtitle{Subtitle}
-\mydate{Today}
-\myacademicyear{2000-2001}
-\SHOWVAR{g__myreport_course_tl} \SHOWVAR{g__myreport_course_id_tl}
-\SHOWVAR{g__myreport_professor_seq}
-\SHOWVAR{g__myreport_professor_gender_seq}
-\SHOWVAR{g__myreport_assistant_seq} \SHOWVAR{g__myreport_assistant_gender_seq}
-\SHOWVAR{g__myreport_author_seq}  \SHOWVAR{g__myreport_author_id_seq}
- \SHOWVAR{g__myreport_author_gender_seq}
-\SHOWVAR{g__myreport_title_tl} \SHOWVAR{g__myreport_title_underline_bool} \SHOWVAR{g__myreport_subtitle_tl}
-\SHOWVAR{g__myreport_date_tl} \SHOWVAR{g__myreport_acyear_tl}
+\stucourse[id=ID]{Course}
+\stuaddprofessor[gender=f]{Prof}{One}
+\stuaddprofessor[gender=f]{Prof}{Two}
+\stuaddassistant{Assist}{One}
+\stuaddassistant[gender=f]{Assist}{Two}
+\stuaddauthor[id=id1]{Author}{One}
+\stuaddauthor{Author}{Two}
+\stutitle{Title}
+\stusubtitle{Subtitle}
+\studate{Today}
+\stuacademicyear{2000-2001}
+\SHOWVAR{g__studium_report_course_tl} \SHOWVAR{g__studium_report_course_id_tl}
+\SHOWVAR{g__studium_report_professor_seq}
+\SHOWVAR{g__studium_report_professor_gender_seq}
+\SHOWVAR{g__studium_report_assistant_seq} \SHOWVAR{g__studium_report_assistant_gender_seq}
+\SHOWVAR{g__studium_report_author_seq}  \SHOWVAR{g__studium_report_author_id_seq}
+ \SHOWVAR{g__studium_report_author_gender_seq}
+\SHOWVAR{g__studium_report_title_tl} \SHOWVAR{g__studium_report_title_underline_bool} \SHOWVAR{g__studium_report_subtitle_tl}
+\SHOWVAR{g__studium_report_date_tl} \SHOWVAR{g__studium_report_acyear_tl}
 \SEPARATOR
-\TYPE{Geometry kept by \string\mymaketitle* and restored by \string\mymaketitle}
+\TYPE{Geometry kept by \string\stumaketitle* and restored by \string\stumaketitle}
 \SEPARATOR
 \TYPE{before: \the\textwidth}
-\mymaketitle[margins=page]
+\stumaketitle[margins=page]
 \TYPE{after starred: \the\textwidth}
-\mymaketitle
+\stumaketitle
 \TYPE{after unstarred: \the\textwidth}
 \SEPARATOR
 \TYPE{Filled title page, both styles, twice each}
 \SEPARATOR
-\mymaketitle
-\mymaketitle[style=2]
-\mymaketitle[style=2]
-\mymaketitle
+\stumaketitle
+\stumaketitle[style=2]
+\stumaketitle[style=2]
+\stumaketitle
 \TYPE{done}
 \end{document}

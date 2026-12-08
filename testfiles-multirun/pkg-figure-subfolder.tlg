@@ -6,8 +6,8 @@ File: images/diagrams/flow.png Graphic file (type png)
 <images/diagrams/mesh.v2.jpg, id=7, 200.75pt x 200.75pt>
 File: images/diagrams/mesh.v2.jpg Graphic file (type jpg)
 <use images/diagrams/mesh.v2.jpg>
-REF fig:flow: number=[1.1] page=[1] anchor=[myfigure.1.1]
-REF fig:mesh.v2: number=[1.2] page=[1] anchor=[myfigure.1.2]
+REF fig:flow: number=[1.1] page=[1] anchor=[stufigure.1.1]
+REF fig:mesh.v2: number=[1.2] page=[1] anchor=[stufigure.1.2]
 [1
  <./images/diagrams/flow.png (PNG copy)> <./images/diagrams/mesh.v2.jpg>]
 (pkg-figure-subfolder.aux)

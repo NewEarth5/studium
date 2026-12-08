@@ -1,0 +1,54 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2024-06-01]
+\ProvidesPackage{studium}[2026/12/08 V0.8.0 Custom Package by Alexandre Lindsey]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% MAIN PACKAGE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \usepackage[<options>]{studium} loads the core and the modules of               %
+% modules={<list>} (default: all): floats (figure + table), figure, table, code,  %
+% math, refs, bib, units, chem, columns, data, theorem, glossary, callout, check,  %
+% title, contrib.  The options are those of the core (see studium-core.sty) and   %
+% of the packages; studium.sty also loads geometry and enumitem (page layout).      %
+% Every module can also be loaded alone: \usepackage{studium-table}.               %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The options go to studium-core (or are ignored, with a warning, when it is
+% already loaded).
+\@ifpackageloaded{studium-core}{%
+  \expandafter\ifx\csname @raw@opt@studium.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium.sty\endcsname\@empty\else
+    \PackageWarning{studium}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
+  \fi\fi
+}{%
+  \expandafter\ifx\csname @raw@opt@studium.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium.sty\endcsname\@empty\else
+    \expandafter\expandafter\expandafter\PassOptionsToPackage
+    \expandafter\expandafter\expandafter{\csname @raw@opt@studium.sty\endcsname}{studium-core}%
+  \fi\fi
+}
+\def\studium@main{}
+\RequirePackage{studium-core}[2026/12/08]
+\ExplSyntaxOn
+\__studium_void_options:
+\__studium_main_load:
+\clist_map_inline:Nn \c__studium_modules_clist {
+  \clist_if_in:NnT \l__studium_modules_clist {#1} {
+    \str_if_eq:nnF {#1} { floats } { \RequirePackage{studium-#1}[2026/12/08] }
+  }
+}
+\ExplSyntaxOff

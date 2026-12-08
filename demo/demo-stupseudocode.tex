@@ -1,0 +1,39 @@
+% demo-stupseudocode.tex -- stupseudocode / stupseudocode*
+\documentclass[sectioning=nobreak]{studium-report}
+\usepackage{clrscode3e}   % provides the codebox environment (required)
+\usepackage{mydemo}
+\begin{document}
+\demoheader{stupseudocode}{Pseudocode in the style of Cormen et al.
+(clrscode3e), numbered together with the programs.}
+
+\stusection*{Syntax}
+\begin{demosyntax}
+\usepackage{clrscode3e}   % in the preamble: required
+\begin{stupseudocode}[label=<label>, short=<short caption>]{<caption>}[<position>]
+  ... clrscode3e commands ...
+\end{stupseudocode}
+\begin{stupseudocode*}[label=<label>]{<caption>}[<position>]
+\end{demosyntax}
+\demonote{With \texttt{label=<label>} the label is
+\texttt{code:pseudo:<label>}; without it, there is none. The environment uses
+\texttt{codebox} from \texttt{clrscode3e}, which studium loads;
+it cannot be combined with \texttt{algpseudocode} (both define
+\texttt{\textbackslash For}, \texttt{\textbackslash If}, \dots).}
+
+\stusection*{Example}
+\begin{demo}
+\begin{stupseudocode}[label=isort]{Insertion sort.}[H]
+\proc{Insertion-Sort}(A)
+\li \For $j \gets 2$ \To $\attrib{A}{length}$
+\li   \Do $\id{key} \gets A[j]$
+\li       $i \gets j-1$
+\li       \While $i > 0$ and $A[i] > \id{key}$
+\li         \Do $A[i+1] \gets A[i]$
+\li             $i \gets i-1$
+            \End
+\li       $A[i+1] \gets \id{key}$
+      \End
+\end{stupseudocode}
+See \sturef{code:pseudo:isort}.
+\end{demo}
+\end{document}

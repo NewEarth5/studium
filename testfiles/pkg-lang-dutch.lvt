@@ -1,7 +1,7 @@
 % pkg-lang-dutch: the localised words used by the package with lang=dutch.
 \input{regression-test}
 \documentclass{report}
-\usepackage[lang=dutch]{mypackage}
+\usepackage[lang=dutch]{studium}
 \input{mytest-helpers}
 \begin{document}
 \START
@@ -10,6 +10,6 @@
   \SHOWNAMES
 }
 \TEST{Typeset words (glyphs and font encoding)}{%
-  \SHOWTEXT{\myfigurename\ \mytablename\ \myequationname\ \myannexname}%
+  \SHOWTEXT{\stufigurename\ \stutablename\ \stuequationname\ \stuannexname}%
 }
 \end{document}

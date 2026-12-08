@@ -4,7 +4,7 @@ Don't change this file in any respect.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 rowcolors defined: yes; DarkOrchid defined: yes
-REF fig:wide: number=[1] page=[1] anchor=[myfigure.1]
+REF fig:wide: number=[1] page=[1] anchor=[stufigure.1]
 [1
  <./images/wide.png (PNG copy)>]
 (compat-preloaded.aux)

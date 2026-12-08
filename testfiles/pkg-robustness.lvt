@@ -1,10 +1,10 @@
 % pkg-robustness: 0.7.5 "Improve robustness".  The package loads what it
 % uses (amsmath, csquotes, bookmark), checks the float placements, refuses
-% \mysubfigure and mysubtable outside a float, and warns when the
+% \stusubfigure and stusubtable outside a float, and warns when the
 % bibliography file is missing.
 \input{regression-test}
 \documentclass{article}
-\usepackage[paths={sources=missing.bib}]{mypackage}
+\usepackage[paths={sources=missing.bib}]{studium}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
@@ -15,26 +15,26 @@
       {\TYPE{\@tempa: loaded}}{\TYPE{\@tempa: MISSING}}}%
 }
 \TEST{Invalid placement keys keep the previous value}{%
-  \mypackagesetup{position={figure=x, table=tb!}}%
-  \mypackagesetup{position=hq}%
-  \SHOWVAR{l__mypackage_position_figure_tl}
-  \SHOWVAR{l__mypackage_position_table_tl}
-  \SHOWVAR{l__mypackage_position_program_tl}
-  \SHOWVAR{l__mypackage_position_pseudocode_tl}
+  \stusetup{position={figure=x, table=tb!}}%
+  \stusetup{position=hq}%
+  \SHOWVAR{l__studium_position_figure_tl}
+  \SHOWVAR{l__studium_position_table_tl}
+  \SHOWVAR{l__studium_position_program_tl}
+  \SHOWVAR{l__studium_position_pseudocode_tl}
 }
 \TEST{Invalid trailing placement}{%
-  \myfigure{wide.png}{Caption.}[z]%
-  \begin{mytable}{c}{Caption.}[top]
+  \stufigure{wide.png}{Caption.}[z]%
+  \begin{stutable}{c}{Caption.}[top]
     x \\
-  \end{mytable}%
+  \end{stutable}%
 }
 \TEST{Sub-objects outside their group}{%
-  \mysubfigure{wide.png}{1}%
-  \begin{mysubtable}{c}{2}
+  \stusubfigure{wide.png}{1}%
+  \begin{stusubtable}{c}{2}
     x \\
-  \end{mysubtable}%
+  \end{stusubtable}%
   \begin{figure}[H]
-    \mysubfigure{wide.png}{0.5}% allowed in a float
+    \stusubfigure{wide.png}{0.5}% allowed in a float
   \end{figure}%
 }
 \TEST{Missing bibliography file}{%

@@ -1,7 +1,7 @@
 % cls-font-ptm: text={fontfamily=ptm} must load the matching font package and
 % make ptm the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=ptm}]{myreport}
+\documentclass[text={fontfamily=ptm}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

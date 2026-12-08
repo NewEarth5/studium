@@ -6,7 +6,7 @@ File: images/square.jpg Graphic file (type jpg)
 <images/wide.png, id=7, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-REF fig:wide: number=[1.1] page=[1] anchor=[myfigure.1.1]
+REF fig:wide: number=[1.1] page=[1] anchor=[stufigure.1.1]
 [1
  <./images/square.jpg> <./images/wide.png (PNG copy)>]
 (compat-wrapfig.aux)

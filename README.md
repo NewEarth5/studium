@@ -1,13 +1,13 @@
-# mypackage / myreport
+# studium / studium-report
 
-`mypackage.sty` is a LaTeX package for reports (numbered figures, tables,
+`studium.sty` is a LaTeX package for reports (numbered figures, tables,
 programs and equations with automatic labels, typed cross-references,
-localised words). `myreport.cls` is a report class built on it (title
+localised words). `studium-report.cls` is a report class built on it (title
 pages, adaptive sectioning, annexes, table of contents and lists,
 bibliography by category).
 
-Current version: **0.7.5** (released 2026-12-08; previous release
-0.7.0). See [CHANGELOG.md](CHANGELOG.md) and the roadmap in
+Current version: **0.8.0** (released 2026-12-08; previous release
+0.7.5). See [CHANGELOG.md](CHANGELOG.md) and the roadmap in
 [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
@@ -32,30 +32,38 @@ LaTeX Workshop rerun LaTeX by themselves when needed.
 
 ## Using it
 
-Copy `mypackage.sty` and `myreport.cls` next to your document, or install
+Copy `studium.sty`, the `studium-*.sty` modules and `studium-report.cls` next
+to your document, or install
 them once for all documents with `l3build install` (copies them into your
 personal TEXMF tree). Then:
 
 ```latex
-\documentclass[text={lang=french}]{myreport}
+\documentclass[text={lang=french}]{studium-report}
 ```
 
-Every command has a demo in `demo/` (`l3build doc` typesets them into
-`build/doc/`), and `documentation.txt` describes the interface. Only the
-commands starting with `my` (and the words `\my...name`) are meant for
-documents: see "Naming conventions" at the top of `mypackage.sty`.
+The user manual is `studium-doc.tex` (`l3build doc studium-doc` typesets it
+into `demo/studium-doc.pdf`). Every command also has a demo in `demo/`
+(`l3build doc` typesets them all). `documentation.txt` is the older,
+plain-text reference. Only the
+commands starting with `stu` (and the words `\stu...name`) are meant for
+documents: see "Naming conventions" at the top of `studium-core.sty`.
+
+`\usepackage{studium}` loads every module (`modules={figure, math}` loads
+some); each module also works alone, for example `\usepackage{studium-table}`.
+See "Modules" in the user manual.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `mypackage.sty`, `myreport.cls` | the sources |
+| `studium.sty`, `studium-*.sty`, `studium-report.cls` | the sources (main package, modules, class) |
 | `*.cwl` | TeXstudio completion files |
 | `build.lua`, `config-*.lua` | l3build configuration (tests, demos) |
 | `testfiles*/` | tests: `.lvt` = test input, `.tlg` = expected log |
 | `support/` | files copied next to every test (images, code, bibliography, helper macros) |
+| `studium-doc.tex` | the user manual (`l3build doc studium-doc`) |
 | `demo/` | one demo document per command (`mydemo.sty` formats them) |
-| `perf/` | compile-time / number-of-runs benchmark |
+| `perf/` | load and compile time per version (`perf.py`, results in `perf/results/`), whole-report benchmark (`report.py`) |
 | `l3build-normalise.lua` | makes the test logs independent of TeX Live/MiKTeX, the OS and minted's version |
 | `.github/workflows/` | continuous integration |
 
@@ -64,12 +72,13 @@ documents: see "Naming conventions" at the top of `mypackage.sty`.
 See [DEVELOPMENT.md](DEVELOPMENT.md) for how l3build works. In short:
 
 ```
-l3build check                  # all 114 tests (about 7 minutes)
+l3build check                  # every test of every configuration
 l3build check -c build         # only the quick single-run tests
 l3build check -c config-multirun cls-annex-long   # one test (give its configuration)
 l3build saveall                # regenerate every expected result
-l3build doc                    # build the demos
-python3 perf/perf.py .         # benchmark (needs perf/report.tex)
+l3build doc                    # build the user manual and the demos
+python3 perf/perf.py --record  # load and demo times of this version
+python3 perf/report.py .       # whole-report benchmark (needs perf/report.tex)
 ```
 
 ### Where the reference results come from
@@ -94,6 +103,6 @@ This work may be distributed and/or modified under the conditions of the
 [LaTeX Project Public License](https://www.latex-project.org/lppl.txt),
 either version 1.3c of this license or (at your option) any later version.
 It has the LPPL maintenance status "maintained"; the Current Maintainer is
-Alexandre Lindsey. The work consists of `mypackage.sty`, `myreport.cls`,
-`mypackage.cwl`, `myreport.cwl` and `documentation.txt`; the demos, tests
+Alexandre Lindsey. The work consists of `studium.sty`, `studium-*.sty`, `studium-report.cls`,
+`studium.cwl`, `studium-report.cwl`, `studium-doc.tex` and `documentation.txt`; the demos, tests
 and build files of the repository are under the same license.

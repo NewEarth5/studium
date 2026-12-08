@@ -1,0 +1,205 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2024-06-01]
+\ProvidesPackage{studium-table}[2026/12/08 V0.8.0 studium: tables, subtables]
+% The options go to studium-core (or are ignored, with a warning, when it is
+% already loaded).
+\@ifpackageloaded{studium-core}{%
+  \expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\@empty\else
+    \PackageWarning{studium-table}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
+  \fi\fi
+}{%
+  \expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-table.sty\endcsname\@empty\else
+    \expandafter\expandafter\expandafter\PassOptionsToPackage
+    \expandafter\expandafter\expandafter{\csname @raw@opt@studium-table.sty\endcsname}{studium-core}%
+  \fi\fi
+}
+\RequirePackage{studium-core}[2026/12/08]
+\ExplSyntaxOn
+\__studium_void_options:
+\ExplSyntaxOff
+\RequirePackage{studium-floatbase}[2026/12/08]
+\ExplSyntaxOn
+\__studium_load:n { table }
+\ExplSyntaxOff
+\ExplSyntaxOn
+% Hooks of the objects of this module (see studium-floatbase.sty).
+\clist_map_inline:nn { table , subtab , subtable } {
+  \NewHook { stu / #1 / before }
+  \NewHook { stu / #1 / after }
+}
+\keys_define:nn { studium / subtab } { }
+\keys_define:nn { studium / subtable } { base.code:n = { } }
+\ExplSyntaxOff
+\ExplSyntaxOn
+\NewDocumentEnvironment { stusubtab } { O{} +m !O{\l__studium_position_table_tl} +b } {
+  \begin { __studium_sub } { table } { tab } {#1} { \c_true_bool } {#2} {#3}
+    \__studium_sub_body:n {#4}
+  \end { __studium_sub }
+} { }
+\NewDocumentEnvironment { stusubtab* } { O{} +m !O{\l__studium_position_table_tl} +b } {
+  \begin { __studium_sub } { table } { tab } {#1} { \c_false_bool } {#2} {#3}
+    \__studium_sub_body:n {#4}
+  \end { __studium_sub }
+} { }
+\ExplSyntaxOff
+\ExplSyntaxOn
+\cs_new_protected:Npn \__studium_subtable:nnnnnn #1#2#3#4#5#6 {
+  \__studium_sub_start:nn {#1} {#4}
+  \begin { subtable } [#5] { \l__studium_sub_width_dim }
+    \UseHook { stu/subtable/before }
+    \__studium_object_keys:n {#1}
+    \keys_set:nV { studium / subtable } \l__studium_object_rest_clist
+    \centering
+    \sbox \l__studium_content_box {
+      \cs_set:Npn \arraystretch { 1.2 }
+      \begin { tabular } [b] {#2} #6 \end { tabular }
+    }
+    \begin { minipage } [t] { \stulenmax { \box_wd:N \l__studium_content_box } { 0.75 \linewidth } }
+      \centering
+      \mode_leave_vertical:
+      \__studium_object_start:nnn { stusubtable } { tab } {
+        \tl_if_empty:NF \l__studium_sub_label_tl {
+          \l__studium_sub_label_tl : \alph { stusubtable }
+        }
+      }
+      \usebox \l__studium_content_box
+      \IfNoValueF {#3} {
+        \caption* { \UseHook { stu/subcaption } \textbf { ( \alph { stusubtable } ) } \hspace { 0.75em } #3 }
+      }
+    \end { minipage }
+    \UseHook { stu/subtable/after }
+  \end { subtable }
+}
+\NewDocumentEnvironment { stusubtable } { O{} m +o m !O{t} +b } {
+  \bool_lazy_or:nnTF
+    { \str_if_eq_p:Vn \l__studium_sub_group_tl { tab } }
+    { \cs_if_exist_p:c { @captype } }
+  {
+    \bool_if:NTF \l__studium_sub_scan_bool {
+      \__studium_sub_record:nn {#1} {#4}
+    } {
+      \__studium_subtable:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+    }
+  } {
+    \bool_if:NF \l__studium_sub_scan_bool {
+      \studium_error:nnnn { studium } { sub-outside } { stusubtable } { stusubtab }
+    }
+  }
+} { }
+\ExplSyntaxOff
+\ExplSyntaxOn
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% TABLES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{stutable}[<options>]{<columns>}[<short>]{<caption>}[<place>]               %
+% \begin{stutable*}[<options>]{<columns>}{<caption>}[<place>]                       %
+%     options: label= (tab:<label>, none without it), short=,                       %
+%     firstrow (first coloured row), contrastcol (colour of the rows                %
+%     of the same parity as firstrow), defaultcol (the other rows), oddcol and      %
+%     evencol (override the colour of the odd / even rows).  The caption is as     %
+%     wide as the table (at least 0.75 \linewidth).                                %
+% \begin{stusubtab}[label=, short=]{<caption>}[<placement>] ... \end{stusubtab}     %
+% \begin{stusubtab*}[label=]{<caption>}[<placement>] ... \end{stusubtab*}           %
+% \begin{stusubtable}[<options>]{<columns>}[<caption>]{<width>}[<position>]         %
+%   <rows> \end{stusubtable}  a sub-table of a stusubtab group, label               %
+%     tab:<label>:<a> (label= in <options>: tab:<label>); <width> and the           %
+%     rows of sub-tables as for \stusubfigure.                                      %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tl_new:N \l__studium_table_firstrow_tl
+\tl_new:N \l__studium_table_contrastcol_tl
+\tl_new:N \l__studium_table_defaultcol_tl
+\tl_new:N \l__studium_table_oddcol_tl
+\tl_new:N \l__studium_table_evencol_tl
+\keys_define:nn { studium / table } {
+  firstrow.tl_set:N = \l__studium_table_firstrow_tl,
+  firstrow.initial:n = 1,
+  contrastcol.tl_set:N = \l__studium_table_contrastcol_tl,
+  contrastcol.initial:n = gray!25,
+  defaultcol.tl_set:N = \l__studium_table_defaultcol_tl,
+  defaultcol.initial:n = { },
+  oddcol.tl_set:N = \l__studium_table_oddcol_tl,
+  oddcol.initial:n = { },
+  evencol.tl_set:N = \l__studium_table_evencol_tl,
+  evencol.initial:n = { },
+}
+\studium_keys_unknown:nnn { studium / table }
+  { the~stutable~environment }
+  { label , short , firstrow , oddcol , evencol , defaultcol , contrastcol }
+% \__studium_table:nnnnnn {<options>} {<columns>} {<short>|no value}
+%   {<caption>} {<placement>} {<rows>}: the tabular is typeset in a box first,
+%   so that the caption is as wide as the table (at least 0.75 \linewidth, as
+%   for figures).
+\cs_new_protected:Npn \__studium_table:nnnnnn #1#2#3#4#5#6 {
+  \group_begin:
+  \__studium_object_keys:n {#1}
+  \keys_set:nV { studium / table } \l__studium_object_rest_clist
+  \int_if_odd:nTF { \l__studium_table_firstrow_tl } {
+    \tl_if_empty:NT \l__studium_table_oddcol_tl {
+      \tl_set_eq:NN \l__studium_table_oddcol_tl \l__studium_table_contrastcol_tl
+    }
+    \tl_if_empty:NT \l__studium_table_evencol_tl {
+      \tl_set_eq:NN \l__studium_table_evencol_tl \l__studium_table_defaultcol_tl
+    }
+  } {
+    \tl_if_empty:NT \l__studium_table_oddcol_tl {
+      \tl_set_eq:NN \l__studium_table_oddcol_tl \l__studium_table_defaultcol_tl
+    }
+    \tl_if_empty:NT \l__studium_table_evencol_tl {
+      \tl_set_eq:NN \l__studium_table_evencol_tl \l__studium_table_contrastcol_tl
+    }
+  }
+  \cs_set:Npn \arraystretch { 1.2 }
+  \sbox \l__studium_content_box {
+    \use:e {
+      \exp_not:N \rowcolors {
+        \exp_not:V \l__studium_table_firstrow_tl
+      } {
+        \exp_not:V \l__studium_table_oddcol_tl
+      } {
+        \exp_not:V \l__studium_table_evencol_tl
+      }
+    }
+    \begin { tabular } {#2} #6 \end { tabular }
+  }
+  \begin { __studium_float } { table } {#5}
+    \UseHook { stu/table/before }
+    \centering
+    \begin { minipage } { \stulenmax { \box_wd:N \l__studium_content_box } { 0.75 \linewidth } }
+      \centering
+      \__studium_object_start:nnn { stutable } { tab } { }
+      \usebox \l__studium_content_box
+      \caption* { \UseHook { stu/caption } \__studium_caption_label:n { stutable } #4 }
+      \IfNoValueF {#3} {
+        \__studium_list_add:ne { stutable } { \__studium_object_short:nn {#3} {#4} }
+      }
+    \end { minipage }
+    \UseHook { stu/table/after }
+  \end { __studium_float }
+  \group_end:
+}
+\cs_generate_variant:Nn \__studium_table:nnnnnn { nno }
+\NewDocumentEnvironment { stutable } { O{} m O{#4} +m !O{\l__studium_position_table_tl} +b } {
+  \__studium_table:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+} { }
+\NewDocumentEnvironment { stutable* } { O{} m +m !O{\l__studium_position_table_tl} +b } {
+  \__studium_table:nnonnn {#1} {#2} { \c_novalue_tl } {#3} {#4} {#5}
+} { }
+\ExplSyntaxOff

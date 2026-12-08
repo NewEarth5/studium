@@ -1,14 +1,14 @@
-% compat-listings: listings next to minted (\myprogram).
+% compat-listings: listings next to minted (\stuprogram).
 \input{regression-test}
-\documentclass[paths={code=code/}]{myreport}
+\documentclass[paths={code=code/}]{studium-report}
 \usepackage{listings}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mychapter{Code}
+\stuchapter{Code}
 \begin{lstlisting}[language=C]
 int main(void) { return 0; }
 \end{lstlisting}
-\myprogram[label=hello]{hello.py}{python}{Program.}
+\stuprogram[label=hello]{hello.py}{python}{Program.}
 \SHOWREF{code:py:hello}
 \end{document}

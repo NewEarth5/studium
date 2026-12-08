@@ -1,16 +1,16 @@
 % cls-structure-subsections: only subsections and subsubsections.
 \input{regression-test}
-\documentclass[toc={depth=3}]{myreport}
+\documentclass[toc={depth=3}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mysubsection[label=f]{First}
-\mysubsubsection[label=fa]{First a}
-\myfigure{wide.png}{A figure.}
-\mysubsection[label=s]{Second}
-\myfigure{tall.png}{Another figure.}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stusubsection[label=f]{First}
+\stusubsubsection[label=fa]{First a}
+\stufigure{wide.png}{A figure.}
+\stusubsection[label=s]{Second}
+\stufigure{tall.png}{Another figure.}
 \SHOWTHE
 \SHOWFLAGS
 \SHOWREF{subsec:f}\SHOWREF{subsubsec:fa}\SHOWREF{subsec:s}

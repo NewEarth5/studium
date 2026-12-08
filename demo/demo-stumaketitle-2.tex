@@ -1,0 +1,22 @@
+% demo-stumaketitle-2.tex -- title page, style 2
+\documentclass[sectioning=nobreak, text={lang=french}]{studium-report}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{\string\stumaketitle[2]}{Title page, style 2 (here in French,
+with two professors, two assistants and three authors).}
+\begin{demo}
+\stucourse[id=MECA0025]{Mécanique des fluides}
+\stuaddprofessor[gender=f]{Dupont}{Anne}
+\stuaddprofessor[gender=f]{Martin}{Claire}
+\stuaddassistant{Durand}{Paul}
+\stuaddassistant[gender=f]{Leroy}{Marie}
+\stutitle[underline=false]{Projet : simulation de fluides}
+\stusubtitle{Étude d'écoulement sur un paravent}
+\stuimage[width=0.5]{wide.png}
+\stulogo{square.jpg}
+\stuaddauthor[id=s111111]{Delvoie}{Roméo}
+\stuaddauthor[id=s222222]{Lindsey}{Alexandre}
+\stuaddauthor[gender=f]{Troisième}{Autrice}
+\stumaketitle[style=2]
+\end{demo}
+\end{document}

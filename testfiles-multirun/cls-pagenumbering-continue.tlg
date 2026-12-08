@@ -16,10 +16,10 @@ LaTeX Warning: Empty bibliography on input line ....
 ]
 [3
 ]
-REF chap:one: number=[1] page=[1] anchor=[mychapter.1]
-REF bib: number=[Bibliography] page=[2] anchor=[mybib]
-REF ann:chap:a: number=[A] page=[3] anchor=[mychapter.A]
-REF ann:chap:b: number=[B] page=[4] anchor=[mychapter.B]
+REF chap:one: number=[1] page=[1] anchor=[stuchapter.1]
+REF bib: number=[Bibliography] page=[2] anchor=[stubib]
+REF ann:chap:a: number=[A] page=[3] anchor=[stuchapter.A]
+REF ann:chap:b: number=[B] page=[4] anchor=[stuchapter.B]
 [4
 ]
 (cls-pagenumbering-continue.aux)

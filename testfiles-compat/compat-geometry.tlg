@@ -36,7 +36,7 @@ textwidth after \geometry: 483.69687pt
 (../umsb.fd)
 [1
 ]
-textwidth after \mymaketitle: 483.69687pt
+textwidth after \stumaketitle: 483.69687pt
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex
 * paper: a4paper

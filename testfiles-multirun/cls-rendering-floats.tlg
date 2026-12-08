@@ -71,9 +71,9 @@ Completed box being shipped out [1]
 .....\glue(\rightskip) 0.0
 ....\glue -9.32176
 ....\glue 0.0
-....\pdfdest name{mychapter.1} xyz
+....\pdfdest name{stuchapter.1} xyz
 ....\penalty 10000
-....\write1{\@writefile{mytoc}{\protect \contentsline {mychapter}{\mychapterbox [l]{1}\protect \hspace  {1em}Floats}{\thepage }{mychapter.1}\protected@file@percent }}
+....\write1{\@writefile{stutoc}{\protect \contentsline {stuchapter}{\stuchapterbox [l]{1}\protect \hspace  {1em}Floats}{\thepage }{stuchapter.1}\protected@file@percent }}
 ....\penalty 0
 ....\glue 12.0 plus 2.0 minus 2.0
 ....\vbox(69.1413+0.0)x455.24411
@@ -95,9 +95,9 @@ Completed box being shipped out [1]
 .......\glue(\leftskip) 0.0 plus 1.0fil
 .......\hbox(0.0+0.0)x0.0
 .......\vbox(37.07065+32.07065)x341.43307
-........\pdfdest name{myfigure.1.1} xyz
+........\pdfdest name{stufigure.1.1} xyz
 ........\penalty 10000
-........\write1{\newlabel{fig:wide}{{1.1}{\thepage }{}{myfigure.1.1}{}}}
+........\write1{\newlabel{fig:wide}{{1.1}{\thepage }{}{stufigure.1.1}{}}}
 ........\glue(\parskip) 0.0
 ........\glue(\parskip) 0.0
 ........\hbox(35.1413+0.0)x341.43307, glue set 118.00fil
@@ -255,7 +255,7 @@ Completed box being shipped out [1]
 .........\glue(\rightskip) 0.0
 ........\glue 0.0
 ........\pdfcolorstack 0 pop
-........\write1{\@writefile{mylof}{\protect \contentsline {myfigure}{\protect \makebox  [3.5em][l]{1.1}\mycleanfirstline {A figure caption that is long enough to wrap onto a second line of text in the caption box.}}{\thepage }{myfigure.1.1}\protected@file@percent }}
+........\write1{\@writefile{stulof}{\protect \contentsline {stufigure}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {A figure caption that is long enough to wrap onto a second line of text in the caption box.}}{\thepage }{stufigure.1.1}\protected@file@percent }}
 .......\penalty 10000
 .......\glue(\parfillskip) 0.0
 .......\glue(\rightskip) 0.0 plus 1.0fil
@@ -286,9 +286,9 @@ Completed box being shipped out [1]
 .......\glue(\leftskip) 0.0 plus 1.0fil
 .......\hbox(0.0+0.0)x0.0
 .......\vbox(21.09998+16.09996)x341.43307
-........\pdfdest name{mytable.1.1} xyz
+........\pdfdest name{stutable.1.1} xyz
 ........\penalty 10000
-........\write1{\newlabel{tab:t}{{1.1}{\thepage }{}{mytable.1.1}{}}}
+........\write1{\newlabel{tab:t}{{1.1}{\thepage }{}{stutable.1.1}{}}}
 ........\glue(\parskip) 0.0
 ........\glue(\parskip) 0.0
 ........\hbox(10.09998+5.09996)x341.43307, glue set 152.84fil
@@ -388,7 +388,7 @@ Completed box being shipped out [1]
 .........\glue(\rightskip) 0.0
 ........\glue 0.0
 ........\pdfcolorstack 0 pop
-........\write1{\@writefile{mylot}{\protect \contentsline {mytable}{\protect \makebox  [3.5em][l]{1.1}\mycleanfirstline {A table.}}{\thepage }{mytable.1.1}\protected@file@percent }}
+........\write1{\@writefile{stulot}{\protect \contentsline {stutable}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {A table.}}{\thepage }{stutable.1.1}\protected@file@percent }}
 .......\penalty 10000
 .......\glue(\parfillskip) 0.0
 .......\glue(\rightskip) 0.0 plus 1.0fil
@@ -411,7 +411,7 @@ Completed box being shipped out [1]
 ....\glue(\baselineskip) 3.5
 ....\hbox(8.5+3.5)x239.07744, shifted 216.16667
 .....\hbox(8.5+3.5)x22.91077, display
-......\pdfdest name{myequation.1.1} xyz
+......\pdfdest name{stuequation.1.1} xyz
 ......\hbox(0.0+0.0)x0.0
 ......\vbox(8.5+3.5)x22.91077
 .......\hbox(8.39996+3.60004)x22.91077
@@ -450,7 +450,7 @@ Completed box being shipped out [1]
 ..........\kern -10.0
 .........\mathoff
 ........\glue(\tabskip) 0.0
-......\write1{\@writefile{myloe}{\protect \contentsline {myequation}{\protect \makebox  [3.5em][l]{1.1}\mycleanfirstline {Equation}}{\thepage }{myequation.1.1}\protected@file@percent }}
+......\write1{\@writefile{stuloe}{\protect \contentsline {stuequation}{\protect \makebox  [3.5em][l]{1.1}\stucleanfirstline {Equation}}{\thepage }{stuequation.1.1}\protected@file@percent }}
 .....\kern195.61613
 .....\hbox(7.49817+2.49939)x20.55054, display
 ......\hbox(7.49817+2.49939)x20.55054

@@ -11,8 +11,8 @@
   This work has the LPPL maintenance status `maintained'.
   The Current Maintainer of this work is Alexandre Lindsey.
 
-  This work consists of the files mypackage.sty, myreport.cls,
-  mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+  This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+  studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
   (none).  The repository (demos, tests and build files) is under the same
   license.
 
@@ -45,14 +45,19 @@
      packages after \START and every *information* message of LaTeX and
      of packages ("Package x Info: ...", "LaTeX Font Info: ...") are removed:
      they change with the versions of other packages and say nothing about
-     the behaviour of mypackage/myreport.  Warnings and errors are kept.
+     the behaviour of studium/studium-report.  Warnings and errors are kept.
 
   5. Errors raised before \START (while the class and the packages are
      loaded) are copied after it: l3build would not compare them otherwise.
 
   6. Engine-version details: the character code in "Missing character"
      messages, the source line after "l.<n>" and the last decimals of
-     "glue set" (which differ between MiKTeX and TeX Live builds).
+     "glue set" (which differ between MiKTeX and TeX Live builds); also
+     in the errors copied from before \START.
+
+  7. Continuation lines of studium's messages ("(studium)   ...") are joined
+     to the line before: expl3 wraps messages at a length that depends on
+     the LaTeX version (TeX Live 2023 wraps, newer versions do not).
 
   4. Differences are written as .diff files with git (if available) instead
      of Windows' "fc", whose output is harder to read.  Set the environment
@@ -183,6 +188,25 @@ function split_markers(line)
 end
 
 -- Raw log -> raw log, before l3build's own normalisation.
+-- 7. Message continuation lines.  expl3 wraps the text of studium's
+-- errors and warnings at its own line length (\l_iow_line_count_int), which
+-- depends on the LaTeX/l3build version: TeX Live 2023 wraps them at 78
+-- characters with "(studium)   " continuation lines, newer versions (MiKTeX)
+-- write one line.  Every "(studium)" or "(studium-report)" continuation line
+-- is joined to the line before it, so both give the same log.
+function join_continuations(lines)
+  local out = {}
+  for _, line in ipairs(lines) do
+    local rest = line:match("^%(studium[%w%-]*%)%s+(.*)$")
+    if rest and #out > 0 then
+      out[#out] = out[#out] .. " " .. rest
+    else
+      out[#out + 1] = line
+    end
+  end
+  return out
+end
+
 function mytests_prepare_log(content, engine)
   local lines = {}
   for line in (content .. "\n"):gmatch("([^\n]*)\n") do
@@ -191,6 +215,7 @@ function mytests_prepare_log(content, engine)
   if miktex and engine and engine:match("^lua") then
     lines = unwrap(lines)
   end
+  lines = join_continuations(lines)
   local out = {}
   local started = false       -- after START-TEST-LOG
   local in_runsystem = false  -- inside a (possibly wrapped) runsystem line
@@ -212,7 +237,7 @@ function mytests_prepare_log(content, engine)
         error_context = 8
       end
       if error_context > 0 then
-        preamble_errors[#preamble_errors + 1] = line
+        preamble_errors[#preamble_errors + 1] = (line:gsub("^l%.%d+ .*", "l. ..."))
         error_context = line:match("^l%.%d+") and 0 or error_context - 1
       end
     end

@@ -1,6 +1,6 @@
-% pkg-subfigure: the mysubfig / mysubfig* environments and \mysubfigure.
+% pkg-subfigure: the stusubfig / stusubfig* environments and \stusubfigure.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 % Since 0.7.5 a sub-caption is at least 3/4 of the width of its
 % subfigure (before: as wide as the image; the second image is only 17.6pt
@@ -12,23 +12,23 @@
 \hbadness=10000
 \begin{document}
 \START
-\SHOWLIST{mylof}
-\mylistoffigures
-\mychapter{Subfigures}
-\begin{mysubfig}[label=two]{Two subfigures.}
-  \mysubfigure{wide.png}[First]{0.48}
-  \mysubfigure[height=0.1]{tall.png}[Two]{0.48}
-\end{mysubfig}
+\SHOWLIST{stulof}
+\stulistoffigures
+\stuchapter{Subfigures}
+\begin{stusubfig}[label=two]{Two subfigures.}
+  \stusubfigure{wide.png}[First]{0.48}
+  \stusubfigure[height=0.1]{tall.png}[Two]{0.48}
+\end{stusubfig}
 \SHOWCOUNTERS
-\begin{mysubfig}[label=three, short=Short]{Three subfigures, the last without caption.}[t]
-  \mysubfigure{wide.png}[A]{0.32}
-  \mysubfigure{square.jpg}[B]{0.32}[b]
-  \mysubfigure{tall.png}{0.32}
-\end{mysubfig}
-\begin{mysubfig*}[label=star]{Starred group.}
-  \mysubfigure{wide.png}[Only]{0.5}
-\end{mysubfig*}
-\myfigure{sig.jpg}{A normal figure after the groups.}
+\begin{stusubfig}[label=three, short=Short]{Three subfigures, the last without caption.}[t]
+  \stusubfigure{wide.png}[A]{0.32}
+  \stusubfigure{square.jpg}[B]{0.32}[b]
+  \stusubfigure{tall.png}{0.32}
+\end{stusubfig}
+\begin{stusubfig*}[label=star]{Starred group.}
+  \stusubfigure{wide.png}[Only]{0.5}
+\end{stusubfig*}
+\stufigure{sig.jpg}{A normal figure after the groups.}
 \SHOWCOUNTERS
 \SHOWREF{fig:two}\SHOWREF{fig:two:a}\SHOWREF{fig:two:b}
 \SHOWREF{fig:three}\SHOWREF{fig:three:a}\SHOWREF{fig:three:b}\SHOWREF{fig:three:c}

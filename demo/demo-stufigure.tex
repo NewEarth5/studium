@@ -1,0 +1,80 @@
+% demo-stufigure.tex -- \stufigure and \stufigure*
+\documentclass[sectioning=nobreak]{studium-report}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{\string\stufigure}{A numbered figure from an image file, with a
+caption, an automatic label and an entry in the list of figures.}
+
+\stusection*{Syntax}
+\begin{demosyntax}
+\stufigure[<options>]{<file>}[<short caption>]{<caption>}[<position>]
+\stufigure*[<options>]{<file>}{<caption>}[<position>]
+\end{demosyntax}
+\begin{itemize}
+  \item \texttt{<options>}: \texttt{label=} (replaces the automatic
+    label, see below), \texttt{short=} (same as \texttt{<short caption>}),
+    \texttt{height=} and/or \texttt{width=} (with
+    the default base \texttt{text}, a fraction of \verb|\textheight| /
+    \verb|\textwidth|; a length such as \texttt{5cm} is also accepted),
+    \texttt{base=} (\texttt{text}, \texttt{none} or a unit such as
+    \texttt{cm}: how a number is read), \texttt{natural} (natural size).
+    The default, \texttt{height=0.2}, is set by the package option
+    \texttt{size}. With both sizes, the image keeps its proportions.
+  \item \texttt{<file>}: image with its extension (\texttt{.png},
+    \texttt{.jpg}, \texttt{.pdf}, \texttt{.svg}, \dots), looked up in the
+    folder given by the \texttt{paths=\{images=...\}} option. The file name
+    without extension becomes the label: \texttt{fig:<name>}
+    (\texttt{label=<label>} gives \texttt{fig:<label>} instead).
+  \item \texttt{<short caption>}: text for the list of figures (default: the
+    caption). Only its first sentence is kept, without the final full stop.
+  \item \texttt{<position>}: float placement (\texttt{h}, \texttt{t},
+    \texttt{b}, \texttt{p}, \texttt{H}); default from the
+    \texttt{position} option.
+  \item The starred form is not added to the list of figures.
+\end{itemize}
+
+\stusection*{List of figures of this demo}
+\stulistoffigures*
+
+\stuchapter{Examples}
+
+\stusection{Default size}
+\begin{demo}
+\stufigure{wide.png}{A figure with the default height (20\% of the text
+height). See \sturef{fig:wide}.}
+\end{demo}
+
+\stusection{Width, short caption and position}
+\begin{demo}
+\stufigure[width=0.4]{square.jpg}[Short caption for the list.]{A long caption,
+with several sentences. Only the short caption goes to the list.}[H]
+\end{demo}
+
+\stusection{Bases and lengths}
+\begin{demo}
+\stufigure[base=cm, width=4]{sig.jpg}{4\,cm wide: \texttt{base=cm,
+width=4}.}[H]
+\stufigure[width=30mm]{logo.svg}{30\,mm wide: a length is used as it
+is.}[H]
+Both sizes (\verb|\stuinclude[width=0.3, height=0.03]{wide.png}|): the
+image keeps its proportions and fits in the box:
+\stuinclude[width=0.3, height=0.03]{wide.png}.
+\end{demo}
+
+\stusection{SVG image}
+\begin{demo}
+\stufigure[height=0.12]{plot.svg}{An SVG file, converted with Inkscape by the
+\texttt{svg} package.}[H]
+\end{demo}
+
+\stusection{Starred form}
+\begin{demo}
+\stufigure*[height=0.08]{tall.png}{Not in the list of figures.}[H]
+\end{demo}
+
+\stusection{Referencing}
+\begin{demo}
+Plain: \sturef{fig:wide}; with ``see'': \stuseeref{fig:square};
+number only: \ref{fig:plot}; page: \pageref{fig:plot}.
+\end{demo}
+\end{document}

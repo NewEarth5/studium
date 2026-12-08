@@ -1,4 +1,4 @@
-% pkg-program: \myprogram / \myprogram*.  A short listing is put in a
+% pkg-program: \stuprogram / \stuprogram*.  A short listing is put in a
 % listing float; one taller than half a page is typeset in the text flow
 % (it can break across pages; its entry in the list of programs must show
 % the page where it starts).  Labels are code:<extension>:<label>.
@@ -7,20 +7,20 @@
 % each group starts on a new page and the long listing (lines 1-90) ends
 % well inside its second page: the page numbers do not depend on minted.
 \input{regression-test}
-\documentclass[paths={code=code/}]{myreport}
+\documentclass[paths={code=code/}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mylop}
-\mylistofprograms
-\mychapter{Programs}
-\myprogram[label=hello]{hello.py}{python}{A short Python program.}
-\myprogram[label=short, bgcol=white, numbgcol=gray!20]{short.c}{c}[Short.]{Options and short caption. Second sentence.}
+\SHOWLIST{stulop}
+\stulistofprograms
+\stuchapter{Programs}
+\stuprogram[label=hello]{hello.py}{python}{A short Python program.}
+\stuprogram[label=short, bgcol=white, numbgcol=gray!20]{short.c}{c}[Short.]{Options and short caption. Second sentence.}
 \clearpage
-\myprogram[label=long, minted={lastline=90}]{long.c}{c}{A long program, typeset in the text flow.}
+\stuprogram[label=long, minted={lastline=90}]{long.c}{c}{A long program, typeset in the text flow.}
 \clearpage
-\myprogram*[label=star]{short.c}{c}{Starred: not in the list.}
-\myprogram[label=part, minted={firstline=3, lastline=5}]{long.c}{c}{Lines 3 to 5.}
+\stuprogram*[label=star]{short.c}{c}{Starred: not in the list.}
+\stuprogram[label=part, minted={firstline=3, lastline=5}]{long.c}{c}{Lines 3 to 5.}
 \SHOWCOUNTERS
 \SHOWREF{code:py:hello}\SHOWREF{code:c:short}\SHOWREF{code:c:long}
 \SHOWREF{code:c:star}\SHOWREF{code:c:part}

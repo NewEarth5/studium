@@ -5,85 +5,85 @@
   position={figure=H, table=H, program=H, pseudocode=H},
   sectioning={part=break, chapter=nobreak, annex=nobreak, bib=nobreak},
   toc={depth=1, annexdepth=0, bibdepth=0},
-]{myreport}
+]{studium-report}
 \usepackage{csquotes}
 \usepackage{clrscode3e}
 \usepackage[locale=UK]{siunitx}
 
-\mycourse[id=MECA0025]{Fluid mechanics}
-\myaddprofessor{Professor}{Paul}
-\myaddassistant[gender=f]{Assistant}{Alice}
-\mytitle{Demonstration report}
-\mysubtitle{Every command of myreport in one document}
-\mylogo{square.jpg}
-\myaddauthor[id=s000001]{Author}{First}
-\myaddauthor[gender=f, id=s000002]{Author}{Second}
+\stucourse[id=MECA0025]{Fluid mechanics}
+\stuaddprofessor{Professor}{Paul}
+\stuaddassistant[gender=f]{Assistant}{Alice}
+\stutitle{Demonstration report}
+\stusubtitle{Every command of studium-report in one document}
+\stulogo{square.jpg}
+\stuaddauthor[id=s000001]{Author}{First}
+\stuaddauthor[gender=f, id=s000002]{Author}{Second}
 
 \begin{document}
-\mymaketitle[style=2]
+\stumaketitle[style=2]
 
-\myabstract
+\stuabstract
 This document uses every command of the class once, so that a change in
 any of them is visible at a glance.
 
-\mytableofcontents
-\mylistoffigures
-\mylistoftables
-\mylistofprograms
-\mylistofequations
+\stutableofcontents
+\stulistoffigures
+\stulistoftables
+\stulistofprograms
+\stulistofequations
 
-\myintroduction
-The introduction is not numbered; see \myref{part:theory}.
+\stuintroduction
+The introduction is not numbered; see \sturef{part:theory}.
 
-\mypart[label=theory]{Theory}
-\mychapter[label=defs]{Definitions}
-\mysection[label=numbers]{Dimensionless numbers}
-\begin{myequation}[label=re, name=Reynolds number]
+\stupart[label=theory]{Theory}
+\stuchapter[label=defs]{Definitions}
+\stusection[label=numbers]{Dimensionless numbers}
+\begin{stuequation}[label=re, name=Reynolds number]
   Re = \frac{\rho U L}{\mu} = \frac{\num{1.2} \cdot \num{14.4} \cdot \num{2.41}}{\num{1.9e-5}}
-\end{myequation}
-\mysubsection[label=cfl]{Courant number}
-\begin{myequation}[label=cfl, name=Courant number]
+\end{stuequation}
+\stusubsection[label=cfl]{Courant number}
+\begin{stuequation}[label=cfl, name=Courant number]
   CFL &= \frac{U \Delta t}{\Delta x} \\
   \Delta t &= \frac{CFL \cdot \Delta x}{U}
-\end{myequation}
-\mysubsubsection{Remark}
-See \myseeref{eq:re} and \myref{subsec:cfl}.
+\end{stuequation}
+\stusubsubsection{Remark}
+See \stuseeref{eq:re} and \sturef{subsec:cfl}.
 
-\mypart[label=sims]{Simulations}
-\mychapter[label=setup]{Set-up}
-\myfigure{wide.png}[Domain]{The simulation domain. A second sentence that
+\stupart[label=sims]{Simulations}
+\stuchapter[label=setup]{Set-up}
+\stufigure{wide.png}[Domain]{The simulation domain. A second sentence that
 does not go to the list of figures.}
-\begin{mysubfig}[label=mesh]{The mesh and a zoom on it.}
-  \mysubfigure{wide.png}[Mesh]{0.55}\hfill
-  \mysubfigure{square.jpg}[Zoom]{0.35}
-\end{mysubfig}
-\begin{mytable}[label=params, firstrow=2]{|l|c|}{Simulation parameters.}
+\begin{stusubfig}[label=mesh]{The mesh and a zoom on it.}
+  \stusubfigure{wide.png}[Mesh]{0.55}\hfill
+  \stusubfigure{square.jpg}[Zoom]{0.35}
+\end{stusubfig}
+\begin{stutable}[label=params, firstrow=2]{|l|c|}{Simulation parameters.}
   \hline \textbf{Parameter} & \textbf{Value} \\ \hline
   Velocity & \qty{14.4}{\meter\per\second} \\
   CFL & \num{4} \\
   Duration & \num{8} FTT \\ \hline
-\end{mytable}
-\mychapter[label=code]{Code}
-\myprogram[label=hello]{hello.py}{python}{A post-processing script.}
-\begin{mypseudocode}[label=search]{Searching for the optimal angle.}
+\end{stutable}
+\stuchapter[label=code]{Code}
+\stuprogram[label=hello]{hello.py}{python}{A post-processing script.}
+\begin{stupseudocode}[label=search]{Searching for the optimal angle.}
   \Procname{\proc{Optimise}($\theta_{min}, \theta_{max}$)}
   \li \For $\theta \gets \theta_{min}$ \To $\theta_{max}$
   \li   \Do run a simulation
       \End
   \li \Return the best angle
-\end{mypseudocode}
-Results: \myref{fig:wide}, \myref{fig:mesh:b}, \myref{tab:params},
-\myref{code:py:hello}, \myref{code:pseudo:search}, cited from
+\end{stupseudocode}
+Results: \sturef{fig:wide}, \sturef{fig:mesh:b}, \sturef{tab:params},
+\sturef{code:py:hello}, \sturef{code:pseudo:search}, cited from
 \cite{art1,book1,web1}.
 
-\mypart{Conclusion}
-The conclusion. See also \myref{ann:part:details}.
+\stupart{Conclusion}
+The conclusion. See also \sturef{ann:part:details}.
 
-\begin{myannex}
-  \mypart[label=details]{Details}
-  \mychapter{Long derivation}
+\begin{stuannex}
+  \stupart[label=details]{Details}
+  \stuchapter{Long derivation}
   Text of the annex.
-\end{myannex}
+\end{stuannex}
 
-\mybibliography
+\stubibliography
 \end{document}

@@ -1,22 +1,22 @@
 % cls-toc-depth: toc={depth} limits the levels written to the TOC; the
 % depth is relative to the highest level used (here parts: part=0,
-% chapter=1, section=2, ...).  annexdepth applies inside myannex.
+% chapter=1, section=2, ...).  annexdepth applies inside stuannex.
 \input{regression-test}
-\documentclass[toc={depth=1, annexdepth=2}]{myreport}
+\documentclass[toc={depth=1, annexdepth=2}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mypart{P}
-\mychapter{C (depth 1, listed)}
-\mysection{S (depth 2, not listed)}
-\mysubsection{SS (depth 3, not listed)}
-\begin{myannex}
-\mypart{AP}
-\mychapter{AC (depth 1, listed)}
-\mysection{AS (depth 2, listed: annexdepth=2)}
-\mysubsection{ASS (depth 3, not listed)}
-\mysubsubsection{ASSS (depth 4, not listed)}
-\end{myannex}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stupart{P}
+\stuchapter{C (depth 1, listed)}
+\stusection{S (depth 2, not listed)}
+\stusubsection{SS (depth 3, not listed)}
+\begin{stuannex}
+\stupart{AP}
+\stuchapter{AC (depth 1, listed)}
+\stusection{AS (depth 2, listed: annexdepth=2)}
+\stusubsection{ASS (depth 3, not listed)}
+\stusubsubsection{ASSS (depth 4, not listed)}
+\end{stuannex}
 \end{document}

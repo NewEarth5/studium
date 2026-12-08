@@ -1,14 +1,14 @@
 % compat-microtype: microtype with the class fonts.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \usepackage{microtype}
 \input{mytest-helpers}
 \begin{document}
 \START
-\mytableofcontents
-\mychapter{Chapter}
+\stutableofcontents
+\stuchapter{Chapter}
 Some text that is long enough to be justified with protrusion and expansion
 active, so that microtype has something to do on this line.
-\myfigure{wide.png}{Figure.}
+\stufigure{wide.png}{Figure.}
 \TYPE{microtype loaded: \ifdefined\microtypesetup yes\else no\fi}
 \end{document}

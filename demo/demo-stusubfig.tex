@@ -1,0 +1,72 @@
+% demo-stusubfig.tex -- stusubfig / stusubfig* environments and \stusubfigure
+\documentclass[sectioning=nobreak]{studium-report}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{stusubfig, \string\stusubfigure}{A figure made of several
+sub-figures, each with an optional sub-caption (a), (b), ...}
+
+\stusection*{Syntax}
+\begin{demosyntax}
+\begin{stusubfig}[label=<label>, short=<short caption>]{<caption>}[<position>]
+  \stusubfigure[<options>]{<file>}[<sub-caption>]{<width>}[<alignment>]
+  ...
+\end{stusubfig}
+\begin{stusubfig*}[label=<label>]{<caption>}[<position>]   % not in the list of figures
+\end{demosyntax}
+\begin{itemize}
+  \item \texttt{label=<label>}: the figure is \texttt{fig:<label>}, its
+    sub-figures \texttt{fig:<label>:a}, \texttt{fig:<label>:b}, \dots\
+    Without it, neither has a label. \texttt{label=} in the options of a
+    \verb|\stusubfigure| gives that sub-figure \texttt{fig:<label>}
+    instead. \texttt{short=}: text for the list of figures.
+  \item \texttt{<width>} of \verb|\stusubfigure|: the share of the row
+    given to the sub-figure, as a fraction of the space left by the gaps
+    between the sub-figures of the row (\texttt{size=\{gap=...\}},
+    1\,em): widths that add up to 1 fill the row exactly (more than 1: a
+    warning). A row ends at \verb|\\| or a blank line. A length
+    (\texttt{4cm}) or \texttt{base=<unit>} in the options gives a fixed
+    width. \texttt{<options>} (\texttt{width=}, \texttt{height=},
+    \texttt{base=}, \texttt{natural}) are relative to the sub-figure
+    (default \texttt{width=1}).
+  \item \texttt{<alignment>}: vertical alignment of the sub-figures of a
+    row: \texttt{t} (default) lines up the bottoms of the images, so the
+    sub-captions start on the same line; \texttt{T} lines up their tops;
+    \texttt{b} lines up the last lines of the sub-captions; \texttt{c}
+    centres them.
+\end{itemize}
+
+\stusection*{Examples}
+\begin{demo}
+\begin{stusubfig}[label=pair]{Two sub-figures side by side: 0.5 + 0.5 fill the
+row. By default, the bottoms of the images line up.}[H]
+  \stusubfigure{wide.png}[A wide image]{0.5}
+  \stusubfigure[height=0.1]{tall.png}[A tall image]{0.5}
+\end{stusubfig}
+See \sturef{fig:pair} and \sturef{fig:pair:b}.
+\end{demo}
+
+\begin{demo}
+\begin{stusubfig}[label=three, short=Three images]{Three sub-figures, the last one
+without sub-caption, top-aligned with \texttt{T}.}[H]
+  \stusubfigure{wide.png}[A]{0.3}[T]\hfill
+  \stusubfigure{square.jpg}[B]{0.3}[T]\hfill
+  \stusubfigure[width=0.5]{tall.png}{0.3}[T]
+\end{stusubfig}
+\end{demo}
+
+\begin{demo}
+\begin{stusubfig}[label=grid]{Two rows: a row ends at \textbackslash\textbackslash{}
+or a blank line.}[H]
+  \stusubfigure{wide.png}[A]{0.5}
+  \stusubfigure{wide.png}[B]{0.5}\\
+  \stusubfigure{square.jpg}[C]{0.25}
+  \stusubfigure{wide.png}[D]{0.75}
+\end{stusubfig}
+\end{demo}
+
+\begin{demo}
+\begin{stusubfig*}[label=hidden]{A starred group: not in the list of figures.}[H]
+  \stusubfigure{square.jpg}[Only one]{0.3}
+\end{stusubfig*}
+\end{demo}
+\end{document}

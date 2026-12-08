@@ -3,17 +3,17 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Option values (defaults)
 ============================================================
-VAR l__mypackage_lang_tl=[british]
-VAR l__mypackage_path_images_tl=[images/]
-VAR l__mypackage_path_code_tl=[code/]
-VAR l__mypackage_path_sources_tl=[sources/sources.bib]
-VAR l__mypackage_position_figure_tl=[htbp]
-VAR l__mypackage_position_table_tl=[htbp]
-VAR l__mypackage_position_program_tl=[htbp]
-VAR l__mypackage_position_pseudocode_tl=[htbp]
-VAR l__mypackage_toc_depth_int=[2]
-VAR l__mypackage_toc_annexdepth_int=[0]
-VAR l__mypackage_toc_bibdepth_int=[1]
+VAR l__studium_lang_tl=[british]
+VAR l__studium_path_images_tl=[images/]
+VAR l__studium_path_code_tl=[code/]
+VAR l__studium_path_sources_tl=[sources/sources.bib]
+VAR l__studium_position_figure_tl=[htbp]
+VAR l__studium_position_table_tl=[htbp]
+VAR l__studium_position_program_tl=[htbp]
+VAR l__studium_position_pseudocode_tl=[htbp]
+VAR l__studium_toc_depth_int=[2]
+VAR l__studium_toc_annexdepth_int=[0]
+VAR l__studium_toc_bibdepth_int=[1]
 ============================================================
 ============================================================
 TEST 2: Level indices (depth 0 = highest level used)
@@ -50,58 +50,58 @@ minted: loaded
 ============================================================
 TEST 4: Public commands and environments are defined
 ============================================================
-myinclude: ok
-myfigure: ok
-mysubfigure: ok
-myincludeprogram: ok
-myprogram: ok
-myref: ok
-myseeref: ok
-mycurrentacyear: ok
-mycleantext: ok
-mycleanline: ok
-mycleanfirstline: ok
-mylenmax: ok
-mylenmin: ok
-myhighestsec: ok
-mypartbox: ok
-mychapterbox: ok
-mysectionbox: ok
-mysubsectionbox: ok
-mysubsubsectionbox: ok
-mysubfig: ok
-mysubfig*: ok
-mysubtab: ok
-mysubtab*: ok
-mysubtable: ok
-myequation: ok
-myequation*: ok
-mytable: ok
-mytable*: ok
-mypseudocode: ok
-mypseudocode*: ok
-myannex: ok
+stuinclude: ok
+stufigure: ok
+stusubfigure: ok
+stuincludeprogram: ok
+stuprogram: ok
+sturef: ok
+stuseeref: ok
+stucurrentacyear: ok
+stucleantext: ok
+stucleanline: ok
+stucleanfirstline: ok
+stulenmax: ok
+stulenmin: ok
+stuhighestsec: ok
+stupartbox: ok
+stuchapterbox: ok
+stusectionbox: ok
+stusubsectionbox: ok
+stusubsubsectionbox: ok
+stusubfig: ok
+stusubfig*: ok
+stusubtab: ok
+stusubtab*: ok
+stusubtable: ok
+stuequation: ok
+stuequation*: ok
+stutable: ok
+stutable*: ok
+stupseudocode: ok
+stupseudocode*: ok
+stuannex: ok
 ============================================================
 ============================================================
 TEST 5: Former internal commands are no longer defined
 ============================================================
 RegisterStructureUsage: undefined
-myaddtotoc: undefined
-myhyperanchor: undefined
-mylabel: undefined
-mybeginfloat: undefined
-mydotfill: undefined
-mytcbincludeprogram: undefined
+stuaddtotoc: undefined
+stuhyperanchor: undefined
+stulabel: undefined
+stubeginfloat: undefined
+studotfill: undefined
+stutcbincludeprogram: undefined
 ifGlobalMypartUsed: undefined
 ifMyannexUsed: undefined
 ifMybibUsed: undefined
-mysubfigurelabel: undefined
+stusubfigurelabel: undefined
 ============================================================
 ============================================================
 TEST 6: Initial state
 ============================================================
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
-FLAGS: part=F, chapter=F, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=mysubsubsection
+FLAGS: part=F, chapter=F, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=stusubsubsection
 THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[] figure=[0] subfigure=[0.] table=[0] program=[0] equation=[0]
 ============================================================
 ============================================================

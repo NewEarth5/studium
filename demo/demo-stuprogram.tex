@@ -1,0 +1,63 @@
+% demo-stuprogram.tex -- \stuprogram, \stuprogram*, \stuincludeprogram
+\documentclass[sectioning=nobreak, paths={code=code/}]{studium-report}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{\string\stuprogram}{A source file typeset with syntax
+highlighting (minted), line numbers, a caption, a label and an entry in
+the list of programs.}
+
+\stusection*{Syntax}
+\begin{demosyntax}
+\stuprogram[label=<label>, <options>]{<file>}{<language>}[<short caption>]{<caption>}[<position>]
+\stuprogram*[label=<label>, <options>]{<file>}{<language>}{<caption>}[<position>]
+\stuincludeprogram[<options>]{<file>}{<language>}      % listing only
+\end{demosyntax}
+\begin{itemize}
+  \item \texttt{<options>}: \texttt{bgcol=}, \texttt{framecol=},
+    \texttt{numcol=}, \texttt{numbgcol=} (colours), \texttt{numwidth=}
+    (width of the number column; \texttt{auto} = 2\,mm per digit of the
+    last line number, or a size), \texttt{width=} (width of the listing,
+    centred; default: the width of the line), \texttt{base=} (how the
+    sizes are read, see the package options), \texttt{minted=\{...\}}
+    (options passed to minted, e.g.\ \texttt{firstline},
+    \texttt{lastline}).
+  \item \texttt{<file>}: in the \texttt{code} folder
+    (\texttt{paths=\{code=...\}}); \texttt{<language>}: a Pygments lexer
+    name (\texttt{python}, \texttt{c}, \texttt{java}, \dots).
+  \item The label is \texttt{code:<file extension>:<file name>};
+    \texttt{label=<label>} gives \texttt{code:<file extension>:<label>}
+    instead. \texttt{short=} is the same as \texttt{<short caption>}.
+  \item A listing shorter than half a page is a float (\texttt{listing}),
+    a longer one is typeset in the text and may break across pages.
+  \item Needs \texttt{-shell-escape} and Pygments.
+\end{itemize}
+
+\stusection*{Examples}
+\begin{demo}
+\stuprogram[label=hello]{hello.py}{python}{A Python program.}[H]
+Reference: \sturef{code:py:hello}.
+\end{demo}
+\begin{demo}
+\stuprogram[label=narrow, width=0.6]{short.c}{c}{A listing 60\,\% of the text
+width (\texttt{width=0.6}), centred.}[H]
+\end{demo}
+\begin{demo}
+\stuprogram[label=light, bgcol=white, framecol=gray, numcol=black,
+  numbgcol=gray!15]{short.c}{c}[Light colours]{The same mechanism
+with light colours.}[H]
+\end{demo}
+\begin{demo}
+\stuprogram[label=part, minted={firstline=3, lastline=8}]{long.c}{c}{Lines 3
+to 8 of a long file.}[H]
+\end{demo}
+\begin{demo}
+\stuincludeprogram[numwidth=8mm]{short.c}{c}
+\end{demo}
+\begin{demo}
+\stuprogram*[label=long]{long.c}{c}{A long program, not floated, not in the
+list.}
+\end{demo}
+
+\stusection*{List of programs}
+\stulistofprograms*
+\end{document}

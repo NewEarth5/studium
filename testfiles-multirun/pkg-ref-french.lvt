@@ -1,44 +1,44 @@
-% pkg-ref-french: \myref and \myseeref for every label prefix (lang=french).
+% pkg-ref-french: \sturef and \stuseeref for every label prefix (lang=french).
 \input{regression-test}
-\documentclass[text={lang=french}, paths={code=code/}]{myreport}
+\documentclass[text={lang=french}, paths={code=code/}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
-\myabstract
-\mytableofcontents
-\mylistoffigures
-\myintroduction
-\mypart[label=p]{Part}
-\mychapter[label=c]{Chapter}
-\mysection[label=s]{Section}
-\mysubsection[label=ss]{Subsection}
-\mysubsubsection[label=sss]{Subsubsection}
-\myfigure{wide.png}{Figure.}
-\begin{mytable}[label=t]{c}{Table.}
+\stuabstract
+\stutableofcontents
+\stulistoffigures
+\stuintroduction
+\stupart[label=p]{Part}
+\stuchapter[label=c]{Chapter}
+\stusection[label=s]{Section}
+\stusubsection[label=ss]{Subsection}
+\stusubsubsection[label=sss]{Subsubsection}
+\stufigure{wide.png}{Figure.}
+\begin{stutable}[label=t]{c}{Table.}
   x \\
-\end{mytable}
-\begin{myequation}[label=e, name=Equation]
+\end{stutable}
+\begin{stuequation}[label=e, name=Equation]
   a = b
-\end{myequation}
-\myprogram[label=prog]{hello.py}{python}{Program.}
-\begin{myannex}
-\mypart[label=ap]{Annex part}
-\mychapter[label=ac]{Annex chapter}
-\end{myannex}
+\end{stuequation}
+\stuprogram[label=prog]{hello.py}{python}{Program.}
+\begin{stuannex}
+\stupart[label=ap]{Annex part}
+\stuchapter[label=ac]{Annex chapter}
+\end{stuannex}
 \TEST{Typeset references}{%
-  \SHOWTEXT{\myref{fig:wide}}%
-  \SHOWTEXT{\myseeref{fig:wide}}%
-  \SHOWTEXT{\myref[prefix={(}]{eq:e})}%
+  \SHOWTEXT{\sturef{fig:wide}}%
+  \SHOWTEXT{\stuseeref{fig:wide}}%
+  \SHOWTEXT{\sturef[prefix={(}]{eq:e})}%
 }
 \TEST{Text of every reference (\hyperref is spied on)}{%
   \def\hyperref[#1]#2{\begingroup
     \def\ref*##1{\getrefnumber{##1}}%
     \protected@edef\x{#2}\TYPE{\detokenize\expandafter{\x}}\endgroup}%
-  \def\do#1{\TYPE{#1 ->}\myref{#1}\myseeref{#1}}%
+  \def\do#1{\TYPE{#1 ->}\sturef{#1}\stuseeref{#1}}%
   \do{abst}\do{toc}\do{lof}\do{intro}\do{part:p}%
   \do{chap:c}\do{sec:s}\do{subsec:ss}\do{subsubsec:sss}\do{fig:wide}%
   \do{tab:t}\do{eq:e}\do{code:py:prog}\do{ann:part:ap}\do{ann:chap:ac}%
-  \myref[prefix={(prefix) }]{fig:wide}%
+  \sturef[prefix={(prefix) }]{fig:wide}%
 }
 \end{document}

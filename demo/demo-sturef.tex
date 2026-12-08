@@ -1,0 +1,53 @@
+% demo-sturef.tex -- \sturef and \stuseeref
+\documentclass[sectioning=nobreak, paths={code=code/}]{studium-report}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{\string\sturef, \string\stuseeref}{References that write the
+kind of object (Figure, Table, Chapter, ...) in front of the number, in
+the document language, as a single hyperlink.}
+
+\stusection*{Syntax}
+\begin{demosyntax}
+\sturef[prefix={<prefix text>}]{<label>}
+\stuseeref[prefix={<prefix text>}]{<label>}     % "see Figure 1.2"
+\end{demosyntax}
+\demonote{Keep the braces around a prefix that ends with a space
+(\texttt{prefix=\{the \}}): without them the space is dropped. The labels
+of the lists and of the bibliography (\texttt{toc}, \texttt{lof}, \dots,
+\texttt{bib}) give their name, not a number.}
+The kind is taken from the beginning of the label:
+\begin{stutable*}[label=prefixes, firstrow=2]{ll}{Label prefixes.}[H]
+  \textbf{Prefix} & \textbf{Object} \\
+  \texttt{abst} & abstract (the whole label) \\
+  \texttt{intro} & introduction (the whole label) \\
+  \texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},
+  \texttt{subsubsec:} & sectioning levels (key \texttt{label=}) \\
+  \texttt{ann:} & anything inside \texttt{stuannex} (\texttt{ann:chap:...}) \\
+  \texttt{toc}, \texttt{lof}, \texttt{lot}, \texttt{lop},
+  \texttt{loe}, \texttt{bib} & table of contents, lists, bibliography
+  (the whole label) \\
+  \texttt{fig:} & figures (\texttt{fig:<file name>}), sub-figures
+  (\texttt{fig:<group label>:a}) \\
+  \texttt{tab:} & tables, sub-tables (\texttt{tab:<group label>:a}) \\
+  \texttt{eq:} & equations \\
+  \texttt{code:} & programs (\texttt{code:<ext>:<file name>}) and pseudocode
+  (\texttt{code:pseudo:<label>}) \\
+\end{stutable*}
+
+\stuchapter[label=demo]{A chapter}
+\stusection[label=demo]{A section}
+\stufigure[height=0.08]{wide.png}{A figure.}[H]
+\begin{stutable}[label=small]{cc}{A table.}[H]
+  a & b \\
+\end{stutable}
+\begin{stuequation}[label=pythagoras, name=Pythagoras]
+  a^2 + b^2 = c^2
+\end{stuequation}
+
+\stusection{References}
+\begin{demo}
+\sturef{chap:demo}, \sturef{sec:demo}, \sturef{fig:wide}, \sturef{tab:small},
+\sturef{eq:pythagoras}; \stuseeref{fig:wide};
+\sturef[prefix={the }]{tab:small}.
+\end{demo}
+\end{document}

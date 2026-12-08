@@ -1,14 +1,14 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-bib-annex.mytoc (start) ---------
-(cls-bib-annex.mytoc)
-\contentsline {mypart}{Contents}{i}{mycontents}%[nl]
-\contentsline {mypart}{\mypartbox [l]{Part 1}\hspace {1em}Main}{1}{mypart.1}%[nl]
-\contentsline {mypart}{\mypartbox [l]{Annex A}\hspace {1em}Annex}{A-1}{mypart.A}%[nl]
-\contentsline {mypart}{Bibliography}{2}{Bibliography}%[nl]
-\contentsline {mychapter}{Articles}{2}{Articles}%[nl]
--------- cls-bib-annex.mytoc (end) -----------
-(cls-bib-annex.mytoc
+-------- cls-bib-annex.stutoc (start) ---------
+(cls-bib-annex.stutoc)
+\contentsline {stupart}{Contents}{i}{stucontents}%[nl]
+\contentsline {stupart}{\stupartbox [l]{Part 1}\hspace {1em}Main}{1}{stupart.1}%[nl]
+\contentsline {stupart}{\stupartbox [l]{Annex A}\hspace {1em}Annex}{A-1}{stupart.A}%[nl]
+\contentsline {stupart}{Bibliography}{2}{Bibliography}%[nl]
+\contentsline {stuchapter}{Articles}{2}{Articles}%[nl]
+-------- cls-bib-annex.stutoc (end) -----------
+(cls-bib-annex.stutoc
 [1
 ] [1
 ]

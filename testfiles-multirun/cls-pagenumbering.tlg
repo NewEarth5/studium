@@ -36,7 +36,7 @@ Don't change this file in any respect.
 [1
 ]
 [2
-] (cls-pagenumbering.mytoc)
+] (cls-pagenumbering.stutoc)
 [3
 ]
 [1
@@ -58,15 +58,15 @@ LaTeX Warning: Empty bibliography on input line ....
 ]
 [2] [1
 ]
-REF abst: number=[Abstract] page=[ii] anchor=[myabstract]
-REF toc: number=[Contents] page=[iii] anchor=[mycontents]
-REF chap:one: number=[1] page=[1] anchor=[mychapter.1]
-REF t2: number=[1] page=[2] anchor=[mychapter.1]
-REF bib: number=[Bibliography] page=[3] anchor=[mybib]
-REF ann:chap:a: number=[A] page=[A-1] anchor=[mychapter.A]
-REF ta2: number=[A] page=[A-2] anchor=[mychapter.A]
-REF ann:chap:b: number=[B] page=[B-1] anchor=[mychapter.B]
-REF chap:two: number=[2] page=[4] anchor=[mychapter.2]
+REF abst: number=[Abstract] page=[ii] anchor=[stuabstract]
+REF toc: number=[Contents] page=[iii] anchor=[stucontents]
+REF chap:one: number=[1] page=[1] anchor=[stuchapter.1]
+REF t2: number=[1] page=[2] anchor=[stuchapter.1]
+REF bib: number=[Bibliography] page=[3] anchor=[stubib]
+REF ann:chap:a: number=[A] page=[A-1] anchor=[stuchapter.A]
+REF ta2: number=[A] page=[A-2] anchor=[stuchapter.A]
+REF ann:chap:b: number=[B] page=[B-1] anchor=[stuchapter.B]
+REF chap:two: number=[2] page=[4] anchor=[stuchapter.2]
 [4
 ]
 (cls-pagenumbering.aux)

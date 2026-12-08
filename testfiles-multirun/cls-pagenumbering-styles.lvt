@@ -2,21 +2,21 @@
 % annex=alph, bib=roman}: the bibliography and the annexes have numbers of
 % their own; annex=continue is in cls-pagenumbering-continue.
 \input{regression-test}
-\documentclass[pagenumbering={front=Roman, annex=alph, bib=roman}]{myreport}
+\documentclass[pagenumbering={front=Roman, annex=alph, bib=roman}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\myabstract
+\stuabstract
 Abstract.
-\mychapter[label=one]{One}
+\stuchapter[label=one]{One}
 Text.
-\mybibliography
-\begin{myannex}
-\mychapter[label=a]{A}
+\stubibliography
+\begin{stuannex}
+\stuchapter[label=a]{A}
 Text.
-\mychapter[label=b]{B}
+\stuchapter[label=b]{B}
 Text.
-\end{myannex}
+\end{stuannex}
 \SHOWREF{abst}\SHOWREF{chap:one}\SHOWREF{bib}
 \SHOWREF{ann:chap:a}\SHOWREF{ann:chap:b}
 \end{document}

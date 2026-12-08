@@ -1,0 +1,32 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Modules
+============================================================
+VAR l__studium_report_modules_tl=[math]
+VAR l__studium_modules_clist=[math,figure,bib]
+LOADED studium-floatbase
+LOADED studium-figure
+LOADED studium-math
+LOADED studium-bib
+LOADED biblatex
+============================================================
+============================================================
+TEST 2: Module settings and language
+============================================================
+VAR l__studium_position_figure_tl=[H]
+VAR l__studium_path_code_tl=[src/]
+VAR l__studium_lang_tl=[french]
+============================================================
+============================================================
+TEST 3: A command of a module that is not loaded
+============================================================
+studium issue (error, page 1): studium/module-not-loaded: stuprogram
+! Package studium Error: \stuprogram needs the module studium-code: load studium or studium-code.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================

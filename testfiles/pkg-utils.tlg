@@ -1,14 +1,14 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: \mylenmax and \mylenmin 
+TEST 1: \stulenmax and \stulenmin 
 ============================================================
 max(1pt,2pt)=2.0pt; max(3cm,2pt)=85.35826pt; max(-1pt,-2pt)=-1.0pt; max(5pt,5pt)=5.0pt
 min(1pt,2pt)=1.0pt; min(3cm,2pt)=2.0pt; min(-1pt,-2pt)=-2.0pt; min(5pt,5pt)=5.0pt
 max(0.75\linewidth,100pt)=341.43307pt
 ============================================================
 ============================================================
-TEST 2: \mycleantext : trims spaces
+TEST 2: \stucleantext : trims spaces
 ============================================================
 > \box...=
 \hbox(7.49817+2.49939)x52.48718
@@ -29,9 +29,9 @@ TEST 2: \mycleantext : trims spaces
 l. ...
 ============================================================
 ============================================================
-TEST 3: \mycleanline : trims spaces and trailing punctuation
+TEST 3: \stucleanline : trims spaces and trailing punctuation
 ============================================================
-STRING 1: macro:->\mycleanline {Caption.}
+STRING 1: macro:->\stucleanline {Caption.}
 > \box...=
 \hbox(7.49817+2.49939)x107.86255
 .\T1/cmr/m/n/10 [
@@ -99,7 +99,7 @@ l. ...
 l. ...
 ============================================================
 ============================================================
-TEST 4: \mycleanfirstline : first sentence without its final punctuation
+TEST 4: \stucleanfirstline : first sentence without its final punctuation
 ============================================================
 > \box...=
 \hbox(7.49817+2.49939)x66.37268
@@ -214,7 +214,7 @@ l. ...
 l. ...
 ============================================================
 ============================================================
-TEST 5: \mycurrentacyear for every month
+TEST 5: \stucurrentacyear for every month
 ============================================================
 date of the test run: ....-..-..
 month 1: 2025-2026
@@ -231,14 +231,14 @@ month 11: 2026-2027
 month 12: 2026-2027
 ============================================================
 ============================================================
-TEST 6: \myhighestsec for each combination of used levels
+TEST 6: \stuhighestsec for each combination of used levels
 ============================================================
-none: mysubsubsection
-subsubsection: mysubsubsection
-+subsection: mysubsection
-+section: mysection
-+chapter: mychapter
-+part: mypart
+none: stusubsubsection
+subsubsection: stusubsubsection
++subsection: stusubsection
++section: stusection
++chapter: stuchapter
++part: stupart
 ============================================================
 (pkg-utils.aux)
 LaTeX Warning: There were undefined references.

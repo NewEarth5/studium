@@ -1,7 +1,7 @@
 % cls-font-qcr: text={fontfamily=qcr} must load the matching font package and
 % make qcr the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=qcr}]{myreport}
+\documentclass[text={fontfamily=qcr}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

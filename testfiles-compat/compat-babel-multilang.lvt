@@ -2,7 +2,7 @@
 % (the last one is the main language) and switching inside the document.
 % The package words must follow \selectlanguage.
 \input{regression-test}
-\documentclass[text={lang={english,ngerman,french}}]{myreport}
+\documentclass[text={lang={english,ngerman,french}}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
@@ -10,8 +10,8 @@
 \TEST{Switch to English}{\selectlanguage{english}\TYPE{\languagename}\SHOWNAMES}
 \TEST{Switch to German}{\selectlanguage{ngerman}\TYPE{\languagename}\SHOWNAMES}
 \TEST{otherlanguage environment}{%
-  \begin{otherlanguage}{english}\TYPE{\languagename: \myequationname,
-    \myfigurename}\end{otherlanguage}%
-  \TYPE{\languagename: \myequationname, \myfigurename}%
+  \begin{otherlanguage}{english}\TYPE{\languagename: \stuequationname,
+    \stufigurename}\end{otherlanguage}%
+  \TYPE{\languagename: \stuequationname, \stufigurename}%
 }
 \end{document}

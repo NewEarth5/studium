@@ -1,0 +1,209 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2024-06-01]
+\ProvidesPackage{studium-refs}[2026/12/08 V0.8.0 studium: references]
+% The options go to studium-core (or are ignored, with a warning, when it is
+% already loaded).
+\@ifpackageloaded{studium-core}{%
+  \expandafter\ifx\csname @raw@opt@studium-refs.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-refs.sty\endcsname\@empty\else
+    \PackageWarning{studium-refs}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
+  \fi\fi
+}{%
+  \expandafter\ifx\csname @raw@opt@studium-refs.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-refs.sty\endcsname\@empty\else
+    \expandafter\expandafter\expandafter\PassOptionsToPackage
+    \expandafter\expandafter\expandafter{\csname @raw@opt@studium-refs.sty\endcsname}{studium-core}%
+  \fi\fi
+}
+\RequirePackage{studium-core}[2026/12/08]
+\ExplSyntaxOn
+\__studium_void_options:
+\ExplSyntaxOff
+\ExplSyntaxOn
+\__studium_load:n { refs }
+\ExplSyntaxOff
+\ExplSyntaxOn
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% REFERENCES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \sturef[prefix=<text>]{<type>:<label>}: "<text><Word> <number>" (or the word      %
+% alone for abst, intro, toc, lof, lot, lop, loe and bib), linked to the label.     %
+% The word is chosen from the beginning of <type> (fig..., eq..., tab..., ...).     %
+% \stuseeref[prefix=<text>]{<label>}: the same, preceded by babel's \seename.       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\seq_const_from_clist:Nn \c__studium_ref_types_seq {
+  { fig } { \stufigurename } { n },
+  { eq } { \stuequationname } { n },
+  { tab } { \stutablename } { n },
+  { abst } { \stuabstractname } { w },
+  { intro } { \stuintroductionname } { w },
+  { part } { \stupartname } { n },
+  { chap } { \stuchaptername } { n },
+  { sec } { \stusectionname } { n },
+  { subsec } { \stusubsectionname } { n },
+  { subsubsec } { \stusubsubsectionname } { n },
+  { code } { \stuprogramname } { n },
+  { ann } { \stuannexname } { n },
+  { toc } { \stucontentsname } { w },
+  { lof } { \stulistfigurename } { w },
+  { lot } { \stulisttablename } { w },
+  { lop } { \stulistprogramname } { w },
+  { loe } { \stulistequationname } { w },
+  { bib } { \stubibname } { w },
+}
+% The type: the label up to its first colon (no regular expression).
+\str_new:N \l__studium_ref_type_str
+\cs_set_protected:Npn \__studium_tmp:n #1 {
+  \cs_new:Npn \__studium_ref_type:w ##1 #1 ##2 \q_stop {##1}
+}
+\exp_args:NV \__studium_tmp:n \c_colon_str
+\cs_set_protected:Npn \__studium_tmp:n #1 {
+  \cs_new:Npn \__studium_ref_rest:w ##1 #1 ##2 \q_stop {##2}
+}
+\exp_args:NV \__studium_tmp:n \c_colon_str
+\tl_new:N  \l__studium_ref_text_tl
+\tl_new:N \l__studium_ref_prefix_tl
+\keys_define:nn { studium / ref } {
+  prefix.tl_set:N = \l__studium_ref_prefix_tl,
+}
+\studium_keys_unknown:nnn { studium / ref }
+  { \iow_char:N \\sturef~or~\iow_char:N \\stuseeref }
+  { prefix }
+\NewDocumentCommand \sturef { O{} m } {
+  \group_begin:
+    \tl_clear:N \l__studium_ref_prefix_tl
+    \keys_set:nn { studium / ref } {#1}
+    \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
+  \group_end:
+}
+\cs_new_protected:Npn \__studium_ref:nn #1#2 {
+  \str_set:Ne \l__studium_ref_type_str { \tl_to_str:n {#2} \c_colon_str }
+  \str_set:Ne \l__studium_ref_type_str {
+    \exp_after:wN \__studium_ref_type:w \l__studium_ref_type_str \q_stop
+  }
+  \tl_set:Nn \l__studium_ref_text_tl { #1 \ref* {#2} }
+  \bool_set_false:N \l__studium_ref_known_bool
+  \seq_map_inline:Nn \c__studium_ref_types_seq {
+    \__studium_ref_match:nnnnn {#1} {#2} ##1
+  }
+  \bool_if:NF \l__studium_ref_known_bool {
+    \tl_if_in:nVT {#2} \c_colon_str { \__studium_ref_unknown:n {#2} }
+  }
+  \__studium_ref_suggest:n {#2}
+  \use:e {
+    \exp_not:N \hyperref [ \exp_not:n {#2} ] { \exp_not:V \l__studium_ref_text_tl }
+  }
+}
+\cs_new_protected:Npn \__studium_ref_match:nnnnn #1#2#3#4#5 {
+  \str_if_eq:eeT {
+    \str_range:Nnn \l__studium_ref_type_str { 1 } { \str_count:n {#3} }
+  } {
+    \tl_to_str:n {#3}
+  } {
+    \str_if_eq:nnTF {#5} { n } {
+      \tl_set:Nn \l__studium_ref_text_tl { #1 #4 \nobreakspace \ref* {#2} }
+    } {
+      \tl_set:Nn \l__studium_ref_text_tl { #1 #4 }
+    }
+    \bool_set_true:N \l__studium_ref_known_bool
+    \seq_map_break:
+  }
+}
+% A label whose type is not one of the known types: the number is printed
+% without a word, with a warning (once per type).
+\bool_new:N \l__studium_ref_known_bool
+\seq_new:N \g__studium_ref_unknown_seq
+\msg_new:nnn { studium } { ref-type-unknown } {
+  Unknown~reference~type~'#1'~in~\iow_char:N \\sturef{#2}:~the~number~is~
+  printed~without~a~word.~Known~types:~#3.
+}
+\cs_new_protected:Npn \__studium_ref_unknown:n #1 {
+  \seq_if_in:NVF \g__studium_ref_unknown_seq \l__studium_ref_type_str {
+    \seq_gput_right:NV \g__studium_ref_unknown_seq \l__studium_ref_type_str
+    \studium_warning:nnVnV { studium } { ref-type-unknown }
+      \l__studium_ref_type_str {#1} \c__studium_ref_type_names_tl
+  }
+}
+\seq_new:N \l__studium_ref_names_seq
+\seq_set_map_e:NNn \l__studium_ref_names_seq \c__studium_ref_types_seq { \exp_not:o { \use_i:nnn #1 } }
+\tl_const:Ne \c__studium_ref_type_names_tl { \seq_use:Nn \l__studium_ref_names_seq { ,~ } }
+\cs_generate_variant:Nn \tl_if_in:nnT { nV }
+\cs_generate_variant:Nn \studium_warning:nnnnn { nnVnV }
+\cs_generate_variant:Nn \seq_if_in:NnF { NV }
+% An undefined label (LaTeX warns about it at the end): if <type>:<label> or
+% <type>:<label without its own type> exists, say so ("Did you mean ...?").
+\msg_new:nnn { studium } { ref-suggest } {
+  Reference~'#1'~is~undefined.~Did~you~mean~\iow_char:N \\sturef{#2}?
+}
+\tl_new:N \l__studium_ref_rest_tl
+% The labels read from the .aux file, for the suggestions: \@newl@bel is
+% wrapped while the .aux file is read at \begin{document}.
+\seq_new:N \g__studium_ref_labels_seq
+\bool_new:N \l__studium_ref_found_bool
+\AddToHook { begindocument / before } {
+  \cs_gset_eq:NN \__studium_ref_newlabel:nnn \@newl@bel
+  \cs_gset_protected:Npn \@newl@bel #1#2#3 {
+    \str_if_eq:nnT {#1} { r }
+      { \seq_gput_right:Nn \g__studium_ref_labels_seq {#2} }
+    \__studium_ref_newlabel:nnn {#1} {#2} {#3}
+  }
+}
+\AddToHook { begindocument } {
+  \cs_if_exist:NT \__studium_ref_newlabel:nnn
+    { \cs_gset_eq:NN \@newl@bel \__studium_ref_newlabel:nnn }
+}
+\cs_new_protected:Npn \__studium_ref_suggest:n #1 {
+  \cs_if_exist:cF { r@ #1 } {
+    \bool_set_false:N \l__studium_ref_found_bool
+    \str_set:Ne \l__studium_ref_rest_tl { \tl_to_str:n {#1} }
+    \exp_args:NNV \tl_if_in:NnT \l__studium_ref_rest_tl \c_colon_str {
+      \tl_set:Ne \l__studium_ref_rest_tl
+        { \exp_after:wN \__studium_ref_rest:w \l__studium_ref_rest_tl \q_stop }
+    }
+    \seq_map_inline:Nn \c__studium_ref_types_seq {
+      \__studium_ref_try:nnnnn {#1} ##1
+    }
+    % Otherwise the closest label read from the .aux file.
+    \bool_if:NF \l__studium_ref_found_bool {
+      \studium_suggest:nNN {#1} \g__studium_ref_labels_seq \l__studium_ref_rest_tl
+      \tl_if_empty:NF \l__studium_ref_rest_tl {
+        \studium_warning:nnnV { studium } { ref-suggest } {#1} \l__studium_ref_rest_tl
+      }
+    }
+  }
+}
+\cs_new_protected:Npn \__studium_ref_try:nnnnn #1#2#3#4 {
+  \clist_map_inline:nn { #2 : #1 , #2 : \l__studium_ref_rest_tl } {
+    \cs_if_exist:cT { r@ ##1 } {
+      \studium_warning:nnne { studium } { ref-suggest } {#1} {##1}
+      \bool_set_true:N \l__studium_ref_found_bool
+      \clist_map_break:n { \seq_map_break: }
+    }
+  }
+}
+\cs_generate_variant:Nn \studium_warning:nnnn { nnne }
+\NewDocumentCommand \stuseeref { O{} m } {
+  \group_begin:
+    \tl_clear:N \l__studium_ref_prefix_tl
+    \keys_set:nn { studium / ref } {#1}
+    \tl_put_right:Nn \l__studium_ref_prefix_tl { \seename \nobreakspace }
+    \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
+  \group_end:
+}
+\ExplSyntaxOff

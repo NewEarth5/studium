@@ -58,4 +58,4 @@ jobs:
 
             Read the diff before merging: a change is acceptable only if it
             comes from another package or from TeX Live (messages, versions),
-            or from a change of mypackage/myreport that you intended.
+            or from a change of studium/studium-report that you intended.

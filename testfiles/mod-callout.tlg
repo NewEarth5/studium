@@ -1,0 +1,28 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Packages loaded
+============================================================
+PACKAGE babel
+PACKAGE bookmark
+PACKAGE hyperref
+PACKAGE xurl
+PACKAGE xcolor
+============================================================
+============================================================
+TEST 2: A command of the module
+============================================================
+MODULE callout loaded
+============================================================
+============================================================
+TEST 3: A command of another module
+============================================================
+studium issue (error, page 1): studium/module-not-loaded: stufigure
+! Package studium Error: \stufigure needs the module studium-figure: load studium or studium-figure.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================

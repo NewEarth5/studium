@@ -1,19 +1,19 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
-(cls-sectioning-nobreak.mytoc
+(cls-sectioning-nobreak.stutoc
 [1
 ]
 [1
 ]
-REF part:p1: number=[1] page=[1] anchor=[mypart.1]
-REF chap:c1: number=[1.1] page=[1] anchor=[mychapter.1.1]
-REF sec:s1: number=[1.1.1] page=[1] anchor=[mysection.1.1.1]
-REF subsec:ss1: number=[1.1.1.1] page=[1] anchor=[mysubsection.1.1.1.1]
-REF subsubsec:sss1: number=[1.1.1.1.1] page=[1] anchor=[mysubsubsection.1.1.1.1.1]
-REF sec:s2: number=[1.1.2] page=[1] anchor=[mysection.1.1.2]
-REF chap:c2: number=[1.2] page=[1] anchor=[mychapter.1.2]
-REF ann:part:a: number=[A] page=[A-1] anchor=[mypart.A]
-REF ann:chap:ac: number=[A.1] page=[A-1] anchor=[mychapter.A.1]
+REF part:p1: number=[1] page=[1] anchor=[stupart.1]
+REF chap:c1: number=[1.1] page=[1] anchor=[stuchapter.1.1]
+REF sec:s1: number=[1.1.1] page=[1] anchor=[stusection.1.1.1]
+REF subsec:ss1: number=[1.1.1.1] page=[1] anchor=[stusubsection.1.1.1.1]
+REF subsubsec:sss1: number=[1.1.1.1.1] page=[1] anchor=[stusubsubsection.1.1.1.1.1]
+REF sec:s2: number=[1.1.2] page=[1] anchor=[stusection.1.1.2]
+REF chap:c2: number=[1.2] page=[1] anchor=[stuchapter.1.2]
+REF ann:part:a: number=[A] page=[A-1] anchor=[stupart.A]
+REF ann:chap:ac: number=[A.1] page=[A-1] anchor=[stuchapter.A.1]
 [1
 ]
 (cls-sectioning-nobreak.aux)

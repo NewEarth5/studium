@@ -1,19 +1,19 @@
-% pkg-size: how a size is read (\mypackage_size_resolve:Nnnn) and the
-% options base=, width=, height=, natural of \myinclude; the messages for a
+% pkg-size: how a size is read (\studium_size_resolve:Nnnn) and the
+% options base=, width=, height=, natural of \stuinclude; the messages for a
 % size without unit (base=none), a fraction outside 0..1 and an unknown base.
 \input{regression-test}
 \documentclass{article}
-\usepackage{mypackage}
+\usepackage{studium}
 \input{mytest-helpers}
 \ExplSyntaxOn
 \NewDocumentCommand \RESOLVE { m m m } {
-  \mypackage_size_resolve:Nnnn \l_tmpa_tl {#1} {#2} {#3}
+  \studium_size_resolve:Nnnn \l_tmpa_tl {#1} {#2} {#3}
   \typeout { RESOLVE~#1~|~#2~|~#3~->~[ \tl_to_str:N \l_tmpa_tl ]~
-    fraction=\bool_if:NTF \l_mypackage_size_fraction_bool { T } { F } }
+    fraction=\bool_if:NTF \l_studium_size_fraction_bool { T } { F } }
 }
 \ExplSyntaxOff
 \newcommand\SIZEOPT[2]{%
-  \setbox0\hbox{\myinclude[#1]{#2}}%
+  \setbox0\hbox{\stuinclude[#1]{#2}}%
   \TYPE{[#1]{#2}: \the\wd0\space x \the\ht0}}
 \begin{document}
 \START
@@ -45,7 +45,7 @@
   \RESOLVE{text}{1.5}{w}
   \RESOLVE{text}{-0.1}{h}
 }
-\TEST{Option base= of myinclude}{%
+\TEST{Option base= of stuinclude}{%
   \SIZEOPT{base=cm, width=3}{wide.png}
   \SIZEOPT{width=3, base=cm}{wide.png}
   \SIZEOPT{base=mm, height=20}{wide.png}

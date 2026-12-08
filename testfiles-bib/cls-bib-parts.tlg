@@ -1,22 +1,22 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-bib-parts.mytoc (start) ---------
-(cls-bib-parts.mytoc)
-\contentsline {mypart}{Contents}{i}{mycontents}%[nl]
-\contentsline {mypart}{\mypartbox [l]{Part 1}\hspace {1em}Part}{1}{mypart.1}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{1.1}\hspace {1em}Chapter}{2}{mychapter.1.1}%[nl]
-\contentsline {mypart}{Bibliography}{3}{Bibliography}%[nl]
-\contentsline {mychapter}{Articles}{4}{Articles}%[nl]
-\contentsline {mychapter}{Books}{5}{Books}%[nl]
-\contentsline {mychapter}{Collections}{6}{Collections}%[nl]
-\contentsline {mychapter}{Manuals}{7}{Manuals}%[nl]
-\contentsline {mychapter}{Theses}{8}{Theses}%[nl]
-\contentsline {mychapter}{References}{9}{References}%[nl]
-\contentsline {mychapter}{Reports}{10}{Reports}%[nl]
-\contentsline {mychapter}{Websites}{11}{Websites}%[nl]
-\contentsline {mychapter}{Patents}{12}{Patents}%[nl]
--------- cls-bib-parts.mytoc (end) -----------
-(cls-bib-parts.mytoc
+-------- cls-bib-parts.stutoc (start) ---------
+(cls-bib-parts.stutoc)
+\contentsline {stupart}{Contents}{i}{stucontents}%[nl]
+\contentsline {stupart}{\stupartbox [l]{Part 1}\hspace {1em}Part}{1}{stupart.1}%[nl]
+\contentsline {stuchapter}{\stuchapterbox [l]{1.1}\hspace {1em}Chapter}{2}{stuchapter.1.1}%[nl]
+\contentsline {stupart}{Bibliography}{3}{Bibliography}%[nl]
+\contentsline {stuchapter}{Articles}{4}{Articles}%[nl]
+\contentsline {stuchapter}{Books}{5}{Books}%[nl]
+\contentsline {stuchapter}{Collections}{6}{Collections}%[nl]
+\contentsline {stuchapter}{Manuals}{7}{Manuals}%[nl]
+\contentsline {stuchapter}{Theses}{8}{Theses}%[nl]
+\contentsline {stuchapter}{References}{9}{References}%[nl]
+\contentsline {stuchapter}{Reports}{10}{Reports}%[nl]
+\contentsline {stuchapter}{Websites}{11}{Websites}%[nl]
+\contentsline {stuchapter}{Patents}{12}{Patents}%[nl]
+-------- cls-bib-parts.stutoc (end) -----------
+(cls-bib-parts.stutoc
 [1
 ] [1
 ]
@@ -42,8 +42,8 @@ COUNTERS: part=1, chapter=1, section=0, subsection=0, subsubsection=0, figure=0,
 [11
 ]
 COUNTERS: part=1, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=12 (12)
-FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=mypart
-REF bib: number=[Bibliography] page=[3] anchor=[mybib]
+FLAGS: part=T, chapter=T, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=stupart
+REF bib: number=[Bibliography] page=[3] anchor=[stubib]
 ============================================================
 TEST 1: Citation numbers
 ============================================================

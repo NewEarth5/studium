@@ -1,0 +1,215 @@
+% LTeX: enabled=false %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2026 Alexandre Lindsey
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.  The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX version
+% 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% The Current Maintainer of this work is Alexandre Lindsey.
+%
+% This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+% studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
+% (none).  The repository (demos, tests and build files) is under the same
+% license.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}[2024-06-01]
+\ProvidesPackage{studium-bib}[2026/12/08 V0.8.0 studium: bibliography categories]
+% The options go to studium-core (or are ignored, with a warning, when it is
+% already loaded).
+\@ifpackageloaded{studium-core}{%
+  \expandafter\ifx\csname @raw@opt@studium-bib.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-bib.sty\endcsname\@empty\else
+    \PackageWarning{studium-bib}{Options ignored: studium-core is already\MessageBreak loaded; use \protect\stusetup}%
+  \fi\fi
+}{%
+  \expandafter\ifx\csname @raw@opt@studium-bib.sty\endcsname\relax\else\expandafter\ifx\csname @raw@opt@studium-bib.sty\endcsname\@empty\else
+    \expandafter\expandafter\expandafter\PassOptionsToPackage
+    \expandafter\expandafter\expandafter{\csname @raw@opt@studium-bib.sty\endcsname}{studium-core}%
+  \fi\fi
+}
+\RequirePackage{studium-core}[2026/12/08]
+\ExplSyntaxOn
+\__studium_void_options:
+\ExplSyntaxOff
+\ExplSyntaxOn
+\__studium_load:n { bib }
+\ExplSyntaxOff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% BIBLIOGRAPHY CATEGORIES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The bibliography is printed by category: first the entries of no category,        %
+% then each category in the order below, under its heading.  Each category          %
+% gets a biblatex filter "studium/<category>" (and "studium/none" for the           %
+% rest).  The entry types are the ones biblatex sees; biber's aliases               %
+% (phdthesis, techreport, www, ...) are listed too, for the sort key below.         %
+%                                                                                   %
+% Numbers: biber numbers the entries in sorting order.  A source map gives every    %
+% entry a "presort" value (mp00 for no category, mp01, mp02, ... in the order of    %
+% the categories), the first sort key of biblatex's sorting schemes: the numbers    %
+% then follow the printed order, without biblatex's "defernumbers" option (which    %
+% needed one more LaTeX run).  A presort value given in the .bib file is kept.      %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+\exp_args:NV \addbibresource \l__studium_path_sources_tl
+% The first \printbibliography (also \stubibliography of the class) warns when
+% the file of paths={sources=...} cannot be found.
+\msg_new:nnn { studium } { bib-not-found } {
+  The~bibliography~file~'#1'~was~not~found~(set~it~with~
+  paths={sources=<file>}):~the~bibliography~is~empty.
+}
+\bool_new:N \g__studium_bib_checked_bool
+\AddToHook { cmd/printbibliography/before } {
+  \bool_if:NF \g__studium_bib_checked_bool {
+    \bool_gset_true:N \g__studium_bib_checked_bool
+    \file_if_exist:VF \l__studium_path_sources_tl {
+      \studium_warning:nnV { studium } { bib-not-found } \l__studium_path_sources_tl
+    }
+  }
+}
+\seq_new:N \g_studium_bib_categories_seq
+\cs_new_protected:Npn \studium@bibcategory #1#2#3 {
+  \seq_gput_right:Nn \g_studium_bib_categories_seq {#1}
+  \tl_gclear_new:c { g__studium_bib_ #1 _name_tl }
+  \tl_gset:cn { g__studium_bib_ #1 _name_tl } {#2}
+  \clist_gclear_new:c { g__studium_bib_ #1 _clist }
+  \clist_gset:cn { g__studium_bib_ #1 _clist } {#3}
+}
+\cs_new:Npn \studium_bib_category_name:n #1 {
+  \exp_not:v { g__studium_bib_ #1 _name_tl }
+}
+\ExplSyntaxOff
+\studium@bibcategory{articles}{  %
+  \stuarticlesname%
+}{%
+  article%
+}
+\studium@bibcategory{books}{  %
+  \stubooksname%
+}{%
+  book,%
+  mvbook,%
+  inbook,%
+  bookinbook,%
+  suppbook,%
+  booklet,%
+  set%
+}
+\studium@bibcategory{collections}{  %
+  \stucollectionsname%
+}{%
+  collection,%
+  mvcollection,%
+  incollection,%
+  suppcollection%
+}
+\studium@bibcategory{manuals}{  %
+  \stumanualsname%
+}{%
+  manual%
+}
+\studium@bibcategory{theses}{  %
+  \stuthesesname%
+}{%
+  thesis,%
+  mastersthesis,%
+  phdthesis%
+}
+\studium@bibcategory{references}{  %
+  \stureferencesname%
+}{%
+  reference,%
+  mvreference,%
+  inreference%
+}
+\studium@bibcategory{reports}{  %
+  \stureportsname%
+}{%
+  report,%
+  techreport%
+}
+\studium@bibcategory{websites}{  %
+  \stuwebsitesname%
+}{%
+  online,%
+  electronic,%
+  www%
+}
+\studium@bibcategory{patents}{  %
+  \stupatentsname%
+}{%
+  patent%
+}
+\ExplSyntaxOn
+\tl_new:N \l__studium_bib_filter_tl
+\tl_new:N \l__studium_bib_none_tl
+\tl_new:N \l__studium_bib_maps_tl
+\int_new:N \l__studium_bib_index_int
+\cs_new_protected:Npn \__studium_bib_setup: {
+  \tl_clear:N \l__studium_bib_none_tl
+  \tl_clear:N \l__studium_bib_maps_tl
+  \int_zero:N \l__studium_bib_index_int
+  \seq_map_inline:Nn \g_studium_bib_categories_seq {
+    \int_incr:N \l__studium_bib_index_int
+    \tl_clear:N \l__studium_bib_filter_tl
+    \clist_map_inline:cn { g__studium_bib_ ##1 _clist } {
+      \tl_if_empty:NF \l__studium_bib_filter_tl {
+        \tl_put_right:Nn \l__studium_bib_filter_tl { ~ or ~ }
+      }
+      \tl_put_right:Nn \l__studium_bib_filter_tl { type = ####1 }
+      \tl_if_empty:NF \l__studium_bib_none_tl {
+        \tl_put_right:Nn \l__studium_bib_none_tl { ~ and ~ }
+      }
+      \tl_put_right:Nn \l__studium_bib_none_tl { not ~ type = ####1 }
+      \tl_put_right:Ne \l__studium_bib_maps_tl {
+        \exp_not:N \map {
+          \exp_not:N \step [
+            typesource = ####1,
+            typetarget = ####1,
+            final
+          ]
+          \exp_not:N \step [
+            fieldset = presort,
+            fieldvalue = mp \int_compare:nNnT
+              \l__studium_bib_index_int < { 10 } { 0 }
+              \int_use:N \l__studium_bib_index_int
+          ]
+        }
+      }
+    }
+    \use:e {
+      \exp_not:N \defbibfilter { studium / ##1 } {
+        \exp_not:V \l__studium_bib_filter_tl
+      }
+    }
+  }
+  \use:e {
+    \exp_not:N \defbibfilter { studium / none } {
+      \exp_not:V \l__studium_bib_none_tl
+    }
+    \exp_not:N \DeclareSourcemap {
+      \exp_not:N \maps [ datatype = bibtex ] {
+        \exp_not:V \l__studium_bib_maps_tl
+        \exp_not:N \map {
+          \exp_not:N \step [ fieldset = presort , fieldvalue = mp00 ]
+        }
+      }
+    }
+  }
+}
+\__studium_bib_setup:
+\BiblatexSplitbibDefernumbersWarningOff          % numbers follow the printed order
+\ExplSyntaxOff
+\DeclareFieldFormat{%                              % Changes field format           %
+  url%                                             % - Field                        %
+}{%                                                %                                %
+  \url{#1}%                                        % - Format                       %
+}                                                  %                                %
+\DeclareFieldFormat{%                              % Changes field format           %
+  howpublished%                                    % - Field                        %
+}{%                                                %                                %
+  \url{#1}%                                        % - Format                       %
+}                                                  %                                %

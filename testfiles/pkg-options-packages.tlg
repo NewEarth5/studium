@@ -11,34 +11,37 @@ left margin (key): 28.45274pt
 biblatex style (key): alphabetic
 enumitem inline (key): itemize* defined
 amsmath fleqn (key): true
-After \mypackagesetup
+After \stusetup
 citecolor: red
 left margin: 56.9055pt
 position: t
 ============================================================
 ============================================================
-TEST 2: \string \mypackagesetup \space in the document
+TEST 2: \string \stusetup \space in the document
 ============================================================
 linkcolor: red
 ============================================================
 ============================================================
 TEST 3: Load-only options
 ============================================================
-! Package mypackage Error: The options of the package 'xcolor' can only be given when mypackage is loaded (\usepackage[xcolor={...}]{mypackage} or the class options): 'hyperref' is ignored.
+studium issue (error, page 1): studium/package-load-only: xcolor
+! Package studium Error: The options of the package 'xcolor' can only be given when studium is loaded (\usepackage[xcolor={...}]{studium} or the class options): 'hyperref' is ignored.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: The option 'lang' can only be given when mypackage is loaded: 'french' is ignored.
+studium issue (error, page 1): studium/option-load-only: lang
+! Package studium Error: The option 'lang' can only be given when studium is loaded: 'french' is ignored.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package mypackage Error: The options of the package 'babel' can only be given when mypackage is loaded (\usepackage[babel={...}]{mypackage} or the class options): 'french' is ignored.
+studium issue (error, page 1): studium/package-load-only: babel
+! Package studium Error: The options of the package 'babel' can only be given when studium is loaded (\usepackage[babel={...}]{studium} or the class options): 'french' is ignored.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -47,6 +50,7 @@ Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 ============================================================
 (pkg-options-packages.aux)
+studium: 3 error(s), 0 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-options-packages

@@ -12,7 +12,7 @@ LaTeX kernel itself, and used by most packages on CTAN. It is a Lua script
 | Command | Job |
 |---|---|
 | `l3build check` | run the regression tests |
-| `l3build doc` | typeset the documentation (here: the demos) |
+| `l3build doc` | typeset the documentation (the user manual `studium-doc.tex` and the demos) |
 | `l3build install` | copy the package into your personal TEXMF tree |
 | `l3build ctan` | build the zip file to upload to CTAN (for 1.0) |
 
@@ -42,13 +42,13 @@ A minimal test:
 
 ```latex
 \input{regression-test}      % l3build's macros: \START, \TEST, \TYPE ...
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}       % our helpers (support/mytest-helpers.tex)
 \begin{document}
 \START                       % comparison starts here
 \TEST{Numbering of chapters}{%
-  \mychapter{One}
-  \TYPE{\themychapter}       % writes "1" to the log
+  \stuchapter{One}
+  \TYPE{\thestuchapter}       % writes "1" to the log
 }
 \end{document}
 ```
@@ -78,7 +78,7 @@ Our helpers (`support/mytest-helpers.tex`) add one-line summaries:
 `\SHOWREF{label}` (number, page and anchor of a label), `\SHOWCOUNTERS`,
 `\SHOWTHE`, `\SHOWFLAGS`, `\SHOWNAMES` (localised words), `\SHOWOPT\macro`
 (value of a macro), `\SHOWVAR{variable}` (value of an expl3 variable, e.g.
-`\SHOWVAR{l__mypackage_toc_depth_int}`), `\SHOWLIST{ext}` (content of a
+`\SHOWVAR{l__studium_toc_depth_int}`), `\SHOWLIST{ext}` (content of a
 TOC/LoF... file), `\SHOWTEXT{text}` (the typeset box). To set up a state
 without headings: `\SETUSED{chapter,section}` (levels used, locally),
 `\SETANNEX` (annex mode, locally), `\IFPAGENUMBERING{style}{yes}{no}`.
@@ -223,7 +223,7 @@ git worktree add -b baseline-tlg ../baseline v0.6.5   # the old code
 cd ../baseline
 l3build saveall                                       # results of YOUR installation
 git commit -am "Local baseline"
-cd ../mypackage
+cd ../studium
 git worktree add --detach ../check                    # scratch copy of the new code (committed)
 cd ../check
 git checkout baseline-tlg -- ":(glob)testfiles*/*.tlg"
@@ -256,22 +256,37 @@ fix.
 
 ### Naming conventions of the code
 
-See the comment "NAMING CONVENTIONS" at the top of `mypackage.sty`. In
-short: document commands `\my...`; programmer interface (expl3, public)
-`\mypackage_...`; private code `\__mypackage_...` / `\__myreport_...`,
+See the comment "NAMING CONVENTIONS" at the top of `studium-core.sty`. In
+short: document commands `\stu...`; programmer interface (expl3, public)
+`\studium_...`; private code `\__studium_...` / `\__studium_report_...`,
 which may change at any version. Tests may use private names, through the
 helpers when possible.
 
-## 4. Demos
+## 4. User manual and demos
 
-`l3build doc` typesets every `demo/demo-*.tex` into `build/doc/` (three
-runs, biber when needed). The `demo` environment of `demo/mydemo.sty`
+`l3build doc` typesets the user manual `studium-doc.tex` and every
+`demo/demo-*.tex` into `build/doc/` (three runs, biber when needed), and
+copies the PDFs into `demo/`; `l3build doc studium-doc` typesets the manual
+alone. The manual loads `studium` itself (without the modules code and bib,
+so it needs neither `-shell-escape` nor biber): its examples are typeset by
+the package. The test `cls-doc-interface` checks that every command,
+environment, word and key the manual documents exists; when you rename or
+remove one, update the manual and the list in that test together. The `demo` environment of `demo/mydemo.sty`
 prints its content as code and then executes it, so the code shown is
 always the code that produced the result.
 
 ## 5. Benchmark
 
-`perf/perf.py <folder with the .sty/.cls>` copies `perf/report.tex` (not in
+`python3 perf/perf.py` (from the repository root) measures the load time of
+`studium` with every module, of each module alone and of `studium-report`
+(an empty document, minus an empty `article`), and the time of one LaTeX
+run of every demo; each value is the median of `--reps` runs (default 5).
+Run it once per version with `--record`: the result goes to
+`perf/results/<version>.json` (with the TeX version and the machine name),
+and `python3 perf/perf.py --compare 0.8.0 0.8.1` shows the change. Compare
+only results from the same machine.
+
+`perf/report.py <folder with the .sty/.cls>` copies `perf/report.tex` (not in
 the repository: put a copy of your report there) into a clean folder,
 creates placeholder images and a bibliography, and compiles until every
 auxiliary file is stable. It reports the number of LaTeX and biber runs,
@@ -282,8 +297,8 @@ the time of the first (cold) and of a warm run, errors and warnings.
 ### Creating the repository
 
 ```
-cd mypackage                         # this folder (it is already a git repository)
-git remote add origin git@github.com:<you>/mypackage.git
+cd studium                         # this folder (it is already a git repository)
+git remote add origin git@github.com:<you>/studium.git
 git push -u origin main --tags
 ```
 

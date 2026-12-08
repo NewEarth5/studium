@@ -3,10 +3,10 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Keyed position values
 ============================================================
-VAR l__mypackage_position_figure_tl=[H]
-VAR l__mypackage_position_table_tl=[t]
-VAR l__mypackage_position_program_tl=[htbp]
-VAR l__mypackage_position_pseudocode_tl=[htbp]
+VAR l__studium_position_figure_tl=[H]
+VAR l__studium_position_table_tl=[t]
+VAR l__studium_position_program_tl=[htbp]
+VAR l__studium_position_pseudocode_tl=[htbp]
 ============================================================
 (pkg-options-position-keys.aux)
 LaTeX Warning: There were undefined references.

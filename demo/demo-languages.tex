@@ -2,28 +2,28 @@
 % Several languages can be given to the class (the last one is the main
 % language); the package words follow \selectlanguage.
 \documentclass[sectioning=nobreak,
-  text={lang={russian,portuguese,italian,spanish,dutch,ngerman,french,english,british}}]{myreport}
+  text={lang={russian,portuguese,italian,spanish,dutch,ngerman,french,english,british}}]{studium-report}
 \usepackage{mydemo}
 % Each tabular cell is a group: switch the language inside every cell.
 \newcommand\inlang[2]{\begin{otherlanguage}{#1}#2\end{otherlanguage}}
 \newcommand\wordrow[1]{%
-  \texttt{#1} & \inlang{#1}{\myfigurename} & \inlang{#1}{\mytablename} &
-  \inlang{#1}{\myequationname} & \inlang{#1}{\myprogramname} &
-  \inlang{#1}{\myintroductionname} & \inlang{#1}{\myannexname} &
-  \inlang{#1}{\mypartname} \\}
+  \texttt{#1} & \inlang{#1}{\stufigurename} & \inlang{#1}{\stutablename} &
+  \inlang{#1}{\stuequationname} & \inlang{#1}{\stuprogramname} &
+  \inlang{#1}{\stuintroductionname} & \inlang{#1}{\stuannexname} &
+  \inlang{#1}{\stupartname} \\}
 \newcommand\wordrowb[1]{%
-  \texttt{#1} & \inlang{#1}{\mysectionname} & \inlang{#1}{\myacyearname} &
-  \inlang{#1}{\mylistprogramname} & \inlang{#1}{\myprofessorfname} &
-  \inlang{#1}{\myauthormpname} \\}
+  \texttt{#1} & \inlang{#1}{\stusectionname} & \inlang{#1}{\stuacyearname} &
+  \inlang{#1}{\stulistprogramname} & \inlang{#1}{\stuprofessorfname} &
+  \inlang{#1}{\stuauthormpname} \\}
 \begin{document}
 \demoheader{lang=}{Words used by the package for each supported
 language.}
 
-\mysection*{Selecting the language}
+\stusection*{Selecting the language}
 \begin{democode}
-\documentclass[text={lang=french}]{myreport}       % one language
-\documentclass[text={lang={english,french}}]{myreport}  % main = last
-\usepackage[lang=ngerman]{mypackage}                % package alone
+\documentclass[text={lang=french}]{studium-report}       % one language
+\documentclass[text={lang={english,french}}]{studium-report}  % main = last
+\usepackage[lang=ngerman]{studium}                % package alone
 \end{democode}
 Accepted babel names: \texttt{british}, \texttt{english},
 \texttt{american} (and other English variants), \texttt{ngerman},
@@ -32,20 +32,20 @@ Accepted babel names: \texttt{british}, \texttt{english},
 \texttt{brazilian}, \texttt{russian}. Other babel languages work too, with
 the English words.
 
-\mysection*{Words}
+\stusection*{Words}
 {\small
-\begin{mytable*}[label=words, firstrow=2]{lllllll l}{Package words (1).}[H]
+\begin{stutable*}[label=words, firstrow=2]{lllllll l}{Package words (1).}[H]
   & Figure & Table & Equation & Program & Introduction & Annex & Part \\
   \wordrow{british}\wordrow{english}\wordrow{french}\wordrow{ngerman}
   \wordrow{dutch}\wordrow{spanish}\wordrow{italian}\wordrow{portuguese}
   \wordrow{russian}
-\end{mytable*}
-\begin{mytable*}[label=words2, firstrow=2]{llllll}{Package words (2).}[H]
+\end{stutable*}
+\begin{stutable*}[label=words2, firstrow=2]{llllll}{Package words (2).}[H]
   & Section & Academic year & List of programs & Professor (f) & Authors \\
   \wordrowb{british}\wordrowb{french}\wordrowb{ngerman}\wordrowb{dutch}
   \wordrowb{spanish}\wordrowb{italian}\wordrowb{portuguese}\wordrowb{russian}
-\end{mytable*}}
+\end{stutable*}}
 \demonote{To change a word, add to babel's captions:
 \texttt{\textbackslash addto\textbackslash captionsfrench\{\textbackslash
-renewcommand\{\textbackslash myannexname\}\{Appendice\}\}}.}
+renewcommand\{\textbackslash stuannexname\}\{Appendice\}\}}.}
 \end{document}

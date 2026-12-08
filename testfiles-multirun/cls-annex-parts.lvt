@@ -1,38 +1,38 @@
 % cls-annex-parts: annexes when parts are the highest level.  Inside the
-% myannex environment parts are lettered (A, B, ...), labels get the ann:
+% stuannex environment parts are lettered (A, B, ...), labels get the ann:
 % prefix, pages are numbered with letters, and the counters of the main
 % matter are restored afterwards.
 \input{regression-test}
-\documentclass[toc={depth=2, annexdepth=1}]{myreport}
+\documentclass[toc={depth=2, annexdepth=1}]{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
-\mytableofcontents
-\mypart[label=m1]{Main one}
-\mychapter[label=mc]{Main chapter}
-\mypart[label=m2]{Main two}
-\mychapter{Main two chapter}
+\SHOWLIST{stutoc}
+\stutableofcontents
+\stupart[label=m1]{Main one}
+\stuchapter[label=mc]{Main chapter}
+\stupart[label=m2]{Main two}
+\stuchapter{Main two chapter}
 \SHOWCOUNTERS
-\begin{myannex}
+\begin{stuannex}
 \SHOWFLAGS
-\mypart[label=a1]{First annex}
+\stupart[label=a1]{First annex}
 \SHOWCOUNTERS
 \SHOWTHE
-\mychapter[label=ac]{Annex chapter}
-\mysection[label=as]{Annex section}
-\myfigure{wide.png}{Figure in an annex.}
-\mypart[label=a2]{Second annex}
+\stuchapter[label=ac]{Annex chapter}
+\stusection[label=as]{Annex section}
+\stufigure{wide.png}{Figure in an annex.}
+\stupart[label=a2]{Second annex}
 \SHOWTHE
-\end{myannex}
+\end{stuannex}
 \SHOWFLAGS
 \SHOWCOUNTERS
-\mypart[label=m3]{Back in the main matter}
+\stupart[label=m3]{Back in the main matter}
 \SHOWTHE
-\begin{myannex}
-\mypart[label=a3]{Third annex}
+\begin{stuannex}
+\stupart[label=a3]{Third annex}
 \SHOWTHE
-\end{myannex}
+\end{stuannex}
 \SHOWREF{part:m1}\SHOWREF{chap:mc}\SHOWREF{part:m2}\SHOWREF{part:m3}
 \SHOWREF{ann:part:a1}\SHOWREF{ann:chap:ac}\SHOWREF{ann:sec:as}
 \SHOWREF{ann:part:a2}\SHOWREF{ann:part:a3}\SHOWREF{fig:wide}

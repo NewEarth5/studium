@@ -16,7 +16,8 @@ TEST 2: Spacing values
 double: 1.667
 factor: 1.3
 length 18pt: 1.5
-! Package myreport Error: Invalid line spacing 'wide' (layout={spacing=...}): use single, onehalf, double, a factor (1.5) or a length (14pt). Single spacing is used.
+studium issue (error, page 1): studium-report/spacing-invalid: wide
+! Package studium-report Error: Invalid line spacing 'wide' (layout={spacing=...}): use single, onehalf, double, a factor (1.5) or a length (14pt). Single spacing is used.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -26,6 +27,7 @@ If that doesn't work, type X <return> to quit.
 invalid: 1
 ============================================================
 (cls-layout.aux)
+studium: 1 error(s), 0 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                cls-layout

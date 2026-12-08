@@ -1,7 +1,7 @@
 % pkg-lang-french: the localised words used by the package with lang=french.
 \input{regression-test}
 \documentclass{report}
-\usepackage[lang=french]{mypackage}
+\usepackage[lang=french]{studium}
 \input{mytest-helpers}
 \begin{document}
 \START
@@ -10,6 +10,6 @@
   \SHOWNAMES
 }
 \TEST{Typeset words (glyphs and font encoding)}{%
-  \SHOWTEXT{\myfigurename\ \mytablename\ \myequationname\ \myannexname}%
+  \SHOWTEXT{\stufigurename\ \stutablename\ \stuequationname\ \stuannexname}%
 }
 \end{document}

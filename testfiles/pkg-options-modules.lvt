@@ -1,0 +1,45 @@
+% pkg-options-modules: module settings <module>={...} (roadmap 0.8.0, "Module
+% settings through \stusetup{<module>={...}}"), as load options and with
+% \stusetup; unknown keys of a module give the usual error.
+\input{regression-test}
+\documentclass{article}
+\usepackage[
+  figure={position=H, size={height=0.3}, subsize={width=0.5}, path=fig/},
+  code={position={program=t, pseudocode=b}, path=src/},
+  units={system=SI},
+]{studium}
+\input{mytest-helpers}
+\makeatletter
+\newcommand\SHOWALL{%
+  \SHOWVAR{l__studium_position_figure_tl}
+  \SHOWVAR{l__studium_position_table_tl}
+  \SHOWVAR{l__studium_position_program_tl}
+  \SHOWVAR{l__studium_position_pseudocode_tl}
+  \SHOWVAR{l__studium_size_figure_tl}
+  \SHOWVAR{l__studium_size_subfigure_tl}
+  \SHOWVAR{l__studium_size_program_tl}
+  \SHOWVAR{l__studium_path_images_tl}
+  \SHOWVAR{l__studium_path_code_tl}
+  \SHOWVAR{l__studium_path_sources_tl}
+  \SHOWVAR{l__studium_units_tl}
+}
+\begin{document}
+\START
+\TEST{Load options}{\SHOWALL}
+\TEST{\stusetup}{%
+  \stusetup{
+    floats={position=b},
+    table={position=p},
+    code={position=h, size={width=0.8}},
+    bib={path=refs/main.bib},
+    units=imperial,
+  }%
+  \SHOWALL
+}
+\TEST{Errors}{%
+  \stusetup{figure={postion=h}}%
+  \stusetup{code={position={programm=h}}}%
+  \stusetup{table={position=x}}%
+  \stusetup{units={sytem=SI}}%
+}
+\END

@@ -3,59 +3,59 @@
 % objects without a label, short= in the lists, and the fixed labels
 % of the lists (toc, lof, lot, lop, loe) used as word references.
 \input{regression-test}
-\documentclass[paths={code=code/}]{myreport}
+\documentclass[paths={code=code/}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \hbadness=10000
 \begin{document}
 \START
-\SHOWLIST{mylof}
-\SHOWLIST{mylot}
-\SHOWLIST{mylop}
-\mytableofcontents
-\mylistoffigures
-\mylistoftables
-\mylistofprograms
-\mylistofequations
-\mychapter{Objects}
+\SHOWLIST{stulof}
+\SHOWLIST{stulot}
+\SHOWLIST{stulop}
+\stutableofcontents
+\stulistoffigures
+\stulistoftables
+\stulistofprograms
+\stulistofequations
+\stuchapter{Objects}
 % Figures: automatic label, the same image again with label=, short=.
-\myfigure{wide.png}{Automatic label.}
-\myfigure[label=again, short=Short key, height=0.05]{wide.png}[Short arg]{Same image, label key.}
+\stufigure{wide.png}{Automatic label.}
+\stufigure[label=again, short=Short key, height=0.05]{wide.png}[Short arg]{Same image, label key.}
 % Groups: without a label, with one, and a sub-object with its own label.
-\begin{mysubfig}{No label.}
-  \mysubfigure{wide.png}[A]{0.5}
-\end{mysubfig}
-\begin{mysubfig}[label=grp, short=Group short]{Group.}
-  \mysubfigure{wide.png}[A]{0.5}
-  \mysubfigure[label=special]{wide.png}[B]{0.5}
-\end{mysubfig}
-\begin{mysubtab}[label=sgrp]{Sub-tables.}
-  \begin{mysubtable}{c}[A]{0.5}
+\begin{stusubfig}{No label.}
+  \stusubfigure{wide.png}[A]{0.5}
+\end{stusubfig}
+\begin{stusubfig}[label=grp, short=Group short]{Group.}
+  \stusubfigure{wide.png}[A]{0.5}
+  \stusubfigure[label=special]{wide.png}[B]{0.5}
+\end{stusubfig}
+\begin{stusubtab}[label=sgrp]{Sub-tables.}
+  \begin{stusubtable}{c}[A]{0.5}
     x \\
-  \end{mysubtable}
-  \begin{mysubtable}[label=own]{c}[B]{0.5}
+  \end{stusubtable}
+  \begin{stusubtable}[label=own]{c}[B]{0.5}
     y \\
-  \end{mysubtable}
-\end{mysubtab}
+  \end{stusubtable}
+\end{stusubtab}
 % Tables: without a label, with label= and short=.
-\begin{mytable}{c}{No label.}
+\begin{stutable}{c}{No label.}
   x \\
-\end{mytable}
-\begin{mytable}[label=t1, short=Table short]{c}{Table one.}
+\end{stutable}
+\begin{stutable}[label=t1, short=Table short]{c}{Table one.}
   x \\
-\end{mytable}
+\end{stutable}
 % Programs: automatic label, label=, short=.
-\myprogram{hello.py}{python}{Automatic label.}
-\myprogram[label=other, short=Program short]{hello.py}{python}{Label key.}
+\stuprogram{hello.py}{python}{Automatic label.}
+\stuprogram[label=other, short=Program short]{hello.py}{python}{Label key.}
 % Pseudocode: without a label, with one.
-\begin{mypseudocode}{No label.}
+\begin{stupseudocode}{No label.}
 \proc{A}(x)
 \li \Return $x$
-\end{mypseudocode}
-\begin{mypseudocode}[label=ps]{Pseudocode.}
+\end{stupseudocode}
+\begin{stupseudocode}[label=ps]{Pseudocode.}
 \proc{B}(x)
 \li \Return $x$
-\end{mypseudocode}
+\end{stupseudocode}
 \SHOWCOUNTERS
 \SHOWREF{fig:wide}\SHOWREF{fig:again}
 \SHOWREF{fig:grp}\SHOWREF{fig:grp:a}\SHOWREF{fig:grp:b}\SHOWREF{fig:special}
@@ -66,8 +66,8 @@
   \def\hyperref[#1]#2{\begingroup
     \def\ref*##1{\getrefnumber{##1}}%
     \protected@edef\x{#2}\TYPE{\detokenize\expandafter{\x}}\endgroup}%
-  \def\do#1{\TYPE{#1 ->}\myref{#1}}%
+  \def\do#1{\TYPE{#1 ->}\sturef{#1}}%
   \do{toc}\do{lof}\do{lot}\do{lop}\do{loe}%
-  \myseeref[prefix={(}]{lof}%
+  \stuseeref[prefix={(}]{lof}%
 }
 \end{document}

@@ -1,19 +1,19 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-annex-sections.mytoc (start) ---------
-(cls-annex-sections.mytoc)
-\contentsline {mysection}{Contents}{i}{mycontents}%[nl]
-\contentsline {mysection}{\mysectionbox [l]{1}\hspace {1em}Main}{1}{mysection.1}%[nl]
-\contentsline {mysection}{\mysectionbox [l]{A}\hspace {1em}Annex one}{A-1}{mysection.A}%[nl]
--------- cls-annex-sections.mytoc (end) -----------
-(cls-annex-sections.mytoc)
+-------- cls-annex-sections.stutoc (start) ---------
+(cls-annex-sections.stutoc)
+\contentsline {stusection}{Contents}{i}{stucontents}%[nl]
+\contentsline {stusection}{\stusectionbox [l]{1}\hspace {1em}Main}{1}{stusection.1}%[nl]
+\contentsline {stusection}{\stusectionbox [l]{A}\hspace {1em}Annex one}{A-1}{stusection.A}%[nl]
+-------- cls-annex-sections.stutoc (end) -----------
+(cls-annex-sections.stutoc)
 [1
 ] [1
 ]
 THE: part=[] chapter=[] section=[A] subsection=[A.1] subsubsection=[A.1] figure=[A.0] subfigure=[A.0.] table=[A.0] program=[A.0] equation=[A.0]
-REF sec:m: number=[1] page=[1] anchor=[mysection.1]
-REF ann:sec:a1: number=[A] page=[A-1] anchor=[mysection.A]
-REF ann:subsec:asub: number=[A.1] page=[A-1] anchor=[mysubsection.A.1]
+REF sec:m: number=[1] page=[1] anchor=[stusection.1]
+REF ann:sec:a1: number=[A] page=[A-1] anchor=[stusection.A]
+REF ann:subsec:asub: number=[A.1] page=[A-1] anchor=[stusubsection.A.1]
 [1
 ]
 (cls-annex-sections.aux)

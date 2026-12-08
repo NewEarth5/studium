@@ -21,11 +21,11 @@ File: images/square.jpg Graphic file (type jpg)
  <./images/square.jpg>]
 THE: part=[2] chapter=[2.7] section=[2.7.1] subsection=[2.7.1] subsubsection=[2.7.1] figure=[2.1] subfigure=[2.1.] table=[2.0] program=[2.0] equation=[2.0]
 COUNTERS: part=2, chapter=7, section=1, subsection=0, subsubsection=0, figure=1, subfigure=0, table=0, program=0, equation=0, annex=0, page=6 (6)
-REF fig:wide: number=[1.1] page=[2] anchor=[myfigure.1.1]
-REF tab:t1: number=[1.1] page=[2] anchor=[mytable.1.1]
-REF fig:tall: number=[1.2] page=[3] anchor=[myfigure.1.2]
+REF fig:wide: number=[1.1] page=[2] anchor=[stufigure.1.1]
+REF tab:t1: number=[1.1] page=[2] anchor=[stutable.1.1]
+REF fig:tall: number=[1.2] page=[3] anchor=[stufigure.1.2]
 REF eq:e1: number=[{1.1}] page=[3] anchor=[AMS.4]
-REF fig:square: number=[2.1] page=[5] anchor=[myfigure.2.1]
+REF fig:square: number=[2.1] page=[5] anchor=[stufigure.2.1]
 [6
 ]
 (cls-numbering-parts.aux)

@@ -1,0 +1,75 @@
+% pkg-ux-messages: errors and warnings for the usual mistakes (0.8.0
+% optimisation proposal): unknown options with the closest valid one, empty
+% file names, missing images and programs, invalid sizes, decimal commas,
+% undefined references with a suggestion; and the regex-free text helpers.
+\input{regression-test}
+\documentclass{article}
+\usepackage{studium}
+\input{mytest-helpers}
+\RenewDocumentCommand\qty{O{}mm}{\TYPE{QTY [#1] {#2} {\detokenize{#3}}}}
+\RenewDocumentCommand\num{O{}m}{\TYPE{NUM [#1] {#2}}}
+\ExplSyntaxOn
+\NewDocumentCommand \SHOWCLEAN { m } {
+  \hbox_set:Nn \l_tmpa_box { \stucleanfirstline {#1}
+    \tl_gset_eq:NN \g_tmpa_tl \l__studium_clean_tl }
+  \TYPE { FIRST ~ [ \tl_to_str:N \g_tmpa_tl ] }
+  \hbox_set:Nn \l_tmpa_box { \stucleanline {#1}
+    \tl_gset_eq:NN \g_tmpa_tl \l__studium_clean_tl }
+  \TYPE { LINE ~ [ \tl_to_str:N \g_tmpa_tl ] }
+}
+\ExplSyntaxOff
+% Two labels, as if read from the .aux file.
+\newlabel{chap:intro}{{1}{1}{Intro}{chapter.1}{}}
+\newlabel{fig:wide}{{2}{1}{Wide}{figure.2}{}}
+\begin{document}
+\START
+\TEST{Unknown options: closest valid option}{%
+  \setbox0\hbox{\stuinclude[widht=0.5]{wide.png}}
+  \stuqty[sytem=SI]{5}{\metre}
+  \stuvalue[symbl=g]{g}{9.81}{\metre}
+  \sturef[prefx=x]{fig:a}
+  \setbox0\hbox{\stuinclude[zzzzzz=1]{wide.png}}
+}
+\TEST{Empty file names}{%
+  \setbox0\hbox{\stuinclude{}}
+  \stuincludeprogram{}{python}
+  \stuincludeprogram{hello.py}{}
+}
+\TEST{Missing files: placeholder}{%
+  \setbox0\hbox{\stuinclude{missing.png}}
+  \stuincludeprogram{missing.py}{python}
+}
+\TEST{Invalid sizes}{%
+  \setbox0\hbox{\stuinclude[width=abc]{wide.png}}
+  \setbox0\hbox{\stuinclude[height=wide]{wide.png}}
+}
+\TEST{Decimal comma}{%
+  \stuvalue{h}{9,81}{\metre}
+  \val[num]{h}
+  \stuqty{2,50}{\metre}
+  \stuqty[system=imperial]{9,81}{\metre}
+  \stuvalue{k}{max(1,2)}{\metre}
+  \val[num]{k}
+}
+\TEST{Undefined references: suggestions}{%
+  \sturef{intro}
+  \sturef{figg:wide}
+  \sturef{xyz:wide}
+  \sturef{xyz:other}
+  \sturef{fig:nothing}
+}
+\TEST{First sentence and final punctuation}{%
+  \SHOWCLEAN{First sentence here. Second one follows.}
+  \SHOWCLEAN{  No punctuation at all  }
+  \SHOWCLEAN{Ends with dots...}
+  \SHOWCLEAN{Question? Yes. Done!}
+  \SHOWCLEAN{e.g. this is tricky. Next}
+  \SHOWCLEAN{A \textbf{bold} caption with \emph{emphasis}. Second.}
+  \SHOWCLEAN{Trailing ;:,. }
+  \SHOWCLEAN{}
+}
+\TEST{Unknown option of stuprogram: reported once}{%
+  \stuprogram[numcl=red]{hello.py}{python}{Hello}
+  \clearpage
+}
+\END

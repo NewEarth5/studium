@@ -4,7 +4,7 @@
 % Cyrillic, so the document chooses one, as a user would (CMU Serif, from
 % the cm-unicode package, available in TeX Live and MiKTeX).
 \input{regression-test}
-\documentclass[text={lang=russian}]{myreport}
+\documentclass[text={lang=russian}]{studium-report}
 \usepackage{fontspec}
 \setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf, ItalicFont=cmunti.otf,
   BoldItalicFont=cmunbi.otf]
@@ -13,5 +13,5 @@
 \START
 \makeatletter\TYPE{encoding: \f@encoding}\makeatother
 \SHOWNAMES
-\TEST{Typeset words}{\SHOWTEXT{\myfigurename\ \myequationname}}
+\TEST{Typeset words}{\SHOWTEXT{\stufigurename\ \stuequationname}}
 \end{document}

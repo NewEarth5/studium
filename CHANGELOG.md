@@ -9,6 +9,200 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
+## [0.8.0] - 2026-12-08
+
+Rename and split (roadmap 0.8.0). Breaking: every document must be updated
+(no compatibility layer before 1.0).
+
+### Tests: same logs on TeX Live and MiKTeX
+
+- `l3build-normalise.lua` joins the continuation lines of studium's messages
+  (`(studium)   ...`): TeX Live 2023 wraps them, newer LaTeX (MiKTeX) does
+  not. The source line of errors raised before `\START` is normalised too.
+- The warning `structure-changed` (given after the last page) is recorded
+  as `page end`: the page counter there depends on the LaTeX version.
+- `pkg-issues`: `##1` in `\SHOWISSUES` (the test raised a TeX error);
+  `mod-code-placement`: the program's file output is left out of the log.
+
+### `modules={!<module>}` (roadmap 0.8.0)
+
+- A module marked `!` is left out: `modules={!chem, !bib}` loads every
+  module but chem and bib (before, leaving one out meant listing all the
+  others). Items are read in order; a list that starts with `!` starts from
+  `all`; removing `figure` or `table` keeps the other one of `floats`; an
+  unknown module after `!` is the usual `module-unknown` error.
+- studium-report: a module the class needs (`figure`, `bib`) stays loaded,
+  with the warning `module-required`.
+- New tests `pkg-modules-not`, `cls-modules-not`.
+
+### One `\val` (roadmap 0.8.0)
+
+- `\valname{<name>}` and `\valsymbol{<name>}` are removed: `\val[name]{<name>}`
+  gives the name and the new key `\val[symbol]{<name>}` the symbol (in
+  math). `\val` is now the only command that recalls a value (with `num`,
+  `unit`, `name`, `symbol`, `pm`).
+- Manual, `documentation.txt`, `demo-units`, `studium.cwl`, test `pkg-units`
+  and `cls-doc-interface` updated.
+
+### `\stusetup[<setting>]` (roadmap 0.8.0)
+
+- `\stusetup` takes an optional setting: the keys are then those of that
+  setting, which is not repeated. `\stusetup[position]{figure=h, table=b}`
+  is `\stusetup{position={figure=h, table=b}}`; any key that takes keys
+  works (`paths`, `toc`, `size`, `ref`, a module: `\stusetup[figure]{...}`).
+- New test `pkg-stusetup-setting`.
+
+### Speed and messages (roadmap 0.8.0, "Faster commands", "Clearer messages")
+- **Faster**: no regular expression in code that runs at every call.
+  `\sturef` 3-4x faster, each line of the lists of figures/tables/... about
+  30x faster, `\stuqty`/`\val` about 0.5 ms less each, size and placement
+  checks about 0.25 ms less each.  On a 38-page report: body about 25 %
+  faster, output unchanged.
+- **Unknown options** of `\stuinclude`, `\stufigure`, `\stusubfigure`,
+  `\stuprogram`, `\stuincludeprogram`, `stuequation`, `stutable`, `\sturef`,
+  `\stuqty`, `\val`, `\stuvalue` and the sectioning commands give an error
+  that lists the valid options and suggests the closest one
+  ("Did you mean 'width'?").
+- **Missing files**: a missing image or program file is an error that names
+  the folder (`paths=`), with a framed placeholder (before: graphicx's error,
+  or a Python traceback and two minted errors).
+- **Empty file name or language** (`\stufigure{}`, `\stuincludeprogram{}{python}`)
+  is an error: an empty mandatory argument never means "leave it out".
+- **Invalid size** (`width=abc`): one clear error, 0.5 used (before: six
+  low-level TeX errors).
+- **Decimal comma**: `\stuvalue{g}{9,81}{...}` and `\stuqty{9,81}{...}` read
+  9.81 (before: `\stuvalue` stored the tuple "(9, 81)" without any message).
+- **`\sturef`**: a warning for an unknown type (`xyz:...`), and for an
+  undefined label that exists with a type ("Reference 'intro' is undefined.
+  Did you mean \sturef{chap:intro}?").
+- The new messages are listed in `documentation.txt` ("Checks").
+
+### Fixed
+- Every document printed 17 warnings "Options ignored: studium-core is
+  already loaded" (one per module): a module loaded without options has an
+  empty, not an undefined, option list.
+- `\stucleanline{A \textbf{bold} caption.}` stopped with "TeX capacity
+  exceeded" (the text is now expanded with `\protected@edef`).
+- The class options were processed a second time by studium-core each time
+  a module was loaded (LaTeX calls the option handler of a package that is
+  required again): with `studium.sty`, a class option `lang=` or `modules=`
+  gave one "can only be given when studium is loaded" error per module.
+  studium-core now processes its options once.
+- Placement `H` without the code module (roadmap 0.8.0): only minted
+  loaded the float package, so `\stufigure{...}{...}[H]` with
+  `modules={figure}` (or studium-figure / studium-table alone) gave
+  "Unknown float option `H'". studium-floatbase now loads float (new
+  package key `float={...}`); tests `mod-figure-placement`,
+  `mod-table-placement`, `mod-code-placement`.
+- `\stuprogram` reported an unknown option two or three times (its options
+  are read to measure the listing, then to typeset it): now once.
+
+### Split into modules
+- **One file per module** (roadmap 0.8.0, "Bundle layout"): `studium.sty`
+  (main: `modules={...}`, default all; also loads geometry and enumitem),
+  `studium-core.sty`, `studium-floatbase.sty` (internal), `studium-floats.sty`
+  (group: figure + table), `studium-figure.sty`, `studium-table.sty`,
+  `studium-code.sty`, `studium-math.sty`, `studium-refs.sty`,
+  `studium-bib.sty`, `studium-units.sty`, `studium-chem.sty`, and empty
+  modules for later versions (`-columns`, `-data`, `-theorem`, `-glossary`,
+  `-callout`, `-check`, `-title`, `-contrib`).
+- Every module loads alone (`\usepackage{studium-table}`) with only the
+  packages it needs; the options go to the first module loaded (a later
+  module warns and ignores its own: use `\stusetup`).
+- A command of a module that is not loaded is an error naming the module.
+- **Minimum LaTeX 2024-06-01** (roadmap 0.8.0): `\NeedsTeXFormat` in every
+  file; the CI job "Oldest LaTeX" typesets the demos with TeX Live 2024
+  (was 2023). MiKTeX and TeX Live 2024 or later are supported.
+- **One `\val`** (roadmap 0.8.0, "Naming"): `\val[num]{g}` (the number),
+  `\val[unit]{g}` (the unit), `\val[name]{g}` (the name) and `\val[pm]{g}`
+  (with the uncertainty) replace `\valnum`, `\valunit` and
+  `\val[uncertainty]`, which are removed. `\stuqty` keeps
+  `uncertainty=<number>`; an unknown key of `\val` now names `\val` alone.
+- **Performance script** (roadmap 0.8.0): `perf/perf.py` measures the
+  load time of studium, of each module and of the class, and one run of
+  every demo; `--record` keeps the result in `perf/results/<version>.json`,
+  `--compare A B` compares two versions. First record: 0.8.0 (TeX Live
+  2023, cloud machine). The former report benchmark is now
+  `perf/report.py` and copies every `studium*.sty`.
+- **Issue core** (roadmap 0.8.0): `\studium_issue:nnn {<kind>}{<text>}{<page>}`
+  records every problem (`\g_studium_issues_seq`) and writes a line
+  "studium issue (<kind>, page <n>): ..." to the log; `\studium_error:nn...`
+  and `\studium_warning:nn...` (used by every module instead of
+  `\msg_error`/`\msg_warning`) report and record; the end of the log gives
+  the number of errors and warnings. Named `\studium_issue:nnn` (not
+  `\__stu_issue:nnn` as in the roadmap) to follow the `studium` expl3
+  module of the code.
+- **One "Did you mean ...?"** (roadmap 0.8.0): `\studium_suggest:nnN`
+  (edit distance, at most two letters) for unknown keys, modules, values,
+  unit systems and labels (labels of the previous run, read from the
+  `.aux` file). Test `pkg-issues` (config-multirun).
+- **Module settings** (roadmap 0.8.0): `<module>={...}` as a load option or
+  with `\stusetup` gathers the settings of one module:
+  `figure={position=, size=, subsize=, path=}`, `table={position=}`,
+  `floats={position=}`, `code={position=, size=, path=}`, `bib={path=}`,
+  `units={system=}` (`units=<system>` still works). They set the same
+  values as `paths=`, `position=` and `size=`. Test `pkg-options-modules`.
+- **Class key `modules={...}`** (roadmap 0.8.0): the class loads only the
+  chosen modules plus those it needs itself (figure for the title page
+  images, bib for `\stubibliography`); the module settings are also class
+  options. With `modules={floats,math,refs,units}` a report compiles about
+  15 % faster and without `-shell-escape`. Test `cls-modules`.
+- bbm, upgreek -> studium-math; multirow -> studium-table; mhchem ->
+  studium-chem; enumitem -> studium.sty only.
+- Hooks are declared by their module (`stu/figure/...` in studium-figure,
+  ...).
+- Same date and version (2026/12/08 V0.8.0) in every file;
+  `\RequirePackage{studium-...}[<date>]` warns on mixed versions;
+  `l3build tag <version>` updates them all (`update_tag` in `build.lua`).
+
+### Documentation
+- **User manual** `studium-doc.tex` (typeset by `l3build doc`, or
+  `l3build doc studium-doc` alone, into `demo/studium-doc.pdf`): every
+  module, option, command, environment, key, hook and word of 0.8.0, with
+  the class, the error messages and the naming conventions. Its examples
+  are typeset by the package itself (it loads `studium` without the modules
+  code and bib: no `-shell-escape`, no biber).
+- `studium-doc.tex` is part of the work (LPPL "This work consists of" list
+  in every file and in the README).
+- New test `cls-doc-interface`: every command, environment, word and key
+  that the manual documents exists (fails when one is renamed or removed
+  without updating the manual).
+
+### Tests (split)
+- New `mod-<module>` test for each module loaded alone (packages loaded,
+  one of its commands, the error for a command of another module).
+
+### Renamed (all files)
+- **Name `studium`, prefix `stu`** (the working name of the roadmap, chosen
+  2026-12-06; the GitHub repository is now `NewEarth5/studium` and every
+  link points there).
+  - Files: `mypackage.sty` -> `studium.sty`, `myreport.cls` ->
+    `studium-report.cls`, `mypackage.cwl` -> `studium.cwl`, `myreport.cwl`
+    -> `studium-report.cwl`, demos `demo-my*.tex` -> `demo-stu*.tex`.
+  - Document commands, environments, words and counters: `\my...` ->
+    `\stu...` (`\stufigure`, `stutable`, `\stufigurename`, counter
+    `stufigure`, `\thestufigure`, page style `stualph`, list files
+    `.stutoc`, `.stulof`, ...); `\mypackagesetup` -> `\stusetup`.
+    `\val`, `\valnum`, `\valunit`, `\valname`, `\valsymbol` keep their
+    names.
+  - Options and keys: `\usepackage[...]{studium}`,
+    `\documentclass[...]{studium-report}`; key families `studium/...` and
+    `studium-report/...`.
+  - Messages: `Package studium Error`, `Class studium-report Error`.
+  - Hooks: `mypackage/...` and `myreport/...` -> `stu/...`
+    (`stu/figure/before`, `stu/caption`, `stu/chapter/after`, ...).
+  - Colours: `studium-program-bg`, `studium-program-numbg`,
+    `studium-program-num`.
+  - Programmer interface: `\studium_...`, `\l_studium_...`; internals
+    `\__studium_...`, `\__studium_report_...`, `\studium@...`.
+- Commands that will replace a LaTeX command (`\chapter`, `figure`) keep
+  the `stu` prefix until the standard floats (0.8.1) and sectioning (0.8.2).
+
+### Tests
+- Every test, `.tlg` and demo renamed with the code; the test names
+  (`pkg-...`, `cls-...`) and the helpers `mytest-helpers.tex`,
+  `mydemo.sty` keep their names.
+
 ## [0.7.5] - 2026-12-08
 
 The roadmap moved from `TODO.txt` to `ROADMAP.md` (adopted 2026-12-06:

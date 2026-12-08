@@ -11,12 +11,12 @@
   This work has the LPPL maintenance status `maintained'.
   The Current Maintainer of this work is Alexandre Lindsey.
 
-  This work consists of the files mypackage.sty, myreport.cls,
-  mypackage.cwl, myreport.cwl and documentation.txt, and the derived files
+  This work consists of the files studium.sty, studium-*.sty, studium-report.cls,
+  studium.cwl, studium-report.cwl, studium-doc.tex and documentation.txt, and the derived files
   (none).  The repository (demos, tests and build files) is under the same
   license.
 
-  build.lua -- l3build configuration for mypackage.sty / myreport.cls
+  build.lua -- l3build configuration for studium.sty / studium-report.cls
 
   Main commands (run from the repository root):
     l3build check                 run every test configuration below
@@ -24,7 +24,9 @@
     l3build check -c config-multirun pkg-figure     one test
     l3build save  -c <cfg> <name> (re)create the expected .tlg of a test
     l3build saveall [-c <cfg>]    (re)create the .tlg of every test
-    l3build doc                   typeset every demo document (demo/*.tex)
+    l3build doc                   typeset the user manual (studium-doc.tex) and
+                                  every demo document (demo/*.tex)
+    l3build doc studium-doc       only the user manual
     l3build install               copy the .sty/.cls into your TEXMFHOME
     l3build clean                 remove the build/ directory
 
@@ -32,7 +34,7 @@
   (config-*.lua) start from these settings and override a few of them.
 --]]
 
-module = "mypackage"
+module = "studium"
 
 -- Normalisation of the logs for MiKTeX, Windows and external programs
 -- (see the comments in that file).
@@ -41,8 +43,8 @@ dofile("l3build-normalise.lua")
 -- --------------------------------------------------------------- sources
 -- There is no .dtx/.ins yet (planned for v0.8.5): the .sty and .cls are
 -- the sources themselves, so "unpacking" is a plain copy.
-sourcefiles  = {"mypackage.sty", "myreport.cls"}
-installfiles = {"mypackage.sty", "myreport.cls"}
+sourcefiles  = {"studium.sty", "studium-*.sty", "studium-report.cls"}
+installfiles = {"studium.sty", "studium-*.sty", "studium-report.cls"}
 unpackfiles  = {}
 textfiles    = {"README.md", "CHANGELOG.md", "DEVELOPMENT.md", "ROADMAP.md",
                 "documentation.txt"}
@@ -63,7 +65,7 @@ checksuppfiles = {"images", "code", "sources", "mytest-helpers.tex", "units-valu
 
 checkengines = {"pdftex"}
 stdengine    = "pdftex"
--- minted (loaded by mypackage) refuses to load without -shell-escape.
+-- minted (loaded by studium) refuses to load without -shell-escape.
 checkopts    = "-interaction=nonstopmode -shell-escape"
 checkruns    = 1
 
@@ -122,18 +124,38 @@ target_list.saveall = {
   end,
 }
 
--- --------------------------------------------------------------- demos
--- "l3build doc" typesets the demo documents (one per command).
-docfiledir       = "demo"
-typesetfiles     = {"demo-*.tex"}
-docfiles         = {"mydemo.sty"}     -- copied, not typeset
-typesetsuppfiles = {"images", "code", "sources"}
-typesetexe       = "pdflatex"
-typesetopts      = "-interaction=nonstopmode -shell-escape"
-typesetruns      = 3
+-- --------------------------------------------------------------- tag
+-- "l3build tag <version>" writes the same date and version in every file:
+-- \ProvidesPackage/\ProvidesClass "<yyyy/mm/dd> V<version>" and the
+-- "[<yyyy/mm/dd>]" of \RequirePackage{studium-...}.
+tagfiles = {"studium.sty", "studium-*.sty", "studium-report.cls"}
+function update_tag(file, content, tagname, tagdate)
+  local date = string.gsub(tagdate, "%-", "/")
+  local version = string.gsub(tagname, "^[vV]", "")
+  content = string.gsub(content,
+    "%d%d%d%d/%d%d/%d%d V%d+%.%d+%.%d+",
+    date .. " V" .. version)
+  content = string.gsub(content,
+    "(\\RequirePackage%s*{studium[%w%-#]*}%s*)%[%d%d%d%d/%d%d/%d%d%]",
+    "%1[" .. date .. "]")
+  return content
+end
+
+-- --------------------------------------------------------------- docs
+-- "l3build doc" typesets the user manual studium-doc.tex (in the root, next
+-- to the sources: typesetsourcefiles copies it from there) and the demo
+-- documents (one per command).  Every PDF is copied back to demo/.
+docfiledir         = "demo"
+typesetsourcefiles = {"studium-doc.tex"}
+typesetfiles       = {"studium-doc.tex", "demo-*.tex"}
+docfiles           = {"mydemo.sty"}     -- copied, not typeset
+typesetsuppfiles   = {"images", "code", "sources"}
+typesetexe         = "pdflatex"
+typesetopts        = "-interaction=nonstopmode -shell-escape"
+typesetruns        = 3
 -- l3build runs biber by itself when a .bcf file is produced.
-biberexe         = "biber"
-forcedocepoch    = false
+biberexe           = "biber"
+forcedocepoch      = false
 
 -- --------------------------------------------------------------- packaging
 -- (used by "l3build ctan"; CTAN upload is planned for v1.0)

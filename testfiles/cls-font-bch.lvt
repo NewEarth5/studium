@@ -1,7 +1,7 @@
 % cls-font-bch: text={fontfamily=bch} must load the matching font package and
 % make bch the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=bch}]{myreport}
+\documentclass[text={fontfamily=bch}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

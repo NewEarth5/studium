@@ -1,7 +1,7 @@
 % cls-font-cmtt: text={fontfamily=cmtt} must load the matching font package and
 % make cmtt the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=cmtt}]{myreport}
+\documentclass[text={fontfamily=cmtt}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

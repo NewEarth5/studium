@@ -1,16 +1,16 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-structure-chapters.mytoc (start) ---------
-(cls-structure-chapters.mytoc)
-\contentsline {mychapter}{Contents}{i}{mycontents}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{1}\hspace {1em}Alpha}{1}{mychapter.1}%[nl]
-\contentsline {mysection}{\mysectionbox [l]{1.1}\hspace {1em}Alpha one}{1}{mysection.1.1}%[nl]
-\contentsline {mysubsection}{\mysubsectionbox [l]{1.1.1}\hspace {1em}Alpha one one}{1}{mysubsection.1.1.1}%[nl]
-\contentsline {mysubsubsection}{\mysubsubsectionbox [l]{1.1.1.1}\hspace {1em}Alpha one one one}{1}{mysubsubsection.1.1.1.1}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{2}\hspace {1em}Beta}{2}{mychapter.2}%[nl]
-\contentsline {mysection}{\mysectionbox [l]{2.1}\hspace {1em}Beta one}{2}{mysection.2.1}%[nl]
--------- cls-structure-chapters.mytoc (end) -----------
-(cls-structure-chapters.mytoc
+-------- cls-structure-chapters.stutoc (start) ---------
+(cls-structure-chapters.stutoc)
+\contentsline {stuchapter}{Contents}{i}{stucontents}%[nl]
+\contentsline {stuchapter}{\stuchapterbox [l]{1}\hspace {1em}Alpha}{1}{stuchapter.1}%[nl]
+\contentsline {stusection}{\stusectionbox [l]{1.1}\hspace {1em}Alpha one}{1}{stusection.1.1}%[nl]
+\contentsline {stusubsection}{\stusubsectionbox [l]{1.1.1}\hspace {1em}Alpha one one}{1}{stusubsection.1.1.1}%[nl]
+\contentsline {stusubsubsection}{\stusubsubsectionbox [l]{1.1.1.1}\hspace {1em}Alpha one one one}{1}{stusubsubsection.1.1.1.1}%[nl]
+\contentsline {stuchapter}{\stuchapterbox [l]{2}\hspace {1em}Beta}{2}{stuchapter.2}%[nl]
+\contentsline {stusection}{\stusectionbox [l]{2.1}\hspace {1em}Beta one}{2}{stusection.2.1}%[nl]
+-------- cls-structure-chapters.stutoc (end) -----------
+(cls-structure-chapters.stutoc
 [1
 ]
 <images/wide.png, id=28, 301.125pt x 100.375pt>
@@ -26,17 +26,17 @@ COUNTERS: part=0, chapter=2, section=0, subsection=0, subsubsection=0, figure=0,
 <images/square.jpg, id=42, 200.75pt x 200.75pt>
 File: images/square.jpg Graphic file (type jpg)
 <use images/square.jpg>
-FLAGS: part=F, chapter=T, section=T, subsection=T, subsubsection=T, annex=F, bib=F, highest=mychapter
-REF chap:a: number=[1] page=[1] anchor=[mychapter.1]
-REF sec:a1: number=[1.1] page=[1] anchor=[mysection.1.1]
-REF subsec:a11: number=[1.1.1] page=[1] anchor=[mysubsection.1.1.1]
-REF subsubsec:a111: number=[1.1.1.1] page=[1] anchor=[mysubsubsection.1.1.1.1]
-REF chap:b: number=[2] page=[2] anchor=[mychapter.2]
-REF sec:b1: number=[2.1] page=[2] anchor=[mysection.2.1]
-REF fig:wide: number=[1.1] page=[1] anchor=[myfigure.1.1]
-REF fig:tall: number=[1.2] page=[1] anchor=[myfigure.1.2]
-REF fig:square: number=[2.1] page=[2] anchor=[myfigure.2.1]
-REF tab:t1: number=[1.1] page=[1] anchor=[mytable.1.1]
+FLAGS: part=F, chapter=T, section=T, subsection=T, subsubsection=T, annex=F, bib=F, highest=stuchapter
+REF chap:a: number=[1] page=[1] anchor=[stuchapter.1]
+REF sec:a1: number=[1.1] page=[1] anchor=[stusection.1.1]
+REF subsec:a11: number=[1.1.1] page=[1] anchor=[stusubsection.1.1.1]
+REF subsubsec:a111: number=[1.1.1.1] page=[1] anchor=[stusubsubsection.1.1.1.1]
+REF chap:b: number=[2] page=[2] anchor=[stuchapter.2]
+REF sec:b1: number=[2.1] page=[2] anchor=[stusection.2.1]
+REF fig:wide: number=[1.1] page=[1] anchor=[stufigure.1.1]
+REF fig:tall: number=[1.2] page=[1] anchor=[stufigure.1.2]
+REF fig:square: number=[2.1] page=[2] anchor=[stufigure.2.1]
+REF tab:t1: number=[1.1] page=[1] anchor=[stutable.1.1]
 [2
  <./images/square.jpg>]
 (cls-structure-chapters.aux)

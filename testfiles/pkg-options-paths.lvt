@@ -1,14 +1,14 @@
 % pkg-options-paths: the paths={...} sub-options.
 \input{regression-test}
 \documentclass{article}
-\usepackage[paths={images=img/, code=src/code/, sources=refs/main.bib}]{mypackage}
+\usepackage[paths={images=img/, code=src/code/, sources=refs/main.bib}]{studium}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 \TEST{Paths given as keys}{%
-  \SHOWVAR{l__mypackage_path_images_tl}
-  \SHOWVAR{l__mypackage_path_code_tl}
-  \SHOWVAR{l__mypackage_path_sources_tl}
+  \SHOWVAR{l__studium_path_images_tl}
+  \SHOWVAR{l__studium_path_code_tl}
+  \SHOWVAR{l__studium_path_sources_tl}
 }
 \end{document}

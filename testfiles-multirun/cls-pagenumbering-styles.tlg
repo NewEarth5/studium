@@ -17,11 +17,11 @@ LaTeX Warning: Empty bibliography on input line ....
 ]
 [1
 ]
-REF abst: number=[Abstract] page=[I] anchor=[myabstract]
-REF chap:one: number=[1] page=[1] anchor=[mychapter.1]
-REF bib: number=[Bibliography] page=[i] anchor=[mybib]
-REF ann:chap:a: number=[A] page=[a] anchor=[mychapter.A]
-REF ann:chap:b: number=[B] page=[b] anchor=[mychapter.B]
+REF abst: number=[Abstract] page=[I] anchor=[stuabstract]
+REF chap:one: number=[1] page=[1] anchor=[stuchapter.1]
+REF bib: number=[Bibliography] page=[i] anchor=[stubib]
+REF ann:chap:a: number=[A] page=[a] anchor=[stuchapter.A]
+REF ann:chap:b: number=[B] page=[b] anchor=[stuchapter.B]
 [2
 ]
 (cls-pagenumbering-styles.aux)

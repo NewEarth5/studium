@@ -1,6 +1,6 @@
 % pkg-options-packages: the keys <package>={...} (0.7.5, "Package options").
-% Precedence, weakest first: the defaults of mypackage, the options passed
-% with \PassOptionsToPackage, the key.  \mypackagesetup sets the same keys
+% Precedence, weakest first: the defaults of studium, the options passed
+% with \PassOptionsToPackage, the key.  \stusetup sets the same keys
 % after loading (through \hypersetup, \geometry, ...); load-only options
 % give an error.  The values of the preamble are recorded in \RESULTS and
 % shown after \START.
@@ -13,7 +13,7 @@
   biblatex={style=alphabetic},
   enumitem={inline},
   amsmath={fleqn},
-]{mypackage}
+]{studium}
 \input{mytest-helpers}
 \makeatletter
 \edef\RESULTS{%
@@ -27,25 +27,25 @@
     itemize* defined\else itemize* undefined\fi}%
   \noexpand\TYPE{amsmath fleqn (key): \if@fleqn true\else false\fi}%
 }
-\mypackagesetup{hyperref={citecolor=red}, geometry={left=2cm}, position=t}
+\stusetup{hyperref={citecolor=red}, geometry={left=2cm}, position=t}
 \ExplSyntaxOn
 \edef\RESULTS{\unexpanded\expandafter{\RESULTS}%
-  \noexpand\TYPE{After~\string\mypackagesetup}%
+  \noexpand\TYPE{After~\string\stusetup}%
   \noexpand\TYPE{citecolor:~\@citecolor}%
   \noexpand\TYPE{left~margin:~\Gm@lmargin}%
-  \noexpand\TYPE{position:~\l__mypackage_position_figure_tl}%
+  \noexpand\TYPE{position:~\l__studium_position_figure_tl}%
 }
 \ExplSyntaxOff
 \begin{document}
 \START
 \TEST{Preamble}{\RESULTS}
-\TEST{\string\mypackagesetup\space in the document}{%
-  \mypackagesetup{hyperref={linkcolor=red}}%
+\TEST{\string\stusetup\space in the document}{%
+  \stusetup{hyperref={linkcolor=red}}%
   \TYPE{linkcolor: \@linkcolor}%
 }
 \TEST{Load-only options}{%
-  \mypackagesetup{xcolor={hyperref}}%
-  \mypackagesetup{lang=french}%
-  \mypackagesetup{babel={french}}%
+  \stusetup{xcolor={hyperref}}%
+  \stusetup{lang=french}%
+  \stusetup{babel={french}}%
 }
 \end{document}

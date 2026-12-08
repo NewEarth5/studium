@@ -1,0 +1,42 @@
+% demo-stumaketitle.tex -- title page, style 1, and the title-data commands
+\documentclass[sectioning=nobreak]{studium-report}
+\usepackage{mydemo}
+\begin{document}
+\demoheader{\string\stumaketitle}{Title page (style 1) and the commands
+that fill it in.}
+
+\stusection*{Syntax}
+\begin{demosyntax}
+\stucourse[id=<course ID>]{<course name>}  % the ID is shown after the name
+\stuaddprofessor[gender=f]{<surname>}{<first name>}  % gender=f|m (default m); repeat
+\stuaddassistant[gender=f]{<surname>}{<first name>}
+\stuaddauthor[gender=f, id=<student ID>]{<surname>}{<first name>}
+\stuacademicyear{<text>}      % default: \stucurrentacyear
+\stutitle[underline=false]{<title>}  % default: underlined
+\stusubtitle{<subtitle>}
+\stuimage[<options>]{<file>}  % default width=1
+\stulogo[<options>]{<file>}   % default height=0.035
+\studate{<date>}              % default: \today
+\stumaketitle[style=<style: 1 or 2>]
+\stumaketitle[style=<style>, margins=page]       % keep the current margins
+\end{demosyntax}
+\demonote{Labels are plural and gendered automatically: two female
+professors give ``Professors'' in English, ``Professeures'' in French.
+Style 1 shows the professors, not the assistants. An item given an empty
+value (\texttt{\string\studate\{\}}) is not shown.}
+
+\begin{demo}
+\stucourse[id=MECA0025]{Fluid mechanics}
+\stuaddprofessor{Salles}{Loic}
+\stuaddassistant{Devigne}{Olivier}
+\stuacademicyear{2025-2026}
+\stutitle{Project: fluid simulation}
+\stusubtitle{Flow around a windscreen}
+\stuimage[width=0.5]{wide.png}
+\stulogo{square.jpg}
+\studate{10 October 2026}
+\stuaddauthor[id=s111111]{Delvoie}{Roméo}
+\stuaddauthor[id=s222222]{Lindsey}{Alexandre}
+\stumaketitle
+\end{demo}
+\end{document}

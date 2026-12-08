@@ -1,12 +1,12 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- pkg-equation.myloe (start) ---------
-(pkg-equation.myloe)
-\contentsline {myequation}{\makebox [3.5em][l]{1.1}\mycleanfirstline {First equation}}{1}{myequation.1.1}%[nl]
-\contentsline {myequation}{\makebox [3.5em][l]{}\mycleanfirstline {Equation without label. Second sentence.}}{1}{AMS.1}%[nl]
-\contentsline {myequation}{\makebox [3.5em][l]{1.2}\mycleanfirstline {Aligned equation}}{1}{myequation.1.2}%[nl]
--------- pkg-equation.myloe (end) -----------
-(pkg-equation.myloe
+-------- pkg-equation.stuloe (start) ---------
+(pkg-equation.stuloe)
+\contentsline {stuequation}{\makebox [3.5em][l]{1.1}\stucleanfirstline {First equation}}{1}{stuequation.1.1}%[nl]
+\contentsline {stuequation}{\makebox [3.5em][l]{}\stucleanfirstline {Equation without label. Second sentence.}}{1}{AMS.1}%[nl]
+\contentsline {stuequation}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Aligned equation}}{1}{stuequation.1.2}%[nl]
+-------- pkg-equation.stuloe (end) -----------
+(pkg-equation.stuloe
 [1
 ]
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=3, annex=0, page=1 (1)

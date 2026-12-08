@@ -8,30 +8,32 @@ Don't change this file in any respect.
 ]
 [1
 ]
-REF part:p: number=[1] page=[1] anchor=[mypart.1]
-REF chap:c1: number=[1.1] page=[2] anchor=[mychapter.1.1]
-REF sec:s1: number=[1.1.1] page=[2] anchor=[mysection.1.1.1]
-REF chap:c2: number=[1.2] page=[3] anchor=[mychapter.1.2]
-REF ann:part:ap: number=[A] page=[A-1] anchor=[mypart.A]
-REF ann:chap:ac1: number=[A.1] page=[A-1] anchor=[mychapter.A.1]
-REF ann:chap:ac2: number=[A.2] page=[A-1] anchor=[mychapter.A.2]
-REF ann:sec:as: number=[A.2.1] page=[A-2] anchor=[mysection.A.2.1]
+REF part:p: number=[1] page=[1] anchor=[stupart.1]
+REF chap:c1: number=[1.1] page=[2] anchor=[stuchapter.1.1]
+REF sec:s1: number=[1.1.1] page=[2] anchor=[stusection.1.1.1]
+REF chap:c2: number=[1.2] page=[3] anchor=[stuchapter.1.2]
+REF ann:part:ap: number=[A] page=[A-1] anchor=[stupart.A]
+REF ann:chap:ac1: number=[A.1] page=[A-1] anchor=[stuchapter.A.1]
+REF ann:chap:ac2: number=[A.2] page=[A-1] anchor=[stuchapter.A.2]
+REF ann:sec:as: number=[A.2.1] page=[A-2] anchor=[stusection.A.2.1]
 ============================================================
 TEST 1: Invalid annex value
 ============================================================
-! Package myreport Error: Invalid value 'annex=maybe' for sectioning: use break or nobreak (or sectioning={<level>=<break|nobreak>, ...}). The values are unchanged.
+studium issue (error, page 2): studium-report/sectioning-invalid: annex=maybe
+! Package studium-report Error: Invalid value 'annex=maybe' for sectioning: use break or nobreak (or sectioning={<level>=<break|nobreak>, ...}). The values are unchanged.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! LaTeX Error: Key 'myreport/sectioning/annex/part' accepts only a fixed set of choices.
+! LaTeX Error: Key 'studium-report/sectioning/annex/part' accepts only a fixed set of choices.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The key 'myreport/sectioning/annex/part' only accepts predefined values, and 'maybe' is not one of these.
+The key 'studium-report/sectioning/annex/part' only accepts predefined values, and 'maybe' is not one of these.
 ============================================================
 [2
 ]
 (cls-sectioning-annex-levels.aux)
+studium: 1 error(s), 0 warning(s) (lines 'studium issue' above).

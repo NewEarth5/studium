@@ -1,7 +1,7 @@
 % cls-font-lmtt: text={fontfamily=lmtt} must load the matching font package and
 % make lmtt the family of \normalfont everywhere (body, captions, footnotes).
 \input{regression-test}
-\documentclass[text={fontfamily=lmtt}]{myreport}
+\documentclass[text={fontfamily=lmtt}]{studium-report}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}

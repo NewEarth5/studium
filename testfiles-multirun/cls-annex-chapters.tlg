@@ -1,14 +1,14 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-annex-chapters.mytoc (start) ---------
-(cls-annex-chapters.mytoc)
-\contentsline {mychapter}{Contents}{i}{mycontents}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{1}\hspace {1em}Main}{1}{mychapter.1}%[nl]
-\contentsline {mysection}{\mysectionbox [l]{1.1}\hspace {1em}Main section}{1}{mysection.1.1}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{A}\hspace {1em}Annex one}{A-1}{mychapter.A}%[nl]
-\contentsline {mychapter}{\mychapterbox [l]{B}\hspace {1em}Annex two}{B-1}{mychapter.B}%[nl]
--------- cls-annex-chapters.mytoc (end) -----------
-(cls-annex-chapters.mytoc
+-------- cls-annex-chapters.stutoc (start) ---------
+(cls-annex-chapters.stutoc)
+\contentsline {stuchapter}{Contents}{i}{stucontents}%[nl]
+\contentsline {stuchapter}{\stuchapterbox [l]{1}\hspace {1em}Main}{1}{stuchapter.1}%[nl]
+\contentsline {stusection}{\stusectionbox [l]{1.1}\hspace {1em}Main section}{1}{stusection.1.1}%[nl]
+\contentsline {stuchapter}{\stuchapterbox [l]{A}\hspace {1em}Annex one}{A-1}{stuchapter.A}%[nl]
+\contentsline {stuchapter}{\stuchapterbox [l]{B}\hspace {1em}Annex two}{B-1}{stuchapter.B}%[nl]
+-------- cls-annex-chapters.stutoc (end) -----------
+(cls-annex-chapters.stutoc
 [1
 ]
 [1
@@ -17,10 +17,10 @@ THE: part=[] chapter=[A] section=[A.1] subsection=[A.1] subsubsection=[A.1] figu
 [1
 ]
 THE: part=[] chapter=[B] section=[B.0] subsection=[B.0] subsubsection=[B.0] figure=[B.0] subfigure=[B.0.] table=[B.0] program=[B.0] equation=[B.0]
-REF chap:m: number=[1] page=[1] anchor=[mychapter.1]
-REF ann:chap:a1: number=[A] page=[A-1] anchor=[mychapter.A]
-REF ann:sec:as: number=[A.1] page=[A-1] anchor=[mysection.A.1]
-REF ann:chap:a2: number=[B] page=[B-1] anchor=[mychapter.B]
+REF chap:m: number=[1] page=[1] anchor=[stuchapter.1]
+REF ann:chap:a1: number=[A] page=[A-1] anchor=[stuchapter.A]
+REF ann:sec:as: number=[A.1] page=[A-1] anchor=[stusection.A.1]
+REF ann:chap:a2: number=[B] page=[B-1] anchor=[stuchapter.B]
 [1
 ]
 (cls-annex-chapters.aux)

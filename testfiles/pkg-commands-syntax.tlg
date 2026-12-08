@@ -3,86 +3,96 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Unknown keys
 ============================================================
-! LaTeX Error: The key 'mypackage/include/foo' is unknown and is being ignored.
-For immediate help type H <return>.
+studium issue (error, page 1): studium/key-unknown: foo
+! Package studium Error: Unknown option 'foo' for \stuinclude, \stufigure or \stusubfigure. Valid options: label, short, width, height, base, natural.
+Type <return> to continue.
  ...                                              
 l. ...
-The module 'mypackage/include' does not have a key called 'mypackage/include/foo'.
-Check that you have spelled the key name correctly.
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-! LaTeX Error: The key 'mypackage/table/foo' is unknown and is being ignored.
+studium issue (error, page 1): studium/key-unknown: foo
+! Package studium Error: Unknown option 'foo' for the stutable environment. Valid options: label, short, firstrow, oddcol, evencol, defaultcol, contrastcol.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! LaTeX Error: The key 'studium/subfig/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/table' does not have a key called 'mypackage/table/foo'.
-Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'mypackage/subfig/foo' is unknown and is being ignored.
-For immediate help type H <return>.
- ...                                              
-l. ...
-The module 'mypackage/subfig' does not have a key called 'mypackage/subfig/foo'.
+The module 'studium/subfig' does not have a key called 'studium/subfig/foo'.
 Check that you have spelled the key name correctly.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-! LaTeX Error: The key 'mypackage/pseudocode/foo' is unknown and is being ignored.
+! LaTeX Error: The key 'studium/pseudocode/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/pseudocode' does not have a key called 'mypackage/pseudocode/foo'.
+The module 'studium/pseudocode' does not have a key called 'studium/pseudocode/foo'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'mypackage/equation/foo' is unknown and is being ignored.
+studium issue (error, page 1): studium/key-unknown: foo
+! Package studium Error: Unknown option 'foo' for the stuequation environment. Valid options: label, name.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! LaTeX Error: The key 'studium/equation*/label' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'mypackage/equation' does not have a key called 'mypackage/equation/foo'.
+The module 'studium/equation*' does not have a key called 'studium/equation*/label'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'mypackage/equation*/label' is unknown and is being ignored.
-For immediate help type H <return>.
+studium issue (error, page 1): studium/key-unknown: foo
+! Package studium Error: Unknown option 'foo' for a sectioning command (\stuchapter, \stusection, ...). Valid options: label, number, short.
+Type <return> to continue.
  ...                                              
 l. ...
-The module 'mypackage/equation*' does not have a key called 'mypackage/equation*/label'.
-Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'myreport/section/foo' is unknown and is being ignored.
-For immediate help type H <return>.
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/key-unknown: foo
+! Package studium Error: Unknown option 'foo' for \sturef or \stuseeref. Valid options: prefix.
+Type <return> to continue.
  ...                                              
 l. ...
-The module 'myreport/section' does not have a key called 'myreport/section/foo'.
-Check that you have spelled the key name correctly.
-! LaTeX Error: The key 'mypackage/ref/foo' is unknown and is being ignored.
-For immediate help type H <return>.
- ...                                              
-l. ...
-The module 'mypackage/ref' does not have a key called 'mypackage/ref/foo'.
-Check that you have spelled the key name correctly.
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
 LaTeX Warning: Hyper reference `fig:wide' on page 1 undefined on input line ....
 LaTeX Warning: Reference `fig:wide' on page 1 undefined on input line ....
 ============================================================
 ============================================================
 TEST 2: Title-page keys
 ============================================================
-! LaTeX Error: Key 'myreport/person/gender' accepts only a fixed set of choices.
+! LaTeX Error: Key 'studium-report/person/gender' accepts only a fixed set of choices.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The key 'myreport/person/gender' only accepts predefined values, and 'x' is not one of these.
-! LaTeX Error: The key 'myreport/person/id' is unknown and is being ignored.
+The key 'studium-report/person/gender' only accepts predefined values, and 'x' is not one of these.
+! LaTeX Error: The key 'studium-report/person/id' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'myreport/person' does not have a key called 'myreport/person/id'.
+The module 'studium-report/person' does not have a key called 'studium-report/person/id'.
 Check that you have spelled the key name correctly.
-! LaTeX Error: Key 'myreport/title/underline' accepts boolean values only.
+! LaTeX Error: Key 'studium-report/title/underline' accepts boolean values only.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The key 'myreport/title/underline' only accepts the values 'true' and 'false'.
-! LaTeX Error: The key 'myreport/course/foo' is unknown and is being ignored.
+The key 'studium-report/title/underline' only accepts the values 'true' and 'false'.
+! LaTeX Error: The key 'studium-report/course/foo' is unknown and is being ignored.
 For immediate help type H <return>.
  ...                                              
 l. ...
-The module 'myreport/course' does not have a key called 'myreport/course/foo'.
+The module 'studium-report/course' does not have a key called 'studium-report/course/foo'.
 Check that you have spelled the key name correctly.
 ============================================================
 ============================================================
@@ -103,8 +113,10 @@ H read as the position
 ============================================================
 [1
  <./images/wide.png (PNG copy)>] [2]
-Package mypackage Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
+studium issue (warning, page end): studium/structure-changed
+Package studium Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
 (pkg-commands-syntax.aux)
+studium: 5 error(s), 1 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package biblatex Warning: Please (re)run Biber on the file:

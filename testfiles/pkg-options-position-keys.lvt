@@ -2,15 +2,15 @@
 % are not given keep their default (h).
 \input{regression-test}
 \documentclass{article}
-\usepackage[position={figure=H, table=t}]{mypackage}
+\usepackage[position={figure=H, table=t}]{studium}
 \input{mytest-helpers}
 \makeatletter
 \begin{document}
 \START
 \TEST{Keyed position values}{%
-  \SHOWVAR{l__mypackage_position_figure_tl}
-  \SHOWVAR{l__mypackage_position_table_tl}
-  \SHOWVAR{l__mypackage_position_program_tl}
-  \SHOWVAR{l__mypackage_position_pseudocode_tl}
+  \SHOWVAR{l__studium_position_figure_tl}
+  \SHOWVAR{l__studium_position_table_tl}
+  \SHOWVAR{l__studium_position_program_tl}
+  \SHOWVAR{l__studium_position_pseudocode_tl}
 }
 \end{document}

@@ -1,27 +1,27 @@
-% cls-frontmatter-subsections: \myabstract and \myintroduction when the highest
+% cls-frontmatter-subsections: \stuabstract and \stuintroduction when the highest
 % level of the document is the subsections level.  The front matter is numbered
 % with Roman numerals, the introduction starts the arabic numbering.
 \input{regression-test}
-\documentclass{myreport}
+\documentclass{studium-report}
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{mytoc}
+\SHOWLIST{stutoc}
 \SHOWCOUNTERS
-\myabstract
+\stuabstract
 Abstract text.
 \SHOWCOUNTERS
-\mytableofcontents
+\stutableofcontents
 \SHOWCOUNTERS
-\myintroduction
+\stuintroduction
 Introduction text.
 \SHOWCOUNTERS
 \SHOWTHE
-\mysubsection[label=main]{Main subsection}
+\stusubsection[label=main]{Main subsection}
 \SHOWCOUNTERS
-\myintroduction*
+\stuintroduction*
 \SHOWCOUNTERS
-\myabstract*
+\stuabstract*
 \SHOWREF{abst}\SHOWREF{intro}
 \SHOWREF{toc}
 \SHOWFLAGS

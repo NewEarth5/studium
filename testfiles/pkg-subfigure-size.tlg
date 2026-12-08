@@ -33,7 +33,8 @@ WIDTH 145.0685pt
 ============================================================
 TEST 4: Rows: a row of 0.6 + 0.6 is too wide
 ============================================================
-Package mypackage Warning: The subfigures of row 2 of figure 'fig:rows' are 89.04932pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
+studium issue (warning, page 1): studium/sub-row-too-wide: 2
+Package studium Warning: The subfigures of row 2 of figure 'fig:rows' are 89.04932pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 WIDTH 222.62328pt (first of its row)
@@ -53,7 +54,8 @@ WIDTH 455.24411pt (first of its row)
 ============================================================
 TEST 5: Lengths and base=cm: a fraction ignores them (too wide)
 ============================================================
-Package mypackage Warning: The subfigures of row 1 of figure 'fig:abs' are 9.99754pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
+studium issue (warning, page 1): studium/sub-row-too-wide: 1
+Package studium Warning: The subfigures of row 1 of figure 'fig:abs' are 9.99754pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 WIDTH 113.81102pt (first of its row)
@@ -77,7 +79,7 @@ File: images/wide.png Graphic file (type png)
 WIDTH 341.43307pt
 ============================================================
 ============================================================
-TEST 7: Outside a mysubfig group: a fraction of the text width
+TEST 7: Outside a stusubfig group: a fraction of the text width
 ============================================================
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
@@ -86,6 +88,7 @@ WIDTH 227.62206pt (first of its row)
 ============================================================
 [3]
 (pkg-subfigure-size.aux)
+studium: 0 error(s), 2 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package biblatex Warning: Please (re)run Biber on the file:

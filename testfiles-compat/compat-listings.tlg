@@ -6,7 +6,7 @@ File: lstlang1.sty ....-..-.. v... listings language file
 (../lstmisc.sty
 File: lstmisc.sty ....-..-.. v... (Carsten Heinz)
 )
-REF code:py:hello: number=[1.1] page=[1] anchor=[myprogram.1.1]
+REF code:py:hello: number=[1.1] page=[1] anchor=[stuprogram.1.1]
 [1
 ]
 (compat-listings.aux)
