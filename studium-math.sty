@@ -54,6 +54,8 @@
 % \begin{stuequation*}[name=<name>] ... \end{stuequation*} not numbered; listed     %
 %     (without a number) when name= is given.                                       %
 % The content is set in an "aligned" environment (& aligns).                        %
+% [keys] are read only when "[" touches \begin{stuequation} (no space, no line     %
+%     break): "\begin{stuequation}\n[A,B]=AB-BA" is maths, not keys.               %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % __studium_equation {<numbered: true|false>} {<keys>}: keys label= (numbered
 % equations only) and name= (the line in the list of equations).
@@ -82,7 +84,7 @@
   \UseHook { stu/equation/before }
   \begin { equation* }
     \bool_if:nT {#1} { \__studium_object_start:nnn { stuequation } { eq } { } }
-    \begin { aligned }
+    \begin { aligned } [ c ]
 } {
     \end { aligned }
     \bool_if:nT {#1} { \tag { \thestuequation } }
@@ -98,12 +100,12 @@
   \end { equation* }
   \UseHook { stu/equation/after }
 }
-\NewDocumentEnvironment { stuequation } { O{} } {
+\NewDocumentEnvironment { stuequation } { !O{} } {
   \begin { __studium_equation } { \c_true_bool } {#1}
 } {
   \end { __studium_equation }
 }
-\NewDocumentEnvironment { stuequation* } { O{} } {
+\NewDocumentEnvironment { stuequation* } { !O{} } {
   \begin { __studium_equation } { \c_false_bool } {#1}
 } {
   \end { __studium_equation }

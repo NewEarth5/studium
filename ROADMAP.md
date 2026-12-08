@@ -118,7 +118,7 @@ page, structure and look**, with its own rules and features.
 - [ ] Position-aware references: `\sturef[where]{...}` and document-wide `ref={where=auto}` ("Figure 3 on the next page", "Figure 3 on page 12", nothing extra on the same page)
 - [ ] Cross-document references: `\sturef[doc=<name>]{...}` reads the labels of another document from its `.aux` (slides to thesis, main report to annex volume), e.g. "(thesis, Table 4.2)"
 - [ ] Equation groups: sub-equations (2a, 2b) as a key on equation environments
-- [ ] `stuequation` and `stuequation*` read `[keys]` only when the bracket touches `\begin{stuequation}` (same line, no space); a bracket after a space or line break is maths (`[A, B] = AB - BA`); l3build test for both cases. Standard `equation`, `align`, `gather` keep `\label` inside
+- [x] `stuequation` and `stuequation*` read `[keys]` only when the bracket touches `\begin{stuequation}` (same line, no space); a bracket after a space or line break is maths (`[A, B] = AB - BA`); l3build test for both cases. Standard `equation`, `align`, `gather` keep `\label` inside
 
 ---
 

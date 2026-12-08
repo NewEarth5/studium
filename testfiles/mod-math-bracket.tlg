@@ -1,0 +1,23 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Bracket touching: keys
+============================================================
+KEYS: name =Touching
+KEYS: name =Touching star
+COUNTER 1
+============================================================
+============================================================
+TEST 2: Bracket after a space: maths
+============================================================
+KEYS: name not set
+KEYS: name not set
+COUNTER 2
+============================================================
+============================================================
+TEST 3: Bracket after a line break: maths
+============================================================
+KEYS: name not set
+KEYS: name not set
+COUNTER 3
+============================================================

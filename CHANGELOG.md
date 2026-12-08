@@ -13,6 +13,15 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Equation keys only when the bracket touches (roadmap 0.8.1)
+
+- `stuequation` and `stuequation*` read `[keys]` only when `[` directly follows
+  `\begin{stuequation}` (xparse `!O{}`). A bracket after a space or a line
+  break is maths: `\begin{stuequation}` + new line + `[A, B] = AB - BA`.
+- The inner `aligned` gets an explicit `[c]`, so a formula that starts with a
+  bracket is no longer taken for its position argument (no amsmath warning).
+- New test `mod-math-bracket`.
+
 ## [0.8.0] - unreleased (branch `v0.8.0`)
 
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated

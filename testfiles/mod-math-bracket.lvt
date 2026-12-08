@@ -1,0 +1,38 @@
+% mod-math-bracket: stuequation and stuequation* read [keys] only when the
+% bracket touches \begin{...} (0.8.1). A bracket after a space or a line break
+% is maths, e.g. a commutator [A, B] = AB - BA.
+\input{regression-test}
+\documentclass{article}
+\usepackage{studium-math}
+\ExplSyntaxOn
+\AddToHook { stu/equation/before } {
+  \TYPE { KEYS:~name~\bool_if:NTF \l__studium_equation_name_bool
+    { = \l__studium_equation_name_tl } { not~set } }
+}
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{Bracket touching: keys}{%
+  \begin{stuequation}[name=Touching]
+    a = b
+  \end{stuequation}%
+  \begin{stuequation*}[name=Touching star]
+    a = b
+  \end{stuequation*}%
+  \TYPE{COUNTER \the\value{stuequation}}%
+}
+\TEST{Bracket after a space: maths}{%
+  \setbox0\vbox{\begin{stuequation} [A, B] = AB - BA\end{stuequation}}%
+  \setbox0\vbox{\begin{stuequation*} [A, B] = AB - BA\end{stuequation*}}%
+  \TYPE{COUNTER \the\value{stuequation}}%
+}
+\TEST{Bracket after a line break: maths}{%
+  \setbox0\vbox{\begin{stuequation}
+    [A, B] = AB - BA
+  \end{stuequation}}%
+  \setbox0\vbox{\begin{stuequation*}
+    [A, B] = AB - BA
+  \end{stuequation*}}%
+  \TYPE{COUNTER \the\value{stuequation}}%
+}
+\END

@@ -684,7 +684,11 @@ Pseudocode written with the commands of \pkg{clrscode3e} (\cs{li},
 \end{syntax}
 An equation, possibly on several lines aligned with \texttt{\&} and
 separated by \verb|\\|. \env{stuequation} is numbered (one number for the
-whole block); \env{stuequation*} is not.
+whole block); \env{stuequation*} is not. The keys are read only when the
+bracket touches \verb|\begin{stuequation}| (no space and no line break between
+them): a bracket after a space or a line break belongs to the formula, so
+\verb|\begin{stuequation}| followed by a new line starting with
+\verb|[A, B] = AB - BA| typesets a commutator.
 \begin{keys}
   \item[label=\meta{label}] the label \texttt{eq:}\meta{label}
     (\env{stuequation} only).

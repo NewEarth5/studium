@@ -576,6 +576,9 @@
 %     Creates an environment to write math equations.                               %
 %     You can also align equations with the '&' symbol.                             %
 %     stuequation is always numbered; stuequation* is not numbered.                 %
+%     [<keys>] is read only when "[" touches \begin{stuequation} (no space and      %
+%     no line break between them); a bracket after a space or a line break is       %
+%     part of the formula, e.g. a commutator [A, B] = AB - BA.                      %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - label=<label> (optional, stuequation only): label eq:<label>.               %
