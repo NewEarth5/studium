@@ -45,6 +45,11 @@
 %     bibliography=false (since 0.8.2, package and class, only when loading):       %
 %     no bibliography, so the module bib (biblatex, csquotes) is not loaded,        %
 %     even with modules=all; \stubibliography is then an error.                     %
+%     figure={svg=auto|true|false} (since 0.8.2, only when loading): the svg        %
+%     package (.svg images) only when wanted: true always, false never              %
+%     (an .svg image is an error), auto (default) when the previous compile         %
+%     included an .svg image (a line in the .aux file); the first compile that      %
+%     meets one shows a placeholder and asks for a rerun (latexmk does it).         %
 %     A module marked ! is left out (since 0.8.0): modules={!chem, !bib} loads      %
 %     every module but chem and bib. The items are read in order; a list that       %
 %     starts with ! starts from all; modules={floats, math, !table} loads figure    %
@@ -58,11 +63,11 @@
 %       caption, float (placement H), subcaption.                                   %
 %     - studium-floats: figure + table.                                             %
 %     - studium-figure: \stuinclude, \stufigure, stusubfig, \stusubfigure;          %
-%       adjustbox, graphicx, svg.                                                   %
+%       adjustbox, graphicx, svg (only for .svg images, figure={svg=}).             %
 %     - studium-table: stutable, stusubtab, stusubtable; multirow, tabularx.        %
 %     - studium-code: \stuincludeprogram, \stuprogram, stupseudocode;               %
 %       tcolorbox (minted).                                                         %
-%     - studium-math: stuequation; amsmath, bbm, upgreek.                           %
+%     - studium-math: stuequation; amsmath.                                         %
 %     - studium-refs: \sturef, \stuseeref; zref-clever, zref-xr.                    %
 %     - studium-bib: bibliography categories; biblatex, csquotes.                   %
 %     - studium-units: values and units; siunitx.                                   %
@@ -78,9 +83,9 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Every package loaded by studium has a package (and class) option with its     %
-%     name: adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,  %
+%     name: adjustbox, amsmath, babel, biblatex, bookmark, caption, csquotes,       %
 %     enumitem, float, fontenc, geometry, graphicx, hyperref, mhchem, minted,       %
-%     multirow, siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl,       %
+%     multirow, siunitx, subcaption, svg, tabularx, tcolorbox, xurl,                %
 %     xcolor, zref-clever.                                                          %
 %       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}     %
 %       \documentclass[geometry={margin=2cm}]{studium-report}                       %

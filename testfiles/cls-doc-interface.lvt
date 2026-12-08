@@ -71,15 +71,15 @@
 \TEST{Package options (manual section 4)}{%
   \DOCKEYS{studium}{modules, bibliography, lang, paths, position, toc, size, units,
     figure, table, floats, code, bib, ref,
-    adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,
+    adjustbox, amsmath, babel, biblatex, bookmark, caption, csquotes,
     enumitem, float, fontenc, geometry, graphicx, hyperref, mhchem, minted,
-    multirow, siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl,
+    multirow, siunitx, subcaption, svg, tabularx, tcolorbox, xurl,
     xcolor, zref-clever}%
   \DOCKEYS{studium/paths}{images, code, sources}%
   \DOCKEYS{studium/position}{figure, table, program, pseudocode}%
   \DOCKEYS{studium/toc}{depth, annexdepth, bibdepth}%
   \DOCKEYS{studium/size}{base, gap, figure, subfigure, program}%
-  \DOCKEYS{studium/module/figure}{position, size, subsize, path}%
+  \DOCKEYS{studium/module/figure}{position, size, subsize, path, svg}%
   \DOCKEYS{studium/module/table}{position}%
   \DOCKEYS{studium/module/floats}{position}%
   \DOCKEYS{studium/module/code}{position, size, path}%

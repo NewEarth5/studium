@@ -347,14 +347,14 @@
 %                                                  % (default: none, as typed)      %
 % <package>={<options>}                            % options of a loaded package:   %
 %                                                  % adjustbox, amsmath, babel,     %
-%                                                  % bbm, biblatex, bookmark,       %
+%                                                  % biblatex, bookmark,            %
 %                                                  % caption, csquotes, enumitem,   %
 %                                                  % float, fontenc, geometry,      %
 %                                                  % graphicx,                      %
 %                                                  % hyperref, mhchem, minted,      %
 %                                                  % multirow, siunitx, subcaption, %
 %                                                  % svg,                           %
-%                                                  % tabularx, tcolorbox, upgreek,  %
+%                                                  % tabularx, tcolorbox,           %
 %                                                  % xurl, xcolor, zref-clever      %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \stusetup{<keys>} sets the same keys after loading.  A package key there          %
@@ -513,6 +513,38 @@
 \keys_define:nn { studium / bibliography } {
   value.bool_set:N = \l__studium_bibliography_bool ,
 }
+% figure={svg=auto|true|false}: the svg package (for .svg images) only when needed
+% (0.8.2).  auto: loaded when the previous compile included an .svg image (the
+% line \providecommand\studium@svgimages{} in the .aux file); the first compile
+% shows a placeholder and asks for a rerun.  Only when loading.
+\tl_new:N \l__studium_svg_tl
+\tl_set:Nn \l__studium_svg_tl { auto }
+\bool_new:N \g__studium_svg_bool
+\ior_new:N \g__studium_svg_ior
+\keys_define:nn { studium / svg } {
+  value.choices:nn = { auto , true , false }
+    { \tl_set_eq:NN \l__studium_svg_tl \l_keys_choice_tl } ,
+}
+% \__studium_svg_if_wanted:T {<code>}: svg=true, or svg=auto and the .aux file
+% of the previous compile says that an .svg image was included.
+\cs_new_protected:Npn \__studium_svg_if_wanted:T #1 {
+  \str_case:VnF \l__studium_svg_tl {
+    { true } {#1}
+    { false } { }
+  } {
+    \bool_set_false:N \l_tmpa_bool
+    \ior_open:NnT \g__studium_svg_ior { \c_sys_jobname_str .aux } {
+      \ior_str_map_inline:Nn \g__studium_svg_ior {
+        \str_if_in:nnT {##1} { studium@svgimages } {
+          \bool_set_true:N \l_tmpa_bool
+          \ior_map_break:
+        }
+      }
+      \ior_close:N \g__studium_svg_ior
+    }
+    \bool_if:NT \l_tmpa_bool {#1}
+  }
+}
 \keys_define:nn { studium } {
   lang.code:n = {
     \bool_if:NTF \g__studium_loaded_bool {
@@ -614,9 +646,9 @@
 % command of the package (\hypersetup, ...), or give an error if it has none.
 \clist_new:N \l__studium_package_load_clist
 \clist_set:Nn \l__studium_package_load_clist {
-  fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
+  fontenc, adjustbox, amsmath, babel, biblatex, caption, enumitem,
   float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
-  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
+  subcaption, svg, tabularx, tcolorbox, csquotes, xurl, xcolor,
   zref-clever
 }
 \prop_const_from_keyval:Nn \c__studium_package_setup_prop {
@@ -658,9 +690,9 @@
   }
 }
 \clist_map_inline:nn {
-  fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
+  fontenc, adjustbox, amsmath, babel, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
+  siunitx, subcaption, svg, tabularx, tcolorbox, xurl, xcolor,
   zref-clever
 } {
   \tl_new:c { l__studium_package_ #1 _tl }
@@ -671,7 +703,7 @@
 % Module settings: <module>={<keys>}, as a load option or with \stusetup,
 % gathers the settings of one module (the same variables as the keys paths,
 % position and size above, which set several modules at once):
-%   figure={position=, size={...}, subsize={...}, path=}
+%   figure={position=, size={...}, subsize={...}, path=, svg=}
 %   table={position=}
 %   floats={position=}                    (figure and table)
 %   code={position=<p> or {program=, pseudocode=}, size={...}, path=}
@@ -701,6 +733,14 @@
   size.code:n = \__studium_size_option:n { figure = {#1} } ,
   subsize.code:n = \__studium_size_option:n { subfigure = {#1} } ,
   path.tl_set:N = \l__studium_path_images_tl ,
+  svg.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \studium_error:nnnn { studium } { option-load-only } { figure={svg} } {#1}
+    } {
+      \keys_set:nn { studium / svg } { value = {#1} }
+    }
+  } ,
+  svg.default:n = true ,
 }
 \keys_define:nn { studium / module / table } {
   position.code:n = \__studium_position_store:nn { table } {#1} ,
@@ -766,7 +806,7 @@
   docs.code:n = { \prop_put_from_keyval:Nn \l__studium_ref_docs_prop {#1} } ,
 }
 \studium_keys_unknown:nnn { studium / module / figure }
-  { figure={...} } { position , size , subsize , path }
+  { figure={...} } { position , size , subsize , path , svg }
 \studium_keys_unknown:nnn { studium / module / table }
   { table={...} } { position }
 \studium_keys_unknown:nnn { studium / module / floats }
@@ -898,25 +938,25 @@
   core = { fontenc , babel , hyperref , bookmark , xurl , xcolor } ,
   main = { enumitem , geometry } ,
   floatbase = { caption , float , subcaption } ,
-  figure = { adjustbox , graphicx , svg } ,
+  figure = { adjustbox , graphicx } ,
   table = { multirow , tabularx } ,
   code = { tcolorbox } ,
-  math = { amsmath , bbm , upgreek } ,
+  math = { amsmath } ,
   bib = { biblatex , csquotes } ,
   units = { siunitx } ,
   chem = { mhchem } ,
   refs = { zref-clever , zref-xr } ,
 }
 \clist_const:Nn \c__studium_package_prepare_clist {
-  fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
+  fontenc, adjustbox, amsmath, babel, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
+  siunitx, subcaption, svg, tabularx, tcolorbox, xurl, xcolor,
   zref-clever, zref-xr
 }
 \clist_const:Nn \c__studium_package_order_clist {
-  fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
+  fontenc, adjustbox, amsmath, babel, biblatex, caption, enumitem,
   float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
-  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
+  subcaption, svg, tabularx, tcolorbox, csquotes, xurl, xcolor,
   zref-clever, zref-xr
 }
 % The defaults of studium for each package.
@@ -979,6 +1019,12 @@
   }
   \clist_if_in:NnT \l__studium_load_needed_clist { tcolorbox } {
     \clist_put_right:Nn \l__studium_load_needed_clist { minted }
+  }
+  % svg with the module figure, when wanted (key svg=).
+  \clist_if_in:nnT {#1} { figure } {
+    \__studium_svg_if_wanted:T {
+      \clist_put_right:Nn \l__studium_load_needed_clist { svg }
+    }
   }
   % babel or polyglossia already loaded by the document: no babel from studium.
   \seq_if_in:NnF \g__studium_load_done_seq { babel } {

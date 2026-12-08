@@ -26,7 +26,6 @@ TEST 3: Required packages are loaded
 adjustbox: loaded
 amsmath: loaded
 babel: loaded
-bbm: loaded
 biblatex: loaded
 bookmark: loaded
 caption: loaded
@@ -39,10 +38,8 @@ hyperref: loaded
 mhchem: loaded
 multirow: loaded
 subcaption: loaded
-svg: loaded
 tabularx: loaded
 tcolorbox: loaded
-upgreek: loaded
 xurl: loaded
 xcolor: loaded
 minted: loaded

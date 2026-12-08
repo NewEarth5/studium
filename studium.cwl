@@ -202,7 +202,7 @@ name=
 #keyvals:\usepackage/studium#c,\stusetup
 units=#SI,imperial,none
 siunitx={%<options%>}
-figure={%<position=,size=,subsize=,path=%>}
+figure={%<position=,size=,subsize=,path=,svg=%>}
 table={%<position=%>}
 floats={%<position=%>}
 code={%<position=,size=,path=%>}

@@ -15,6 +15,23 @@ Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
 from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
 merged in, and its section is removed from `ROADMAP.md`.
 
+### svg, bbm and upgreek only when needed (roadmap 0.8.2)
+
+- The svg package is no longer always loaded with the figures: new figure
+  setting `figure={svg=auto|true|false}` (only when loading). `auto`
+  (default) loads svg when the previous compile included an `.svg` image:
+  `\stuinclude` of an `.svg` file writes `\providecommand\studium@svgimages{}`
+  to the `.aux` file at the end of the document. The first compile shows a
+  placeholder and gives the warning `svg-rerun` ("Rerun to get the svg
+  images", which latexmk follows). `true` always loads it, `false` never
+  (an `.svg` image is then the error `svg-off`). `svg={...}` stays the
+  options of the svg package.
+- bbm and upgreek are no longer loaded by `studium-math` (studium uses
+  neither): load them yourself. Their keys `bbm=` and `upgreek=` are gone.
+  mhchem stays with `studium-chem`; chemmacros is not loaded yet.
+- New tests `pkg-svg` and `testfiles-multirun/pkg-svg-rerun`; `pkg-include`
+  uses `figure={svg=true}`.
+
 ### Bibliography folder (roadmap 0.8.2)
 
 - `paths={sources=...}` and `bib={path=...}` take folders: every `.bib` file

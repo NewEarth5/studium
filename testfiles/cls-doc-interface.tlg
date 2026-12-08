@@ -136,7 +136,6 @@ studium/ref: ok
 studium/adjustbox: ok
 studium/amsmath: ok
 studium/babel: ok
-studium/bbm: ok
 studium/biblatex: ok
 studium/bookmark: ok
 studium/caption: ok
@@ -155,7 +154,6 @@ studium/subcaption: ok
 studium/svg: ok
 studium/tabularx: ok
 studium/tcolorbox: ok
-studium/upgreek: ok
 studium/xurl: ok
 studium/xcolor: ok
 studium/zref-clever: ok
@@ -178,6 +176,7 @@ studium/module/figure/position: ok
 studium/module/figure/size: ok
 studium/module/figure/subsize: ok
 studium/module/figure/path: ok
+studium/module/figure/svg: ok
 studium/module/table/position: ok
 studium/module/floats/position: ok
 studium/module/code/position: ok

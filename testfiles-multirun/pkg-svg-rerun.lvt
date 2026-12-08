@@ -1,0 +1,18 @@
+% pkg-svg-rerun: svg=auto (0.8.2) over several compiles: the first compile
+% that includes an .svg image writes \providecommand\studium@svgimages{} to
+% the .aux file, so the next compiles load svg and include the image.
+\input{regression-test}
+\documentclass{article}
+\usepackage{studium}
+\input{mytest-helpers}
+\makeatletter
+\begin{document}
+\START
+\TEST{svg loaded from the second compile on}{%
+  \@ifpackageloaded{svg}{\TYPE{svg loaded}}{\TYPE{svg not loaded}}%
+}
+\TEST{The image}{%
+  \setbox0\hbox{\stuinclude[width=2cm]{plot.svg}}%
+  \TYPE{width \the\wd0}%
+}
+\end{document}

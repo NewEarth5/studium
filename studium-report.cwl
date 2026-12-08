@@ -99,7 +99,7 @@ name=
 #keyvals:\documentclass/studium-report#c
 modules={%<list%>}
 bibliography#true,false
-figure={%<position=,size=,subsize=,path=%>}
+figure={%<position=,size=,subsize=,path=,svg=%>}
 table={%<position=%>}
 floats={%<position=%>}
 code={%<position=,size=,path=%>}

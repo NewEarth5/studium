@@ -3,6 +3,7 @@
 \input{regression-test}
 \documentclass{studium-report}
 \usepackage{siunitx}
+\usepackage{bbm, upgreek}% no longer loaded by studium (0.8.2)
 \input{mytest-helpers}
 \begin{document}
 \START

@@ -5,10 +5,8 @@ TEST 1: Packages loaded
 ============================================================
 PACKAGE amsmath
 PACKAGE babel
-PACKAGE bbm
 PACKAGE bookmark
 PACKAGE hyperref
-PACKAGE upgreek
 PACKAGE xurl
 PACKAGE xcolor
 ============================================================

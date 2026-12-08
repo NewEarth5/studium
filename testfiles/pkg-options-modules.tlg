@@ -36,7 +36,7 @@ TEST 3: Errors
 studium issue (error, page 1): studium/key-unknown: postion
 ! Package studium Error: Unknown option 'postion' for figure={...}. Did you
 (studium)                mean 'position'? Valid options: position, size,
-(studium)                subsize, path.
+(studium)                subsize, path, svg.
 Type <return> to continue.
  ...                                              
 l. ...

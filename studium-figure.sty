@@ -113,8 +113,11 @@
     }
     \filename@parse {#3}
     \str_if_eq:eeTF { \filename@ext } { svg } {
+      \bool_gset_true:N \g__studium_svg_used_bool
       % svg keeps the proportions by itself (its option distort=false).
-      \tl_set:Nn \l__studium_size_tmp_tl { \includesvg }
+      \cs_if_exist:NTF \includesvg
+        { \tl_set:Nn \l__studium_size_tmp_tl { \includesvg } }
+        { \tl_set:Nn \l__studium_size_tmp_tl { \__studium_include_nosvg:w } }
     } {
       \tl_set:Nn \l__studium_size_tmp_tl { \includegraphics }
       \int_compare:nNnT { \clist_count:N \l__studium_include_clist } = { 2 } {
@@ -138,6 +141,29 @@
 \msg_new:nnn { studium } { image-not-found } {
   Image~'#1'~not~found~in~the~images~folder~'#2'~(option~
   paths={images=...}):~a~placeholder~is~shown.
+}
+% An .svg image without the svg package (svg=auto: loaded from the next
+% compile on, which the line written in the .aux file asks for; svg=false: an
+% error).  The images folder is in the file name.
+\msg_new:nnn { studium } { svg-rerun } {
+  The~svg~package~(for~the~image~'#1')~is~loaded~from~the~next~compile~on~
+  (figure={svg=auto}):~a~placeholder~is~shown.~Rerun~to~get~the~svg~images.
+}
+\msg_new:nnn { studium } { svg-off } {
+  The~image~'#1'~needs~the~svg~package,~which~figure={svg=false}~leaves~out:~a~
+  placeholder~is~shown.~Remove~svg=false~or~use~a~PDF~or~PNG~image.
+}
+\cs_new_protected:Npn \__studium_include_nosvg:w [#1] #2 {
+  \str_if_eq:VnTF \l__studium_svg_tl { false }
+    { \studium_error:nnn { studium } { svg-off } {#2} }
+    { \studium_warning:nnn { studium } { svg-rerun } {#2} }
+  \__studium_include_missing:n {#2}
+}
+\bool_new:N \g__studium_svg_used_bool
+\AddToHook { enddocument / afterlastpage } {
+  \bool_if:NT \g__studium_svg_used_bool {
+    \iow_now:Nn \@mainaux { \providecommand \studium@svgimages { } }
+  }
 }
 \cs_new_protected:Npn \__studium_include_missing:n #1 {
   \fbox { \ttfamily \small missing~image:~\tl_to_str:n {#1} }

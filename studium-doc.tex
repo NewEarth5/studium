@@ -262,13 +262,13 @@ With \pkg{studium-report}, a module the class needs (\pkg{figure},
     & fontenc, babel, hyperref, bookmark, xurl, xcolor \\
   \pkg{studium-floats} & group: \pkg{figure} and \pkg{table} & \\
   \pkg{studium-figure} & \cs{stuinclude}, \cs{stufigure}, \env{stusubfig},
-    \cs{stusubfigure} & adjustbox, graphicx, svg, caption, float, subcaption \\
+    \cs{stusubfigure} & adjustbox, graphicx, svg (only for .svg images), caption, float, subcaption \\
   \pkg{studium-table} & \env{stutable}, \env{stusubtab}, \env{stusubtable}
     & multirow, tabularx, caption, float, subcaption \\
   \pkg{studium-code} & \cs{stuincludeprogram}, \cs{stuprogram},
     \env{stupseudocode} & tcolorbox, minted, clrscode3e, caption, float,
     subcaption \\
-  \pkg{studium-math} & \env{stuequation} & amsmath, bbm, upgreek \\
+  \pkg{studium-math} & \env{stuequation} & amsmath \\
   \pkg{studium-refs} & \cs{sturef}, \cs{stuseeref} & zref-clever, zref-xr \\
   \pkg{studium-bib} & bibliography by category & biblatex, csquotes \\
   \pkg{studium-units} & values and units & siunitx \\
@@ -374,9 +374,18 @@ is loaded, and an unknown key in it is an error.
 }
 \end{code}
 \begin{keys}
-  \item[figure=\{position=, size=, subsize=, path=\}] placement of figures,
+  \item[figure=\{position=, size=, subsize=, path=, svg=\}] placement of figures,
     default size of figures and of subfigures (section~\ref{sec:sizes}),
     images folder (as \texttt{paths=\{images=...\}}).
+    \texttt{svg=auto|true|false}: the \pkg{svg} package, needed for
+    \texttt{.svg} images, is only loaded when wanted\since{0.8.2}:
+    \texttt{true} always, \texttt{false} never (an \texttt{.svg} image is
+    then an error), \texttt{auto} (default) when the previous compile
+    included an \texttt{.svg} image (it leaves a line in the \texttt{.aux}
+    file). With \texttt{auto}, the first compile that meets an
+    \texttt{.svg} image shows a placeholder and asks for a rerun, which
+    latexmk and Overleaf do by themselves. Only when loading
+    (\texttt{svg=\{...\}} alone stays the options of the \pkg{svg} package).
   \item[table=\{position=\}] placement of tables.
   \item[floats=\{position=\}] placement of figures and tables.
   \item[code=\{position=, size=, path=\}] placement of programs and
@@ -395,11 +404,11 @@ The other modules have no settings yet.
 \subsection{Options of the loaded packages}\label{sec:package-keys}
 
 Every package loaded by studium has a key of the same name: \opt{adjustbox},
-\opt{amsmath}, \opt{babel}, \opt{bbm}, \opt{biblatex}, \opt{bookmark},
+\opt{amsmath}, \opt{babel}, \opt{biblatex}, \opt{bookmark},
 \opt{caption}, \opt{csquotes}, \opt{enumitem}, \opt{float}, \opt{fontenc},
 \opt{geometry}, \opt{graphicx}, \opt{hyperref}, \opt{mhchem},
 \opt{minted}, \opt{multirow}, \opt{siunitx}, \opt{subcaption}, \opt{svg},
-\opt{tabularx}, \opt{tcolorbox}, \opt{upgreek}, \opt{xurl}, \opt{xcolor},
+\opt{tabularx}, \opt{tcolorbox}, \opt{xurl}, \opt{xcolor},
 \opt{zref-clever}.
 \begin{code}
 \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}
