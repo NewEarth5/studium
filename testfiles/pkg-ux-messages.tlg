@@ -4,9 +4,7 @@ Don't change this file in any respect.
 TEST 1: Unknown options: closest valid option
 ============================================================
 studium issue (error, page 1): studium/key-unknown: widht
-! Package studium Error: Unknown option 'widht' for \stuinclude, \stufigure or
-(studium)                \stusubfigure. Did you mean 'width'? Valid options:
-(studium)                label, short, width, height, base, natural.
+! Package studium Error: Unknown option 'widht' for \stuinclude, \stufigure or \stusubfigure. Did you mean 'width'? Valid options: label, short, width, height, base, natural.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -17,9 +15,7 @@ If that doesn't work, type X <return> to quit.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 studium issue (error, page 1): studium/key-unknown: sytem
-! Package studium Error: Unknown option 'sytem' for \stuqty. Did you mean
-(studium)                'system'? Valid options: system, display,
-(studium)                precision, difference, siunitx, uncertainty.
+! Package studium Error: Unknown option 'sytem' for \stuqty. Did you mean 'system'? Valid options: system, display, precision, difference, siunitx, uncertainty.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -28,8 +24,7 @@ Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 QTY [] {5} {\metre }
 studium issue (error, page 1): studium/key-unknown: symbl
-! Package studium Error: Unknown option 'symbl' for \stuvalue. Did you mean
-(studium)                'symbol'? Valid options: uncertainty, symbol, name.
+! Package studium Error: Unknown option 'symbl' for \stuvalue. Did you mean 'symbol'? Valid options: uncertainty, symbol, name.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -37,9 +32,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: prefx
-! Package studium Error: Unknown option 'prefx' for \sturef or \stuseeref. Did
-(studium)                you mean 'prefix'? Valid options: prefix, name,
-(studium)                capitalise, where, doc.
+! Package studium Error: Unknown option 'prefx' for \sturef or \stuseeref. Did you mean 'prefix'? Valid options: prefix, name, capitalise, where, doc.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -48,9 +41,7 @@ Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 LaTeX Warning: Reference `fig:a' on page 1 undefined on input line ....
 studium issue (error, page 1): studium/key-unknown: zzzzzz
-! Package studium Error: Unknown option 'zzzzzz' for \stuinclude, \stufigure
-(studium)                or \stusubfigure. Valid options: label, short,
-(studium)                width, height, base, natural.
+! Package studium Error: Unknown option 'zzzzzz' for \stuinclude, \stufigure or \stusubfigure. Valid options: label, short, width, height, base, natural.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -64,8 +55,7 @@ File: images/wide.png Graphic file (type png)
 TEST 2: Empty file names
 ============================================================
 studium issue (error, page 1): studium/argument-empty: \stuinclude
-! Package studium Error: The file name of \stuinclude is empty: the command is
-(studium)                left out.
+! Package studium Error: The file name of \stuinclude is empty: the command is left out.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -73,8 +63,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/argument-empty: \stuincludeprogram
-! Package studium Error: The file name of \stuincludeprogram is empty: the
-(studium)                command is left out.
+! Package studium Error: The file name of \stuincludeprogram is empty: the command is left out.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -82,8 +71,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/argument-empty: \stuincludeprogram
-! Package studium Error: The language of \stuincludeprogram is empty: the
-(studium)                command is left out.
+! Package studium Error: The language of \stuincludeprogram is empty: the command is left out.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -95,9 +83,7 @@ If that doesn't work, type X <return> to quit.
 TEST 3: Missing files: placeholder
 ============================================================
 studium issue (error, page 1): studium/image-not-found: missing.png
-! Package studium Error: Image 'missing.png' not found in the images folder
-(studium)                'images/' (option paths={images=...}): a
-(studium)                placeholder is shown.
+! Package studium Error: Image 'missing.png' not found in the images folder 'images/' (option paths={images=...}): a placeholder is shown.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -105,9 +91,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/program-not-found: missing.py
-! Package studium Error: Program file 'missing.py' not found in the code
-(studium)                folder 'code/' (option paths={code=...}): a
-(studium)                placeholder is shown.
+! Package studium Error: Program file 'missing.py' not found in the code folder 'code/' (option paths={code=...}): a placeholder is shown.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -119,9 +103,7 @@ If that doesn't work, type X <return> to quit.
 TEST 4: Invalid sizes
 ============================================================
 studium issue (error, page 1): studium/size-invalid: abc
-! Package studium Error: Invalid size 'abc' (width): a size is a number (a
-(studium)                fraction of the text width, 0.5) or a length (5cm,
-(studium)                0.3\linewidth). 0.5 is used.
+! Package studium Error: Invalid size 'abc' (width): a size is a number (a fraction of the text width, 0.5) or a length (5cm, 0.3\linewidth). 0.5 is used.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -131,9 +113,7 @@ If that doesn't work, type X <return> to quit.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 studium issue (error, page 1): studium/size-invalid: wide
-! Package studium Error: Invalid size 'wide' (height): a size is a number (a
-(studium)                fraction of the text height, 0.5) or a length (5cm,
-(studium)                0.3\linewidth). 0.5 is used.
+! Package studium Error: Invalid size 'wide' (height): a size is a number (a fraction of the text height, 0.5) or a length (5cm, 0.3\linewidth). 0.5 is used.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -155,16 +135,13 @@ NUM [] {2}
 TEST 6: Undefined references: suggestions
 ============================================================
 studium issue (warning, page 1): studium/ref-suggest: intro
-Package studium Warning: Reference 'intro' is undefined. Did you mean
-(studium)                \sturef{chap:intro}?
+Package studium Warning: Reference 'intro' is undefined. Did you mean \sturef{chap:intro}?
 LaTeX Warning: Hyper reference `intro' on page 1 undefined on input line ....
 studium issue (warning, page 1): studium/ref-suggest: figg:wide
-Package studium Warning: Reference 'figg:wide' is undefined. Did you mean
-(studium)                \sturef{fig:wide}?
+Package studium Warning: Reference 'figg:wide' is undefined. Did you mean \sturef{fig:wide}?
 LaTeX Warning: Reference `figg:wide' on page 1 undefined on input line ....
 studium issue (warning, page 1): studium/ref-suggest: xyz:wide
-Package studium Warning: Reference 'xyz:wide' is undefined. Did you mean
-(studium)                \sturef{fig:wide}?
+Package studium Warning: Reference 'xyz:wide' is undefined. Did you mean \sturef{fig:wide}?
 LaTeX Warning: Reference `xyz:wide' on page 1 undefined on input line ....
 LaTeX Warning: Reference `xyz:other' on page 1 undefined on input line ....
 LaTeX Warning: Reference `fig:nothing' on page 1 undefined on input line ....
@@ -193,10 +170,7 @@ LINE []
 TEST 8: Unknown option of stuprogram: reported once
 ============================================================
 studium issue (error, page 1): studium/key-unknown: numcl
-! Package studium Error: Unknown option 'numcl' for \stuprogram or
-(studium)                \stuincludeprogram. Did you mean 'numcol'? Valid
-(studium)                options: label, short, width, base, bgcol,
-(studium)                framecol, numcol, numbgcol, numwidth, minted.
+! Package studium Error: Unknown option 'numcl' for \stuprogram or \stuincludeprogram. Did you mean 'numcol'? Valid options: label, short, width, base, bgcol, framecol, numcol, numbgcol, numwidth, minted.
 Type <return> to continue.
  ...                                              
 l. ...

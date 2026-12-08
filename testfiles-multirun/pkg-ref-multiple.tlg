@@ -619,8 +619,7 @@ l. ...
 TEST 4: Unknown labels
 ============================================================
 studium issue (warning, page 1): studium/ref-suggest: fig:x
-Package studium Warning: Reference 'fig:x' is undefined. Did you mean
-(studium)                \sturef{fig:a}?
+Package studium Warning: Reference 'fig:x' is undefined. Did you mean \sturef{fig:a}?
 LaTeX Warning: Reference `fig:x' on page A-1 undefined on input line ....
 > \box...=
 \hbox(6.9011+0.0)x10.85846
@@ -631,8 +630,7 @@ LaTeX Warning: Reference `fig:x' on page A-1 undefined on input line ....
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 studium issue (warning, page 1): studium/ref-suggest: fig:x
-Package studium Warning: Reference 'fig:x' is undefined. Did you mean
-(studium)                \sturef{fig:a}?
+Package studium Warning: Reference 'fig:x' is undefined. Did you mean \sturef{fig:a}?
 LaTeX Warning: Reference `fig:x' on page A-1 undefined on input line ....
 > \box...=
 \hbox(6.9011+1.94397)x77.95319

@@ -4,9 +4,7 @@ Don't change this file in any respect.
 TEST 1: Unknown keys
 ============================================================
 studium issue (error, page 1): studium/key-unknown: foo
-! Package studium Error: Unknown option 'foo' for \stuinclude, \stufigure or
-(studium)                \stusubfigure. Valid options: label, short, width,
-(studium)                height, base, natural.
+! Package studium Error: Unknown option 'foo' for \stuinclude, \stufigure or \stusubfigure. Valid options: label, short, width, height, base, natural.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -17,9 +15,7 @@ If that doesn't work, type X <return> to quit.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 studium issue (error, page 1): studium/key-unknown: foo
-! Package studium Error: Unknown option 'foo' for the stutable environment.
-(studium)                Valid options: label, short, firstrow, oddcol,
-(studium)                evencol, defaultcol, contrastcol.
+! Package studium Error: Unknown option 'foo' for the stutable environment. Valid options: label, short, firstrow, oddcol, evencol, defaultcol, contrastcol.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -41,8 +37,7 @@ l. ...
 The module 'studium/pseudocode' does not have a key called 'studium/pseudocode/foo'.
 Check that you have spelled the key name correctly.
 studium issue (error, page 1): studium/key-unknown: foo
-! Package studium Error: Unknown option 'foo' for the stuequation environment.
-(studium)                Valid options: label, name, sub.
+! Package studium Error: Unknown option 'foo' for the stuequation environment. Valid options: label, name, sub.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -50,8 +45,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: label
-! Package studium Error: Unknown option 'label' for the stuequation*
-(studium)                environment. It takes no options.
+! Package studium Error: Unknown option 'label' for the stuequation* environment. It takes no options.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -59,9 +53,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: foo
-! Package studium Error: Unknown option 'foo' for a sectioning command
-(studium)                (\stuchapter, \stusection, ...). Valid options:
-(studium)                label, number, short.
+! Package studium Error: Unknown option 'foo' for a sectioning command (\stuchapter, \stusection, ...). Valid options: label, number, short.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -69,8 +61,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: foo
-! Package studium Error: Unknown option 'foo' for \sturef or \stuseeref. Valid
-(studium)                options: prefix, name, capitalise, where, doc.
+! Package studium Error: Unknown option 'foo' for \sturef or \stuseeref. Valid options: prefix, name, capitalise, where, doc.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -123,7 +114,7 @@ H read as the position
 ============================================================
 [1
  <./images/wide.png (PNG copy)>] [2]
-studium issue (warning, page 3): studium/structure-changed
+studium issue (warning, page end): studium/structure-changed
 Package studium Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
 (pkg-commands-syntax.aux)
 studium: 6 error(s), 1 warning(s) (lines 'studium issue' above).

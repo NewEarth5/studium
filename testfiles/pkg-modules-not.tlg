@@ -18,10 +18,7 @@ modules={all, !units} -> [floats,figure,table,columns,data,code,math,theorem,ref
 TEST 3: Unknown
 ============================================================
 studium issue (error, page 1): studium/module-unknown: chemistry
-! Package studium Error: Unknown module 'chemistry' in modules={...}. Use all
-(studium)                or floats, figure, table, columns, data, code,
-(studium)                math, theorem, refs, bib, units, chem, glossary,
-(studium)                callout, check, title, contrib.
+! Package studium Error: Unknown module 'chemistry' in modules={...}. Use all or floats, figure, table, columns, data, code, math, theorem, refs, bib, units, chem, glossary, callout, check, title, contrib.
 Type <return> to continue.
  ...                                              
 l. ...

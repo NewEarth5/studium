@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \NeedsTeXFormat{LaTeX2e}[2024-06-01]
-\ProvidesPackage{studium-core}[2026/12/07 V0.8.0 studium: core (keys, messages, words, structure, sizes)]
+\ProvidesPackage{studium-core}[2026/12/08 V0.8.0 studium: core (keys, messages, words, structure, sizes)]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% NAMING CONVENTIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1787,8 +1787,11 @@
     }
   }
 }
+% Found after the last page: the issue is recorded with the page "end" (the
+% page counter there depends on the LaTeX version).
 \cs_new_protected:Npn \__studium_structure_changed: {
-  \studium_warning:nn { studium } { structure-changed }
+  \studium_issue:nnn { warning } { studium / structure-changed } { end }
+  \msg_warning:nn { studium } { structure-changed }
 }
 \hook_gput_code:nnn { enddocument/afterlastpage } { studium } {
   \__studium_structure_check:
