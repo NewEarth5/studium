@@ -140,7 +140,7 @@ page, structure and look**, with its own rules and features.
   - [x] List the new messages in documentation.txt
 
 - [x] Issue core in `studium-core`: `\__stu_issue:nnn {<kind>}{<text>}{<page>}` used by every module to report problems (log only until 0.8.8); one shared "did you mean" function (edit distance) for keys, labels and later values, symbols, people and series
-- [ ] Performance script in `perf/`: load time of `studium` with all modules and compile time of the demos, recorded each version
+- [x] Performance script in `perf/`: load time of `studium` with all modules and compile time of the demos, recorded each version
 
 ### Report class
 

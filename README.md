@@ -63,7 +63,7 @@ See "Modules" in the user manual.
 | `support/` | files copied next to every test (images, code, bibliography, helper macros) |
 | `studium-doc.tex` | the user manual (`l3build doc studium-doc`) |
 | `demo/` | one demo document per command (`mydemo.sty` formats them) |
-| `perf/` | compile-time / number-of-runs benchmark |
+| `perf/` | load and compile time per version (`perf.py`, results in `perf/results/`), whole-report benchmark (`report.py`) |
 | `l3build-normalise.lua` | makes the test logs independent of TeX Live/MiKTeX, the OS and minted's version |
 | `.github/workflows/` | continuous integration |
 
@@ -77,7 +77,8 @@ l3build check -c build         # only the quick single-run tests
 l3build check -c config-multirun cls-annex-long   # one test (give its configuration)
 l3build saveall                # regenerate every expected result
 l3build doc                    # build the user manual and the demos
-python3 perf/perf.py .         # benchmark (needs perf/report.tex)
+python3 perf/perf.py --record  # load and demo times of this version
+python3 perf/report.py .       # whole-report benchmark (needs perf/report.tex)
 ```
 
 ### Where the reference results come from

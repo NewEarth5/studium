@@ -277,7 +277,16 @@ always the code that produced the result.
 
 ## 5. Benchmark
 
-`perf/perf.py <folder with the .sty/.cls>` copies `perf/report.tex` (not in
+`python3 perf/perf.py` (from the repository root) measures the load time of
+`studium` with every module, of each module alone and of `studium-report`
+(an empty document, minus an empty `article`), and the time of one LaTeX
+run of every demo; each value is the median of `--reps` runs (default 5).
+Run it once per version with `--record`: the result goes to
+`perf/results/<version>.json` (with the TeX version and the machine name),
+and `python3 perf/perf.py --compare 0.8.0 0.8.1` shows the change. Compare
+only results from the same machine.
+
+`perf/report.py <folder with the .sty/.cls>` copies `perf/report.tex` (not in
 the repository: put a copy of your report there) into a clean folder,
 creates placeholder images and a bibliography, and compiles until every
 auxiliary file is stable. It reports the number of LaTeX and biber runs,

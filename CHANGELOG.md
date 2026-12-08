@@ -80,6 +80,12 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   (with the uncertainty) replace `\valnum`, `\valunit` and
   `\val[uncertainty]`, which are removed. `\stuqty` keeps
   `uncertainty=<number>`; an unknown key of `\val` now names `\val` alone.
+- **Performance script** (roadmap 0.8.0): `perf/perf.py` measures the
+  load time of studium, of each module and of the class, and one run of
+  every demo; `--record` keeps the result in `perf/results/<version>.json`,
+  `--compare A B` compares two versions. First record: 0.8.0 (TeX Live
+  2023, cloud machine). The former report benchmark is now
+  `perf/report.py` and copies every `studium*.sty`.
 - **Issue core** (roadmap 0.8.0): `\studium_issue:nnn {<kind>}{<text>}{<page>}`
   records every problem (`\g_studium_issues_seq`) and writes a line
   "studium issue (<kind>, page <n>): ..." to the log; `\studium_error:nn...`

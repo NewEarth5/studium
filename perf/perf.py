@@ -1,113 +1,136 @@
 #!/usr/bin/env python3
-"""Compile-time / run-count benchmark for report.tex.
+# Copyright (C) 2026 Alexandre Lindsey -- LPPL 1.3c or later (see README.md).
+"""Load and compile time of studium, recorded once per version.
 
-Usage: perf.py <version-dir> [--engine pdflatex] [--reps 3]
+Usage (from the repository root):
+    python3 perf/perf.py [--reps 5] [--engine pdflatex] [--no-demos] [--record]
 
-For each repetition a *clean* build directory is created (assets + the
-.sty/.cls of the version + report.tex) and the document is compiled the way
-a user (or latexmk) would: run LaTeX, run biber when the .bcf changed, and
-repeat until every auxiliary file (.aux, TOC/LoF/LoT files, .bbl) is stable
-and LaTeX no longer asks for a rerun.
+Measures, with the .sty/.cls of the repository (TEXINPUTS points at it):
+  * load time: an empty article with \\usepackage{studium} (every module),
+    with each module alone, and an empty studium-report document; the time
+    of a document that only loads article is subtracted ("load" column);
+  * compile time of every demo (demo/*.tex), one LaTeX run each after a
+    first run that fills the caches (minted, svg).
+Each time is the median of --reps runs (wall clock).
 
-Reported per version:
-  * number of LaTeX runs + biber runs until fixed point
-  * wall time of the first run (cold: includes Inkscape SVG conversion)
-  * wall time of a single warm run (everything cached)
-  * total wall time to a finished PDF
-  * LaTeX errors / warnings in the final log, undefined refs, pages
+--record writes the result to perf/results/<version>.json (the version of
+studium.sty), so that the versions can be compared:
+    python3 perf/perf.py --compare 0.8.0 0.8.1
 """
-import argparse, hashlib, os, re, shutil, subprocess, sys, time, json
+import argparse, glob, json, os, re, shutil, statistics, subprocess, sys, tempfile, time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-AUX_EXT = [".aux", ".stutoc", ".stulof", ".stulot", ".stulop", ".stuloe", ".bbl", ".toc"]
-
-
-def digest(base):
-    h = hashlib.sha1()
-    for ext in AUX_EXT:
-        p = base + ext
-        if os.path.exists(p):
-            with open(p, "rb") as f:
-                h.update(ext.encode() + f.read())
-    return h.hexdigest()
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS = os.path.join(ROOT, "perf", "results")
+MODULES = ["core", "floatbase", "floats", "figure", "table", "code", "math", "refs",
+           "bib", "units", "chem", "columns", "data", "theorem", "glossary",
+           "callout", "check", "title", "contrib"]
 
 
-def bcf_digest(base):
-    p = base + ".bcf"
-    return hashlib.sha1(open(p, "rb").read()).hexdigest() if os.path.exists(p) else None
+def version():
+    text = open(os.path.join(ROOT, "studium.sty"), encoding="utf8").read()
+    m = re.search(r"\\ProvidesPackage\{studium\}\[(\S+) V(\S+)", text)
+    return (m.group(2), m.group(1)) if m else ("unknown", "")
 
 
-def run(cmd, cwd):
+def env():
+    e = dict(os.environ)
+    sep = ";" if os.name == "nt" else ":"
+    paths = [ROOT, os.path.join(ROOT, "demo"), os.path.join(ROOT, "support")]
+    e["TEXINPUTS"] = sep.join(["."] + paths) + sep
+    return e
+
+
+def run_latex(engine, workdir, name):
     t = time.perf_counter()
-    p = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    return time.perf_counter() - t, p.returncode, p.stdout.decode("utf8", "replace")
+    p = subprocess.run([engine, "-interaction=nonstopmode", "-shell-escape", name],
+                       cwd=workdir, env=env(), stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT)
+    return time.perf_counter() - t, p.returncode
 
 
-def build(version_dir, engine, workdir, maxruns=10):
-    if os.path.exists(workdir):
-        shutil.rmtree(workdir)
-    os.makedirs(workdir)
-    subprocess.run([sys.executable, os.path.join(HERE, "make_assets.py"), workdir],
-                   check=True, stdout=subprocess.DEVNULL)
-    for f in ("studium.sty", "studium-report.cls"):
-        shutil.copy(os.path.join(version_dir, f), workdir)
-    shutil.copy(os.path.join(HERE, "report.tex"), workdir)
-    base = os.path.join(workdir, "report")
-    latex = [engine, "-interaction=nonstopmode", "-shell-escape", "report.tex"]
-    times, biber_times, runs, biber_runs = [], [], 0, 0
-    prev, prev_bcf = None, None
-    while runs < maxruns:
-        t, rc, out = run(latex, workdir)
-        times.append(t)
-        runs += 1
-        log = open(base + ".log", encoding="utf8", errors="replace").read()
-        bcf = bcf_digest(base)
-        did_biber = False
-        if bcf is not None and bcf != prev_bcf:
-            bt, _, _ = run(["biber", "--quiet", "report"], workdir)
-            biber_times.append(bt)
-            biber_runs += 1
-            prev_bcf = bcf
-            did_biber = True
-        cur = digest(base)
-        rerun = re.search(r"Rerun to get|Please rerun|rerun LaTeX|Please \(re\)run", log)
-        if cur == prev and not rerun and not did_biber:
-            break
-        prev = cur
-    log = open(base + ".log", encoding="utf8", errors="replace").read()
-    errors = re.findall(r"^! .*", log, re.M)
-    warnings = re.findall(r"^(?:LaTeX|Package|Class) \S* ?Warning: .*", log, re.M)
-    undef = len(re.findall(r"undefined", " ".join(warnings)))
-    pages = re.search(r"Output written on .*?\((\d+) pages", log)
-    # one extra warm run, timed on its own
-    warm, _, _ = run(latex, workdir)
-    return {
-        "runs": runs, "biber_runs": biber_runs,
-        "first_run_s": round(times[0], 2),
-        "warm_run_s": round(warm, 2),
-        "total_s": round(sum(times) + sum(biber_times), 2),
-        "errors": len(errors), "error_samples": sorted(set(errors))[:8],
-        "warnings": len(warnings), "undefined_refs": undef,
-        "pages": int(pages.group(1)) if pages else None,
-        "run_times": [round(x, 2) for x in times],
-    }
+def median_time(engine, workdir, name, reps):
+    run_latex(engine, workdir, name)                     # warm the caches
+    return statistics.median(run_latex(engine, workdir, name)[0] for _ in range(reps))
+
+
+def load_times(engine, reps, workdir):
+    docs = {"(article only)": r"\documentclass{article}",
+            "studium (all)": r"\documentclass{article}\usepackage{studium}",
+            "studium-report": r"\documentclass{studium-report}"}
+    for m in MODULES:
+        docs["studium-" + m] = r"\documentclass{article}\usepackage{studium-%s}" % m
+    times = {}
+    for i, (label, preamble) in enumerate(docs.items()):
+        name = "load%02d.tex" % i
+        with open(os.path.join(workdir, name), "w") as f:
+            f.write(preamble + "\n\\begin{document}x\\end{document}\n")
+        times[label] = median_time(engine, workdir, name, reps)
+    base = times.pop("(article only)")
+    return {k: round(v - base, 3) for k, v in times.items()}, round(base, 3)
+
+
+def demo_times(engine, reps, workdir):
+    for d in ("images", "code", "sources"):
+        src = os.path.join(ROOT, "support", d)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(workdir, d), dirs_exist_ok=True)
+    times = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, "demo", "demo-*.tex"))):
+        name = os.path.basename(path)
+        shutil.copy(path, workdir)
+        times[name[:-4]] = round(median_time(engine, workdir, name, reps), 3)
+    return times
+
+
+def show(result):
+    print("studium %s (%s), %s, median of %d runs" %
+          (result["version"], result["date"], result["engine"], result["reps"]))
+    print(result.get("tex", ""))
+    print("\nLoad time (s, minus an empty article: %.3f s)" % result["article_s"])
+    for k, v in result["load_s"].items():
+        print("  %-22s %7.3f" % (k, v))
+    if result.get("demos_s"):
+        print("\nDemos, one run (s)")
+        for k, v in result["demos_s"].items():
+            print("  %-28s %7.3f" % (k, v))
+        print("  %-28s %7.3f" % ("total", sum(result["demos_s"].values())))
+
+
+def compare(a, b):
+    ra, rb = (json.load(open(os.path.join(RESULTS, v + ".json"))) for v in (a, b))
+    print("%-30s %8s %8s %7s" % ("", a, b, "change"))
+    for part in ("load_s", "demos_s"):
+        for k in ra.get(part, {}):
+            if k in rb.get(part, {}):
+                x, y = ra[part][k], rb[part][k]
+                pct = (y - x) / x * 100 if x else 0
+                print("%-30s %8.3f %8.3f %+6.0f%%" % (k, x, y, pct))
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("version_dir")
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--engine", default="pdflatex")
-    ap.add_argument("--reps", type=int, default=3)
-    ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--reps", type=int, default=5)
+    ap.add_argument("--no-demos", action="store_true")
+    ap.add_argument("--record", action="store_true")
+    ap.add_argument("--compare", nargs=2, metavar=("OLD", "NEW"))
     a = ap.parse_args()
-    vd = os.path.abspath(a.version_dir)
-    results = []
-    for i in range(a.reps):
-        wd = os.path.join(HERE, "build", os.path.basename(vd) + f"-{a.engine}-{i}")
-        results.append(build(vd, a.engine, wd))
-    r = results[0]
-    summary = dict(r)
-    for k in ("first_run_s", "warm_run_s", "total_s"):
-        vals = sorted(x[k] for x in results)
-        summary[k] = vals[len(vals) // 2]          # median
-    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    if a.compare:
+        compare(*a.compare)
+        sys.exit(0)
+    ver, date = version()
+    with tempfile.TemporaryDirectory() as wd:
+        load, article = load_times(a.engine, a.reps, wd)
+        demos = {} if a.no_demos else demo_times(a.engine, max(1, a.reps // 2), wd)
+    tex = subprocess.run([a.engine, "--version"], stdout=subprocess.PIPE,
+                         text=True).stdout.split("\n")[0]
+    result = {"version": ver, "date": date, "engine": a.engine, "tex": tex,
+              "machine": os.uname().nodename if hasattr(os, "uname") else "",
+              "reps": a.reps,
+              "article_s": article, "load_s": load, "demos_s": demos}
+    show(result)
+    if a.record:
+        os.makedirs(RESULTS, exist_ok=True)
+        out = os.path.join(RESULTS, ver + ".json")
+        json.dump(result, open(out, "w"), indent=2)
+        print("\nRecorded in", os.path.relpath(out, ROOT))
