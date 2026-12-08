@@ -154,16 +154,18 @@
 %       declared is an error, and so is any other character (text values are        %
 %       not allowed). Declaring a name again warns and replaces it.                 %
 %     \stuvalues{<file>}: reads a file of \stuvalue lines (the values file).        %
-%     \val[<keys>]{<name>} (number and unit), \valnum, \valunit, \valname,          %
-%       \valsymbol (in math): recall a value; \val[uncertainty]{g} shows its        %
-%       uncertainty.                                                                %
+%     \val[<keys>]{<name>}: recall a value (number and unit); keys num (the         %
+%       number only), unit (the unit only), name (the name), pm (with the           %
+%       uncertainty) (since 0.8.0, replacing \valnum, \valunit and                  %
+%       \val[uncertainty]). \valname and \valsymbol (in math) give the name and     %
+%       the symbol.                                                                 %
 %     Keys of \stuqty and \val:                                                     %
 %     - system=<SI|imperial|<system>|none>: overrides the option units=;            %
 %     - display=converted|original|both (both: converted, then the original in      %
 %       parentheses);                                                               %
 %     - precision=<figures>: rounds to that many significant figures;               %
 %     - difference: a temperature difference (no offset);                           %
-%     - uncertainty (\val) or uncertainty=<number> (\stuqty): shows +-;             %
+%     - uncertainty=<number> (\stuqty only): shows +- (\val: key pm);               %
 %     - siunitx={<options>}: options of \qty.                                       %
 %     Rounding: a converted or computed number keeps the significant figures of     %
 %     the number typed (5 -> 1, 5.00 -> 3); with an uncertainty, it is rounded      %

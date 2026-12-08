@@ -15,8 +15,6 @@ TEST 1: Package commands (manual sections 6 to 16)
 \stuvalue: ok
 \stuvalues: ok
 \val: ok
-\valnum: ok
-\valunit: ok
 \valname: ok
 \valsymbol: ok
 \stunewunitsystem: ok
@@ -220,6 +218,15 @@ studium/qty/siunitx: ok
 studium/value/uncertainty: ok
 studium/value/symbol: ok
 studium/value/name: ok
+studium/val/num: ok
+studium/val/unit: ok
+studium/val/name: ok
+studium/val/pm: ok
+studium/val/system: ok
+studium/val/display: ok
+studium/val/precision: ok
+studium/val/difference: ok
+studium/val/siunitx: ok
 studium/unitsystem/offset: ok
 ============================================================
 ============================================================

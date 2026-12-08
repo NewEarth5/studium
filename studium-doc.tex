@@ -759,7 +759,7 @@ option \opt{units} of the document, or of the key \opt{system}.
 \begin{syntax}
 \textbackslash stuvalue\oarg{keys}\marg{name}\marg{number or expression}\marg{unit}
 \textbackslash stuvalues\marg{file}
-\textbackslash val\oarg{keys}\marg{name} \ \textbackslash valnum\oarg{keys}\marg{name} \ \textbackslash valunit\oarg{keys}\marg{name}
+\textbackslash val\oarg{keys}\marg{name}
 \textbackslash valname\marg{name} \ \textbackslash valsymbol\marg{name}
 \end{syntax}
 \cs{stuvalue} declares a value. Its keys are
@@ -771,9 +771,11 @@ that is not declared is an error, and so is any other character (values are
 numbers, not text). Declaring a name again warns and replaces it.
 \cs{stuvalues} reads a file of \cs{stuvalue} lines (a values file).
 
-\cs{val} recalls the number and the unit, \cs{valnum} the number,
-\cs{valunit} the unit, \cs{valname} the name and \cs{valsymbol} the symbol
-(in math). \verb|\val[uncertainty]{g}| shows the uncertainty.
+\cs{val} recalls the number and the unit; with the key \opt{num} only the
+number (\verb|\val[num]{g}|), with \opt{unit} only the unit, with
+\opt{name} the name; \opt{pm} also shows the uncertainty
+(\verb|\val[pm]{g}|).\since{0.8.0} \cs{valname} gives the name and
+\cs{valsymbol} the symbol (in math).
 
 \subsection{Keys of \cs{stuqty} and \cs{val}}
 \begin{keys}
@@ -783,8 +785,9 @@ numbers, not text). Declaring a name again warns and replaces it.
     quantity, then the original in parentheses.
   \item[precision=\meta{figures}] rounds to that many significant figures.
   \item[difference] a temperature difference (converted without offset).
-  \item[uncertainty] (\cs{val}) or \texttt{uncertainty=}\meta{number}
-    (\cs{stuqty}): shows $\pm$ the uncertainty.
+  \item[uncertainty=\meta{number}] (\cs{stuqty}) shows $\pm$ the
+    uncertainty; \cs{val} uses \opt{pm} and the uncertainty of the value.
+  \item[num, unit, name, pm] (\cs{val}) see above.
   \item[siunitx=\marg{options}] options of \cs{qty}.
 \end{keys}
 
@@ -825,7 +828,7 @@ In the new system, \meta{number in target} $=$ \meta{number} $\times$
   {g}{9.81}{\metre\per\second\squared}
 \stuvalue[symbol=m]{m}{2.50}{\kilogram}
 \stuvalue[symbol=F]{F}{m * g}{\newton}
-The \valname{g} $\valsymbol{g} = \val[uncertainty]{g}$ gives
+The \valname{g} $\valsymbol{g} = \val[pm]{g}$ gives
 $\valsymbol{F} = \val{F}$ (\val[system=imperial]{F}).
 
 \DeclareSIUnit\dyne{dyn}

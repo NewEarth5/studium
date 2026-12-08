@@ -110,7 +110,7 @@ page, structure and look**, with its own rules and features.
   - [x] Rename files, `\stu...` commands, keys, messages, hooks, colours (`studium-...`), internals (`\__studium_...`), counters
   - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix
   - [x] Update tests, demos, `.cwl` files, README and CHANGELOG
-  - [ ] One `\val[<keys>]{<name>}` with `num`, `unit`, `name`, `pm` replaces `\valnum`, `\valunit`, `\val[uncertainty]`
+  - [x] One `\val[<keys>]{<name>}` with `num`, `unit`, `name`, `pm` replaces `\valnum`, `\valunit`, `\val[uncertainty]`
   - [ ] Minimum LaTeX raised to 2024-06 (TeX Live 2024, current MiKTeX); the "Oldest LaTeX" CI job moves to TeX Live 2024
 
 - [x] Create the files of [Bundle layout](#bundle-layout-after-080) (each module is filled in the version that brings its features)

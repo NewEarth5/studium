@@ -15,8 +15,8 @@ If that doesn't work, type X <return> to quit.
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-! Package studium Error: Unknown option 'sytem' for \stuqty or \val. Did you
-(studium)                mean 'system'? Valid options: system, display,
+! Package studium Error: Unknown option 'sytem' for \stuqty. Did you mean
+(studium)                'system'? Valid options: system, display,
 (studium)                precision, difference, siunitx, uncertainty.
 Type <return> to continue.
  ...                                              

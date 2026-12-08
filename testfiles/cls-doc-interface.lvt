@@ -36,7 +36,7 @@
 \TEST{Package commands (manual sections 6 to 16)}{%
   \DOCCOMMANDS{stusetup, stuinclude, stufigure, stusubfigure,
     stuprogram, stuincludeprogram, sturef, stuseeref,
-    stuqty, stuvalue, stuvalues, val, valnum, valunit, valname, valsymbol,
+    stuqty, stuvalue, stuvalues, val, valname, valsymbol,
     stunewunitsystem, stulenmax, stulenmin, stucleantext, stucleanline,
     stucleanfirstline, stucurrentacyear, stuhighestsec}%
 }
@@ -99,6 +99,8 @@
   \DOCKEYS{studium/qty}{system, display, precision, difference, uncertainty,
     siunitx}%
   \DOCKEYS{studium/value}{uncertainty, symbol, name}%
+  \DOCKEYS{studium/val}{num, unit, name, pm, system, display, precision,
+    difference, siunitx}%
   \DOCKEYS{studium/unitsystem}{offset}%
 }
 \TEST{Class options and keys (manual section 17)}{%

@@ -45,11 +45,11 @@
 }
 \TEST{Decimal comma}{%
   \stuvalue{h}{9,81}{\metre}
-  \valnum{h}
+  \val[num]{h}
   \stuqty{2,50}{\metre}
   \stuqty[system=imperial]{9,81}{\metre}
   \stuvalue{k}{max(1,2)}{\metre}
-  \valnum{k}
+  \val[num]{k}
 }
 \TEST{Undefined references: suggestions}{%
   \sturef{intro}

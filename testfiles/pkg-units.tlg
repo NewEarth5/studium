@@ -83,6 +83,26 @@ l. ...
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
+> \box...=
+\hbox(4.3045+1.94397)x18.91205
+.\T1/cmr/m/n/10 g
+.\T1/cmr/m/n/10 r
+.\T1/cmr/m/n/10 a
+.\kern-0.27771
+.\T1/cmr/m/n/10 v
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+! Package studium Error: Unknown option 'uncertainty' for \val. Valid options:
+(studium)                num, unit, name, pm, system, display, precision,
+(studium)                difference, siunitx.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+QTY [] {9.81} {\metre \per \second \squared }
 ============================================================
 ============================================================
 TEST 8: Values file

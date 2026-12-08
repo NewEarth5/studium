@@ -49,12 +49,13 @@
 %     of values declared before and the functions of \fpeval; it keeps the fewest  %
 %     significant figures of the values it uses.                                    %
 % \stuvalues{<file>}: reads a file of \stuvalue (the values file).                  %
-% \val[<keys>]{<name>}, \valnum, \valunit, \valname, \valsymbol: recall a value.   %
+% \val[<keys>]{<name>}, \valname, \valsymbol: recall a value; keys num, unit,     %
+%     name (show only that), pm (show the uncertainty) and those of \stuqty.       %
 % \stunewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}:      %
 %     a unit system: the units converted into it, unit by unit.                     %
 % Keys of \stuqty and \val: system=<name|none>, display=converted|original|both,   %
 %     precision=<figures>, difference (temperature difference: no offset),         %
-%     uncertainty (\val: show it; \stuqty: uncertainty=<number>),                 %
+%     uncertainty=<number> (\stuqty only),                                         %
 %     siunitx={<options of \qty>}.                                                  %
 % A converted or computed number is rounded to the significant figures of the      %
 % number typed; a number shown as typed is not rounded (unless precision=).        %
@@ -375,8 +376,31 @@
   uncertainty .default:n = { } ,
 }
 \studium_keys_unknown:nnn { studium / qty }
-  { \iow_char:N \\stuqty~or~\iow_char:N \\val }
+  { \iow_char:N \\stuqty }
   { system , display , precision , difference , siunitx , uncertainty }
+% The keys of \val: those of \stuqty (but uncertainty) and what to show:
+% num (the number), unit (the unit), name (the name), pm (the uncertainty,
+% with the number and the unit).  Without num, unit or name: number and unit.
+\tl_new:N \l__studium_val_mode_tl
+\keys_define:nn { studium / val } {
+  system .code:n = \keys_set:nn { studium / qty } { system = {#1} } ,
+  display .code:n = \keys_set:nn { studium / qty } { display = {#1} } ,
+  precision .code:n = \keys_set:nn { studium / qty } { precision = {#1} } ,
+  difference .code:n = \keys_set:nn { studium / qty } { difference = {#1} } ,
+  difference .default:n = true ,
+  siunitx .code:n = \keys_set:nn { studium / qty } { siunitx = {#1} } ,
+  num .code:n = \tl_set:Nn \l__studium_val_mode_tl { num } ,
+  num .value_forbidden:n = true ,
+  unit .code:n = \tl_set:Nn \l__studium_val_mode_tl { unit } ,
+  unit .value_forbidden:n = true ,
+  name .code:n = \tl_set:Nn \l__studium_val_mode_tl { name } ,
+  name .value_forbidden:n = true ,
+  pm .code:n = \bool_set_true:N \l__studium_qty_showunc_bool ,
+  pm .value_forbidden:n = true ,
+}
+\studium_keys_unknown:nnn { studium / val }
+  { \iow_char:N \\val }
+  { num , unit , name , pm , system , display , precision , difference , siunitx }
 \cs_new_protected:Npn \__studium_qty_keys:n #1 {
   \tl_set_eq:NN \l__studium_qty_system_tl \l__studium_units_tl
   \tl_set:Nn \l__studium_qty_display_tl { converted }
@@ -687,31 +711,35 @@
     \prg_return_false:
   }
 }
-% \val[<keys>]{<name>} (\qty), \valnum (\num), \valunit (\unit).
-\cs_new_protected:Npn \__studium_val:nnN #1#2#3 {
+% \val[<keys>]{<name>}: \qty (number and unit), or \num (num), \unit (unit),
+% the name (name); pm shows the uncertainty of the value.
+\cs_new_protected:Npn \__studium_val:nn #1#2 {
   \prop_if_exist:cTF { g__studium_value_ #2 _prop } {
     \group_begin:
-      \__studium_qty_keys:n {#1}
-      \tl_if_blank:VT \l__studium_qty_uncertainty_tl {
+      \__studium_qty_keys:n { }
+      \tl_set:Nn \l__studium_val_mode_tl { qty }
+      \keys_set:nn { studium / val } {#1}
+      \str_if_eq:VnTF \l__studium_val_mode_tl { name } {
+        \prop_item:cn { g__studium_value_ #2 _prop } { name }
+      } {
         \tl_set:Ne \l__studium_qty_uncertainty_tl
           { \prop_item:cn { g__studium_value_ #2 _prop } { uncertainty } }
-      }
-      \use:e {
-        \exp_not:N \__studium_qty:nnnnN
-          { \prop_item:cn { g__studium_value_ #2 _prop } { number } }
-          { \prop_item:cn { g__studium_value_ #2 _prop } { unit } }
-          { \exp_not:V \l__studium_qty_uncertainty_tl }
-          { \prop_item:cn { g__studium_value_ #2 _prop } { figures } }
-          \exp_not:N #3
+        \use:e {
+          \exp_not:N \__studium_qty:nnnnN
+            { \prop_item:cn { g__studium_value_ #2 _prop } { number } }
+            { \prop_item:cn { g__studium_value_ #2 _prop } { unit } }
+            { \exp_not:V \l__studium_qty_uncertainty_tl }
+            { \prop_item:cn { g__studium_value_ #2 _prop } { figures } }
+            \exp_not:c { \str_case:Vn \l__studium_val_mode_tl
+              { { qty } { qty } { num } { num } { unit } { unit } } }
+        }
       }
     \group_end:
   } {
     \msg_error:nnn { studium } { value-unknown } {#2}
   }
 }
-\NewDocumentCommand \val { O{} m } { \__studium_val:nnN {#1} {#2} \qty }
-\NewDocumentCommand \valnum { O{} m } { \__studium_val:nnN {#1} {#2} \num }
-\NewDocumentCommand \valunit { O{} m } { \__studium_val:nnN {#1} {#2} \unit }
+\NewDocumentCommand \val { O{} m } { \__studium_val:nn {#1} {#2} }
 \NewDocumentCommand \valname { m } {
   \__studium_value_get:nnT {#1} { name } { \tl_use:N \l__studium_units_tmpa_tl }
 }

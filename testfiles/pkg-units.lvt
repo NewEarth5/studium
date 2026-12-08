@@ -64,16 +64,18 @@
   \stuvalue{v}{sqrt(2 * g * 1.50)}{\metre\per\second}
   \stuvalue{n}{3}{}
   \val{g}
-  \val[uncertainty]{g}
+  \val[pm]{g}
   \val{F}
   \val{v}
-  \valnum{F}
-  \valunit{F}
+  \val[num]{F}
+  \val[unit]{F}
   \val[system=imperial]{F}
-  \val[system=imperial,uncertainty]{g}
+  \val[system=imperial,pm]{g}
   \val[precision=4]{g}
   \SHOWTEXT{\valname{g}}
   \SHOWTEXT{\valsymbol{g}}
+  \SHOWTEXT{\val[name]{g}}
+  \val[uncertainty]{g}
 }
 \TEST{Values file}{%
   \stuvalues{units-values.tex}

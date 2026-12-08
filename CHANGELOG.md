@@ -72,6 +72,11 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   packages it needs; the options go to the first module loaded (a later
   module warns and ignores its own: use `\stusetup`).
 - A command of a module that is not loaded is an error naming the module.
+- **One `\val`** (roadmap 0.8.0, "Naming"): `\val[num]{g}` (the number),
+  `\val[unit]{g}` (the unit), `\val[name]{g}` (the name) and `\val[pm]{g}`
+  (with the uncertainty) replace `\valnum`, `\valunit` and
+  `\val[uncertainty]`, which are removed. `\stuqty` keeps
+  `uncertainty=<number>`; an unknown key of `\val` now names `\val` alone.
 - **Module settings** (roadmap 0.8.0): `<module>={...}` as a load option or
   with `\stusetup` gathers the settings of one module:
   `figure={position=, size=, subsize=, path=}`, `table={position=}`,

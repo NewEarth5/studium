@@ -12,10 +12,10 @@ once, by name, and recalled anywhere.}
 \stuqty[<keys>]{<number>}{<siunitx unit>}
 \stuvalue[uncertainty=<n>, symbol=<math>, name=<text>]{<name>}{<number or expression>}{<unit>}
 \stuvalues{<file>}                       % a file of \stuvalue
-\val[<keys>]{<name>}  \valnum{<name>}  \valunit{<name>}  \valname{<name>}  \valsymbol{<name>}
+\val[<keys>]{<name>}  \val[num]{<name>}  \val[unit]{<name>}  \val[name]{<name>}  \val[pm]{<name>}  \valsymbol{<name>}
 \stunewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=<n>]}, ...}
 keys: system=<name|none>, display=converted|original|both, precision=<figures>,
-      difference, uncertainty (=<n> for \stuqty), siunitx={<options>}
+      difference, siunitx={<options>}; \stuqty: uncertainty=<n>; \val: num, unit, name, pm
 \end{demosyntax}
 \begin{itemize}
   \item The unit is a siunitx unit (\verb|\kilo\metre\per\hour|); each
@@ -44,7 +44,7 @@ a rise of \stuqty[system=imperial, difference]{5.0}{\degreeCelsius};
   {g}{9.81}{\metre\per\second\squared}
 \stuvalue[symbol=m]{m}{2.50}{\kilogram}
 \stuvalue[symbol=F]{F}{m * g}{\newton}
-The \valname{g} $\valsymbol{g} = \val[uncertainty]{g}$ gives
+The \valname{g} $\valsymbol{g} = \val[pm]{g}$ gives
 $\valsymbol{F} = \val{F}$ (\val[system=imperial]{F}).
 \end{demo}
 \begin{demo}
