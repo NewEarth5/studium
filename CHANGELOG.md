@@ -9,7 +9,12 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
-## [0.8.1] - unreleased (branch `v0.8.1`)
+## [0.8.2] - unreleased (branch `v0.8.2`)
+
+Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
+from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
+
+## [0.8.1] - unreleased (branch `v0.8.1`, incomplete)
 
 Standard floats and references (roadmap 0.8.1).
 

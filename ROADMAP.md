@@ -101,24 +101,17 @@ page, structure and look**, with its own rules and features.
 
 ---
 
-## 0.8.1 Standard floats and references
+## 0.8.1 Standard floats and references (rest)
+
+Open items of 0.8.1, carried into 0.8.2 (they wait for decisions).
 
 ### Package
 
 - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix (from 0.8.0: floats and equations here, sectioning in 0.8.2)
 - [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
 - [ ] Standard `\listoffigures`, `\listoftables`, list of listings
-- [x] Equations on the standard `equation` counter (`\eqref` and `align` work)
 - [ ] Reference names from the counter (`\@currentcounter`), labels kept as typed
-- [x] `studium-refs` built on zref-clever (replaces cleveref); `\sturef` a thin wrapper around `\zcref`; `labelhook` so every `\label` is also a zref label
 - [ ] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content
-- [x] Multiple references and ranges for every reference type: `\sturef{a,b,c}` gives "Figures 2, 4 and 5", consecutive ones "Figures 2 to 4", mixed types grouped ("Figure 2 and Table 1")
-- [x] Reference names set once: `ref={name=full|abbrev, capitalise=true|false|start}` ("Figure 3", "Fig. 3"), non-breaking space, per-command override
-- [x] `\Sturef{...}` at the start of a sentence: capitalised and never abbreviated
-- [x] Position-aware references: `\sturef[where]{...}` and document-wide `ref={where=auto}` ("Figure 3 on the next page", "Figure 3 on page 12", nothing extra on the same page)
-- [x] Cross-document references: `\sturef[doc=<name>]{...}` reads the labels of another document from its `.aux` (slides to thesis, main report to annex volume), e.g. "(thesis, Table 4.2)"
-- [x] Equation groups: sub-equations (2a, 2b) as a key on equation environments
-- [x] `stuequation` and `stuequation*` read `[keys]` only when the bracket touches `\begin{stuequation}` (same line, no space); a bracket after a space or line break is maths (`[A, B] = AB - BA`); l3build test for both cases. Standard `equation`, `align`, `gather` keep `\label` inside
 
 ---
 
