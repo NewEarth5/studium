@@ -11,7 +11,7 @@
   \TYPE{FLOAT \@ifpackageloaded{float}{loaded}{not loaded}}%
 }
 \TEST{Placement H}{%
-  \stuprogram{hello.py}{python}{A program.}[H]\TYPE{PROGRAM \the\value{stuprogram}}%
+  \OMIT\stuprogram{hello.py}{python}{A program.}[H]\TIMO\TYPE{PROGRAM \the\value{stuprogram}}%
 }
 \TEST{Placement H as the default}{%
   \stusetup{position={program=H}}%

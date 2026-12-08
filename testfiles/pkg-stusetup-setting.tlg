@@ -36,9 +36,7 @@ VAR l__studium_path_code_tl=[code/]
 TEST 5: unknown key
 ============================================================
 studium issue (error, page 1): studium/key-unknown: postion
-! Package studium Error: Unknown option 'postion' for figure={...}. Did you
-(studium)                mean 'position'? Valid options: position, size,
-(studium)                subsize, path, svg.
+! Package studium Error: Unknown option 'postion' for figure={...}. Did you mean 'position'? Valid options: position, size, subsize, path, svg.
 Type <return> to continue.
  ...                                              
 l. ...

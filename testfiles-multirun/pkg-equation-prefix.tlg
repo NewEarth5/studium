@@ -10,9 +10,7 @@ Don't change this file in any respect.
 TEST 1: Starred with name
 ============================================================
 studium issue (error, page 1): studium/equation-star-name: Not listed
-! Package studium Error: stuequation* is not numbered and never listed:
-(studium)                name=Not listed is ignored (use stuequation to list
-(studium)                it).
+! Package studium Error: stuequation* is not numbered and never listed: name=Not listed is ignored (use stuequation to list it).
 Type <return> to continue.
  ...                                              
 l. ...

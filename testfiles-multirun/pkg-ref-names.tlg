@@ -417,9 +417,7 @@ l. ...
 The key 'studium/module/ref/name' only accepts predefined values, and 'short'
 is not one of these.
 studium issue (error, page 1): studium/key-unknown: nmae
-! Package studium Error: Unknown option 'nmae' for ref={...}. Did you mean
-(studium)                'name'? Valid options: name, capitalise, where,
-(studium)                docs.
+! Package studium Error: Unknown option 'nmae' for ref={...}. Did you mean 'name'? Valid options: name, capitalise, where, docs.
 Type <return> to continue.
  ...                                              
 l. ...

@@ -21,8 +21,7 @@ l. ...
 TEST 2: style after loading
 ============================================================
 studium issue (error, page 1): studium/option-load-only: bib/style
-! Package studium Error: The option 'bib/style' can only be given when studium
-(studium)                is loaded: 'numeric' is ignored.
+! Package studium Error: The option 'bib/style' can only be given when studium is loaded: 'numeric' is ignored.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -34,9 +33,7 @@ If that doesn't work, type X <return> to quit.
 TEST 3: missing file
 ============================================================
 studium issue (warning, page 1): studium/bib-not-found: missing.bib
-Package studium Warning: The bibliography file 'missing.bib' was not found
-(studium)                (set the files with paths={sources=<files>}): its
-(studium)                entries are missing.
+Package studium Warning: The bibliography file 'missing.bib' was not found (set the files with paths={sources=<files>}): its entries are missing.
 ============================================================
 [1
 ]

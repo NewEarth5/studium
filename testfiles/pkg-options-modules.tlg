@@ -34,9 +34,7 @@ VAR l__studium_units_tl=[imperial]
 TEST 3: Errors
 ============================================================
 studium issue (error, page 1): studium/key-unknown: postion
-! Package studium Error: Unknown option 'postion' for figure={...}. Did you
-(studium)                mean 'position'? Valid options: position, size,
-(studium)                subsize, path, svg.
+! Package studium Error: Unknown option 'postion' for figure={...}. Did you mean 'position'? Valid options: position, size, subsize, path, svg.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -44,9 +42,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: programm
-! Package studium Error: Unknown option 'programm' for code={position={...}}.
-(studium)                Did you mean 'program'? Valid options: program,
-(studium)                pseudocode.
+! Package studium Error: Unknown option 'programm' for code={position={...}}. Did you mean 'program'? Valid options: program, pseudocode.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -54,9 +50,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/position-invalid: x
-! Package studium Error: Invalid float placement 'x' (position={table=...}): a
-(studium)                placement is made of the letters h, t, b, p, H and
-(studium)                !. The previous value 'htbp' is kept.
+! Package studium Error: Invalid float placement 'x' (position={table=...}): a placement is made of the letters h, t, b, p, H and !. The previous value 'htbp' is kept.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -64,8 +58,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: sytem
-! Package studium Error: Unknown option 'sytem' for units={...}. Did you mean
-(studium)                'system'? Valid options: system.
+! Package studium Error: Unknown option 'sytem' for units={...}. Did you mean 'system'? Valid options: system.
 Type <return> to continue.
  ...                                              
 l. ...

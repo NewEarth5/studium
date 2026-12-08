@@ -39,8 +39,7 @@ TEST 3: engine=auto: shell escape (0 none, 1 full, 2 restricted) x minted versio
 TEST 4: engine is load-only
 ============================================================
 studium issue (error, page 2): studium/option-load-only: code={engine}
-! Package studium Error: The option 'code={engine}' can only be given when
-(studium)                studium is loaded: 'minted' is ignored.
+! Package studium Error: The option 'code={engine}' can only be given when studium is loaded: 'minted' is ignored.
 Type <return> to continue.
  ...                                              
 l. ...

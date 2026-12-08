@@ -9,19 +9,14 @@ svg not loaded
 TEST 2: An .svg image: warning and placeholder
 ============================================================
 studium issue (warning, page 1): studium/svg-rerun: images/plot.svg
-Package studium Warning: The svg package (for the image 'images/plot.svg') is
-(studium)                loaded from the next compile on (figure={svg=auto}):
-(studium)                a placeholder is shown. Rerun to get the svg images.
+Package studium Warning: The svg package (for the image 'images/plot.svg') is loaded from the next compile on (figure={svg=auto}): a placeholder is shown. Rerun to get the svg images.
 width 153.23923pt
 ============================================================
 ============================================================
 TEST 3: svg=false: an error
 ============================================================
 studium issue (error, page 1): studium/svg-off: images/plot.svg
-! Package studium Error: The image 'images/plot.svg' needs the svg package,
-(studium)                which figure={svg=false} leaves out: a placeholder
-(studium)                is shown. Remove svg=false or use a PDF or PNG
-(studium)                image.
+! Package studium Error: The image 'images/plot.svg' needs the svg package, which figure={svg=false} leaves out: a placeholder is shown. Remove svg=false or use a PDF or PNG image.
 Type <return> to continue.
  ...                                              
 l. ...
@@ -41,8 +36,7 @@ width 56.9055pt
 TEST 5: svg is load-only
 ============================================================
 studium issue (error, page 1): studium/option-load-only: figure={svg}
-! Package studium Error: The option 'figure={svg}' can only be given when
-(studium)                studium is loaded: 'true' is ignored.
+! Package studium Error: The option 'figure={svg}' can only be given when studium is loaded: 'true' is ignored.
 Type <return> to continue.
  ...                                              
 l. ...

@@ -10,7 +10,7 @@
 \ExplSyntaxOn
 \NewDocumentCommand \SHOWISSUES { } {
   \TYPE { ISSUES ~ \seq_count:N \g_studium_issues_seq }
-  \seq_map_inline:Nn \g_studium_issues_seq { \TYPE { ISSUE ~ \tl_to_str:n {#1} } }
+  \seq_map_inline:Nn \g_studium_issues_seq { \TYPE { ISSUE ~ \tl_to_str:n {##1} } }
 }
 \ExplSyntaxOff
 \begin{document}

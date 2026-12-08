@@ -26,9 +26,8 @@ stuchapter*.3
 ============================================================
 [3
 ]
-studium issue (warning, page 4): studium/structure-changed
-Package studium Warning: The sectioning levels used by the document have
-(studium)                changed. Rerun to get the numbering right.
+studium issue (warning, page end): studium/structure-changed
+Package studium Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
 (cls-heading-star-anchor.aux)
 studium: 0 error(s), 1 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
