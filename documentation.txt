@@ -42,6 +42,10 @@
 %   ------------                                                                    %
 %     \usepackage{studium} loads every module; modules={<list>} loads only some:    %
 %       \usepackage[modules={figure, math}]{studium}                                %
+%     A module marked ! is left out (since 0.8.0): modules={!chem, !bib} loads      %
+%     every module but chem and bib. The items are read in order; a list that       %
+%     starts with ! starts from all; modules={floats, math, !table} loads figure    %
+%     and math.  With the class, a module it needs stays loaded (warning).          %
 %     Each module can also be loaded alone, without studium.sty:                    %
 %       \usepackage{studium-table}                                                  %
 %     - studium-core: options, messages, words, sectioning levels, numbering,       %
@@ -97,7 +101,7 @@
 %     A value containing a command (fontsize=\small) cannot be a class option:      %
 %     use \stusetup.                                                                %
 %                                                                                   %
-% \stusetup{<keys>}                                                                 %
+% \stusetup[<setting>]{<keys>}                                                      %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Sets the options of studium after loading: paths, position, toc, size,        %
@@ -109,6 +113,9 @@
 %     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
 %     (\ExecuteQuoteOptions), bookmark (\bookmarksetup), siunitx (\sisetup).        %
 %     lang and the other packages can only be set when loading (error).             %
+%     With <setting> (since 0.8.0), the keys are those of that setting:             %
+%     \stusetup[position]{figure=h, table=b} = \stusetup{position={figure=h,        %
+%     table=b}}.                                                                    %
 %     Module settings (since 0.8.0): the settings of one module together, when      %
 %     loading or with \stusetup; they set the same values as paths, position and    %
 %     size (the last key given wins):                                               %
@@ -164,10 +171,9 @@
 %       not allowed). Declaring a name again warns and replaces it.                 %
 %     \stuvalues{<file>}: reads a file of \stuvalue lines (the values file).        %
 %     \val[<keys>]{<name>}: recall a value (number and unit); keys num (the         %
-%       number only), unit (the unit only), name (the name), pm (with the           %
-%       uncertainty) (since 0.8.0, replacing \valnum, \valunit and                  %
-%       \val[uncertainty]). \valname and \valsymbol (in math) give the name and     %
-%       the symbol.                                                                 %
+%       number only), unit (the unit only), name (the name), symbol (the symbol,    %
+%       in math), pm (with the uncertainty) (since 0.8.0: one command, replacing    %
+%       \valnum, \valunit, \valname, \valsymbol and \val[uncertainty]).             %
 %     Keys of \stuqty and \val:                                                     %
 %     - system=<SI|imperial|<system>|none>: overrides the option units=;            %
 %     - display=converted|original|both (both: converted, then the original in      %

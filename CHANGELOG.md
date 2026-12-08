@@ -119,6 +119,34 @@ Standard floats and references (roadmap 0.8.1).
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 (no compatibility layer before 1.0).
 
+### `modules={!<module>}` (roadmap 0.8.0)
+
+- A module marked `!` is left out: `modules={!chem, !bib}` loads every
+  module but chem and bib (before, leaving one out meant listing all the
+  others). Items are read in order; a list that starts with `!` starts from
+  `all`; removing `figure` or `table` keeps the other one of `floats`; an
+  unknown module after `!` is the usual `module-unknown` error.
+- studium-report: a module the class needs (`figure`, `bib`) stays loaded,
+  with the warning `module-required`.
+- New tests `pkg-modules-not`, `cls-modules-not`.
+
+### One `\val` (roadmap 0.8.0)
+
+- `\valname{<name>}` and `\valsymbol{<name>}` are removed: `\val[name]{<name>}`
+  gives the name and the new key `\val[symbol]{<name>}` the symbol (in
+  math). `\val` is now the only command that recalls a value (with `num`,
+  `unit`, `name`, `symbol`, `pm`).
+- Manual, `documentation.txt`, `demo-units`, `studium.cwl`, test `pkg-units`
+  and `cls-doc-interface` updated.
+
+### `\stusetup[<setting>]` (roadmap 0.8.0)
+
+- `\stusetup` takes an optional setting: the keys are then those of that
+  setting, which is not repeated. `\stusetup[position]{figure=h, table=b}`
+  is `\stusetup{position={figure=h, table=b}}`; any key that takes keys
+  works (`paths`, `toc`, `size`, `ref`, a module: `\stusetup[figure]{...}`).
+- New test `pkg-stusetup-setting`.
+
 ### Speed and messages (roadmap 0.8.0, "Faster commands", "Clearer messages")
 - **Faster**: no regular expression in code that runs at every call.
   `\sturef` 3-4x faster, each line of the lists of figures/tables/... about

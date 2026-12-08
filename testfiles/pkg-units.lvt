@@ -72,8 +72,7 @@
   \val[system=imperial]{F}
   \val[system=imperial,pm]{g}
   \val[precision=4]{g}
-  \SHOWTEXT{\valname{g}}
-  \SHOWTEXT{\valsymbol{g}}
+  \SHOWTEXT{\val[symbol]{g}}
   \SHOWTEXT{\val[name]{g}}
   \val[uncertainty]{g}
 }
@@ -86,7 +85,7 @@
   \stuvalue{a}{m * q}{\metre}
   \stuvalue{b}{m \# 2}{\metre}
   \val{nope}
-  \SHOWTEXT{\valname{nope}}
+  \SHOWTEXT{\val[name]{nope}}
   \stuqty[system=foo]{1}{\metre}
   \stuqty[precision=x]{1}{\metre}
   \stunewunitsystem{bad}{\metre = {\foot}, x = {\foot, 2}, \metre}

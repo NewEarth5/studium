@@ -745,9 +745,13 @@
   { units={...} } { system }
 \studium_keys_unknown:nnn { studium / module / ref }
   { ref={...} } { name , capitalise , where , docs }
-% \stusetup{<keys>}: the options of studium after loading.
-\NewDocumentCommand \stusetup { m } {
-  \keys_set:nn { studium } {#1}
+% \stusetup[<setting>]{<keys>}: the options of studium after loading; with
+% <setting>, the keys are those of that setting (\stusetup[position]{figure=h}
+% is \stusetup{position={figure=h}}).
+\NewDocumentCommand \stusetup { o m } {
+  \IfNoValueTF {#1}
+    { \keys_set:nn { studium } {#2} }
+    { \keys_set:nn { studium } { #1 = {#2} } }
 }
 \ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -968,25 +972,67 @@
   Unknown~module~'#1'~in~modules={...}.#2~Use~all~or~
   \clist_use:Nn \c__studium_modules_clist { ,~ }.
 }
+% modules={<list>}: read in order; all adds every module, <module> adds it,
+% !<module> removes it (0.8.0); a list that starts with ! starts from all
+% (modules={!chem, !bib}: every module but chem and bib).  floats stands for
+% figure + table: removing one of them removes floats too.
+\cs_new_protected:Npn \__studium_modules_set:n #1 {
+  \clist_clear:N \l__studium_modules_clist
+  \tl_if_head_eq_charcode:nNT {#1} ! {
+    \clist_set_eq:NN \l__studium_modules_clist \c__studium_modules_clist
+  }
+  \clist_map_inline:nn {#1} {
+    \tl_if_head_eq_charcode:nNTF {##1} ! {
+      \__studium_modules_remove:e { \tl_trim_spaces:e { \tl_tail:n {##1} } }
+    } {
+      \str_if_eq:nnTF {##1} { all } {
+        \clist_concat:NNN \l__studium_modules_clist
+          \l__studium_modules_clist \c__studium_modules_clist
+      } {
+        \__studium_modules_check:nT {##1}
+          { \clist_put_right:Nn \l__studium_modules_clist {##1} }
+      }
+    }
+  }
+  \clist_remove_duplicates:N \l__studium_modules_clist
+}
+\prg_new_protected_conditional:Npnn \__studium_modules_check:n #1 { T } {
+  \clist_if_in:NnTF \c__studium_modules_clist {#1} {
+    \prg_return_true:
+  } {
+    \studium_suggest_text:nV {#1} \c__studium_modules_clist
+    \studium_error:nnnV { studium } { module-unknown } {#1}
+      \l_studium_suggest_tl
+    \prg_return_false:
+  }
+}
+\cs_new_protected:Npn \__studium_modules_remove:n #1 {
+  \__studium_modules_check:nT {#1} {
+    \clist_remove_all:Nn \l__studium_modules_clist {#1}
+    \str_case:nn {#1} {
+      { floats } {
+        \clist_remove_all:Nn \l__studium_modules_clist { figure }
+        \clist_remove_all:Nn \l__studium_modules_clist { table }
+      }
+      { figure } { \__studium_modules_split_floats:n { table } }
+      { table } { \__studium_modules_split_floats:n { figure } }
+    }
+  }
+}
+\cs_generate_variant:Nn \__studium_modules_remove:n { e }
+% floats without one of its two modules: the other one stays.
+\cs_new_protected:Npn \__studium_modules_split_floats:n #1 {
+  \clist_if_in:NnT \l__studium_modules_clist { floats } {
+    \clist_remove_all:Nn \l__studium_modules_clist { floats }
+    \clist_put_right:Nn \l__studium_modules_clist {#1}
+  }
+}
 \keys_define:nn { studium } {
   modules .code:n = {
     \bool_if:NTF \g__studium_loaded_bool {
       \studium_error:nnnn { studium } { option-load-only } { modules } {#1}
     } {
-      \clist_clear:N \l__studium_modules_clist
-      \clist_map_inline:nn {#1} {
-        \str_if_eq:nnTF {##1} { all } {
-          \clist_concat:NNN \l__studium_modules_clist \l__studium_modules_clist \c__studium_modules_clist
-        } {
-          \clist_if_in:NnTF \c__studium_modules_clist {##1} {
-            \clist_put_right:Nn \l__studium_modules_clist {##1}
-          } {
-            \studium_suggest_text:nV {##1} \c__studium_modules_clist
-            \studium_error:nnnV { studium } { module-unknown } {##1}
-              \l_studium_suggest_tl
-          }
-        }
-      }
+      \__studium_modules_set:n {#1}
     }
   } ,
   modules .initial:n = all ,
@@ -2281,8 +2327,7 @@
   code = { stuincludeprogram , stuprogram , stupseudocode , stupseudocode* } ,
   math = { stuequation , stuequation* } ,
   refs = { sturef , stuseeref } ,
-  units = { stuqty , stuvalue , stuvalues , val , valnum , valunit , valname ,
-    valsymbol , stunewunitsystem } ,
+  units = { stuqty , stuvalue , stuvalues , val , stunewunitsystem } ,
 }
 \AddToHook { begindocument / before } {
   \prop_map_inline:Nn \c__studium_module_commands_prop {
