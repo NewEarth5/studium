@@ -223,7 +223,7 @@ This report studies ... (\sturef{fig:setup}).
 \end{document}
 \end{code}
 The image \file{setup.png} is looked for in the folder \file{images/}, the
-bibliography in \file{sources/sources.bib} (option \opt{paths},
+bibliography in every \file{.bib} file of \file{sources/} (option \opt{paths},
 section~\ref{sec:options}).
 
 With another class, load the package:
@@ -324,10 +324,11 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
     of \texttt{british}\since{0.8.2}. When the document loads \pkg{babel}
     or \pkg{polyglossia} itself before studium, studium does not load
     \pkg{babel} and \opt{lang} is ignored (with a warning).
-  \item[paths=\{images=\meta{dir/}, code=\meta{dir/}, sources=\meta{file.bib}\}]
+  \item[paths=\{images=\meta{dir/}, code=\meta{dir/}, sources=\meta{dir/}\}]
     where images, program files and the bibliography are; defaults
-    \file{images/}, \file{code/} and \file{sources/sources.bib}. The folders
-    end with a \texttt{/}.
+    \file{images/}, \file{code/} and \file{sources/}. The folders
+    end with a \texttt{/}. \opt{sources} is a comma list of folders (every
+    \file{.bib} file in it is loaded\since{0.8.2}) and \file{.bib} files.
   \item[position=\meta{placement}] the default placement of every float
     type, or \texttt{position=\{figure=..., table=..., program=...,
     pseudocode=...\}} one by one; default \texttt{htbp}. A placement is made
@@ -381,7 +382,7 @@ is loaded, and an unknown key in it is an error.
   \item[code=\{position=, size=, path=\}] placement of programs and
     pseudocode (one value, or \texttt{\{program=, pseudocode=\}}), default
     size of programs, code folder.
-  \item[bib=\{path=, style=\}] the bibliography files, a comma list (as
+  \item[bib=\{path=, style=\}] the bibliography folders and files, a comma list (as
     \texttt{paths=\{sources=...\}}); empty: none is added, write
     \cs{addbibresource} yourself\since{0.8.2}. \texttt{style=} is the
     biblatex style (default \texttt{numeric}), only when loading\since{0.8.2}.
@@ -929,9 +930,11 @@ In cgs units: \val[system=cgs]{F}.
 \section{Bibliography}\label{sec:bib}
 
 The module \pkg{studium-bib} loads \pkg{biblatex} (\texttt{backend=biber,
-style=numeric}; key \opt{biblatex}) and adds the file of
-\verb|paths={sources=...}|. The first \cs{printbibliography} warns when that
-file does not exist.
+style=numeric}; key \opt{biblatex}) and adds the sources of
+\verb|paths={sources=...}|: every \file{.bib} file of a folder (default
+\file{sources/}; \verb|\addbibresource[glob]|, expanded by \texttt{biber})
+and each \file{.bib} file named\since{0.8.2}. The first
+\cs{printbibliography} warns when a named file does not exist.
 
 It sorts the entries into categories, in this order: articles, books,
 collections, manuals, theses, references, reports, websites and patents

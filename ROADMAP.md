@@ -130,6 +130,7 @@ page, structure and look**, with its own rules and features.
   - [x] biblatex only when a bibliography is used (`bibliography=false` or the bib module not loaded)
   - [x] babel not loaded when babel or polyglossia already is; language from the class options
   - [x] biblatex style as an option; `\addbibresource` left to the user or a key
+  - [x] The bibliography path is a folder: every `.bib` file in it is loaded (`paths={sources=sources/}` by default; `.bib` files can still be named)
   - [ ] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
   - [x] `\pagenumbering` no longer redefined
 

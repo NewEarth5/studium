@@ -6,7 +6,7 @@ TEST 1: Option values (defaults)
 VAR l__studium_lang_tl=[british]
 VAR l__studium_path_images_tl=[images/]
 VAR l__studium_path_code_tl=[code/]
-VAR l__studium_path_sources_tl=[sources/sources.bib]
+VAR l__studium_path_sources_tl=[sources/]
 VAR l__studium_position_figure_tl=[htbp]
 VAR l__studium_position_table_tl=[htbp]
 VAR l__studium_position_program_tl=[htbp]

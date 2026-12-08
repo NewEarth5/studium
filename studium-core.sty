@@ -321,7 +321,7 @@
 % paths={                                          % defaults:                      %
 %   images=<dir/>,                                 % - code/                        %
 %   code=<dir/>,                                   % - images/                      %
-%   sources=<file.bib>                             % - sources/sources.bib          %
+%   sources=<folders, files>                       % - sources/ (every .bib in it)  %
 % }                                                %                                %
 % position=<placement>                             % placement for every float type %
 % position={                                       % per float type; defaults:      %
@@ -541,7 +541,7 @@
   code.tl_set:N = \l__studium_path_code_tl,
   code.initial:n = code/,
   sources.tl_set:N = \l__studium_path_sources_tl,
-  sources.initial:n = sources/sources.bib,
+  sources.initial:n = sources/,
 }
 % A placement is made of the letters h, t, b, p, H (float package, loaded by
 % studium-floatbase) and !, like the optional argument of \begin{figure}; any other value

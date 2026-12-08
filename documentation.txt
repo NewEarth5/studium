@@ -133,7 +133,8 @@
 %     - floats={position=} (figures and tables)                                     %
 %     - code={position=<p> or {program=, pseudocode=}, size={...}, path=<code       %
 %       folder>}                                                                    %
-%     - bib={path=<file.bib, ...>, style=<biblatex style>}: path empty = no file    %
+%     - bib={path=<folders and files>, style=<biblatex style>}: a folder loads      %
+%       every .bib file in it (default sources/), path empty = none                 %
 %       (\addbibresource left to you); style only when loading (0.8.2)              %
 %     - units={system=} (units=<system> is short for it)                            %
 %     - ref={name=full|abbrev, capitalise=true|false|start, where=auto|none}        %
@@ -218,8 +219,8 @@
 %       keeps its previous value, a float uses LaTeX's default placement).          %
 %     - \stusubfigure and stusubtable outside a float (stusubfig, stusubtab, figure,    %
 %       table, ...) are an error and are left out.                                  %
-%     - The first \printbibliography (or \stubibliography) warns when the file of  %
-%       paths={sources=...} does not exist.                                         %
+%     - The first \printbibliography (or \stubibliography) warns when a .bib        %
+%       file named in paths={sources=...} does not exist (folders: not checked).    %
 %     - studium-report: sectioning accepts break or nobreak, text={fontsize=...} 10pt,    %
 %       11pt or 12pt, text={fontfamily=...} a known family (otherwise an error and  %
 %       cmr).                                                                       %

@@ -54,7 +54,7 @@
 % paths={                                          % defaults:                      %
 %   images=<dir/>,                                 % - code/                        %
 %   code=<dir/>,                                   % - images/                      %
-%   sources=<file.bib>                             % - sources/sources.bib          %
+%   sources=<folders, files>                       % - sources/ (every .bib in it)  %
 % }                                                %                                %
 % position=<placement>                             % placement for every float type %
 % position={                                       % per float type; defaults:      %

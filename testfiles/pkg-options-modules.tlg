@@ -12,7 +12,7 @@ VAR l__studium_size_subfigure_tl=[base=text,width=0.5]
 VAR l__studium_size_program_tl=[]
 VAR l__studium_path_images_tl=[fig/]
 VAR l__studium_path_code_tl=[src/]
-VAR l__studium_path_sources_tl=[sources/sources.bib]
+VAR l__studium_path_sources_tl=[sources/]
 VAR l__studium_units_tl=[SI]
 ============================================================
 ============================================================

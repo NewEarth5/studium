@@ -15,6 +15,16 @@ Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
 from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
 merged in, and its section is removed from `ROADMAP.md`.
 
+### Bibliography folder (roadmap 0.8.2)
+
+- `paths={sources=...}` and `bib={path=...}` take folders: every `.bib` file
+  of a folder is loaded (`\addbibresource[glob]{<folder>/*.bib}`, expanded by
+  biber). The default is now the folder `sources/` (was the file
+  `sources/sources.bib`, which it still contains). Anything ending in `.bib`
+  is a file, as before; only named files are checked by `bib-not-found`.
+- New test `pkg-bib-folder` (second file `support/sources/extra.bib`);
+  demos `demo-package-options` and `demo-class-options` use `sources/`.
+
 ### Polish of the 0.8.2 work
 
 - `studium.cwl`, `studium-report.cwl`: `bibliography=true|false` and

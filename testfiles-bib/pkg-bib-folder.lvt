@@ -1,0 +1,17 @@
+% pkg-bib-folder: the bibliography sources are a folder (0.8.2): with the
+% default paths={sources=sources/}, every .bib file of the folder is loaded
+% (sources.bib and extra.bib); a folder is not checked for missing files.
+\input{regression-test}
+\documentclass{article}
+\usepackage[modules={bib}]{studium}
+\input{mytest-helpers}
+\begin{document}
+\START
+\TEST{two files}{
+  \setbox0\hbox{\cite{art1} \cite{extra1}}
+  \showbox0
+}
+\TEST{no warning for the folder}{
+  \printbibliography
+}
+\end{document}
