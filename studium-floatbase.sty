@@ -56,14 +56,14 @@
 % defined in a float) are an error (and are left out); alone in a figure or
 % table they keep working (a fraction of the text width).
 \tl_new:N \l__studium_sub_group_tl
-\cs_generate_variant:Nn \msg_error:nnnn { nnen }
+\cs_generate_variant:Nn \studium_error:nnnn { nnen }
 \msg_new:nnn { studium } { sub-outside } {
   #1~can~only~be~used~inside~a~#2~environment~or~a~float~(figure,~
   table):~it~is~left~out.
 }
 \tl_set:Nn \l__studium_sub_prefix_tl { fig }
 \tl_new:N \l__studium_float_position_tl
-\cs_generate_variant:Nn \msg_error:nnnnn { nnV }
+\cs_generate_variant:Nn \studium_error:nnnnn { nnV }
 \ExplSyntaxOff
 \ExplSyntaxOn
 % HOOKS.  Code added with \AddToHook{<hook>}{<code>} runs inside the object
@@ -82,7 +82,7 @@
   \__studium_position_if_valid:VTF \l__studium_float_position_tl {
     \use:e { \exp_not:N \begin {#1} [ \l__studium_float_position_tl ] }
   } {
-    \msg_error:nnVnn { studium } { position-invalid } \l__studium_float_position_tl
+    \studium_error:nnVnn { studium } { position-invalid } \l__studium_float_position_tl
       { trailing~[<placement>]~argument }
       { LaTeX's~default~placement~is~used. }
     \begin {#1}
@@ -178,7 +178,7 @@
       \l__studium_sub_gap_dim * ( \l__studium_sub_count_int - 1 ) - \textwidth
     }
     \dim_compare:nNnT \l__studium_sub_total_dim > { 0.1pt } {
-      \msg_warning:nneeee { studium } { sub-row-too-wide }
+      \studium_warning:nneeee { studium } { sub-row-too-wide }
         { \int_use:N \g__studium_sub_row_int }
         { \l__studium_sub_prefix_tl : \l__studium_sub_label_tl }
         { \dim_use:N \l__studium_sub_total_dim }
@@ -187,7 +187,7 @@
     \seq_gclear:N \g__studium_sub_row_seq
   }
 }
-\cs_generate_variant:Nn \msg_warning:nnnnnn { nneeee }
+\cs_generate_variant:Nn \studium_warning:nnnnnn { nneeee }
 \cs_new_protected:Npn \__studium_sub_row_item:nn #1#2 {
   \seq_gput_right:Ne \g__studium_sub_queue_seq {
     { \int_use:N \l__studium_sub_count_int }

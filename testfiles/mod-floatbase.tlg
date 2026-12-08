@@ -19,6 +19,7 @@ FLOATBASE defined
 ============================================================
 TEST 3: A command of another module
 ============================================================
+studium issue (error, page 1): studium/module-not-loaded: stuinclude
 ! Package studium Error: \stuinclude needs the module studium-figure: load studium or studium-figure.
 Type <return> to continue.
  ...                                              

@@ -23,6 +23,7 @@ TEST 3: In the text: as wide as the line (centred)
 ============================================================
 TEST 4: base=none: a number is an error
 ============================================================
+studium issue (error, page 1): studium/size-no-unit: 8
 ! Package studium Error: The size '8' has no unit. With base=none every size needs one (for example '8cm'). It is read as a fraction of the text width.
 Type <return> to continue.
  ...                                              
@@ -33,6 +34,7 @@ If that doesn't work, type X <return> to quit.
 [base=none, width=8]: 3641.95288pt
 ============================================================
 (pkg-program-size.aux)
+studium: 1 error(s), 0 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-program-size

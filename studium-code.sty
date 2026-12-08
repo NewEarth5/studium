@@ -250,14 +250,14 @@
       \file_if_exist:nTF { \l__studium_path_code_tl #2 } {
         \__studium_includeprogram:nnn {#1} {#2} {#3}
       } {
-        \msg_error:nnnV { studium } { program-not-found } {#2} \l__studium_path_code_tl
+        \studium_error:nnnV { studium } { program-not-found } {#2} \l__studium_path_code_tl
         \par \noindent
         \fbox { \ttfamily \small missing~program:~\tl_to_str:n {#2} } \par
       }
     }
   }
 }
-\cs_generate_variant:Nn \msg_error:nnnn { nnnV }
+\cs_generate_variant:Nn \studium_error:nnnn { nnnV }
 \cs_new_protected:Npn \__studium_includeprogram:nnn #1#2#3 {
   \group_begin:
     \__studium_program_keys:n {#1}
@@ -433,7 +433,7 @@
 % __studium_pseudocode {<keys>} {<listed: true|false>} {<caption>} {<placement>}
 \NewDocumentEnvironment { __studium_pseudocode } { m m m m } {
   \cs_if_exist:NF \codebox {
-    \msg_error:nn { studium } { no-codebox }
+    \studium_error:nn { studium } { no-codebox }
     \cs_set_eq:NN \endcodebox \endminipage
     \cs_set:Npn \codebox { \minipage { \linewidth } }
   }

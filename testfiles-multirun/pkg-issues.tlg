@@ -1,0 +1,73 @@
+PREAMBLE ERROR | ! Package studium Error: Unknown module 'figur' in modules={...}. Did you mean
+PREAMBLE ERROR | (studium)                'figure'? Use all or floats, figure, table,
+PREAMBLE ERROR | (studium)                columns, data, code, math, theorem, refs, bib,
+PREAMBLE ERROR | (studium)                units, chem, glossary, callout, check, title,
+PREAMBLE ERROR | (studium)                contrib.
+PREAMBLE ERROR | 
+PREAMBLE ERROR | Type <return> to continue.
+PREAMBLE ERROR |  ...                                              
+PREAMBLE ERROR | ! Illegal parameter number in definition of \SHOWISSUES code.
+PREAMBLE ERROR | <to be read again> 
+PREAMBLE ERROR |                    1
+PREAMBLE ERROR | l.14 }
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Values and unit systems
+============================================================
+studium issue (error, page 1): studium/value-unknown: gravty
+! Package studium Error: Unknown value 'gravty' (declare it with \stuvalue or
+(studium)                \stuvalues). Did you mean 'gravity'?
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/unit-system-unknown: imperil
+! Package studium Error: Unknown unit system 'imperil' (declare it with
+(studium)                \stunewunitsystem): the quantity is not converted.
+(studium)                Did you mean 'imperial'?
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/unit-system-unknown: zzzzzzzz
+! Package studium Error: Unknown unit system 'zzzzzzzz' (declare it with
+(studium)                \stunewunitsystem): the quantity is not converted.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 2: Labels
+============================================================
+studium issue (warning, page 1): studium/ref-suggest: fig:wid
+Package studium Warning: Reference 'fig:wid' is undefined. Did you mean
+(studium)                \sturef{fig:wide}?
+LaTeX Warning: Hyper reference `fig:wid' on page 1 undefined on input line ....
+LaTeX Warning: Reference `fig:wid' on page 1 undefined on input line ....
+studium issue (warning, page 1): studium/ref-suggest: sec:methd
+Package studium Warning: Reference 'sec:methd' is undefined. Did you mean
+(studium)                \sturef{sec:method}?
+LaTeX Warning: Hyper reference `sec:methd' on page 1 undefined on input line ....
+LaTeX Warning: Reference `sec:methd' on page 1 undefined on input line ....
+LaTeX Warning: Hyper reference `fig:nothing-close' on page 1 undefined on input line ....
+LaTeX Warning: Reference `fig:nothing-close' on page 1 undefined on input line ....
+============================================================
+============================================================
+TEST 3: Issues recorded
+============================================================
+ISSUES 6
+ISSUE {error}{1}{studium/module-unknown: figur}
+ISSUE {error}{1}{studium/value-unknown: gravty}
+ISSUE {error}{1}{studium/unit-system-unknown: imperil}
+ISSUE {error}{1}{studium/unit-system-unknown: zzzzzzzz}
+ISSUE {warning}{1}{studium/ref-suggest: fig:wid}
+ISSUE {warning}{1}{studium/ref-suggest: sec:methd}
+============================================================

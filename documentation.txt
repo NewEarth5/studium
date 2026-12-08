@@ -219,6 +219,14 @@
 %       - \sturef: a warning (once per type) for an unknown type prefix, listing    %
 %         the known ones; for an undefined label, "Did you mean                     %
 %         \sturef{chap:intro}?" when a label with a type prefix exists.             %
+%       - A misspelt module (modules={figur}), value (\val{gravty}), unit system    %
+%         (system=imperil) or label (\sturef{fig:wid}, labels of the previous run)  %
+%         gets "Did you mean ...?" with the closest name.                           %
+%       - Every error and warning of studium is also written to the log as "studium %
+%         issue (<kind>, page <n>): <module>/<message>: <argument>"; the end of the %
+%         log gives their number. Programmers: \studium_issue:nnn                   %
+%         {<kind>}{<text>}{<page>}, \studium_error:nn... and \studium_warning:nn... %
+%         (record and report), \studium_suggest:nnN {<word>}{<candidates>}<tl>.     %
 %                                                                                   %
 % \stuabstract                                                                      %
 % \stuabstract*                                                                     %

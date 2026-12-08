@@ -1189,6 +1189,11 @@ studium checks what it can, and explains the problem in the message:
     that is not a number, an invalid \opt{precision} and a missing values
     file are errors; declaring a value again is a warning;
   \item a missing bibliography file is a warning;
+  \item a misspelt module, value, unit system or label gets a ``Did you
+    mean ...?'' with the closest name (labels: those of the previous run);
+  \item every error and warning of studium is also written to the log as a
+    line ``\texttt{studium issue (\meta{kind}, page \meta{n}): ...}'', and the
+    end of the log gives their number;
   \item with the class: \texttt{sectioning} accepts \texttt{break} and
     \texttt{nobreak}, \texttt{spacing} the values of
     section~\ref{sec:class-options}, \texttt{fontsize} 10pt, 11pt and 12pt,
@@ -1218,6 +1223,20 @@ The names fall into three groups:
     \cs{\_\_studium\_...}, the keys under \texttt{studium/...} and the
     internals \cs{studium@...}.
 \end{enumerate}
+
+Reporting problems\since{0.8.0}: \cs{studium\_issue:nnn}
+\marg{kind}\marg{text}\marg{page} records an issue (kind \texttt{error},
+\texttt{warning}, \dots) in \cs{g\_studium\_issues\_seq} and writes
+``\texttt{studium issue (\meta{kind}, page \meta{page}): \meta{text}}'' to the
+log. \cs{studium\_error:nn} to \cs{studium\_error:nnnnnn} and
+\cs{studium\_warning:nn} to \cs{studium\_warning:nnnnnn} are
+\cs{msg\_error:nn...} and \cs{msg\_warning:nn...} that also record the
+issue: every module of studium reports its problems through them.
+\cs{studium\_suggest:nnN} \marg{word}\marg{candidates}\meta{tl} (or
+\cs{studium\_suggest:nNN} with a sequence) sets \meta{tl} to the closest
+candidate (at most two letters apart), for ``Did you mean ...?'' messages;
+\cs{studium\_suggest\_text:nn} puts the whole sentence in
+\cs{l\_studium\_suggest\_tl}.
 
 The repository also holds the tests (\texttt{l3build check}, see
 \file{DEVELOPMENT.md}), one demo per command (\file{demo/}), and the

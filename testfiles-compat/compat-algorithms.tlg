@@ -1,6 +1,7 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 REF code:py:hello: number=[1.1] page=[1] anchor=[stuprogram.1.1]
+studium issue (error, page 1): studium/no-codebox
 ! Package studium Error: stupseudocode needs the codebox environment of the package clrscode3e.
 For immediate help type H <return>.
  ...                                              
@@ -10,3 +11,4 @@ REF code:pseudo:euclid: number=[1.2] page=[1] anchor=[stuprogram.1.2]
 [1
 ]
 (compat-algorithms.aux)
+studium: 1 error(s), 0 warning(s) (lines 'studium issue' above).

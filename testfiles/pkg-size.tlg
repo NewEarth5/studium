@@ -32,6 +32,7 @@ RESOLVE em | -1 | w -> [-1em] fraction=F
 ============================================================
 TEST 5: base=none: a number is an error
 ============================================================
+studium issue (error, page 1): studium/size-no-unit: 2
 ! Package studium Error: The size '2' has no unit. With base=none every size needs one (for example '2cm'). It is read as a fraction of the text width.
 Type <return> to continue.
  ...                                              
@@ -44,8 +45,10 @@ RESOLVE none | 2 | w -> [2\textwidth ] fraction=T
 ============================================================
 TEST 6: base=text: warning outside 0..1
 ============================================================
+studium issue (warning, page 1): studium/size-not-fraction: 1.5
 Package studium Warning: The size '1.5' is not between 0 and 1: with base=text it is a fraction of the text width (1 = the whole text width).
 RESOLVE text | 1.5 | w -> [1.5\textwidth ] fraction=T
+studium issue (warning, page 1): studium/size-not-fraction: -0.1
 Package studium Warning: The size '-0.1' is not between 0 and 1: with base=text it is a fraction of the text height (1 = the whole text height).
 RESOLVE text | -0.1 | h -> [-0.1\textheight ] fraction=T
 ============================================================
@@ -72,6 +75,7 @@ File: images/wide.png Graphic file (type png)
 ============================================================
 TEST 8: Unknown base: error, the base is kept
 ============================================================
+studium issue (error, page 1): studium/size-unknown-base: furlong
 ! Package studium Error: Unknown size base 'furlong': use 'text', 'none' or a unit (em, ex, pt, pc, in, cm, mm, bp, dd, cc, sp, px). The base 'text' is kept.
 Type <return> to continue.
  ...                                              
@@ -112,6 +116,7 @@ File: images/square.jpg Graphic file (type jpg)
 [base=cm, width=3, height=3]{square.jpg}: 85.35896ptx 85.35896pt
 ============================================================
 (pkg-size.aux)
+studium: 2 error(s), 2 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-size

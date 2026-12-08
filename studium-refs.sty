@@ -136,7 +136,7 @@
 \cs_new_protected:Npn \__studium_ref_unknown:n #1 {
   \seq_if_in:NVF \g__studium_ref_unknown_seq \l__studium_ref_type_str {
     \seq_gput_right:NV \g__studium_ref_unknown_seq \l__studium_ref_type_str
-    \msg_warning:nnVnV { studium } { ref-type-unknown }
+    \studium_warning:nnVnV { studium } { ref-type-unknown }
       \l__studium_ref_type_str {#1} \c__studium_ref_type_names_tl
   }
 }
@@ -144,7 +144,7 @@
 \seq_set_map_e:NNn \l__studium_ref_names_seq \c__studium_ref_types_seq { \exp_not:o { \use_i:nnn #1 } }
 \tl_const:Ne \c__studium_ref_type_names_tl { \seq_use:Nn \l__studium_ref_names_seq { ,~ } }
 \cs_generate_variant:Nn \tl_if_in:nnT { nV }
-\cs_generate_variant:Nn \msg_warning:nnnnn { nnVnV }
+\cs_generate_variant:Nn \studium_warning:nnnnn { nnVnV }
 \cs_generate_variant:Nn \seq_if_in:NnF { NV }
 % An undefined label (LaTeX warns about it at the end): if <type>:<label> or
 % <type>:<label without its own type> exists, say so ("Did you mean ...?").
@@ -152,8 +152,25 @@
   Reference~'#1'~is~undefined.~Did~you~mean~\iow_char:N \\sturef{#2}?
 }
 \tl_new:N \l__studium_ref_rest_tl
+% The labels read from the .aux file, for the suggestions: \@newl@bel is
+% wrapped while the .aux file is read at \begin{document}.
+\seq_new:N \g__studium_ref_labels_seq
+\bool_new:N \l__studium_ref_found_bool
+\AddToHook { begindocument / before } {
+  \cs_gset_eq:NN \__studium_ref_newlabel:nnn \@newl@bel
+  \cs_gset_protected:Npn \@newl@bel #1#2#3 {
+    \str_if_eq:nnT {#1} { r }
+      { \seq_gput_right:Nn \g__studium_ref_labels_seq {#2} }
+    \__studium_ref_newlabel:nnn {#1} {#2} {#3}
+  }
+}
+\AddToHook { begindocument } {
+  \cs_if_exist:NT \__studium_ref_newlabel:nnn
+    { \cs_gset_eq:NN \@newl@bel \__studium_ref_newlabel:nnn }
+}
 \cs_new_protected:Npn \__studium_ref_suggest:n #1 {
   \cs_if_exist:cF { r@ #1 } {
+    \bool_set_false:N \l__studium_ref_found_bool
     \str_set:Ne \l__studium_ref_rest_tl { \tl_to_str:n {#1} }
     \exp_args:NNV \tl_if_in:NnT \l__studium_ref_rest_tl \c_colon_str {
       \tl_set:Ne \l__studium_ref_rest_tl
@@ -162,17 +179,25 @@
     \seq_map_inline:Nn \c__studium_ref_types_seq {
       \__studium_ref_try:nnnnn {#1} ##1
     }
+    % Otherwise the closest label read from the .aux file.
+    \bool_if:NF \l__studium_ref_found_bool {
+      \studium_suggest:nNN {#1} \g__studium_ref_labels_seq \l__studium_ref_rest_tl
+      \tl_if_empty:NF \l__studium_ref_rest_tl {
+        \studium_warning:nnnV { studium } { ref-suggest } {#1} \l__studium_ref_rest_tl
+      }
+    }
   }
 }
 \cs_new_protected:Npn \__studium_ref_try:nnnnn #1#2#3#4 {
   \clist_map_inline:nn { #2 : #1 , #2 : \l__studium_ref_rest_tl } {
     \cs_if_exist:cT { r@ ##1 } {
-      \msg_warning:nnne { studium } { ref-suggest } {#1} {##1}
+      \studium_warning:nnne { studium } { ref-suggest } {#1} {##1}
+      \bool_set_true:N \l__studium_ref_found_bool
       \clist_map_break:n { \seq_map_break: }
     }
   }
 }
-\cs_generate_variant:Nn \msg_warning:nnnn { nnne }
+\cs_generate_variant:Nn \studium_warning:nnnn { nnne }
 \NewDocumentCommand \stuseeref { O{} m } {
   \group_begin:
     \tl_clear:N \l__studium_ref_prefix_tl

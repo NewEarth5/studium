@@ -19,6 +19,7 @@ REF ann:sec:as: number=[A.2.1] page=[A-2] anchor=[stusection.A.2.1]
 ============================================================
 TEST 1: Invalid annex value
 ============================================================
+studium issue (error, page 2): studium-report/sectioning-invalid: annex=maybe
 ! Package studium-report Error: Invalid value 'annex=maybe' for sectioning: use break or nobreak (or sectioning={<level>=<break|nobreak>, ...}). The values are unchanged.
 Type <return> to continue.
  ...                                              
@@ -35,3 +36,4 @@ The key 'studium-report/sectioning/annex/part' only accepts predefined values, a
 [2
 ]
 (cls-sectioning-annex-levels.aux)
+studium: 1 error(s), 0 warning(s) (lines 'studium issue' above).

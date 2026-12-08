@@ -93,6 +93,7 @@ l. ...
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
+studium issue (error, page 1): studium/key-unknown: uncertainty
 ! Package studium Error: Unknown option 'uncertainty' for \val. Valid options:
 (studium)                num, unit, name, pm, system, display, precision,
 (studium)                difference, siunitx.
@@ -114,6 +115,7 @@ QTY [round-mode=figures,round-precision=3,] {1.5625} {\square \metre }
 ============================================================
 TEST 9: Errors
 ============================================================
+studium issue (error, page 1): studium/value-unknown: q
 ! Package studium Error: Unknown value 'q' (declare it with \stuvalue or \stuvalues).
 Type <return> to continue.
  ...                                              
@@ -121,6 +123,7 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/value-not-number: b
 ! Package studium Error: The value 'b' is not a number or an expression of numbers and values: 'm \# 2' ('\#' is not allowed).
 Type <return> to continue.
  ...                                              
@@ -128,6 +131,7 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/value-unknown: nope
 ! Package studium Error: Unknown value 'nope' (declare it with \stuvalue or \stuvalues).
 Type <return> to continue.
  ...                                              
@@ -135,6 +139,7 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/value-unknown: nope
 ! Package studium Error: Unknown value 'nope' (declare it with \stuvalue or \stuvalues).
 Type <return> to continue.
  ...                                              
@@ -147,6 +152,7 @@ If that doesn't work, type X <return> to quit.
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
+studium issue (error, page 1): studium/unit-system-unknown: foo
 ! Package studium Error: Unknown unit system 'foo' (declare it with \stunewunitsystem): the quantity is not converted.
 Type <return> to continue.
  ...                                              
@@ -155,6 +161,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 QTY [] {1} {\metre }
+studium issue (error, page 1): studium/precision-invalid: x
 ! Package studium Error: Invalid precision 'x': it must be a number of significant figures (1, 2, ...).
 Type <return> to continue.
  ...                                              
@@ -163,6 +170,7 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 QTY [] {1} {\metre }
+studium issue (error, page 1): studium/unit-system-invalid: bad
 ! Package studium Error: Invalid conversion '\metre ={\foot ,}' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
 Type <return> to continue.
  ...                                              
@@ -170,6 +178,7 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/unit-system-invalid: bad
 ! Package studium Error: Invalid conversion 'x={\foot , 2}' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
 Type <return> to continue.
  ...                                              
@@ -177,6 +186,7 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/unit-system-invalid: bad
 ! Package studium Error: Invalid conversion '\metre ' in the unit system 'bad': it must be <unit> = {<target unit>, <factor>[, offset=<number>]}.
 Type <return> to continue.
  ...                                              
@@ -184,6 +194,7 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/value-file-missing: no-such-file.tex
 ! Package studium Error: The values file 'no-such-file.tex' does not exist.
 Type <return> to continue.
  ...                                              
@@ -191,5 +202,6 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+studium issue (warning, page 1): studium/value-exists: g
 Package studium Warning: The value 'g' is declared again: the new one is used.
 ============================================================

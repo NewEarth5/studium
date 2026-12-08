@@ -15,6 +15,7 @@ WIDTH 222.62328pt
 ============================================================
 TEST 3: Rows: a row of 0.6 + 0.6 is too wide
 ============================================================
+studium issue (warning, page 1): studium/sub-row-too-wide: 2
 Package studium Warning: The subtables of row 2 of table 'tab:rows' are 89.04932pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
 WIDTH 455.24411pt (first of its row)
 WIDTH 267.14793pt (first of its row)
@@ -29,6 +30,7 @@ WIDTH 113.81102pt
 [1
 ]
 (pkg-subtable-size.aux)
+studium: 0 error(s), 1 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package biblatex Warning: Please (re)run Biber on the file:

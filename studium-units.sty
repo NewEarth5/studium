@@ -77,7 +77,7 @@
 \DeclareSIUnit \BTU { BTU }
 \msg_new:nnn { studium } { unit-system-unknown } {
   Unknown~unit~system~'#1'~(declare~it~with~\iow_char:N\\stunewunitsystem):~
-  the~quantity~is~not~converted.
+  the~quantity~is~not~converted.#2
 }
 \msg_new:nnn { studium } { unit-system-invalid } {
   Invalid~conversion~'#2'~in~the~unit~system~'#1':~it~must~be~
@@ -85,7 +85,7 @@
 }
 \msg_new:nnn { studium } { value-unknown } {
   Unknown~value~'#1'~(declare~it~with~\iow_char:N\\stuvalue~or~
-  \iow_char:N\\stuvalues).
+  \iow_char:N\\stuvalues).#2
 }
 \msg_new:nnn { studium } { value-not-number } {
   The~value~'#1'~is~not~a~number~or~an~expression~of~numbers~and~values:~
@@ -116,10 +116,19 @@
 \keys_define:nn { studium / unitsystem } {
   offset .tl_set:N = \l__studium_unitsys_offset_tl ,
 }
+% The names of the unit systems and of the values ("Did you mean ...?").
+\seq_new:N \g__studium_unitsystems_seq
+\seq_new:N \g__studium_values_seq
+\cs_new_protected:Npn \__studium_value_unknown:n #1 {
+  \studium_suggest_text:nN {#1} \g__studium_values_seq
+  \studium_error:nnnV { studium } { value-unknown } {#1} \l_studium_suggest_tl
+}
 \cs_new_protected:Npn \stunewunitsystem #1#2 {
+  \seq_if_in:NnF \g__studium_unitsystems_seq {#1}
+    { \seq_gput_right:Nn \g__studium_unitsystems_seq {#1} }
   \prop_gclear_new:c { g__studium_unitsystem_ #1 _prop }
   \keyval_parse:nnn
-    { \msg_error:nnnn { studium } { unit-system-invalid } {#1} }
+    { \studium_error:nnnn { studium } { unit-system-invalid } {#1} }
     { \__studium_unitsystem_add:nnn {#1} }
     {#2}
 }
@@ -131,7 +140,7 @@
   \bool_lazy_or:nnTF
     { \tl_if_blank_p:n {#3} }
     { \bool_lazy_or_p:nn { \tl_if_blank_p:n {#4} } { ! \__studium_unit_is_cs_p:n {#2} } }
-    { \msg_error:nnnn { studium } { unit-system-invalid } {#1} { #2 = {#3,#4} } }
+    { \studium_error:nnnn { studium } { unit-system-invalid } {#1} { #2 = {#3,#4} } }
     {
       \tl_if_blank:nF {#5} { \keys_set:nn { studium / unitsystem } {#5} }
       \tl_set:Ne \l__studium_units_tmpa_tl { \tl_trim_spaces:n {#2} }
@@ -359,7 +368,7 @@
     \regex_match:NnTF \c__studium_qty_precision_regex {#1}
       { \tl_set:Nn \l__studium_qty_precision_tl {#1} }
       {
-        \msg_error:nnn { studium } { precision-invalid } {#1}
+        \studium_error:nnn { studium } { precision-invalid } {#1}
       }
   } ,
   difference .bool_set:N = \l__studium_qty_difference_bool ,
@@ -460,8 +469,10 @@
         { g__studium_unitsystem_ \l__studium_qty_system_tl _prop }
         { \__studium_conv:Vn \l__studium_qty_system_tl {#2} }
         {
-          \msg_error:nnV { studium } { unit-system-unknown }
-            \l__studium_qty_system_tl
+          \studium_suggest_text:VN \l__studium_qty_system_tl
+            \g__studium_unitsystems_seq
+          \studium_error:nnVV { studium } { unit-system-unknown }
+            \l__studium_qty_system_tl \l_studium_suggest_tl
         }
     }
   \bool_if:NTF \l__studium_conv_bool {
@@ -593,7 +604,9 @@
     \__studium_value_number:nn {#2} {#3}
     \bool_if:NT \l__studium_value_ok_bool {
       \prop_if_exist:cT { g__studium_value_ #2 _prop }
-        { \msg_warning:nnn { studium } { value-exists } {#2} }
+        { \studium_warning:nnn { studium } { value-exists } {#2} }
+      \seq_if_in:NnF \g__studium_values_seq {#2}
+        { \seq_gput_right:Nn \g__studium_values_seq {#2} }
       \prop_gclear_new:c { g__studium_value_ #2 _prop }
       \prop_gput:cnV { g__studium_value_ #2 _prop } { number }
         \l__studium_value_number_tl
@@ -677,7 +690,7 @@
             \tl_put_right:Nn \l__studium_value_number_tl {#3}
           } {
             \bool_set_false:N \l__studium_value_ok_bool
-            \msg_error:nnn { studium } { value-unknown } {#3}
+            \__studium_value_unknown:n {#3}
           }
         }
       } {
@@ -686,7 +699,7 @@
         } {
           \tl_if_blank:nF {#3} {
             \bool_set_false:N \l__studium_value_ok_bool
-            \msg_error:nnnnn { studium } { value-not-number } {#1} {#2}
+            \studium_error:nnnnn { studium } { value-not-number } {#1} {#2}
               { '#3'~is~not~allowed }
           }
         }
@@ -698,7 +711,7 @@
 \NewDocumentCommand \stuvalues { m } {
   \file_if_exist:nTF {#1}
     { \file_input:n {#1} }
-    { \msg_error:nnn { studium } { value-file-missing } {#1} }
+    { \studium_error:nnn { studium } { value-file-missing } {#1} }
 }
 % \__studium_value_get:nnTF {<name>} {<key>}: the item in
 % \l__studium_units_tmpa_tl, or the error value-unknown.
@@ -707,7 +720,7 @@
     \prop_get:cnN { g__studium_value_ #1 _prop } {#2} \l__studium_units_tmpa_tl
     \prg_return_true:
   } {
-    \msg_error:nnn { studium } { value-unknown } {#1}
+    \__studium_value_unknown:n {#1}
     \prg_return_false:
   }
 }
@@ -736,7 +749,7 @@
       }
     \group_end:
   } {
-    \msg_error:nnn { studium } { value-unknown } {#2}
+    \__studium_value_unknown:n {#2}
   }
 }
 \NewDocumentCommand \val { O{} m } { \__studium_val:nn {#1} {#2} }

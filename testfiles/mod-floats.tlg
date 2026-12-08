@@ -27,6 +27,7 @@ WIDTH 56.9055pt
 ============================================================
 TEST 3: A command of another module
 ============================================================
+studium issue (error, page 1): studium/module-not-loaded: stuqty
 ! Package studium Error: \stuqty needs the module studium-units: load studium or studium-units.
 Type <return> to continue.
  ...                                              

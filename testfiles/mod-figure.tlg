@@ -25,6 +25,7 @@ WIDTH 56.9055pt
 ============================================================
 TEST 3: A command of another module
 ============================================================
+studium issue (error, page 1): studium/module-not-loaded: stutable
 ! Package studium Error: \stutable needs the module studium-table: load studium or studium-table.
 Type <return> to continue.
  ...                                              

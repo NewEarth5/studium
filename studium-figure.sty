@@ -147,14 +147,14 @@
     \filename@parse {#1}
     \cs_if_eq:NNTF \filename@ext \relax {#2} {
       \file_if_exist:nTF { \l__studium_path_images_tl #1 } {#2} {
-        \msg_error:nnnV { studium } { image-not-found } {#1}
+        \studium_error:nnnV { studium } { image-not-found } {#1}
           \l__studium_path_images_tl
         \exp_args:Ne \__studium_include_missing:n { \l__studium_path_images_tl #1 }
       }
     }
   }
 }
-\cs_generate_variant:Nn \msg_error:nnnn { nnnV }
+\cs_generate_variant:Nn \studium_error:nnnn { nnnV }
 
 \cs_generate_variant:Nn \__studium_include:Nnn { NV }
 \NewDocumentCommand \stufigure { s O{} m O{#5} +m !O{\l__studium_position_figure_tl} } {
@@ -234,7 +234,7 @@
     }
   } {
     \bool_if:NF \l__studium_sub_scan_bool {
-      \msg_error:nnen { studium } { sub-outside }
+      \studium_error:nnen { studium } { sub-outside }
         { \c_backslash_str stusubfigure } { stusubfig }
     }
   }

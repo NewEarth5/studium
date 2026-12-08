@@ -22,6 +22,7 @@ PROGRAM defined
 ============================================================
 TEST 3: A command of another module
 ============================================================
+studium issue (error, page 1): studium/module-not-loaded: stuequation
 ! Package studium Error: \stuequation needs the module studium-math: load studium or studium-math.
 Type <return> to continue.
  ...                                              

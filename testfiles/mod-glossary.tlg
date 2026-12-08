@@ -17,6 +17,7 @@ MODULE glossary loaded
 ============================================================
 TEST 3: A command of another module
 ============================================================
+studium issue (error, page 1): studium/module-not-loaded: stufigure
 ! Package studium Error: \stufigure needs the module studium-figure: load studium or studium-figure.
 Type <return> to continue.
  ...                                              

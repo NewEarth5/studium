@@ -80,6 +80,18 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   (with the uncertainty) replace `\valnum`, `\valunit` and
   `\val[uncertainty]`, which are removed. `\stuqty` keeps
   `uncertainty=<number>`; an unknown key of `\val` now names `\val` alone.
+- **Issue core** (roadmap 0.8.0): `\studium_issue:nnn {<kind>}{<text>}{<page>}`
+  records every problem (`\g_studium_issues_seq`) and writes a line
+  "studium issue (<kind>, page <n>): ..." to the log; `\studium_error:nn...`
+  and `\studium_warning:nn...` (used by every module instead of
+  `\msg_error`/`\msg_warning`) report and record; the end of the log gives
+  the number of errors and warnings. Named `\studium_issue:nnn` (not
+  `\__stu_issue:nnn` as in the roadmap) to follow the `studium` expl3
+  module of the code.
+- **One "Did you mean ...?"** (roadmap 0.8.0): `\studium_suggest:nnN`
+  (edit distance, at most two letters) for unknown keys, modules, values,
+  unit systems and labels (labels of the previous run, read from the
+  `.aux` file). Test `pkg-issues` (config-multirun).
 - **Module settings** (roadmap 0.8.0): `<module>={...}` as a load option or
   with `\stusetup` gathers the settings of one module:
   `figure={position=, size=, subsize=, path=}`, `table={position=}`,

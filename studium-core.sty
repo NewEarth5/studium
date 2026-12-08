@@ -37,6 +37,143 @@
 %%%%%% MESSAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
+% ISSUES (roadmap 0.8.0, "Issue core").  Every problem studium reports goes
+% through \studium_issue:nnn {<kind>} {<text>} {<page>}: it is kept in
+% \g_studium_issues_seq (items {<kind>}{<page>}{<text>}) and written to the
+% log ("studium issue (<kind>, page <page>): <text>"); the end of the log
+% gives the number of issues.  (0.8.8 adds a recap page in draft mode.)
+% \studium_error:nn... and \studium_warning:nn... are \msg_error:nn... and
+% \msg_warning:nn... that also record the issue (text: <module>/<message>
+% and its first argument; page: the current page counter).
+\seq_new:N \g_studium_issues_seq
+\int_new:N \g__studium_issues_errors_int
+\int_new:N \g__studium_issues_warnings_int
+\cs_new_protected:Npn \studium_issue:nnn #1#2#3 {
+  \seq_gput_right:Ne \g_studium_issues_seq
+    { { \tl_to_str:n {#1} } { \tl_to_str:n {#3} } { \tl_to_str:n {#2} } }
+  \str_case:nnF {#1} {
+    { error } { \int_gincr:N \g__studium_issues_errors_int }
+    { warning } { \int_gincr:N \g__studium_issues_warnings_int }
+  } { }
+  \iow_log:e
+    { studium~issue~(\tl_to_str:n {#1},~page~\tl_to_str:n {#3}):~\tl_to_str:n {#2} }
+}
+\cs_generate_variant:Nn \studium_issue:nnn { nne , nee }
+\cs_new_protected:Npn \__studium_issue_msg:nnnn #1#2#3#4 {
+  \studium_issue:nee {#1}
+    { #2 / #3 \tl_if_blank:nF {#4} { :~ \tl_to_str:n {#4} } }
+    { \int_use:N \c@page }
+}
+\cs_new_protected:Npn \studium_error:nnnnnn #1#2#3#4#5#6 {
+  \__studium_issue_msg:nnnn { error } {#1} {#2} {#3}
+  \msg_error:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+}
+\cs_new_protected:Npn \studium_error:nnnnn #1#2#3#4#5 {
+  \__studium_issue_msg:nnnn { error } {#1} {#2} {#3}
+  \msg_error:nnnnn {#1} {#2} {#3} {#4} {#5}
+}
+\cs_new_protected:Npn \studium_error:nnnn #1#2#3#4 {
+  \__studium_issue_msg:nnnn { error } {#1} {#2} {#3}
+  \msg_error:nnnn {#1} {#2} {#3} {#4}
+}
+\cs_new_protected:Npn \studium_error:nnn #1#2#3 {
+  \__studium_issue_msg:nnnn { error } {#1} {#2} {#3}
+  \msg_error:nnn {#1} {#2} {#3}
+}
+\cs_new_protected:Npn \studium_error:nn #1#2 {
+  \__studium_issue_msg:nnnn { error } {#1} {#2} { }
+  \msg_error:nn {#1} {#2}
+}
+\cs_new_protected:Npn \studium_warning:nnnnnn #1#2#3#4#5#6 {
+  \__studium_issue_msg:nnnn { warning } {#1} {#2} {#3}
+  \msg_warning:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+}
+\cs_new_protected:Npn \studium_warning:nnnnn #1#2#3#4#5 {
+  \__studium_issue_msg:nnnn { warning } {#1} {#2} {#3}
+  \msg_warning:nnnnn {#1} {#2} {#3} {#4} {#5}
+}
+\cs_new_protected:Npn \studium_warning:nnnn #1#2#3#4 {
+  \__studium_issue_msg:nnnn { warning } {#1} {#2} {#3}
+  \msg_warning:nnnn {#1} {#2} {#3} {#4}
+}
+\cs_new_protected:Npn \studium_warning:nnn #1#2#3 {
+  \__studium_issue_msg:nnnn { warning } {#1} {#2} {#3}
+  \msg_warning:nnn {#1} {#2} {#3}
+}
+\cs_new_protected:Npn \studium_warning:nn #1#2 {
+  \__studium_issue_msg:nnnn { warning } {#1} {#2} { }
+  \msg_warning:nn {#1} {#2}
+}
+% Every variant used by the modules.
+\cs_generate_variant:Nn \studium_error:nnn { nnV }
+\cs_generate_variant:Nn \studium_error:nnnn { nnVV , nnVe , nnee , nnen , nnnV }
+\cs_generate_variant:Nn \studium_error:nnnnn { nnVnn , nneen , nnnne }
+\cs_generate_variant:Nn \studium_error:nnnnnn { nnVeee }
+\cs_generate_variant:Nn \studium_warning:nnn { nnV }
+\cs_generate_variant:Nn \studium_warning:nnnn { nnVe , nnne , nnnV }
+\cs_generate_variant:Nn \studium_warning:nnnnn { nnVnV }
+\cs_generate_variant:Nn \studium_warning:nnnnnn { nneeee }
+\AddToHook { enddocument / info } {
+  \int_compare:nNnT
+    { \g__studium_issues_errors_int + \g__studium_issues_warnings_int } > { 0 }
+    {
+      \iow_log:e {
+        studium:~\int_use:N \g__studium_issues_errors_int \c_space_tl error(s),~
+        \int_use:N \g__studium_issues_warnings_int \c_space_tl warning(s)~
+        (lines~'studium~issue'~above).
+      }
+    }
+}
+% SUGGESTIONS.  \studium_suggest:nnN {<word>} {<candidates>} <tl>: <tl> = the
+% candidate closest to <word> (edit distance at most 2, and at most a third
+% of the length of <word>: nothing for one- or two-letter words), or empty.  Shared by unknown keys,
+% modules, values, unit systems and labels.  The candidates are a clist or,
+% with \studium_suggest:nNN, a seq.
+\cs_new_protected:Npn \studium_suggest:nnN #1#2#3 {
+  \__studium_suggest_init:nN {#1} #3
+  \clist_map_inline:nn {#2} { \__studium_suggest_try:nnN {#1} {##1} #3 }
+}
+\cs_new_protected:Npn \studium_suggest:nNN #1#2#3 {
+  \__studium_suggest_init:nN {#1} #3
+  \seq_map_inline:Nn #2 { \__studium_suggest_try:nnN {#1} {##1} #3 }
+}
+\cs_generate_variant:Nn \studium_suggest:nnN { V , e }
+\cs_generate_variant:Nn \studium_suggest:nNN { V , e }
+\int_new:N \l__studium_suggest_best_int
+\int_new:N \l__studium_suggest_dist_int
+% \l_studium_suggest_tl: "~Did you mean '<x>'?" after \studium_suggest_text:nn
+% {<word>} {<clist>} (or :nN with a seq), empty when nothing is close.
+\tl_new:N \l_studium_suggest_tl
+\tl_new:N \l__studium_suggest_tmp_tl
+\cs_new_protected:Npn \studium_suggest_text:nn #1#2 {
+  \studium_suggest:nnN {#1} {#2} \l__studium_suggest_tmp_tl
+  \__studium_suggest_text:
+}
+\cs_new_protected:Npn \studium_suggest_text:nN #1#2 {
+  \studium_suggest:nNN {#1} #2 \l__studium_suggest_tmp_tl
+  \__studium_suggest_text:
+}
+\cs_new_protected:Npn \__studium_suggest_text: {
+  \tl_if_empty:NTF \l__studium_suggest_tmp_tl
+    { \tl_clear:N \l_studium_suggest_tl }
+    { \tl_set:Ne \l_studium_suggest_tl { ~Did~you~mean~'\l__studium_suggest_tmp_tl'? } }
+}
+\cs_generate_variant:Nn \studium_suggest_text:nn { V , e , nV }
+\cs_generate_variant:Nn \studium_suggest_text:nN { V , e }
+\cs_new_protected:Npn \__studium_suggest_init:nN #1#2 {
+  \tl_clear:N #2
+  \int_set:Nn \l__studium_suggest_best_int
+    { \int_min:nn { 3 } { \int_div_truncate:nn { \str_count:n {#1} } { 3 } + 1 } }
+}
+\cs_new_protected:Npn \__studium_suggest_try:nnN #1#2#3 {
+  \str_if_eq:nnF {#1} {#2} {
+    \__studium_distance:nnN {#1} {#2} \l__studium_suggest_dist_int
+    \int_compare:nNnT \l__studium_suggest_dist_int < \l__studium_suggest_best_int {
+      \int_set_eq:NN \l__studium_suggest_best_int \l__studium_suggest_dist_int
+      \tl_set:Nn #3 {#2}
+    }
+  }
+}
 \msg_new:nnn { studium } { deprecated-option } {
   The~option~'#1'~is~deprecated;~use~'#2'~instead.
 }
@@ -52,7 +189,7 @@
 \cs_new_protected:Npn \studium_deprecated:nn #1#2 {
   \seq_if_in:NnF \g__studium_deprecated_seq {#1} {
     \seq_gput_right:Nn \g__studium_deprecated_seq {#1}
-    \msg_warning:nnnn { studium } { deprecated-command } {#1} {#2}
+    \studium_warning:nnnn { studium } { deprecated-command } {#1} {#2}
   }
 }
 % USER ERRORS.
@@ -65,16 +202,14 @@
 \msg_new:nnn { studium } { argument-empty } {
   The~#2~of~#1~is~empty:~#3
 }
-\cs_generate_variant:Nn \msg_error:nnnnnn { nnVeee }
-\cs_generate_variant:Nn \msg_error:nnnnn { nneen }
+\cs_generate_variant:Nn \studium_error:nnnnnn { nnVeee }
+\cs_generate_variant:Nn \studium_error:nnnnn { nneen }
 \cs_new_protected:Npn \studium_keys_unknown:nnn #1#2#3 {
   \keys_define:nn {#1} {
     unknown .code:n = { \__studium_key_unknown:nn {#2} {#3} }
   }
 }
 \tl_new:N \l__studium_key_best_tl
-\int_new:N \l__studium_key_best_int
-\int_new:N \l__studium_key_dist_int
 % While \l__studium_keys_quiet_bool is true, an unknown key is skipped without
 % a message (a command that reads its options twice reports them once).
 \bool_new:N \l__studium_keys_quiet_bool
@@ -83,16 +218,8 @@
     { \__studium_key_unknown_aux:nn {#1} {#2} }
 }
 \cs_new_protected:Npn \__studium_key_unknown_aux:nn #1#2 {
-  \tl_clear:N \l__studium_key_best_tl
-  \int_set:Nn \l__studium_key_best_int { 3 }
-  \clist_map_inline:nn {#2} {
-    \__studium_distance:VnN \l_keys_key_str {##1} \l__studium_key_dist_int
-    \int_compare:nNnT \l__studium_key_dist_int < \l__studium_key_best_int {
-      \int_set_eq:NN \l__studium_key_best_int \l__studium_key_dist_int
-      \tl_set:Nn \l__studium_key_best_tl {##1}
-    }
-  }
-  \msg_error:nnVeee { studium } { key-unknown } \l_keys_key_str {#1}
+  \studium_suggest:VnN \l_keys_key_str {#2} \l__studium_key_best_tl
+  \studium_error:nnVeee { studium } { key-unknown } \l_keys_key_str {#1}
     {
       \tl_if_empty:NF \l__studium_key_best_tl
         { Did~you~mean~'\l__studium_key_best_tl'?~ }
@@ -178,7 +305,7 @@
 % means "leave it out"), else <code>.
 \cs_new_protected:Npn \studium_if_blank_error:nnnT #1#2#3#4 {
   \tl_if_blank:nTF {#3} {
-    \msg_error:nneen { studium } { argument-empty } {#1} {#2}
+    \studium_error:nneen { studium } { argument-empty } {#1} {#2}
       { the~command~is~left~out. }
   } {#4}
 }
@@ -270,12 +397,12 @@
     \tl_set_eq:NN #1 \l__studium_size_tmp_tl
   } {
     \bool_if:NF \l__studium_size_quiet_bool {
-      \msg_error:nnVV { studium } { size-unknown-base }
+      \studium_error:nnVV { studium } { size-unknown-base }
         \l__studium_size_tmp_tl #1
     }
   }
 }
-\cs_generate_variant:Nn \msg_error:nnnn { nnVV }
+\cs_generate_variant:Nn \studium_error:nnnn { nnVV }
 \bool_new:N \l__studium_size_quiet_bool
 \tl_new:N \l__studium_size_base_tl
 \tl_set:Nn \l__studium_size_base_tl { text }
@@ -365,7 +492,7 @@
 \keys_define:nn { studium } {
   lang.code:n = {
     \bool_if:NTF \g__studium_loaded_bool {
-      \msg_error:nnnn { studium } { option-load-only } { lang } {#1}
+      \studium_error:nnnn { studium } { option-load-only } { lang } {#1}
     } {
       \tl_set:Ne \l__studium_lang_tl {#1}
     }
@@ -415,12 +542,12 @@
   Invalid~float~placement~'#1'~(#2):~a~placement~is~made~of~the~letters~
   h,~t,~b,~p,~H~and~!.~#3
 }
-\cs_generate_variant:Nn \msg_error:nnnnn { nnnne }
+\cs_generate_variant:Nn \studium_error:nnnnn { nnnne }
 \cs_new_protected:Npn \__studium_position_store:nn #1#2 {
   \__studium_position_if_valid:nTF {#2} {
     \tl_set:cn { l__studium_position_ #1 _tl } {#2}
   } {
-    \msg_error:nnnne { studium } { position-invalid } {#2}
+    \studium_error:nnnne { studium } { position-invalid } {#2}
       { position = { #1 = ... } }
       { The~previous~value~'\tl_use:c { l__studium_position_ #1 _tl }'~is~kept. }
   }
@@ -668,7 +795,7 @@
       \l__studium_package_tmp_tl {
         \use:e { \exp_not:V \l__studium_package_tmp_tl { \exp_not:n {#2} } }
       } {
-        \msg_error:nnnn { studium } { package-load-only } {#1} {#2}
+        \studium_error:nnnn { studium } { package-load-only } {#1} {#2}
       }
   }
 }
@@ -804,13 +931,13 @@
 }
 \clist_new:N \l__studium_modules_clist
 \msg_new:nnn { studium } { module-unknown } {
-  Unknown~module~'#1'~in~modules={...}:~use~all~or~
+  Unknown~module~'#1'~in~modules={...}.#2~Use~all~or~
   \clist_use:Nn \c__studium_modules_clist { ,~ }.
 }
 \keys_define:nn { studium } {
   modules .code:n = {
     \bool_if:NTF \g__studium_loaded_bool {
-      \msg_error:nnnn { studium } { option-load-only } { modules } {#1}
+      \studium_error:nnnn { studium } { option-load-only } { modules } {#1}
     } {
       \clist_clear:N \l__studium_modules_clist
       \clist_map_inline:nn {#1} {
@@ -820,7 +947,9 @@
           \clist_if_in:NnTF \c__studium_modules_clist {##1} {
             \clist_put_right:Nn \l__studium_modules_clist {##1}
           } {
-            \msg_error:nnn { studium } { module-unknown } {##1}
+            \studium_suggest_text:nV {##1} \c__studium_modules_clist
+            \studium_error:nnnV { studium } { module-unknown } {##1}
+              \l_studium_suggest_tl
           }
         }
       }
@@ -1529,7 +1658,7 @@
   }
 }
 \cs_new_protected:Npn \__studium_structure_changed: {
-  \msg_warning:nn { studium } { structure-changed }
+  \studium_warning:nn { studium } { structure-changed }
 }
 \hook_gput_code:nnn { enddocument/afterlastpage } { studium } {
   \__studium_structure_check:
@@ -1889,7 +2018,7 @@
   \tl_set:Nn #1 {#3}
   \tl_trim_spaces:N #1
   \__studium_size_if_length:NF #1 {
-    \msg_error:nnVe { studium } { size-invalid } #1 { \__studium_size_axis:n {#4} }
+    \studium_error:nnVe { studium } { size-invalid } #1 { \__studium_size_axis:n {#4} }
     \tl_set:Nn #1 { 0.5 }
   }
   \__studium_size_if_number:VT #1 {
@@ -1897,7 +2026,7 @@
       { text } { \__studium_size_fraction:Nn #1 {#4} }
       { none } {
         \bool_if:NF \l__studium_size_quiet_bool {
-          \msg_error:nnVe { studium } { size-no-unit } #1
+          \studium_error:nnVe { studium } { size-no-unit } #1
             { \__studium_size_axis:n {#4} }
         }
         \group_begin:
@@ -1913,8 +2042,8 @@
   }
 }
 \cs_generate_variant:Nn \studium_size_resolve:Nnnn { NVnn , NVVn }
-\cs_generate_variant:Nn \msg_error:nnnn { nnVe }
-\cs_generate_variant:Nn \msg_warning:nnnn { nnVe }
+\cs_generate_variant:Nn \studium_error:nnnn { nnVe }
+\cs_generate_variant:Nn \studium_warning:nnnn { nnVe }
 \cs_new:Npn \__studium_size_axis:n #1 {
   \str_if_eq:nnTF {#1} { h } { height } { width }
 }
@@ -1926,7 +2055,7 @@
     \fp_compare_p:nNn {#1} > { 1 }
   } {
     \bool_if:NF \l__studium_size_quiet_bool {
-      \msg_warning:nnVe { studium } { size-not-fraction } #1
+      \studium_warning:nnVe { studium } { size-not-fraction } #1
         { \__studium_size_axis:n {#2} }
     }
   }
@@ -2085,7 +2214,7 @@
   \prop_map_inline:Nn \c__studium_module_commands_prop {
     \clist_map_inline:nn {#2} {
       \cs_if_exist:cF {##1} {
-        \cs_new_protected:cpn {##1} { \msg_error:nnnn { studium } { module-not-loaded } {##1} {#1} }
+        \cs_new_protected:cpn {##1} { \studium_error:nnnn { studium } { module-not-loaded } {##1} {#1} }
         \cs_if_exist:cF { end ##1 } { \cs_new_protected:cpn { end ##1 } { } }
       }
     }

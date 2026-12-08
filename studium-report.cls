@@ -213,7 +213,7 @@
           \tl_set:cn { l__studium_report_sectioning_annex_ ##1 _tl } {#1}
         }
       } {
-        \msg_error:nnn { studium-report } { sectioning-invalid } { annex = #1 }
+        \studium_error:nnn { studium-report } { sectioning-invalid } { annex = #1 }
       }
     }
   }
@@ -229,7 +229,7 @@
         }
         \__studium_report_sectioning_annex_set:n {#1}
       } {
-        \msg_error:nnn { studium-report } { sectioning-invalid } {#1}
+        \studium_error:nnn { studium-report } { sectioning-invalid } {#1}
       }
     }
   }
@@ -399,7 +399,7 @@
             { \prop_item:Ne \c__studium_report_spacing_prop { base / \l__studium_report_text_fontsize_tl } } , 4 ) }
         }
       } {
-        \msg_error:nnn { studium-report } { spacing-invalid } {#1}
+        \studium_error:nnn { studium-report } { spacing-invalid } {#1}
         \tl_set:Nn \l__studium_report_spacing_factor_tl { 1 }
       }
     }
@@ -468,7 +468,7 @@
   Unknown~font~family~'#1'~(text={fontfamily=...}):~the~default~cmr~is~
   used.~Known~families:~#2.
 }
-\cs_generate_variant:Nn \msg_error:nnnn { nnee }
+\cs_generate_variant:Nn \studium_error:nnnn { nnee }
 \seq_new:N \l__studium_report_font_seq
 \cs_new_protected:Npn \__studium_report_font_check: {
   \prop_if_in:NVF \c__studium_report_font_packages_prop \l__studium_report_text_fontfamily_tl {
@@ -476,7 +476,7 @@
     \prop_map_inline:Nn \c__studium_report_font_packages_prop {
       \seq_put_right:Nn \l__studium_report_font_seq {##1}
     }
-    \msg_error:nnee { studium-report } { font-unknown }
+    \studium_error:nnee { studium-report } { font-unknown }
       { \tl_use:N \l__studium_report_text_fontfamily_tl }
       { \seq_use:Nn \l__studium_report_font_seq { ,~ } }
     \tl_set:Nn \l__studium_report_text_fontfamily_tl { cmr }

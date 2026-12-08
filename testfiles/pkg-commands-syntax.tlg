@@ -3,6 +3,7 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Unknown keys
 ============================================================
+studium issue (error, page 1): studium/key-unknown: foo
 ! Package studium Error: Unknown option 'foo' for \stuinclude, \stufigure or
 (studium)                \stusubfigure. Valid options: label, short, width,
 (studium)                height, base, natural.
@@ -15,6 +16,7 @@ If that doesn't work, type X <return> to quit.
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
+studium issue (error, page 1): studium/key-unknown: foo
 ! Package studium Error: Unknown option 'foo' for the stutable environment.
 (studium)                Valid options: label, short, firstrow, oddcol,
 (studium)                evencol, defaultcol, contrastcol.
@@ -38,6 +40,7 @@ For immediate help type H <return>.
 l. ...
 The module 'studium/pseudocode' does not have a key called 'studium/pseudocode/foo'.
 Check that you have spelled the key name correctly.
+studium issue (error, page 1): studium/key-unknown: foo
 ! Package studium Error: Unknown option 'foo' for the stuequation environment.
 (studium)                Valid options: label, name.
 Type <return> to continue.
@@ -52,6 +55,7 @@ For immediate help type H <return>.
 l. ...
 The module 'studium/equation*' does not have a key called 'studium/equation*/label'.
 Check that you have spelled the key name correctly.
+studium issue (error, page 1): studium/key-unknown: foo
 ! Package studium Error: Unknown option 'foo' for a sectioning command
 (studium)                (\stuchapter, \stusection, ...). Valid options:
 (studium)                label, number, short.
@@ -61,6 +65,7 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+studium issue (error, page 1): studium/key-unknown: foo
 ! Package studium Error: Unknown option 'foo' for \sturef or \stuseeref. Valid
 (studium)                options: prefix.
 Type <return> to continue.
@@ -116,8 +121,10 @@ H read as the position
 ============================================================
 [1
  <./images/wide.png (PNG copy)>] [2]
+studium issue (warning, page 3): studium/structure-changed
 Package studium Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
 (pkg-commands-syntax.aux)
+studium: 5 error(s), 1 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package biblatex Warning: Please (re)run Biber on the file:

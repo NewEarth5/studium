@@ -19,8 +19,10 @@ THE: part=[0] chapter=[0] section=[0] subsection=[0] subsubsection=[0] figure=[0
 ============================================================
 [2
 ]
+studium issue (warning, page 3): studium/structure-changed
 Package studium Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
 (pkg-structure-aux.aux)
+studium: 0 error(s), 1 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-structure-aux
