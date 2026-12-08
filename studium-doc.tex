@@ -279,8 +279,9 @@ With \pkg{studium-report}, a module the class needs (\pkg{figure},
 \end{tabular}
 \end{center}
 
-\file{studium.sty} itself also loads \pkg{geometry} and \pkg{enumitem}
-(page layout and lists). The modules \pkg{studium-columns}, \pkg{-data},
+\file{studium.sty} itself also loads \pkg{enumitem} (lists), and
+\pkg{geometry} only when the key \opt{geometry} is given: the page layout
+and the look of the links are the class's\since{0.8.2}. The modules \pkg{studium-columns}, \pkg{-data},
 \pkg{-theorem}, \pkg{-glossary}, \pkg{-callout}, \pkg{-check}, \pkg{-title}
 and \pkg{-contrib} exist but are empty in this version: they are accepted
 by \opt{modules} and reserved for later versions.
@@ -420,8 +421,7 @@ Every package loaded by studium has a key of the same name: \opt{adjustbox},
 \end{code}
 The options of a package, from the weakest to the strongest, are:
 \begin{enumerate}
-  \item the defaults of studium: \pkg{hyperref} black links; \pkg{geometry}
-    \texttt{a4paper, margin=2.5cm}; \pkg{biblatex} \texttt{backend=biber,
+  \item the defaults of studium: \pkg{biblatex} \texttt{backend=biber,
     style=numeric}; \pkg{caption} \texttt{format=plain, labelfont=bf,
     justification=justified}; \pkg{minted} \texttt{style=bw}; \pkg{xcolor}
     \texttt{table, dvipsnames}; \pkg{tcolorbox} \texttt{breakable} and
@@ -1146,7 +1146,10 @@ be a class option.
     package; a length is the distance between two lines); default single.
   \item[mode=print|screen] \texttt{print}: two-sided, black links;
     \texttt{screen}: one-sided, coloured links. \opt{sides},
-    \opt{geometry} and \opt{hyperref} win.
+    \opt{geometry} and \opt{hyperref} win. Without \opt{mode}: one-sided,
+    black links. The package alone leaves \pkg{hyperref}'s own look and
+    loads \pkg{geometry} only with the key \opt{geometry}\since{0.8.2}:
+    the class gives the paper, the margins (2.5\,cm) and the link colours.
 \end{keys}
 
 \paragraph{\texttt{pagenumbering=\{...\}}}\since{0.7.5}

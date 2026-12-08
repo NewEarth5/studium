@@ -32,7 +32,7 @@ caption: loaded
 clrscode3e: loaded
 csquotes: loaded
 enumitem: loaded
-geometry: loaded
+geometry: MISSING
 graphicx: loaded
 hyperref: loaded
 mhchem: loaded
@@ -104,7 +104,7 @@ THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[] figure=[0] sub
 ============================================================
 TEST 7: Font encoding and page geometry
 ============================================================
-encoding=T1, paper=597.50787pt x 845.04684pt, textwidth=455.24411pt, textheight=702.78308pt, oddsidemargin=-1.1381pt, topmargin=-38.1381pt
+encoding=T1, paper=614.295pt x 794.96999pt, textwidth=345.0pt, textheight=550.0pt, oddsidemargin=62.0pt, topmargin=16.0pt
 ============================================================
 (pkg-load.aux)
 LaTeX Warning: There were undefined references.

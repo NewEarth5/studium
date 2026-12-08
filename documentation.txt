@@ -74,7 +74,9 @@
 %     - studium-chem: mhchem.                                                       %
 %     - studium-columns, -data, -theorem, -glossary, -callout, -check, -title,      %
 %       -contrib: empty for now (filled in 0.8.5 to 0.8.8).                         %
-%     studium.sty also loads geometry and enumitem (page layout). The options       %
+%     studium.sty also loads enumitem, and geometry only with the key               %
+%     geometry={...} (since 0.8.2: page layout and link colours are the class's;    %
+%     the package alone keeps hyperref's own look). The options                     %
 %     go to the first module loaded (studium.sty or a leaf); a module loaded        %
 %     later warns and ignores its options (use \stusetup). A command of a           %
 %     module that is not loaded is an error naming the module.                      %
@@ -90,8 +92,7 @@
 %       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}     %
 %       \documentclass[geometry={margin=2cm}]{studium-report}                       %
 %     The options of a package, from the weakest to the strongest:                  %
-%       - the defaults of studium (hyperref: black coloured links; geometry:        %
-%         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
+%       - the defaults of studium (biblatex: backend=biber, style=numeric;          %
 %         caption: format=plain, labelfont=bf, justification=justified;             %
 %         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
 %         minted or listings (the engine); mhchem: version=4; svg:                  %
@@ -285,6 +286,8 @@
 %         as the setspace package; a length is the distance between lines);         %
 %       - mode=print: two-sided, black links; mode=screen: one-sided,               %
 %         coloured links. sides=, geometry={...} and hyperref={...} win.            %
+%         Without mode=: one-sided, black links. The class gives the paper,         %
+%         the margins (2.5cm) and the link colours (since 0.8.2).                   %
 %     pagenumbering={...}:                                                          %
 %       - front=roman (default): the title page is i (not printed), then            %
 %         the abstract and the lists ii, iii, ...;                                  %

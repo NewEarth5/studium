@@ -1,6 +1,7 @@
 % pkg-options-preloaded: a package loaded before studium keeps the options
 % it was loaded with; the defaults of studium and the key are applied with
-% its setup command (here \hypersetup).
+% its setup command (here \hypersetup).  Since 0.8.2 studium has no default
+% for hyperref (the look of the links is the class's).
 \input{regression-test}
 \documentclass{article}
 \usepackage[colorlinks=false, urlcolor=green]{hyperref}
@@ -11,6 +12,6 @@
 \START
 \TYPE{colorlinks (document): \ifHy@colorlinks true\else false\fi}
 \TYPE{urlcolor (document): \@urlcolor}
-\TYPE{linkcolor (default): \@linkcolor}
+\TYPE{linkcolor (hyperref's default): \@linkcolor}
 \TYPE{citecolor (key): \@citecolor}
 \end{document}

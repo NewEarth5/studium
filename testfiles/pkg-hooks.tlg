@@ -67,10 +67,11 @@ HOOK pseudocode/after
 TEST 7: Equation
 ============================================================
 HOOK equation/before
-HOOK equation/after
-============================================================
 [1
  <./images/wide.png (PNG copy)>]
+HOOK equation/after
+============================================================
+[2]
 (pkg-hooks.aux)
 LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.

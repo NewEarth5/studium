@@ -336,26 +336,34 @@
 \ProcessKeyOptions [ studium-report ]
 % mode=print: two-sided (unless sides= is given), black links; mode=screen:
 % one-sided, coloured links.
-\exp_args:NV \str_case:nn \l__studium_report_layout_mode_tl {
+% The look of the links is the class's (0.8.2: no longer set by the package):
+% without mode=, black coloured links, as mode=print, one-sided.
+\exp_args:NV \str_case:nnF \l__studium_report_layout_mode_tl {
   { print } {
     \tl_if_empty:NT \l__studium_report_layout_sides_tl { \tl_set:Nn \l__studium_report_layout_sides_tl { two } }
     \tl_put_left:Nn \l__studium_report_packages_tl {
-      hyperref = { colorlinks = true , linkcolor = black , urlcolor = black ,
-        citecolor = black } ,
+      hyperref = { linktoc = none , colorlinks = true , linkcolor = black ,
+        urlcolor = black , citecolor = black } ,
     }
   }
   { screen } {
     \tl_if_empty:NT \l__studium_report_layout_sides_tl { \tl_set:Nn \l__studium_report_layout_sides_tl { one } }
     \tl_put_left:Nn \l__studium_report_packages_tl {
-      hyperref = { colorlinks = true , linkcolor = blue!60!black ,
+      hyperref = { linktoc = none , colorlinks = true , linkcolor = blue!60!black ,
         urlcolor = blue!60!black , citecolor = green!40!black } ,
     }
+  }
+} {
+  \tl_put_left:Nn \l__studium_report_packages_tl {
+    hyperref = { linktoc = none , colorlinks = true , linkcolor = black ,
+      urlcolor = black , citecolor = black } ,
   }
 }
 \tl_if_empty:NT \l__studium_report_layout_sides_tl { \tl_set:Nn \l__studium_report_layout_sides_tl { one } }
 \tl_put_left:Ne \l__studium_report_packages_tl {
   geometry = {
     paper = \l__studium_report_layout_paper_tl paper ,
+    margin = 2.5cm ,
     \exp_not:V \l__studium_report_layout_margins_tl
   } ,
 }

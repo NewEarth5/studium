@@ -3,22 +3,22 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Reference lengths
 ============================================================
-textwidth=455.24411pt, 0.5 textwidth=227.62206pt
+textwidth=345.0pt, 0.5 textwidth=172.5pt
 ============================================================
 ============================================================
 TEST 2: Width of the listing in a box (as in stuprogram)
 ============================================================
-[]: 455.24411pt
-[width=0.5]: 227.62206pt
+[]: 345.0pt
+[width=0.5]: 172.5pt
 [width=6cm]: 170.71652pt
 [base=cm, width=6]: 170.71652pt
-[width=0.5, numwidth=0.02]: 227.62206pt
+[width=0.5, numwidth=0.02]: 172.5pt
 [base=mm, width=100, numwidth=5]: 284.52756pt
 ============================================================
 ============================================================
 TEST 3: In the text: as wide as the line (centred)
 ============================================================
-[width=0.5]: 455.24413pt
+[width=0.5]: 345.0pt
 ============================================================
 ============================================================
 TEST 4: base=none: a number is an error
@@ -31,7 +31,7 @@ l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-[base=none, width=8]: 3641.95288pt
+[base=none, width=8]: 2760.0pt
 ============================================================
 (pkg-program-size.aux)
 studium: 1 error(s), 0 warning(s) (lines 'studium issue' above).

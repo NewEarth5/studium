@@ -15,6 +15,25 @@ Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
 from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
 merged in, and its section is removed from `ROADMAP.md`.
 
+### Page layout and link look moved to the class (roadmap 0.8.2)
+
+- `studium.sty` no longer loads geometry by itself: only when the key
+  `geometry={...}` is given (the class always gives it). The package has no
+  geometry default any more (was `a4paper, margin=2.5cm`): the class gives
+  the paper (`layout={paper=...}`) and `margin=2.5cm` (before
+  `layout={margins=...}` and `geometry={...}`, which win).
+- The package has no hyperref default any more (was `linktoc=none`, black
+  coloured links): a document with the package alone gets hyperref's own
+  look. The class gives `linktoc=none` and the colours of `layout={mode=...}`;
+  without `mode=`, black coloured links (as before).
+- hyperref and bookmark are loaded after the other packages of studium (only
+  zref-clever and zref-xr come after them).
+- Tests with the package alone now run on article's default page (letter,
+  345pt text width): sizes in their logs changed accordingly
+  (`pkg-include`, `pkg-size`, `pkg-program-size`, `pkg-subfigure-*`,
+  `pkg-subtable-size`, `pkg-utils`, `pkg-load`, `pkg-article`, the bib
+  tests' link borders, `pkg-options-packages`, `pkg-options-preloaded`).
+
 ### Code engine and plain listing boxes (roadmap 0.8.2)
 
 - New code setting `code={engine=minted|listings|auto}` (only when

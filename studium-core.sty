@@ -1006,7 +1006,7 @@
 % options) and loaded.
 \prop_const_from_keyval:Nn \c__studium_module_packages_prop {
   core = { fontenc , babel , hyperref , bookmark , xurl , xcolor } ,
-  main = { enumitem , geometry } ,
+  main = { enumitem } ,
   floatbase = { caption , float , subcaption } ,
   figure = { adjustbox , graphicx } ,
   table = { multirow , tabularx } ,
@@ -1025,9 +1025,9 @@
 }
 \clist_const:Nn \c__studium_package_order_clist {
   fontenc, adjustbox, amsmath, babel, biblatex, caption, enumitem,
-  float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
+  float, geometry, graphicx, mhchem, multirow, siunitx,
   subcaption, svg, tabularx, tcolorbox, csquotes, xurl, xcolor,
-  zref-clever, zref-xr
+  hyperref, bookmark, zref-clever, zref-xr
 }
 % The defaults of studium for each package.
 \cs_new:Npn \__studium_package_defaults:n #1 {
@@ -1041,11 +1041,6 @@
     { svg } { inkscapeversion = 1 , }
     { biblatex } { backend = biber , style = numeric , }
     { caption } { format = plain , labelfont = bf , justification = justified , }
-    { geometry } { a4paper , margin = 2.5cm , }
-    { hyperref } {
-      linktoc = none , colorlinks = true , linkcolor = black ,
-      urlcolor = black , citecolor = black ,
-    }
     { mhchem } { version = 4 , }
     { tcolorbox } { breakable , \tl_use:N \g__studium_code_engine_tl , }
     { xcolor } { table , dvipsnames , }
@@ -1092,6 +1087,10 @@
       { \__studium_code_engine_resolve: }
     \str_if_eq:VnT \g__studium_code_engine_tl { minted }
       { \clist_put_right:Nn \l__studium_load_needed_clist { minted } }
+  }
+  % geometry only when the key geometry={...} is given (the class gives it).
+  \tl_if_empty:NF \l__studium_package_geometry_tl {
+    \clist_put_right:Nn \l__studium_load_needed_clist { geometry }
   }
   % svg with the module figure, when wanted (key svg=).
   \clist_if_in:nnT {#1} { figure } {

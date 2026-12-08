@@ -3,7 +3,7 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Reference: image heights
 ============================================================
-0.04 textheight=28.1066pt, 0.08 textheight=56.22392pt
+0.04 textheight=21.9963pt, 0.08 textheight=44.001pt
 ============================================================
 ============================================================
 TEST 2: Default t: the baseline is the bottom of the image
@@ -11,20 +11,20 @@ TEST 2: Default t: the baseline is the bottom of the image
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-BOX height=28.1066pt, depth=17.0pt
+BOX height=21.9963pt, depth=17.0pt
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-BOX height=56.22392pt, depth=28.0pt
+BOX height=44.001pt, depth=28.0pt
 ============================================================
 ============================================================
 TEST 3: T: the baseline is the top
 ============================================================
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-BOX height=0.0pt, depth=45.1066pt
+BOX height=0.0pt, depth=38.9963pt
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-BOX height=0.0pt, depth=73.22392pt
+BOX height=0.0pt, depth=61.001pt
 ============================================================
 ============================================================
 TEST 4: stusubtable default t: the baseline is the bottom row

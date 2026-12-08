@@ -6,18 +6,14 @@ TEST 1: two files
 > \box...=
 \hbox(7.49817+2.49939)x24.43848
 .\T1/cmr/m/n/10 [
-.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[0 1 0]} action goto name{cite.0@art1}
-.\pdfcolorstack 0 push {0 g 0 G}
+.\pdfstartlink(*+*)x* attr{/Border[0 0 1]/H/I/C[0 1 0]} action goto name{cite.0@art1}
 .\T1/cmr/m/n/10 1
-.\pdfcolorstack 0 pop
 .\pdfendlink
 .\T1/cmr/m/n/10 ]
 .\glue 3.33252 plus 1.66626 minus 1.11084
 .\T1/cmr/m/n/10 [
-.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[0 1 0]} action goto name{cite.0@extra1}
-.\pdfcolorstack 0 push {0 g 0 G}
+.\pdfstartlink(*+*)x* attr{/Border[0 0 1]/H/I/C[0 1 0]} action goto name{cite.0@extra1}
 .\T1/cmr/m/n/10 2
-.\pdfcolorstack 0 pop
 .\pdfendlink
 .\T1/cmr/m/n/10 ]
 ! OK.
