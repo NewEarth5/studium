@@ -24,6 +24,10 @@ Standard floats and references (roadmap 0.8.1).
   group numbers into ranges only within one chapter. `\crefalias` is set
   for every studium counter. New type `program` named program/programs
   unless the document sets `\crefname{program}`.
+- LaTeX 2024-11 and later: the kernel's first aid for cleveref rebuilds the
+  label data in the hook `label` from `\@currentcounter` (no studium reset
+  counters, no appendix types); studium's value is put back after it (hook
+  `label`, rule after `firstaid/cleveref`).
 - `studium-core.sty`: `\__studium_cref_label:n` (called by
   `\studium_label:nn`), `\__studium_cref_prefix:n`,
   `\__studium_cref_setup:` (hook `package/cleveref/after`, or

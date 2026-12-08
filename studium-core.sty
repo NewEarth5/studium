@@ -1985,15 +1985,15 @@
   \cs_if_exist:NTF \__studium_ref_label:nn
     { \__studium_ref_label:nn {#1} {#2} }
     { \label {#2} }
+  \tl_clear:N \l__studium_cref_label_tl
 }
 \cs_generate_variant:Nn \studium_label:nn { nV , ne }
 % cleveref (when loaded): the labels made by studium get the cleveref type of
 % the matching LaTeX object (figure, table, chapter, ...), so that \cref and
 % \Cref give its name; sectioning levels inside an annex are appendices.  The
 % value is set before \label, which writes it (cleveref's own \label); the
-% aliases cover the versions of cleveref and LaTeX that take the type from
-% the counter.  program has no cleveref name: one is given unless the
-% document gave its own.
+% aliases also give the type when another \label takes it from the counter.
+% program has no cleveref name: one is given unless the document gave its own.
 \prop_const_from_keyval:Nn \c__studium_cref_types_prop {
   stufigure = figure , stusubfigure = subfigure ,
   stutable = table , stusubtable = subtable ,
@@ -2016,12 +2016,26 @@
           { \tl_set:Nn \l__studium_cref_type_tl {#1} } }
     \tl_clear:N \l__studium_cref_prefix_tl
     \__studium_cref_prefix:n {#1}
-    \protected@edef \cref@currentlabel {
+    \protected@edef \l__studium_cref_label_tl {
       [ \l__studium_cref_type_tl ] [ \int_use:c { c@ #1 } ]
       [ \l__studium_cref_prefix_tl ] \@currentlabel
     }
+    \tl_set_eq:NN \cref@currentlabel \l__studium_cref_label_tl
   }
 }
+% Since LaTeX 2024-11, the kernel's first aid for cleveref rebuilds the value in
+% the hook label, from \@currentcounter alone (standard reset counters only, no
+% appendix types): studium's value is put back after it, the same way (the
+% hook runs in a group).
+\tl_new:N \l__studium_cref_label_tl
+\AddToHook { label } [ studium ] {
+  \tl_if_empty:NF \l__studium_cref_label_tl {
+    \tl_gset_eq:NN \cref@gcurrentlabel@temp \l__studium_cref_label_tl
+    \cs_if_exist:NT \firstaid@cref@smugglelabel
+      { \group_insert_after:N \firstaid@cref@smugglelabel }
+  }
+}
+\DeclareHookRule { label } { firstaid/cleveref } { before } { studium }
 % The numbers of the counters that reset <counter>, outermost first ("2,3" for
 % the figures of section 2.3): cleveref only knows the standard counters, and
 % needs them to group numbers into ranges (1.1 and 2.1 are not consecutive).
