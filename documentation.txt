@@ -583,7 +583,7 @@
 %                                                                                   %
 % \begin{stuequation}[label=<label>, name=<name>, sub]                              %
 % \end{stuequation}                                                                 %
-% \begin{stuequation*}[name=<name>]                                                 %
+% \begin{stuequation*}                                                              %
 % \end{stuequation*}                                                                %
 %   Description:                                                                    %
 %   ------------                                                                    %
@@ -594,6 +594,8 @@
 %     counter with equation, align and gather (numbered as the objects of           %
 %     studium, e.g. 1.2), \eqref works and a \label inside the environment          %
 %     is a label of the equation.                                                   %
+%     Since 0.8.1 that \label gets the prefix eq: (\label{u} is eq:u;               %
+%     \label{eq:u} stays as typed).                                                 %
 %     [<keys>] is read only when "[" touches \begin{stuequation} (no space and      %
 %     no line break between them); a bracket after a space or a line break is       %
 %     part of the formula, e.g. a commutator [A, B] = AB - BA.                      %
@@ -604,9 +606,10 @@
 %                   number per line (1.2a, 1.2b, ...); label= labels the            %
 %                   group (1.2), a \label on a line labels that line,               %
 %                   \notag leaves a line without number.                            %
-%     - name=<name> (optional): adds a line in the list of equations (without       %
-%                               a number for stuequation*). Without it, the         %
-%                               equation is not listed.                             %
+%     - name=<name> (optional, stuequation only): adds a line in the list of        %
+%                               equations. Without it, the equation is not          %
+%                               listed. stuequation* is never listed (since         %
+%                               0.8.1: name= is an error).                          %
 %                                                                                   %
 % \begin{stutable}[<options>]{<columns>}[<short>]{<caption>}[<position>]            %
 % \end{stutable}                                                                    %

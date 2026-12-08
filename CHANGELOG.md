@@ -13,6 +13,18 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Equation labels keep their prefix; `stuequation*` never listed (roadmap 0.8.1)
+
+- A `\label` typed inside `stuequation` (also on a line of a group) gets the
+  prefix `eq:` like `label=`: `\label{u}` gives `eq:u`; `\label{eq:u}` stays
+  as typed. Labels of every object keep their prefix (Alex's decision:
+  labels are not kept as typed).
+- `stuequation*` is never in the list of equations: `name=` is now the error
+  `equation-star-name`, and its anchor `stuequation*.<n>` (only used by its
+  list line) is removed.
+- New test `pkg-equation-prefix`; `pkg-equation` and `demo-stuequation` no
+  longer give `name=` to `stuequation*`.
+
 ### Equation groups (roadmap 0.8.1)
 
 - New key `sub` on `stuequation`: amsmath's `subequations` + `align`, one

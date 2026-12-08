@@ -197,7 +197,7 @@
 % of <family> gives an error that names the command (<where>), the valid keys
 % and the closest one ("Did you mean 'width'?").
 \msg_new:nnn { studium } { key-unknown } {
-  Unknown~option~'#1'~for~#2.~#3Valid~options:~#4.
+  Unknown~option~'#1'~for~#2.~#3#4.
 }
 \msg_new:nnn { studium } { argument-empty } {
   The~#2~of~#1~is~empty:~#3
@@ -224,7 +224,11 @@
       \tl_if_empty:NF \l__studium_key_best_tl
         { Did~you~mean~'\l__studium_key_best_tl'?~ }
     }
-    { \clist_use:nn {#2} { ,~ } }
+    {
+      \tl_if_blank:nTF {#2}
+        { It~takes~no~options }
+        { Valid~options:~\clist_use:nn {#2} { ,~ } }
+    }
 }
 % \__studium_distance:nnN {<a>} {<b>} <int>: the edit distance of two short
 % strings (insertions, deletions, substitutions, swaps of two neighbours), up

@@ -1,0 +1,31 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+-------- pkg-equation-prefix.stuloe (start) ---------
+(pkg-equation-prefix.stuloe) ^^M
+-------- pkg-equation-prefix.stuloe (end) -----------
+(pkg-equation-prefix.stuloe)
+[1
+]
+============================================================
+TEST 1: Starred with name
+============================================================
+studium issue (error, page 1): studium/equation-star-name: Not listed
+! Package studium Error: stuequation* is not numbered and never listed:
+(studium)                name=Not listed is ignored (use stuequation to list
+(studium)                it).
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+REF eq:u: number=[1.1] page=[1] anchor=[equation.1.1]
+REF eq:v: number=[1.2] page=[1] anchor=[equation.1.2]
+REF eq:grp: number=[1.3] page=[1] anchor=[equation.1.3]
+REF eq:a: number=[1.3a] page=[1] anchor=[equation.1.3a]
+REF eq:c: number=[1.3b] page=[1] anchor=[equation.1.3b]
+[1
+]
+(pkg-equation-prefix.aux)
+studium: 1 error(s), 0 warning(s) (lines 'studium issue' above).

@@ -108,7 +108,7 @@ page, structure and look**, with its own rules and features.
 - [x] Floats and equations keep their studium names (`\stufigure`, `stutable`, `\stuprogram`, `stuequation`): they change the standard behaviour too much to share its names (sectioning: 0.8.2)
 - [ ] The studium floats on LaTeX's counters and files: `stufigure` and `stutable` share the `figure` and `table` counters (as `stuequation` shares `equation`) and write to `.lof`/`.lot` in the standard format; `\stulistoffigures` keeps the studium look, `\listoffigures` the class look, and a plain `figure` with `\caption` appears in both; programs and equations use `.lop`/`.loe`
 - [x] Equations on the standard `equation` counter (`\eqref` and `align` work)
-- [ ] Reference names from the counter (`\@currentcounter`); typed labels keep their prefix (`label=x` gives `fig:x`), also a `\label` typed inside `stuequation` (`eq:`)
+- [x] Reference names from the counter (`\@currentcounter`); typed labels keep their prefix (`label=x` gives `fig:x`), also a `\label` typed inside `stuequation` (`eq:`)
 - [x] `studium-refs` built on zref-clever (replaces cleveref); `\sturef` a thin wrapper around `\zcref`; `labelhook` so every `\label` is also a zref label
 - [ ] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content; numbered `1.4b` (no dot)
 - [x] Multiple references and ranges for every reference type: `\sturef{a,b,c}` gives "Figures 2, 4 and 5", consecutive ones "Figures 2 to 4", mixed types grouped ("Figure 2 and Table 1")
@@ -116,7 +116,7 @@ page, structure and look**, with its own rules and features.
 - [x] `\Sturef{...}` at the start of a sentence: capitalised and never abbreviated
 - [x] Position-aware references: `\sturef[where]{...}` and document-wide `ref={where=auto}` ("Figure 3 on the next page", "Figure 3 on page 12", nothing extra on the same page)
 - [ ] `\sturef` and `\stuseeref`: the prefix and "see" inside the link ("see Figure 3" is one link)
-- [ ] `stuequation*` is never listed: `name=` is an error, and it has no anchor of its own
+- [x] `stuequation*` is never listed: `name=` is an error, and it has no anchor of its own
 - [x] Cross-document references: `\sturef[doc=<name>]{...}` reads the labels of another document from its `.aux` (slides to thesis, main report to annex volume), e.g. "(thesis, Table 4.2)"
 - [x] Equation groups: sub-equations (2a, 2b) as a key on equation environments
 - [x] `stuequation` and `stuequation*` read `[keys]` only when the bracket touches `\begin{stuequation}` (same line, no space); a bracket after a space or line break is maths (`[A, B] = AB - BA`); l3build test for both cases. Standard `equation`, `align`, `gather` keep `\label` inside
