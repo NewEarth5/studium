@@ -84,7 +84,7 @@ page, structure and look**, with its own rules and features.
 
 | Version | Theme |
 |---|---|
-| 0.7.5 | Sizes, consistent commands, options, robustness, values and units, page numbering (in progress) |
+| 0.7.5 | Sizes, consistent commands, options, robustness, values and units, page numbering (released 2026-12-08) |
 | 0.8.0 | Rename and split into modules; faster commands and clearer messages; issue core |
 | 0.8.1 | Standard floats and references |
 | 0.8.2 | Standard sectioning in the report class; dependencies only when needed |
@@ -98,86 +98,6 @@ page, structure and look**, with its own rules and features.
 | 0.9.0 | User manual, README, editor support |
 | 0.9.5 | Tagged PDF and accessibility |
 | 1.0.0 | CTAN |
-
----
-
-## 0.7.5 (in progress)
-
-### Package
-
-- [x] Better and more consistent size controls
-  - [x] Make the default size of commands a package option (text, none, a dimension, etc.)
-  - [x] Make all sizes a percentage of `\textwidth` (width) or `\textheight` (height) for figures, subfigures, tables, listings, etc.
-  - [x] Make the size base of a command an option in the clist to override the package default
-  - [x] Commands with several sizes (subfigures, tables, etc.): sizes add up to 100% of the usable space after padding when the base is text
-
-- [x] Make commands consistent
-  - [x] Optional first argument that is a clist
-  - [x] Label as a key of the clist
-  - [x] Same place for mandatory and optional arguments across all commands
-  - [x] Trailing optional argument (position) only read when it touches the closing brace (a `[` starting the next line is text)
-  - [x] `*` for no toc/lof/lot/lol on all relevant commands
-
-- [x] Package options
-  - [x] Change every package's default options with `<package>={<options>}`
-  - [x] Make hyperref options actually affect the document
-  - [x] `\mypackagesetup{...}` to set the same keys after loading
-
-- [x] Improve robustness
-  - [x] Self-sustaining package (no exterior includes), unused imports removed (bbm, enumitem, mhchem, multirow, upgreek kept until the 0.8.0 module split, decided 2026-12-06)
-  - [x] Error and warning messages
-  - [x] Every command key validated, with an error or warning
-  - [x] Error message when mypseudocode is used without clrscode3e
-  - [x] `\NeedsTeXFormat` set to the oldest LaTeX actually tested (e-type expl3 functions need a 2023 kernel), with an l3build config that tests it (CI job "Oldest LaTeX": the demos typeset with TeX Live 2023)
-
-- [x] Values and units
-  - [x] Values file: `\stuvalue[uncertainty=, symbol=, name=]{<name>}{<number or expression>}{<unit>}`, loaded with `\stuvalues{<file>}` (`\myvalue`, `\myvalues` until 0.8.0)
-  - [x] Numbers only; a text value gives an error
-  - [x] Recall: `\val{g}`, `\valnum{g}`, `\valunit{g}`, `\val[uncertainty]{g}`
-  - [x] Computed values: the number argument is an expression (`{m * g}`) evaluated with `\fpeval`
-  - [x] Imperial units declared as siunitx units (work in `\qty` and `S` columns)
-  - [x] Unit systems: document option `units=SI|imperial|<custom>`, per-command `system=`, for values from the file and values typed directly
-  - [x] `\stunewunitsystem{<name>}{<unit> = {<target>, <factor>[, offset=]}, ...}`; compound units converted unit by unit; temperature offsets only for lone units, `difference` key for temperature differences
-  - [x] `display=converted|original|both`; rounding to the input's significant figures, `precision=` override
-  - [x] Simplified siunitx interface
-
-- [x] Hooks for overrides
-  - [x] Hook names fixed once: `stu/<object>/before`, `stu/<object>/after`, `stu/caption`, `stu/titlepage`, ...
-  - [x] Listed in the manual and tested
-
-- [x] LPPL 1.3c notice ("or any later version") and copyright line at the top of every source file
-
-### Report class
-
-- [x] Make commands consistent
-  - [x] Optional first argument that is a clist
-  - [x] Label as a key of the clist
-  - [x] Same place for mandatory and optional arguments across all commands
-  - [x] `*` for no toc/lof/lot/lol on all relevant commands
-
-- [x] Class options
-  - [x] Change every package's default options with `<package>={<options>}`
-  - [x] Annex sectioning per level: `sectioning={..., annex={part=..., ...}}`
-
-- [x] Layout options
-  - [x] Interline spacing (default, double, or a dimension)
-  - [x] Paper size
-  - [x] Margins
-  - [x] One-sided or two-sided
-  - [x] Print or screen mode
-  - [x] Page numbering: `pagenumbering={front=roman, main=arabic, annex=per-annex|continue|alph, bib=continue}`
-    - [x] Front matter in lowercase roman (title page counts as i, not printed)
-    - [x] Annexes as `A-1`, `A-2` (annex letter, dash, arabic page)
-    - [x] Bibliography continues the main matter numbering
-
-- [x] Improve robustness
-  - [x] Self-sustaining class
-  - [x] Error and warning messages
-  - [x] Every command key validated
-
-- [x] Hooks for overrides
-
-- [x] LPPL 1.3c notice
 
 ---
 
