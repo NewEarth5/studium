@@ -9,7 +9,7 @@ FLAGS: part=T, chapter=F, section=T, subsection=F, subsubsection=T, annex=F, bib
 TEST 2: After the headings
 ============================================================
 FLAGS: part=T, chapter=F, section=T, subsection=F, subsubsection=T, annex=F, bib=F, highest=stupart
-THE: part=[1] chapter=[1] section=[1.1] subsection=[1.1] subsubsection=[1.1.1] figure=[1.0] subfigure=[1.0.] table=[1.0] program=[1.0] equation=[1.0]
+THE: part=[1] chapter=[1] section=[1.1] subsection=[1.1] subsubsection=[1.1.1] figure=[1.0] subfigure=[1.0] table=[1.0] program=[1.0] equation=[1.0]
 ============================================================
 [1
 ]

@@ -37,19 +37,21 @@ l. ...
 The module 'studium/pseudocode' does not have a key called 'studium/pseudocode/foo'.
 Check that you have spelled the key name correctly.
 studium issue (error, page 1): studium/key-unknown: foo
-! Package studium Error: Unknown option 'foo' for the stuequation environment. Valid options: label, name.
+! Package studium Error: Unknown option 'foo' for the stuequation environment. Valid options: label, name, sub.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! LaTeX Error: The key 'studium/equation*/label' is unknown and is being ignored.
-For immediate help type H <return>.
+studium issue (error, page 1): studium/key-unknown: label
+! Package studium Error: Unknown option 'label' for the stuequation* environment. It takes no options.
+Type <return> to continue.
  ...                                              
 l. ...
-The module 'studium/equation*' does not have a key called 'studium/equation*/label'.
-Check that you have spelled the key name correctly.
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: foo
 ! Package studium Error: Unknown option 'foo' for a sectioning command (\stuchapter, \stusection, ...). Valid options: label, number, short.
 Type <return> to continue.
@@ -59,14 +61,13 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: foo
-! Package studium Error: Unknown option 'foo' for \sturef or \stuseeref. Valid options: prefix.
+! Package studium Error: Unknown option 'foo' for \sturef or \stuseeref. Valid options: prefix, name, capitalise, where, doc.
 Type <return> to continue.
  ...                                              
 l. ...
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-LaTeX Warning: Hyper reference `fig:wide' on page 1 undefined on input line ....
 LaTeX Warning: Reference `fig:wide' on page 1 undefined on input line ....
 ============================================================
 ============================================================
@@ -116,9 +117,8 @@ H read as the position
 studium issue (warning, page end): studium/structure-changed
 Package studium Warning: The sectioning levels used by the document have changed. Rerun to get the numbering right.
 (pkg-commands-syntax.aux)
-studium: 5 error(s), 1 warning(s) (lines 'studium issue' above).
+studium: 6 error(s), 1 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-commands-syntax
 (biblatex)                and rerun LaTeX afterwards.

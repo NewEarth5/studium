@@ -42,30 +42,177 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% REFERENCES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \sturef[prefix=<text>]{<type>:<label>}: "<text><Word> <number>" (or the word      %
-% alone for abst, intro, toc, lof, lot, lop, loe and bib), linked to the label.     %
-% The word is chosen from the beginning of <type> (fig..., eq..., tab..., ...).     %
-% \stuseeref[prefix=<text>]{<label>}: the same, preceded by babel's \seename.       %
+% \sturef[prefix=<text>]{<label>,<label>,...}: "<text>Figures 2, 4 and 5",          %
+% built on zref-clever (\zcref): the type of each label comes from its counter      %
+% (\@currentcounter); several labels are sorted and grouped by type, consecutive    %
+% numbers become ranges ("Figures 2 to 4"), names and numbers are links.            %
+% A single label of a word (abst, intro, toc, lof, lot, lop, loe, bib) gives the    %
+% word alone, linked.                                                               %
+% \stuseeref[prefix=<text>]{<labels>}: the same, preceded by babel's \seename.      %
+% The prefix and "see" are inside the link (one label: "see Figure 3" is one link). %
+% The counters of studium have the types of the standard counters (stufigure is     %
+% a figure, ...), a program is a "program", every studium label in an annex an      %
+% "annex".                                                                          %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\seq_const_from_clist:Nn \c__studium_ref_types_seq {
-  { fig } { \stufigurename } { n },
-  { eq } { \stuequationname } { n },
-  { tab } { \stutablename } { n },
-  { abst } { \stuabstractname } { w },
-  { intro } { \stuintroductionname } { w },
-  { part } { \stupartname } { n },
-  { chap } { \stuchaptername } { n },
-  { sec } { \stusectionname } { n },
-  { subsec } { \stusubsectionname } { n },
-  { subsubsec } { \stusubsubsectionname } { n },
-  { code } { \stuprogramname } { n },
-  { ann } { \stuannexname } { n },
-  { toc } { \stucontentsname } { w },
-  { lof } { \stulistfigurename } { w },
-  { lot } { \stulisttablename } { w },
-  { lop } { \stulistprogramname } { w },
-  { loe } { \stulistequationname } { w },
-  { bib } { \stubibname } { w },
+\zcsetup {
+  countertype = {
+    stufigure = figure , stusubfigure = figure ,
+    stutable = table , stusubtable = table ,
+    stuequation = equation , stuprogram = program ,
+    stupart = part , stuchapter = chapter , stusection = section ,
+    stusubsection = section , stusubsubsection = section ,
+  } ,
+  nameinlink = true ,
+  % The levels of studium reset the numbers of the objects: ranges only
+  % within one chapter (or section, ...), sub-objects within their object.
+  counterresetters = {
+    stupart , stuchapter , stusection , stusubsection , stusubsubsection ,
+    stufigure , stutable ,
+  } ,
+}
+% The key zref-clever={...} of studium, after the defaults above.
+\__studium_package_setup:nv { zref-clever } { l__studium_package_zref-clever_tl }
+% The class's \chapter also resets the counter equation (and comes first in
+% zref-clever's resetters): the level of studium that resets it is given
+% explicitly, once it is known.
+\AddToHook { begindocument / end } {
+  \tl_if_empty:NF \g__studium_object_reset_tl {
+    \use:e {
+      \exp_not:N \zcsetup
+        { counterresetby = { equation = \g__studium_object_reset_tl } }
+    }
+  }
+}
+% The names of the types program and annex in every language of studium (they
+% follow studium's words: "Annex", not zref-clever's "Appendix").
+% \__studium_ref_names:nnnnnn {<language>} {<type>} {<gender>} {<Name-sg>}
+%   {<Name-pl>} {<abbreviation or empty>}: the lowercase names are derived.
+\cs_new_protected:Npn \__studium_ref_names:nnnnnn #1#2#3#4#5#6 {
+  \use:e {
+    \exp_not:N \zcLanguageSetup {#1} {
+      type = #2 ,
+      \tl_if_blank:nF {#3} { gender = #3 , }
+      Name-sg = \exp_not:n {#4} , name-sg = \text_lowercase:n {#4} ,
+      Name-pl = \exp_not:n {#5} , name-pl = \text_lowercase:n {#5} ,
+      \tl_if_blank:nF {#6} {
+        Name-sg-ab = \exp_not:n {#6} , name-sg-ab = \text_lowercase:n {#6} ,
+        Name-pl-ab = \exp_not:n {#6} , name-pl-ab = \text_lowercase:n {#6} ,
+      }
+    }
+  }
+}
+% German declines its names: the same name in the four cases (genitive
+% singular with -s, dative plural with -n).
+\cs_new_protected:Npn \__studium_ref_names_german:nnnn #1#2#3#4 {
+  \zcLanguageSetup { german } {
+    type = #1 , gender = #2 ,
+    case = N , Name-sg = #3 , Name-pl = #4 ,
+    case = A , Name-sg = #3 , Name-pl = #4 ,
+    case = D , Name-sg = #3 , Name-pl = #4 n ,
+    case = G , Name-sg = #3 s , Name-pl = #4 ,
+  }
+}
+% Russian has no zref-clever language file (0.4.3): declared here when missing.
+\zrefclever_language_if_declared:nTF { russian } { } {
+  \zcDeclareLanguage { russian }
+  \zcLanguageSetup { russian } {
+    namesep = { \nobreakspace } ,
+    pairsep = { ~и\nobreakspace } ,
+    listsep = { ,~ } ,
+    lastsep = { ~и\nobreakspace } ,
+    tpairsep = { ~и\nobreakspace } ,
+    tlistsep = { ,~ } ,
+    tlastsep = { ~и\nobreakspace } ,
+    notesep = { ~ } ,
+    rangesep = { \nobreakspace--\nobreakspace } ,
+  }
+  \__studium_ref_names:nnnnnn { russian } { part } { } { Часть } { Части } { }
+  \__studium_ref_names:nnnnnn { russian } { chapter } { } { Глава } { Главы } { }
+  \__studium_ref_names:nnnnnn { russian } { section } { } { Раздел } { Разделы } { }
+  \__studium_ref_names:nnnnnn { russian } { figure } { } { Рисунок } { Рисунки } { Рис. }
+  \__studium_ref_names:nnnnnn { russian } { table } { } { Таблица } { Таблицы } { Табл. }
+  \__studium_ref_names:nnnnnn { russian } { equation } { } { Уравнение } { Уравнения } { }
+  \__studium_ref_names:nnnnnn { russian } { page } { } { Страница } { Страницы } { С. }
+}
+\__studium_ref_names:nnnnnn { english } { program } { } { Program } { Programs } { Prog. }
+\__studium_ref_names:nnnnnn { english } { annex } { } { Annex } { Annexes } { }
+\__studium_ref_names:nnnnnn { french } { program } { m } { Programme } { Programmes } { Prog. }
+\__studium_ref_names:nnnnnn { french } { annex } { f } { Annexe } { Annexes } { }
+\__studium_ref_names:nnnnnn { dutch } { program } { } { Programma } { Programma's } { }
+\__studium_ref_names:nnnnnn { dutch } { annex } { } { Bijlage } { Bijlagen } { }
+\__studium_ref_names:nnnnnn { spanish } { program } { m } { Programa } { Programas } { }
+\__studium_ref_names:nnnnnn { spanish } { annex } { m } { Anexo } { Anexos } { }
+\__studium_ref_names:nnnnnn { italian } { program } { m } { Programma } { Programmi } { }
+\__studium_ref_names:nnnnnn { italian } { annex } { m } { Allegato } { Allegati } { }
+\__studium_ref_names:nnnnnn { portuguese } { program } { m } { Programa } { Programas } { }
+\__studium_ref_names:nnnnnn { portuguese } { annex } { m } { Anexo } { Anexos } { }
+\__studium_ref_names:nnnnnn { russian } { program } { } { Программа } { Программы } { }
+\__studium_ref_names:nnnnnn { russian } { annex } { } { Приложение } { Приложения } { }
+\__studium_ref_names_german:nnnn { program } { n } { Programm } { Programme }
+\__studium_ref_names_german:nnnn { annex } { m } { Anhang } { Anhänge }
+% A label made by studium (\studium_label:nn): its counter (also inside amsmath
+% environments, where zref-clever would take equation), and the type annex in
+% an annex; both are restored for the labels of the document.
+\cs_gset_protected:Npn \__studium_ref_label:nn #1#2 {
+  \zcsetup { currentcounter = #1 }
+  \bool_if:NT \l_studium_annex_bool { \zcsetup { reftype = annex } }
+  \label {#2}
+  \zcsetup { currentcounter , reftype }
+}
+% \sturef[where] (or ref={where=auto}): the page of the objects after the
+% reference when they are all on the same page and it is not the page of the
+% reference: "on the next page", "on the previous page" or "on page 12".  The
+% page of the reference comes from a zref label written at its place (one
+% more run, as for any label).
+\int_new:N \g__studium_ref_here_int
+\int_new:N \l__studium_ref_here_int
+\int_new:N \l__studium_ref_there_int
+\tl_new:N \l__studium_ref_here_tl
+\bool_new:N \l__studium_ref_samepage_bool
+\cs_new_protected:Npn \__studium_ref_where: {
+  \int_gincr:N \g__studium_ref_here_int
+  \tl_set:Ne \l__studium_ref_here_tl
+    { studium@here@ \int_use:N \g__studium_ref_here_int }
+  \exp_args:NV \zref@label \l__studium_ref_here_tl
+  \int_set:Nn \l__studium_ref_here_int
+    { \zref@extractdefault { \l__studium_ref_here_tl } { abspage } { 0 } }
+  \int_set:Nn \l__studium_ref_there_int {
+    \zref@extractdefault
+      { \clist_item:Nn \l__studium_ref_labels_clist { 1 } } { abspage } { 0 }
+  }
+  \bool_set_true:N \l__studium_ref_samepage_bool
+  \clist_map_inline:Nn \l__studium_ref_labels_clist {
+    \int_compare:nNnF
+      { \zref@extractdefault {##1} { abspage } { 0 } } = \l__studium_ref_there_int
+      { \bool_set_false:N \l__studium_ref_samepage_bool \clist_map_break: }
+  }
+  \bool_lazy_all:nT {
+    { \l__studium_ref_samepage_bool }
+    { \int_compare_p:nNn \l__studium_ref_here_int > { 0 } }
+    { \int_compare_p:nNn \l__studium_ref_there_int > { 0 } }
+    { ! \int_compare_p:nNn \l__studium_ref_here_int = \l__studium_ref_there_int }
+  } {
+    \c_space_tl
+    \int_case:nnF { \l__studium_ref_there_int - \l__studium_ref_here_int } {
+      { 1 } { \sturefnextpagename }
+      { -1 } { \sturefprevpagename }
+    } {
+      \sturefpagename \nobreakspace
+      \zref@extractdefault
+        { \clist_item:Nn \l__studium_ref_labels_clist { 1 } } { page } { ?? }
+    }
+  }
+}
+% The words: a label that is one of these types gives the word alone.
+\seq_const_from_clist:Nn \c__studium_ref_words_seq {
+  { abst } { \stuabstractname } ,
+  { intro } { \stuintroductionname } ,
+  { toc } { \stucontentsname } ,
+  { lof } { \stulistfigurename } ,
+  { lot } { \stulisttablename } ,
+  { lop } { \stulistprogramname } ,
+  { loe } { \stulistequationname } ,
+  { bib } { \stubibname } ,
 }
 % The type: the label up to its first colon (no regular expression).
 \str_new:N \l__studium_ref_type_str
@@ -77,75 +224,171 @@
   \cs_new:Npn \__studium_ref_rest:w ##1 #1 ##2 \q_stop {##2}
 }
 \exp_args:NV \__studium_tmp:n \c_colon_str
-\tl_new:N  \l__studium_ref_text_tl
+\tl_new:N \l__studium_ref_word_tl
+\clist_new:N \l__studium_ref_labels_clist
 \tl_new:N \l__studium_ref_prefix_tl
 \keys_define:nn { studium / ref } {
   prefix.tl_set:N = \l__studium_ref_prefix_tl,
+  name.code:n = \keys_set:nn { studium / module / ref } { name = {#1} } ,
+  capitalise.code:n =
+    \keys_set:nn { studium / module / ref } { capitalise = {#1} } ,
+  where.choice: ,
+  where / true.code:n = \tl_set:Nn \l__studium_ref_where_tl { auto } ,
+  where / false.code:n = \tl_set:Nn \l__studium_ref_where_tl { none } ,
+  where.default:n = true ,
+  doc.tl_set:N = \l__studium_ref_doc_tl ,
 }
 \studium_keys_unknown:nnn { studium / ref }
   { \iow_char:N \\sturef~or~\iow_char:N \\stuseeref }
-  { prefix }
+  { prefix , name , capitalise , where , doc }
+% \Sturef: at the start of a sentence, capitalised and never abbreviated.
+\bool_new:N \l__studium_ref_start_bool
 \NewDocumentCommand \sturef { O{} m } {
   \group_begin:
+    \bool_set_false:N \l__studium_ref_start_bool
+    \tl_clear:N \l__studium_ref_doc_tl
     \tl_clear:N \l__studium_ref_prefix_tl
     \keys_set:nn { studium / ref } {#1}
     \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
   \group_end:
 }
-\cs_new_protected:Npn \__studium_ref:nn #1#2 {
-  \str_set:Ne \l__studium_ref_type_str { \tl_to_str:n {#2} \c_colon_str }
-  \str_set:Ne \l__studium_ref_type_str {
-    \exp_after:wN \__studium_ref_type:w \l__studium_ref_type_str \q_stop
-  }
-  \tl_set:Nn \l__studium_ref_text_tl { #1 \ref* {#2} }
-  \bool_set_false:N \l__studium_ref_known_bool
-  \seq_map_inline:Nn \c__studium_ref_types_seq {
-    \__studium_ref_match:nnnnn {#1} {#2} ##1
-  }
-  \bool_if:NF \l__studium_ref_known_bool {
-    \tl_if_in:nVT {#2} \c_colon_str { \__studium_ref_unknown:n {#2} }
-  }
-  \__studium_ref_suggest:n {#2}
-  \use:e {
-    \exp_not:N \hyperref [ \exp_not:n {#2} ] { \exp_not:V \l__studium_ref_text_tl }
+\NewDocumentCommand \Sturef { O{} m } {
+  \group_begin:
+    \bool_set_true:N \l__studium_ref_start_bool
+    \tl_clear:N \l__studium_ref_doc_tl
+    \tl_clear:N \l__studium_ref_prefix_tl
+    \keys_set:nn { studium / ref } {#1}
+    \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
+  \group_end:
+}
+% The options of \zcref from ref={...} and the keys of the command.
+\tl_new:N \l__studium_ref_options_tl
+\cs_new_protected:Npn \__studium_ref_options: {
+  \tl_set:Ne \l__studium_ref_options_tl {
+    \str_case:Vn \l__studium_ref_capitalise_tl {
+      { true } { cap = true , capfirst = false , }
+      { false } { cap = false , capfirst = false , }
+      { start } { cap = false , capfirst = true , }
+    }
+    \bool_if:NTF \l__studium_ref_start_bool {
+      noabbrev , capfirst = true
+    } {
+      \str_if_eq:VnTF \l__studium_ref_name_tl { abbrev } { abbrev } { noabbrev }
+    }
   }
 }
-\cs_new_protected:Npn \__studium_ref_match:nnnnn #1#2#3#4#5 {
-  \str_if_eq:eeT {
-    \str_range:Nnn \l__studium_ref_type_str { 1 } { \str_count:n {#3} }
-  } {
-    \tl_to_str:n {#3}
-  } {
-    \str_if_eq:nnTF {#5} { n } {
-      \tl_set:Nn \l__studium_ref_text_tl { #1 #4 \nobreakspace \ref* {#2} }
-    } {
-      \tl_set:Nn \l__studium_ref_text_tl { #1 #4 }
+\cs_new_protected:Npn \__studium_ref:nn #1#2 {
+  \tl_if_empty:NTF \l__studium_ref_doc_tl
+    { \__studium_ref_here:nn {#1} {#2} }
+    { \__studium_ref_doc:nn {#1} {#2} }
+}
+% \sturef[doc=<name>]{<labels>}: the labels of another document, declared with
+% ref={docs={<name>=<file>}} (its .aux file is read by zref-xr, with the
+% prefix "<name>:"): "(<name>, Table 4.2)", without link.
+\seq_new:N \g__studium_ref_docs_seq
+\msg_new:nnn { studium } { ref-doc-unknown } {
+  Unknown~document~'#1'~in~\iow_char:N \\sturef[doc=#1].#2~Declare~it~in~
+  the~preamble~with~ref={docs={#1=<file>}}.
+}
+\msg_new:nnn { studium } { ref-docs-preamble } {
+  ref={docs={...}}~can~only~be~given~in~the~preamble:~'#1'~is~ignored.
+}
+\AddToHook { begindocument / before } {
+  \prop_map_inline:Nn \l__studium_ref_docs_prop {
+    \seq_gput_right:Nn \g__studium_ref_docs_seq {#1}
+    \zexternaldocument [ #1 : ] {#2}
+  }
+}
+\AddToHook { begindocument } {
+  \keys_define:nn { studium / module / ref } {
+    docs.code:n =
+      \studium_error:nnnn { studium } { ref-docs-preamble } {#1} { } ,
+  }
+}
+\clist_new:N \l__studium_ref_doclabels_clist
+\cs_new_protected:Npn \__studium_ref_doc:nn #1#2 {
+  % The names are strings (keys of a property list).
+  \seq_if_in:NeTF \g__studium_ref_docs_seq { \tl_to_str:V \l__studium_ref_doc_tl } {
+    \clist_clear:N \l__studium_ref_doclabels_clist
+    \clist_map_inline:nn {#2} {
+      \clist_put_right:Ne \l__studium_ref_doclabels_clist
+        { \l__studium_ref_doc_tl : \tl_trim_spaces:n {##1} }
     }
-    \bool_set_true:N \l__studium_ref_known_bool
+    \__studium_ref_options:
+    #1 ( \l__studium_ref_doc_tl , ~
+    \use:e {
+      \exp_not:N \zcref
+        [ \exp_not:V \l__studium_ref_options_tl , nohyperref ]
+        { \exp_not:V \l__studium_ref_doclabels_clist }
+    }
+    )
+  } {
+    \studium_suggest_text:VN \l__studium_ref_doc_tl \g__studium_ref_docs_seq
+    \studium_error:nnVV { studium } { ref-doc-unknown }
+      \l__studium_ref_doc_tl \l_studium_suggest_tl
+  }
+}
+\cs_generate_variant:Nn \seq_if_in:NnTF { Ne }
+\cs_new_protected:Npn \__studium_ref_here:nn #1#2 {
+  \clist_set:Nn \l__studium_ref_labels_clist {#2}
+  \clist_map_inline:Nn \l__studium_ref_labels_clist { \__studium_ref_suggest:n {##1} }
+  \tl_clear:N \l__studium_ref_word_tl
+  \int_compare:nNnT { \clist_count:N \l__studium_ref_labels_clist } = { 1 } {
+    \str_set:Ne \l__studium_ref_type_str
+      { \clist_item:Nn \l__studium_ref_labels_clist { 1 } \c_colon_str }
+    \str_set:Ne \l__studium_ref_type_str {
+      \exp_after:wN \__studium_ref_type:w \l__studium_ref_type_str \q_stop
+    }
+    \seq_map_inline:Nn \c__studium_ref_words_seq { \__studium_ref_word:nn ##1 }
+  }
+  \tl_if_empty:NTF \l__studium_ref_word_tl {
+    \__studium_ref_options:
+    % The prefix ("see" of \stuseeref) is inside the link (0.8.1): one label,
+    % one link "see Figure 3"; several labels, the prefix is linked to the
+    % first one, next to the link of its name.
+    % (An undefined label: as before, \zcref warns once.)
+    \bool_lazy_and:nnTF
+      { \int_compare_p:nNn { \clist_count:N \l__studium_ref_labels_clist } = { 1 } }
+      { \cs_if_exist_p:c { r@ \clist_item:Nn \l__studium_ref_labels_clist { 1 } } }
+    {
+      \use:e {
+        \exp_not:N \hyperref [ \clist_item:Nn \l__studium_ref_labels_clist { 1 } ] {
+          \exp_not:n {#1}
+          \exp_not:N \zcref [ \exp_not:V \l__studium_ref_options_tl , nohyperref ]
+            { \exp_not:V \l__studium_ref_labels_clist }
+        }
+      }
+    } {
+      \tl_if_blank:nF {#1} {
+        \cs_if_exist:cTF { r@ \clist_item:Nn \l__studium_ref_labels_clist { 1 } } {
+          \use:e {
+            \exp_not:N \hyperref [ \clist_item:Nn \l__studium_ref_labels_clist { 1 } ]
+              { \exp_not:n {#1} }
+          }
+        } {#1}
+      }
+      \use:e {
+        \exp_not:N \zcref [ \exp_not:V \l__studium_ref_options_tl ]
+          { \exp_not:V \l__studium_ref_labels_clist }
+      }
+    }
+    \str_if_eq:VnT \l__studium_ref_where_tl { auto } { \__studium_ref_where: }
+  } {
+    \use:e {
+      \exp_not:N \hyperref [ \clist_item:Nn \l__studium_ref_labels_clist { 1 } ]
+        { \exp_not:n {#1} \exp_not:V \l__studium_ref_word_tl }
+    }
+  }
+}
+\cs_new_protected:Npn \__studium_ref_word:nn #1#2 {
+  \str_if_eq:VnT \l__studium_ref_type_str {#1} {
+    \tl_set:Nn \l__studium_ref_word_tl {#2}
     \seq_map_break:
   }
 }
-% A label whose type is not one of the known types: the number is printed
-% without a word, with a warning (once per type).
-\bool_new:N \l__studium_ref_known_bool
-\seq_new:N \g__studium_ref_unknown_seq
-\msg_new:nnn { studium } { ref-type-unknown } {
-  Unknown~reference~type~'#1'~in~\iow_char:N \\sturef{#2}:~the~number~is~
-  printed~without~a~word.~Known~types:~#3.
-}
-\cs_new_protected:Npn \__studium_ref_unknown:n #1 {
-  \seq_if_in:NVF \g__studium_ref_unknown_seq \l__studium_ref_type_str {
-    \seq_gput_right:NV \g__studium_ref_unknown_seq \l__studium_ref_type_str
-    \studium_warning:nnVnV { studium } { ref-type-unknown }
-      \l__studium_ref_type_str {#1} \c__studium_ref_type_names_tl
-  }
-}
-\seq_new:N \l__studium_ref_names_seq
-\seq_set_map_e:NNn \l__studium_ref_names_seq \c__studium_ref_types_seq { \exp_not:o { \use_i:nnn #1 } }
-\tl_const:Ne \c__studium_ref_type_names_tl { \seq_use:Nn \l__studium_ref_names_seq { ,~ } }
-\cs_generate_variant:Nn \tl_if_in:nnT { nV }
-\cs_generate_variant:Nn \studium_warning:nnnnn { nnVnV }
-\cs_generate_variant:Nn \seq_if_in:NnF { NV }
+\cs_generate_variant:Nn \str_if_eq:nnT { Vn }
+\cs_generate_variant:Nn \str_if_eq:nnTF { Vn }
+\cs_generate_variant:Nn \str_case:nn { V }
 % An undefined label (LaTeX warns about it at the end): if <type>:<label> or
 % <type>:<label without its own type> exists, say so ("Did you mean ...?").
 \msg_new:nnn { studium } { ref-suggest } {
@@ -176,8 +419,8 @@
       \tl_set:Ne \l__studium_ref_rest_tl
         { \exp_after:wN \__studium_ref_rest:w \l__studium_ref_rest_tl \q_stop }
     }
-    \seq_map_inline:Nn \c__studium_ref_types_seq {
-      \__studium_ref_try:nnnnn {#1} ##1
+    \clist_map_inline:Nn \c__studium_ref_prefixes_clist {
+      \__studium_ref_try:nn {#1} {##1}
     }
     % Otherwise the closest label read from the .aux file.
     \bool_if:NF \l__studium_ref_found_bool {
@@ -188,12 +431,17 @@
     }
   }
 }
-\cs_new_protected:Npn \__studium_ref_try:nnnnn #1#2#3#4 {
+% The label prefixes that studium writes, tried for a "Did you mean ...?".
+\clist_const:Nn \c__studium_ref_prefixes_clist {
+  fig , eq , tab , abst , intro , part , chap , sec , subsec , subsubsec ,
+  code , ann , toc , lof , lot , lop , loe , bib
+}
+\cs_new_protected:Npn \__studium_ref_try:nn #1#2 {
   \clist_map_inline:nn { #2 : #1 , #2 : \l__studium_ref_rest_tl } {
     \cs_if_exist:cT { r@ ##1 } {
       \studium_warning:nnne { studium } { ref-suggest } {#1} {##1}
       \bool_set_true:N \l__studium_ref_found_bool
-      \clist_map_break:n { \seq_map_break: }
+      \clist_map_break:n { \clist_map_break: }
     }
   }
 }

@@ -60,7 +60,7 @@
 %     - studium-code: \stuincludeprogram, \stuprogram, stupseudocode;               %
 %       tcolorbox (minted).                                                         %
 %     - studium-math: stuequation; amsmath, bbm, upgreek.                           %
-%     - studium-refs: \sturef, \stuseeref.                                          %
+%     - studium-refs: \sturef, \stuseeref; zref-clever, zref-xr.                    %
 %     - studium-bib: bibliography categories; biblatex, csquotes.                   %
 %     - studium-units: values and units; siunitx.                                   %
 %     - studium-chem: mhchem.                                                       %
@@ -78,7 +78,7 @@
 %     name: adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,  %
 %     enumitem, float, fontenc, geometry, graphicx, hyperref, mhchem, minted,       %
 %     multirow, siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl,       %
-%     xcolor.                                                                       %
+%     xcolor, zref-clever.                                                          %
 %       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}     %
 %       \documentclass[geometry={margin=2cm}]{studium-report}                       %
 %     The options of a package, from the weakest to the strongest:                  %
@@ -86,7 +86,9 @@
 %         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
 %         caption: format=plain, labelfont=bf, justification=justified;             %
 %         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
-%         skins, minted; mhchem: version=4);                                        %
+%         skins, minted; mhchem: version=4; zref-clever: nameinlink;                %
+%         minted and zref-clever take no load-time options: their key goes          %
+%         to \setminted or \zcsetup);                                               %
 %       - the options passed with \PassOptionsToPackage{...}{<package>} before;     %
 %       - the key <package>={...}.                                                  %
 %     studium-report also has keys for the packages it loads itself: amsmath, amsfonts,   %
@@ -103,7 +105,7 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Sets the options of studium after loading: paths, position, toc, size,        %
-%     units, the module settings (figure, table, floats, code, bib, units),         %
+%     units, the module settings (figure, table, floats, code, bib, units, ref),    %
 %     and the package keys, which go through the setup command of the package:      %
 %     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
 %     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
@@ -125,6 +127,13 @@
 %       folder>}                                                                    %
 %     - bib={path=<file.bib>}                                                       %
 %     - units={system=} (units=<system> is short for it)                            %
+%     - ref={name=full|abbrev, capitalise=true|false|start, where=auto|none}        %
+%       (since 0.8.1): the names written by \sturef: "Figure 3" or "Fig. 3";        %
+%       capitalised, in lowercase, or capitalised at the start of the               %
+%       reference only; where=auto adds the page ("on the next page") to            %
+%       every reference (default: name=full, capitalise=true, where=none);          %
+%       docs={<name>=<file>, ...} (preamble only) declares other documents          %
+%       for \sturef[doc=<name>] (<file>: path of their .aux, without .aux).         %
 %                                                                                   %
 % Hooks                                                                             %
 %   Description:                                                                    %
@@ -222,9 +231,8 @@
 %       - Invalid placement: an error naming the value and the letters accepted.    %
 %       - \stuvalue and \stuqty accept a decimal comma (9,81 is read as 9.81); in   %
 %         an expression such as max(1,2) the comma still separates the arguments.   %
-%       - \sturef: a warning (once per type) for an unknown type prefix, listing    %
-%         the known ones; for an undefined label, "Did you mean                     %
-%         \sturef{chap:intro}?" when a label with a type prefix exists.             %
+%       - \sturef: for an undefined label, "Did you mean \sturef{chap:intro}?"      %
+%         when a label with a type prefix exists.                                   %
 %       - A misspelt module (modules={figur}), value (\val{gravty}), unit system    %
 %         (system=imperil) or label (\sturef{fig:wid}, labels of the previous run)  %
 %         gets "Did you mean ...?" with the closest name.                           %
@@ -337,6 +345,11 @@
 %     do not add that line.                                                         %
 %     Their labels are fixed: 'toc', 'lof', 'lot', 'lop' and 'loe' (the first       %
 %     one of each kind). \sturef{lof} writes "List of Figures".                     %
+%     Since 0.8.1 figures and tables use LaTeX's counters (figure, table) and       %
+%     files (.lof, .lot, in the format of \caption): a figure with \caption is      %
+%     numbered with them and listed by \stulistoffigures (studium look);            %
+%     \listoffigures also works (look of the class). Programs and equations         %
+%     use .lop and .loe.                                                            %
 %                                                                                   %
 % \stubibliography                                                                  %
 % \stubibliography*                                                                 %
@@ -478,6 +491,8 @@
 %                             size={subfigure=...}).                                %
 %                             'label=<label>' gives this subfigure the label        %
 %                             fig:<label> instead of fig:<group>:<letter>.          %
+%                             A subfigure is numbered 1.4b (since 0.8.1;            %
+%                             before: 1.4.b).                                       %
 %     - <file>: name of the image with the extension (.svg, .png, .jpeg, ...).      %
 %               File must be located in the folder set by the class option          %
 %               'images'.                                                           %
@@ -573,21 +588,35 @@
 %     - <caption>: the caption, shown underneath it.                                %
 %     - <position> (optional): the position, as for \stuprogram.                    %
 %                                                                                   %
-% \begin{stuequation}[label=<label>, name=<name>]                                   %
+% \begin{stuequation}[label=<label>, name=<name>, sub]                              %
 % \end{stuequation}                                                                 %
-% \begin{stuequation*}[name=<name>]                                                 %
+% \begin{stuequation*}                                                              %
 % \end{stuequation*}                                                                %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an environment to write math equations.                               %
 %     You can also align equations with the '&' symbol.                             %
 %     stuequation is always numbered; stuequation* is not numbered.                 %
+%     Since 0.8.1 stuequation is LaTeX's equation (amsmath): it shares its          %
+%     counter with equation, align and gather (numbered as the objects of           %
+%     studium, e.g. 1.2), \eqref works and a \label inside the environment          %
+%     is a label of the equation.                                                   %
+%     Since 0.8.1 that \label gets the prefix eq: (\label{u} is eq:u;               %
+%     \label{eq:u} stays as typed).                                                 %
+%     [<keys>] is read only when "[" touches \begin{stuequation} (no space and      %
+%     no line break between them); a bracket after a space or a line break is       %
+%     part of the formula, e.g. a commutator [A, B] = AB - BA.                      %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - label=<label> (optional, stuequation only): label eq:<label>.               %
-%     - name=<name> (optional): adds a line in the list of equations (without       %
-%                               a number for stuequation*). Without it, the         %
-%                               equation is not listed.                             %
+%     - sub (optional, stuequation only, since 0.8.1): an equation group, one       %
+%                   number per line (1.2a, 1.2b, ...); label= labels the            %
+%                   group (1.2), a \label on a line labels that line,               %
+%                   \notag leaves a line without number.                            %
+%     - name=<name> (optional, stuequation only): adds a line in the list of        %
+%                               equations. Without it, the equation is not          %
+%                               listed. stuequation* is never listed (since         %
+%                               0.8.1: name= is an error).                          %
 %                                                                                   %
 % \begin{stutable}[<options>]{<columns>}[<short>]{<caption>}[<position>]            %
 % \end{stutable}                                                                    %
@@ -626,26 +655,56 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \sturef[prefix=<text>]{<label>}                                                   %
-% \stuseeref[prefix=<text>]{<label>}                                                %
+% \sturef[prefix=, name=, capitalise=, where, doc=]{<label>,<label>,...}            %
+% \Sturef[prefix=, name=, capitalise=, where, doc=]{<label>,<label>,...}            %
+% \stuseeref[prefix=, name=, capitalise=, where, doc=]{<label>,...}                 %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     References a label and writes the kind of object before the number            %
-%     ("Figure 1.2"), as one link. \stuseeref adds "see" ("see Figure 1.2").        %
+%     References one or more labels with the name of each object before its         %
+%     number ("Figure 1.2"), built on zref-clever (\zcref). The name comes from     %
+%     the counter of the object (a figure, a table, an equation, a program,         %
+%     a chapter, ...; any label in an annex is an annex), not from the label,       %
+%     so a \label after a standard counter works too. Several labels are            %
+%     sorted and grouped by type: "Figures 1.1 and 1.3", "Figures 1.1 to 1.4"       %
+%     (three or more consecutive numbers), "Figure 1.1 and Table 1.1". Names        %
+%     and numbers are links. \stuseeref adds "see" ("see Figure 1.2").              %
+%     Since 0.8.1 the prefix and "see" are inside the link (one label:              %
+%     "see Figure 1.2" is one link).                                                %
+%     \Sturef starts a sentence: its first name is capitalised and no name is       %
+%     abbreviated.                                                                  %
+%     The names follow the language (zref-clever's language files; studium          %
+%     adds program, annex and Russian). zref-clever={<options>} (load option        %
+%     or \stusetup) sets zref-clever itself (\zcsetup).                             %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - prefix=<text> (optional): text added at the beginning of the                %
 %                                 reference. Use braces to keep a final             %
 %                                 space: prefix={the }.                             %
-%     - <label>: the label with a prefix.                                           %
+%     - name=full|abbrev (optional): full names ("Figure 3") or                     %
+%                                    abbreviations ("Fig. 3") for this              %
+%                                    reference (default: the option                 %
+%                                    ref={name=...}, full).                         %
+%     - capitalise=true|false|start (optional): capitalised names, names in         %
+%                                    lowercase, or only the first one               %
+%                                    capitalised (default: the option               %
+%                                    ref={capitalise=...}, true).                   %
+%     - where or where=true|false (optional): adds the page of the objects          %
+%                                    after the reference: "on the next page",       %
+%                                    "on the previous page", "on page 12";          %
+%                                    nothing on the same page or when the           %
+%                                    objects are on different pages (one            %
+%                                    more run). Default: ref={where=...}.           %
+%     - doc=<name> (optional): the labels of another document declared with         %
+%                              ref={docs={<name>=<file>}}: "(thesis, Table          %
+%                              4.2)", without link.                                 %
+%     - <label>: one or more labels, separated by commas.                           %
 %                The labels can be 'abst' for the abstract, 'intro' for the         %
 %                introduction, 'toc', 'lof', 'lot', 'lop', 'loe' for the table      %
-%                of contents and the lists, 'bib' for the bibliography (these       %
-%                give their name, not a number); the prefixes 'part:' for a         %
-%                part, 'chap:' for a chapter, 'sec:' for a section, 'subsec:'       %
-%                for a subsection, 'subsubsec:' for a subsubsection, 'ann:' for     %
-%                an annex, 'fig:' for figures, 'tab:' for tables, 'code:' for       %
-%                programs and pseudocode, or 'eq:' for equations.                   %
+%                of contents and the lists, 'bib' for the bibliography (alone,      %
+%                these give their name, not a number). The objects of               %
+%                studium have labels with a prefix: 'part:', 'chap:', 'sec:',       %
+%                'subsec:', 'subsubsec:', 'ann:' (annex), 'fig:', 'tab:',           %
+%                'code:' (programs and pseudocode) and 'eq:'.                       %
 %                                                                                   %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

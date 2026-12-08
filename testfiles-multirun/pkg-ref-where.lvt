@@ -1,0 +1,35 @@
+% pkg-ref-where: position-aware references (0.8.1): \sturef[where] and
+% ref={where=auto} add "on the next page", "on the previous page", "on page
+% <n>", nothing on the same page or for objects on several pages.
+\input{regression-test}
+\documentclass[paths={code=code/}]{studium-report}
+\input{mytest-helpers}
+% The box is shown and then typeset (the reference writes a label).
+\makeatletter
+\newcommand\SHOWKEEP[1]{\setbox\z@\hbox{#1}\showbox\z@\par\noindent\box\z@\par}
+\makeatother
+\begin{document}
+\START
+\stuchapter[label=c]{Chapter}
+\stufigure[label=a]{wide.png}{First.}[h]
+\TEST{Same page and next page}{%
+  \SHOWKEEP{\sturef[where]{fig:a}}%
+  \SHOWKEEP{\sturef[where]{fig:b}}%
+}
+\newpage
+\stufigure[label=b]{wide.png}{Second.}[h]
+\TEST{Previous page, objects on several pages}{%
+  \SHOWKEEP{\sturef[where]{fig:a}}%
+  \SHOWKEEP{\sturef[where]{fig:a,fig:b}}%
+}
+\newpage
+x
+\newpage
+\TEST{Other page, where=auto, where=false, invalid value}{%
+  \SHOWKEEP{\sturef[where]{fig:a}}%
+  \stusetup{ref={where=auto}}%
+  \SHOWKEEP{\sturef{fig:b}}%
+  \SHOWKEEP{\sturef[where=false]{fig:b}}%
+  \sturef[where=maybe]{fig:b}%
+}
+\end{document}

@@ -31,15 +31,14 @@ TEST 1: References in French
 .\T1/cmr/m/n/10.95 1
 .\T1/cmr/m/n/10.95 .
 .\T1/cmr/m/n/10.95 1
-.\hbox(0.0+0.0)x0.0
 .\pdfcolorstack 0 pop
 .\pdfendlink
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
 > \box...=
-\hbox(9.39049+2.12863)x60.94337
-.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{AMS.3}
+\hbox(9.39049+2.7369)x69.4134
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.1}
 .\pdfcolorstack 0 push {0 g 0 G}
 .\T1/cmr/m/n/10.95 ^^c9
 .\T1/cmr/m/n/10.95 q
@@ -51,10 +50,11 @@ l. ...
 .\T1/cmr/m/n/10.95 n
 .\penalty 10000
 .\glue 3.63054 plus 1.81337 minus 1.20892
+.\T1/cmr/m/n/10.95 (
 .\T1/cmr/m/n/10.95 1
 .\T1/cmr/m/n/10.95 .
 .\T1/cmr/m/n/10.95 1
-.\hbox(0.0+0.0)x0.0
+.\T1/cmr/m/n/10.95 )
 .\pdfcolorstack 0 pop
 .\pdfendlink
 ! OK.
@@ -63,7 +63,7 @@ l. ...
 ============================================================
 REF fig:wide: number=[1.1] page=[1] anchor=[stufigure.1.1]
 REF tab:t: number=[1.1] page=[1] anchor=[stutable.1.1]
-REF eq:re: number=[{1.1}] page=[1] anchor=[AMS.3]
+REF eq:re: number=[1.1] page=[1] anchor=[equation.1.1]
 [1
  <./images/wide.png (PNG copy)>]
 (compat-reporttex.aux)

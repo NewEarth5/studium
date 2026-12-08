@@ -1,0 +1,103 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+-------- pkg-equation-group.loe (start) ---------
+(pkg-equation-group.loe)
+\contentsline {stuequation}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Group}}{1}{equation.1.2}%[nl]
+-------- pkg-equation-group.loe (end) -----------
+(pkg-equation-group.loe
+[1
+]
+COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=3, annex=0, page=1 (1)
+REF eq:grp: number=[1.2] page=[1] anchor=[equation.1.2]
+REF eq:u: number=[1.2a] page=[1] anchor=[equation.1.2a]
+REF eq:p: number=[1.2b] page=[1] anchor=[equation.1.2b]
+REF eq:b: number=[1.3] page=[1] anchor=[equation.1.3]
+============================================================
+TEST 1: References
+============================================================
+> \box...=
+\hbox(7.49817+2.49939)x63.73444
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.2}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 E
+.\T1/cmr/m/n/10 q
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 )
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(7.49817+2.49939)x121.55365
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.2a}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 E
+.\T1/cmr/m/n/10 q
+.\T1/cmr/m/n/10 u
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 t
+.\T1/cmr/m/n/10 i
+.\T1/cmr/m/n/10 o
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 s
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 (
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 a
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 )
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 a
+.\T1/cmr/m/n/10 n
+.\T1/cmr/m/n/10 d
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 (
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.2b}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 b
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 )
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(7.49817+2.49939)x26.10474
+.\hbox(7.49817+2.49939)x26.10474
+..\T1/cmr/m/n/10 (
+..\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{equation.1.2b}
+..\pdfcolorstack 0 push {0 g 0 G}
+..\T1/cmr/m/n/10 1
+..\T1/cmr/m/n/10 .
+..\T1/cmr/m/n/10 2
+..\T1/cmr/m/n/10 b
+..\pdfcolorstack 0 pop
+..\pdfendlink
+..\T1/cmr/m/n/10 )
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+[1
+]
+(pkg-equation-group.aux)

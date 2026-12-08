@@ -1,0 +1,30 @@
+% pkg-equation-group: equation groups (0.8.1): stuequation[sub] numbers each
+% line (1.2a, 1.2b), label= labels the group, \label on a line labels the
+% line, \notag skips a line; the group has one line in the list of equations.
+\input{regression-test}
+\documentclass{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\SHOWLIST{loe}
+\stulistofequations
+\stuchapter{Equations}
+\begin{stuequation}[label=a]
+  x = 1
+\end{stuequation}
+\begin{stuequation}[label=grp, name=Group, sub]
+  u &= v \label{eq:u} \\
+  w &= z \notag \\
+  p &= q \label{eq:p}
+\end{stuequation}
+\begin{stuequation}[label=b]
+  y = 2
+\end{stuequation}
+\SHOWCOUNTERS
+\SHOWREF{eq:grp}\SHOWREF{eq:u}\SHOWREF{eq:p}\SHOWREF{eq:b}
+\TEST{References}{%
+  \SHOWTEXT{\sturef{eq:grp}}%
+  \SHOWTEXT{\sturef{eq:u,eq:p}}%
+  \SHOWTEXT{\eqref{eq:p}}%
+}
+\end{document}

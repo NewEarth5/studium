@@ -15,11 +15,9 @@ Completed box being shipped out [1]
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 .\vbox(0.0+0.0)x0.0, glue set 39.14fil
-..\kern 0.0
 ..\kern -38.1381
 ..\kern -1.00374
 ..\hbox(0.0+0.0)x0.0, glue set 2.14fil
-...\kern 0.0
 ...\kern -1.1381
 ...\kern -1.00374
 ...\pdfdest name{page.i} xyz
@@ -92,6 +90,7 @@ Completed box being shipped out [1]
 ....\glue 0.0
 ....\pdfdest name{stucontents} xyz
 ....\penalty 10000
+....\write1{\zref@newlabel{toc}{\default{Contents}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{}\thecounter{}\zc@type{}\zc@cntval{0}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{stucontents}}}
 ....\write1{\newlabel{toc}{{Contents}{\thepage }{}{stucontents}{}}}
 ....\glue 20.0
 ....\glue(\parskip) 0.0 plus 1.0
@@ -176,7 +175,6 @@ Completed box being shipped out [1]
 ........\T1/cmr/bx/n/10 .
 .......\kern 2.49994
 .......\mathoff
-.....\kern 0.0
 .....\penalty 10000
 .....\T1/cmr/bx/n/10 2
 .....\pdfcolorstack 0 pop
@@ -210,7 +208,6 @@ Completed box being shipped out [1]
 ........\T1/cmr/m/n/10 .
 .......\kern 2.49994
 .......\mathoff
-.....\kern 0.0
 .....\penalty 10000
 .....\T1/cmr/m/n/10 2
 .....\pdfcolorstack 0 pop
@@ -247,7 +244,6 @@ Completed box being shipped out [1]
 ........\T1/cmr/m/n/10 .
 .......\kern 2.49994
 .......\mathoff
-.....\kern 0.0
 .....\penalty 10000
 .....\T1/cmr/m/n/10 2
 .....\pdfcolorstack 0 pop
@@ -287,7 +283,6 @@ Completed box being shipped out [1]
 ........\T1/cmr/m/n/10 .
 .......\kern 2.49994
 .......\mathoff
-.....\kern 0.0
 .....\penalty 10000
 .....\T1/cmr/m/n/10 2
 .....\pdfcolorstack 0 pop
@@ -307,8 +302,6 @@ Completed box being shipped out [1]
 .....\T1/cmr/m/n/10 i
 .....\glue 0.0 plus 1.0fil
 ....\pdfcolorstack 0 pop
-.\kern 0.0
-.\kern 0.0
 [1
 ]
 [2

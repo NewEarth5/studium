@@ -1,0 +1,31 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Bracket touching: keys
+============================================================
+KEYS: name =Touching
+studium issue (error, page 1): studium/equation-star-name: Touching star
+! Package studium Error: stuequation* is not numbered and never listed: name=Touching star is ignored (use stuequation to list it).
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+KEYS: name not set
+COUNTER 1
+============================================================
+============================================================
+TEST 2: Bracket after a space: maths
+============================================================
+KEYS: name not set
+KEYS: name not set
+COUNTER 2
+============================================================
+============================================================
+TEST 3: Bracket after a line break: maths
+============================================================
+KEYS: name not set
+KEYS: name not set
+COUNTER 3
+============================================================

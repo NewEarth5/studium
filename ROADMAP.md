@@ -101,73 +101,25 @@ page, structure and look**, with its own rules and features.
 
 ---
 
-## 0.8.0 Rename and split (breaking, done once before 1.0)
-
-### Package
-
-- [x] Naming
-  - [x] Confirm the name (CTAN package id and file search) and the prefix
-  - [x] Rename files, `\stu...` commands, keys, messages, hooks, colours (`studium-...`), internals (`\__studium_...`), counters
-  - [ ] Commands that replace a LaTeX command keep the LaTeX name (`\chapter`, `figure`); only new commands get the prefix
-  - [x] Update tests, demos, `.cwl` files, README and CHANGELOG
-  - [x] One `\val[<keys>]{<name>}` with `num`, `unit`, `name`, `pm` replaces `\valnum`, `\valunit`, `\val[uncertainty]`
-  - [x] `\valname` and `\valsymbol` folded into `\val` (`\val[name]{<name>}`, `\val[symbol]{<name>}`): one command to recall a value
-  - [x] Minimum LaTeX raised to 2024-06 (TeX Live 2024, current MiKTeX); the "Oldest LaTeX" CI job moves to TeX Live 2024
-
-- [x] Create the files of [Bundle layout](#bundle-layout-after-080) (each module is filled in the version that brings its features)
-  - [x] Every leaf loads alone (`\usepackage{studium-table}` works without `studium.sty`), with one l3build test per leaf loaded alone
-  - [x] Groups (`studium-floats`) only load their leaves; no groups of groups
-  - [x] Commands of a module that is not loaded give an error naming the module
-  - [x] Same version and date in every file; `\RequirePackage{studium-core}[<date>]` catches mixed versions; l3build `tag` updates them all
-  - [x] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
-  - [x] `\stusetup[<setting>]{<keys>}` sets the keys of one setting without repeating it: `\stusetup[position]{figure=h, table=b}` is `\stusetup{position={figure=h, table=b}}`
-  - [x] `modules={!<module>, ...}`: every default module except those marked `!` (`modules={!chem, !bib}`); items are read in order, a list starting with `!` starts from `all`; a module the class needs stays loaded, with a warning
-  - [x] Class `modules=` key: each class declares the modules it needs, and class options stop reaching every module (loading only floats, math, refs, bib, units: about -15% per run)
-  - [x] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
-  - [x] Fix: placement `H` without the code module (only minted loaded the float package, so `[H]` gave "Unknown float option `H'"): `studium-floatbase` loads float; l3build test with `[H]` for each float module loaded alone (figure, table, code)
-
-- [x] Faster commands (patch ready in the optimisation proposal, about -24% on the document body)
-  - [x] No regular expression compiled per call: `\sturef` type prefix, `\stucleanline`/`\stucleanfirstline`, significant figures; the regexes still needed are compiled once
-  - [x] `\sturef` exact label lookup first, prefix scan only when needed
-
-- [x] Clearer messages (patch ready in the optimisation proposal; test `pkg-ux-messages`)
-  - [x] Unknown option in any key family: error naming the command, "Did you mean ...?" and the list of valid options
-  - [x] Empty mandatory argument: error instead of empty output
-  - [x] Missing image or program file: error and a framed placeholder, so compilation goes on
-  - [x] Invalid size or placement: error naming the value and what is accepted
-  - [x] Decimal comma accepted in `\stuvalue` and `\stuqty` (`3,14`)
-  - [x] `\sturef`: warning for an unknown type prefix (lists the known ones), "Did you mean ...?" for a near label
-  - [x] Fix: the 17 "Options ignored" warnings on every document (empty option list taken as unknown options)
-  - [x] Fix: `\stucleanline` crash on robust commands (`\textbf`)
-  - [x] Fix: `\stuprogram` reports an unknown option twice
-  - [x] List the new messages in documentation.txt
-
-- [x] Issue core in `studium-core`: `\__stu_issue:nnn {<kind>}{<text>}{<page>}` used by every module to report problems (log only until 0.8.8); one shared "did you mean" function (edit distance) for keys, labels and later values, symbols, people and series
-- [x] Performance script in `perf/`: load time of `studium` with all modules and compile time of the demos, recorded each version
-
-### Report class
-
-- [x] Renamed `studium-report.cls`; loads `studium`
-
----
-
 ## 0.8.1 Standard floats and references
 
 ### Package
 
-- [ ] Floats on `figure`/`table` and `\caption`, the caption package for the look; listing float with newfloat
-- [ ] Standard `\listoffigures`, `\listoftables`, list of listings
-- [ ] Equations on the standard `equation` counter (`\eqref` and `align` work)
-- [ ] Reference names from the counter (`\@currentcounter`), labels kept as typed
-- [ ] `studium-refs` built on zref-clever (replaces cleveref); `\sturef` a thin wrapper around `\zcref`; `labelhook` so every `\label` is also a zref label
-- [ ] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content
-- [ ] Multiple references and ranges for every reference type: `\sturef{a,b,c}` gives "Figures 2, 4 and 5", consecutive ones "Figures 2 to 4", mixed types grouped ("Figure 2 and Table 1")
-- [ ] Reference names set once: `ref={name=full|abbrev, capitalise=true|false|start}` ("Figure 3", "Fig. 3"), non-breaking space, per-command override
-- [ ] `\Sturef{...}` at the start of a sentence: capitalised and never abbreviated
-- [ ] Position-aware references: `\sturef[where]{...}` and document-wide `ref={where=auto}` ("Figure 3 on the next page", "Figure 3 on page 12", nothing extra on the same page)
-- [ ] Cross-document references: `\sturef[doc=<name>]{...}` reads the labels of another document from its `.aux` (slides to thesis, main report to annex volume), e.g. "(thesis, Table 4.2)"
-- [ ] Equation groups: sub-equations (2a, 2b) as a key on equation environments
-- [ ] `stuequation` and `stuequation*` read `[keys]` only when the bracket touches `\begin{stuequation}` (same line, no space); a bracket after a space or line break is maths (`[A, B] = AB - BA`); l3build test for both cases. Standard `equation`, `align`, `gather` keep `\label` inside
+- [x] Floats and equations keep their studium names (`\stufigure`, `stutable`, `\stuprogram`, `stuequation`): they change the standard behaviour too much to share its names (sectioning: 0.8.2)
+- [x] The studium floats on LaTeX's counters and files: `stufigure` and `stutable` share the `figure` and `table` counters (as `stuequation` shares `equation`) and write to `.lof`/`.lot` in the standard format; `\stulistoffigures` keeps the studium look, `\listoffigures` the class look, and a plain `figure` with `\caption` appears in both; programs and equations use `.lop`/`.loe`
+- [x] Equations on the standard `equation` counter (`\eqref` and `align` work)
+- [x] Reference names from the counter (`\@currentcounter`); typed labels keep their prefix (`label=x` gives `fig:x`), also a `\label` typed inside `stuequation` (`eq:`)
+- [x] `studium-refs` built on zref-clever (replaces cleveref); `\sturef` a thin wrapper around `\zcref`; `labelhook` so every `\label` is also a zref label
+- [x] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content; numbered `1.4b` (no dot)
+- [x] Multiple references and ranges for every reference type: `\sturef{a,b,c}` gives "Figures 2, 4 and 5", consecutive ones "Figures 2 to 4", mixed types grouped ("Figure 2 and Table 1")
+- [x] Reference names set once: `ref={name=full|abbrev, capitalise=true|false|start}` ("Figure 3", "Fig. 3"), non-breaking space, per-command override
+- [x] `\Sturef{...}` at the start of a sentence: capitalised and never abbreviated
+- [x] Position-aware references: `\sturef[where]{...}` and document-wide `ref={where=auto}` ("Figure 3 on the next page", "Figure 3 on page 12", nothing extra on the same page)
+- [x] `\sturef` and `\stuseeref`: the prefix and "see" inside the link ("see Figure 3" is one link)
+- [x] `stuequation*` is never listed: `name=` is an error, and it has no anchor of its own
+- [x] Cross-document references: `\sturef[doc=<name>]{...}` reads the labels of another document from its `.aux` (slides to thesis, main report to annex volume), e.g. "(thesis, Table 4.2)"
+- [x] Equation groups: sub-equations (2a, 2b) as a key on equation environments
+- [x] `stuequation` and `stuequation*` read `[keys]` only when the bracket touches `\begin{stuequation}` (same line, no space); a bracket after a space or line break is maths (`[A, B] = AB - BA`); l3build test for both cases. Standard `equation`, `align`, `gather` keep `\label` inside
 
 ---
 

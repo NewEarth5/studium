@@ -13,10 +13,10 @@ Don't change this file in any respect.
 ]
 [1
 ]
-THE: part=[] chapter=[A] section=[A.1] subsection=[A.1] subsubsection=[A.1] figure=[A.0] subfigure=[A.0.] table=[A.0] program=[A.0] equation=[A.0]
+THE: part=[] chapter=[A] section=[A.1] subsection=[A.1] subsubsection=[A.1] figure=[A.0] subfigure=[A.0] table=[A.0] program=[A.0] equation=[A.0]
 [1
 ]
-THE: part=[] chapter=[B] section=[B.0] subsection=[B.0] subsubsection=[B.0] figure=[B.0] subfigure=[B.0.] table=[B.0] program=[B.0] equation=[B.0]
+THE: part=[] chapter=[B] section=[B.0] subsection=[B.0] subsubsection=[B.0] figure=[B.0] subfigure=[B.0] table=[B.0] program=[B.0] equation=[B.0]
 REF chap:m: number=[1] page=[1] anchor=[stuchapter.1]
 REF ann:chap:a1: number=[A] page=[A-1] anchor=[stuchapter.A]
 REF ann:sec:as: number=[A.1] page=[A-1] anchor=[stusection.A.1]

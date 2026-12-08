@@ -1,0 +1,40 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+-------- cls-standard-lists.lof (start) ---------
+(cls-standard-lists.lof)
+\babel@toc {british}{}\relax[nl]
+\contentsline {figure}{\numberline {1.1}\stucleanfirstline {Studium figure}}{1}{stufigure.1.1}%[nl]
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Plain figure}}{1}{figure.caption.2}%[nl]
+\contentsline {figure}{\numberline {1.3}\stucleanfirstline {Second studium figure}}{2}{stufigure.1.3}%[nl]
+-------- cls-standard-lists.lof (end) -----------
+-------- cls-standard-lists.lot (start) ---------
+(cls-standard-lists.lot)
+\babel@toc {british}{}\relax[nl]
+\contentsline {table}{\numberline {1.1}\stucleanfirstline {Studium table}}{1}{stutable.1.1}%[nl]
+\contentsline {table}{\numberline {1.2}{\ignorespaces Plain table}}{3}{table.caption.5}%[nl]
+-------- cls-standard-lists.lot (end) -----------
+(cls-standard-lists.lof
+[1
+] (cls-standard-lists.lot)
+[2
+]
+<images/wide.png, id=29, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+<images/tall.png, id=30, 100.375pt x 401.5pt>
+File: images/tall.png Graphic file (type png)
+<use images/tall.png>
+LaTeX Warning: `h' float specifier changed to `ht'.
+REF fig:one: number=[1.1] page=[1] anchor=[stufigure.1.1]
+REF fig:plain: number=[1.2] page=[1] anchor=[figure.caption.2]
+REF fig:two: number=[1.3] page=[2] anchor=[stufigure.1.3]
+============================================================
+TEST 1: Counters
+============================================================
+figure=3, stufigure=3, table=2, 1.3, 1.2
+============================================================
+[1
+ <./images/wide.png (PNG copy)>] [2 <./images/tall.png (PNG copy)>] [3] (cls-standard-lists.lof)
+[4
+]
+(cls-standard-lists.aux)

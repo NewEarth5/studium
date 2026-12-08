@@ -1,0 +1,155 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+<images/wide.png, id=6, 301.125pt x 100.375pt>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+File: images/wide.png Graphic file (type png)
+<use images/wide.png>
+[1
+ <./images/wide.png (PNG copy)>] [1]
+============================================================
+TEST 1: References
+============================================================
+> \box...=
+\hbox(6.83167+1.94397)x54.2923
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T2A/cmr/m/n/10 ^^d0
+.\T2A/cmr/m/n/10 ^^e8
+.\T2A/cmr/m/n/10 ^^f1
+.\T2A/cmr/m/n/10 ^^f3
+.\T2A/cmr/m/n/10 ^^ed
+.\T2A/cmr/m/n/10 ^^ee
+.\T2A/cmr/m/n/10 ^^ea
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T2A/cmr/m/n/10 1
+.\T2A/cmr/m/n/10 .
+.\T2A/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.94275+1.94397)x146.2143
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T2A/cmr/m/n/10 ^^d0
+.\T2A/cmr/m/n/10 ^^e8
+.\T2A/cmr/m/n/10 ^^f1
+.\T2A/cmr/m/n/10 ^^f3
+.\T2A/cmr/m/n/10 ^^ed
+.\T2A/cmr/m/n/10 ^^ea
+.\T2A/cmr/m/n/10 ^^e8
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T2A/cmr/m/n/10 1
+.\T2A/cmr/m/n/10 .
+.\T2A/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T2A/cmr/m/n/10 ^^e8
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stufigure.1.2}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T2A/cmr/m/n/10 1
+.\T2A/cmr/m/n/10 .
+.\T2A/cmr/m/n/10 2
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T2A/cmr/m/n/10 ^^e8
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stutable.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T2A/cmr/m/n/10 ^^d2
+.\kern-0.83313
+.\T2A/cmr/m/n/10 ^^e0
+.\T2A/cmr/m/n/10 ^^e1
+.\T2A/cmr/m/n/10 ^^eb
+.\T2A/cmr/m/n/10 ^^e8
+.\T2A/cmr/m/n/10 ^^f6
+.\T2A/cmr/m/n/10 ^^e0
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T2A/cmr/m/n/10 1
+.\T2A/cmr/m/n/10 .
+.\T2A/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.83167+0.0)x34.29718
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuchapter.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T2A/cmr/m/n/10 ^^c3
+.\kern-0.83313
+.\T2A/cmr/m/n/10 ^^eb
+.\T2A/cmr/m/n/10 ^^e0
+.\T2A/cmr/m/n/10 ^^e2
+.\T2A/cmr/m/n/10 ^^e0
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T2A/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.83167+1.94397)x67.76123
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuprogram.1.1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T2A/cmr/m/n/10 ^^cf
+.\T2A/cmr/m/n/10 ^^f0
+.\T2A/cmr/m/n/10 ^^ee
+.\T2A/cmr/m/n/10 ^^e3
+.\T2A/cmr/m/n/10 ^^f0
+.\T2A/cmr/m/n/10 ^^e0
+.\T2A/cmr/m/n/10 ^^ec
+.\T2A/cmr/m/n/10 ^^ec
+.\T2A/cmr/m/n/10 ^^e0
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T2A/cmr/m/n/10 1
+.\T2A/cmr/m/n/10 .
+.\T2A/cmr/m/n/10 1
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+> \box...=
+\hbox(6.83167+1.94397)x68.03894
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[1 0 0]} action goto name{stuchapter.A}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T2A/cmr/m/n/10 ^^cf
+.\T2A/cmr/m/n/10 ^^f0
+.\T2A/cmr/m/n/10 ^^e8
+.\T2A/cmr/m/n/10 ^^eb
+.\T2A/cmr/m/n/10 ^^ee
+.\kern-0.27771
+.\T2A/cmr/m/n/10 ^^e6
+.\kern-0.27771
+.\T2A/cmr/m/n/10 ^^e5
+.\T2A/cmr/m/n/10 ^^ed
+.\T2A/cmr/m/n/10 ^^e8
+.\T2A/cmr/m/n/10 ^^e5
+.\penalty 10000
+.\glue 3.33252 plus 1.66626 minus 1.11084
+.\T2A/cmr/m/n/10 A
+.\pdfcolorstack 0 pop
+.\pdfendlink
+! OK.
+\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
+l. ...
+============================================================
+[1
+]
+(pkg-ref-russian.aux)

@@ -9,6 +9,196 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
+## [0.8.1] - unreleased (branch `v0.8.1`)
+
+Standard floats and references (roadmap 0.8.1).
+
+### cleveref works with studium's labels
+
+- With `cleveref` loaded, the labels made by studium (objects and headings)
+  are written with cleveref's type of the matching LaTeX object
+  (`figure`, `subfigure`, `table`, `subtable`, `equation`, `part`,
+  `chapter`, `section`, `subsection`, `subsubsection`; `appendix`,
+  `subappendix`, `subsubappendix` inside `stuannex`), with the numbers of
+  the counters that reset them, so `\cref`/`\Cref` give the name and
+  group numbers into ranges only within one chapter. `\crefalias` is set
+  for every studium counter. New type `program` named program/programs
+  unless the document sets `\crefname{program}`.
+- LaTeX 2024-11 and later: the kernel's first aid for cleveref rebuilds the
+  label data in the hook `label` from `\@currentcounter` (no studium reset
+  counters, no appendix types); studium's value is put back after it (hook
+  `label`, rule after `firstaid/cleveref`).
+- `studium-core.sty`: `\__studium_cref_label:n` (called by
+  `\studium_label:nn`), `\__studium_cref_prefix:n`,
+  `\__studium_cref_setup:` (hook `package/cleveref/after`, or
+  `begindocument/before` when cleveref came first).
+- Test `compat-cleveref` rewritten (types written, `\cref`/`\Cref`,
+  several labels across chapters, annex, `\sturef`); manual: section
+  Cross-references.
+
+### Tests: logs independent of the LaTeX version
+
+- `l3build-normalise.lua` (point 8): after l3build's own normalisation,
+  removes what changes between TeX Live 2023 and the current TeX Live /
+  MiKTeX: "Label(s) may have changed" warnings, lines with only `)`,
+  `\kern 0.0` in box dumps; converts the older `\SHOWFILE` form
+  (`(file) line^^M`) to the newer one (`(file)`, `line[nl]`); joins the
+  `(LaTeX)` continuation lines and the wrapped help text of key errors.
+  All `.tlg` files were converted the same way (no other change).
+- `compat-cleveref`: expected log is the current LaTeX's (cleveref sees
+  the `stufigure`/`stuchapter` label types but has no format for them).
+
+### Studium floats on LaTeX's counters and files (roadmap 0.8.1)
+
+Alex's question: can studium use LaTeX's counters and files (`.lof` instead
+of `.stulof`) and keep its look? Yes. The compromise kept here: the studium
+commands keep their names and look, and share LaTeX's counters and files.
+
+- `stufigure` and `stutable` are the counters `figure` and `table` of the
+  class (the same registers, as `stuequation` is `equation` since 0.8.1);
+  `\thefigure`/`\thetable` are studium's numbers and `\theHfigure`/
+  `\theHtable` give unique hyperref anchors.
+- Their list lines go to `\jobname.lof` and `\jobname.lot` in LaTeX's
+  format (`\contentsline{figure}{\numberline{1.2}...}`) instead of `.stulof`
+  and `.stulot`. A plain `figure` with `\caption` is numbered in the same
+  sequence and appears in `\stulistoffigures` (studium look:
+  `\l@figure` and `\numberline` are set to studium's inside the list);
+  `\listoffigures` works too, in the look of the class.
+- Programs and equations: `.lop` and `.loe` (were `.stulop`, `.stuloe`).
+- New test `cls-standard-lists`; the tests that show a list file read the
+  new names.
+
+### Sub-floats numbered 1.4b (roadmap 0.8.1, "Sub-floats labelled the LaTeX way")
+
+- Sub-figures and sub-tables are numbered with the letter right after the
+  number of the float: 1.4b (before: 1.4.b), in references and anchors.
+- Each sub-figure and sub-table already takes its own `label=` (`fig:<label>`,
+  `tab:<label>`), so a reference follows its content when the sub-floats are
+  reordered; the automatic `fig:<group>:<letter>` stays for those without one.
+- New test `pkg-subfig-number`; logs that show sub-float numbers updated.
+
+### "see" and the prefix inside the link (roadmap 0.8.1)
+
+- `\sturef[prefix=...]` and `\stuseeref`: the prefix and "see" are now part
+  of the link. With one label, "see Figure 1.2" is a single link (the
+  reference is typeset by `\zcref[nohyperref]` inside `\hyperref`); with
+  several, the prefix is linked to the first label, next to the link of its
+  name.
+- Logs of the reference tests show the link starting before the prefix.
+
+### Equation labels keep their prefix; `stuequation*` never listed (roadmap 0.8.1)
+
+- A `\label` typed inside `stuequation` (also on a line of a group) gets the
+  prefix `eq:` like `label=`: `\label{u}` gives `eq:u`; `\label{eq:u}` stays
+  as typed. Labels of every object keep their prefix (Alex's decision:
+  labels are not kept as typed).
+- `stuequation*` is never in the list of equations: `name=` is now the error
+  `equation-star-name`, and its anchor `stuequation*.<n>` (only used by its
+  list line) is removed.
+- New test `pkg-equation-prefix`; `pkg-equation` and `demo-stuequation` no
+  longer give `name=` to `stuequation*`.
+
+### Equation groups (roadmap 0.8.1)
+
+- New key `sub` on `stuequation`: amsmath's `subequations` + `align`, one
+  number per line (1.2a, 1.2b); `label=` labels the group (1.2), a `\label`
+  on a line labels the line, `\notag` skips a line; `name=` gives the group
+  one line in the list of equations.
+- `stuequation` and `stuequation*` are no longer built on an inner
+  environment (`align` collects its body up to `\end{stuequation}`).
+- New test `pkg-equation-group` (multirun).
+
+### Equations on the standard counter (roadmap 0.8.1)
+
+- `stuequation` is amsmath's `equation` (around `aligned`), no longer
+  `equation*` with `\tag`. The counter `stuequation` is the counter
+  `equation` (same register) and `\theequation` is studium's number, so
+  `equation`, `align`, `gather` and `stuequation` share one numbering,
+  `\eqref` works and anchors are `equation.<number>` (were `AMS.<n>`).
+- `label=` is a `\label` inside the equation (type equation for
+  zref-clever); a `\label` written in the body works too.
+- The counter `equation` is reset with the objects at the highest level;
+  zref-clever is told so (`counterresetby`), and the studium levels are
+  `counterresetters`, so ranges stay within one chapter (`Figures 1.3 to 2.1`
+  can no longer happen).
+
+### Cross-document references (roadmap 0.8.1)
+
+- `ref={docs={<name>=<file>}}` (preamble only) reads the `.aux` file of
+  another document with zref-xr (labels imported with the prefix
+  `<name>:`); `\sturef[doc=<name>]{...}` gives "(thesis, Table 4.2)",
+  several labels and names as usual, without link.
+- Unknown document: error with "Did you mean ...?"; `docs=` after the
+  preamble: error.
+- studium-refs also loads zref-xr (no package key: it has no options).
+- New test `pkg-ref-doc` (multirun; the other `.aux` is written by
+  `filecontents`).
+
+### Position-aware references (roadmap 0.8.1)
+
+- `\sturef[where]{...}` (also `\Sturef`, `\stuseeref`) adds the page of the
+  objects: "Figure 3 on the next page", "on the previous page", "on page 12";
+  nothing on the same page, nor when the objects are on different pages.
+  `ref={where=auto}` does it for every reference (default `where=none`).
+- The page of the reference comes from a zref label written at its place
+  (`studium@here@<n>`), compared with the absolute page of the objects.
+- New words `\sturefnextpagename`, `\sturefprevpagename`, `\sturefpagename`
+  in the eight languages.
+- New test `pkg-ref-where` (multirun).
+
+### Reference names and `\Sturef` (roadmap 0.8.1)
+
+- New option `ref={name=full|abbrev, capitalise=true|false|start}` (package,
+  class, `\stusetup`): "Figure 3" or "Fig. 3"; names capitalised, in
+  lowercase, or only the first one capitalised. Default `name=full,
+  capitalise=true` (as before). The same keys on `\sturef`, `\stuseeref` and
+  `\Sturef` for one reference. Unknown keys get "Did you mean ...?".
+- `\Sturef` for the start of a sentence: first name capitalised, no name
+  abbreviated.
+- A name and its number are kept together (zref-clever's non-breaking
+  `namesep`).
+- Abbreviations: "Prog." for programs in English and French, "Рис.",
+  "Табл." in Russian; the other ones come from zref-clever.
+- zref-clever's `cap` is no longer set globally: `\sturef` passes `cap` and
+  `capfirst` to `\zcref` from these keys.
+- New test `pkg-ref-names` (multirun); `cls-doc-interface` lists `\Sturef`
+  and the new keys (and the key `zref-clever` of the previous commit).
+
+### References on zref-clever, several labels and ranges (roadmap 0.8.1)
+
+- `studium-refs` loads zref-clever; `\sturef` and `\stuseeref` call `\zcref`.
+  The name comes from the counter of the object (zref-clever `countertype`:
+  `stufigure` is a figure, `stuprogram` a program, ...), no longer from the
+  label prefix; every label of studium in an annex has the type annex.
+  `\studium_label:nn` sets `\@currentcounter` (and zref-clever's current
+  counter, also inside amsmath environments).
+- Several labels: `\sturef{fig:a,fig:b,tab:t}` gives "Figures 1.1 and 1.2 and
+  Table 1.1"; three or more consecutive numbers become a range ("Figures 1.1
+  to 1.4"). Names and numbers are one link (`nameinlink`), names capitalised
+  (`cap`), as before; `prefix=` and the "see" of `\stuseeref` are no longer
+  part of the link.
+- Equations now read "Equation (1.1)" (zref-clever's equation type).
+- Names of the types program and annex in all eight languages of studium;
+  Russian (no zref-clever language file in 0.4.3) declared with its names
+  and separators.
+- New package key `zref-clever={...}` (given to `\zcsetup`, as zref-clever
+  takes no load-time options).
+- Removed: the warning for an unknown label prefix (`ref-type-unknown`): any
+  label now has a type. The "Did you mean ...?" suggestions stay, for each
+  label of the list.
+- Tests: new `pkg-ref-multiple`, `pkg-ref-russian` (multirun); the reference
+  tests show the typeset text instead of spying on `\hyperref`.
+- Removed stray `.tlg.orig` files from `testfiles-multirun` (separate commit).
+
+### Equation keys only when the bracket touches (roadmap 0.8.1)
+
+- `stuequation` and `stuequation*` read `[keys]` only when `[` directly follows
+  `\begin{stuequation}` (xparse `!O{}`). A bracket after a space or a line
+  break is maths: `\begin{stuequation}` + new line + `[A, B] = AB - BA`.
+- The inner `aligned` gets an explicit `[c]`, so a formula that starts with a
+  bracket is no longer taken for its position argument (no amsmath warning).
+- New test `mod-math-bracket`.
+
 ## [0.8.0] - 2026-12-08
 
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated

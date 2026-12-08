@@ -22,11 +22,11 @@ Don't change this file in any respect.
 ] [1
 ]
 COUNTERS: part=1, chapter=1, section=1, subsection=1, subsubsection=1, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=2 (2)
-THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.1] subsubsection=[1.1.1.1.1] figure=[1.0] subfigure=[1.0.] table=[1.0] program=[1.0] equation=[1.0]
+THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.1] subsubsection=[1.1.1.1.1] figure=[1.0] subfigure=[1.0] table=[1.0] program=[1.0] equation=[1.0]
 <images/wide.png, id=47, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.2] subsubsection=[1.1.1.2.0] figure=[1.1] subfigure=[1.1.] table=[1.0] program=[1.0] equation=[1.0]
+THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.2] subsubsection=[1.1.1.2.0] figure=[1.1] subfigure=[1.1] table=[1.0] program=[1.0] equation=[1.0]
 [2
 pdfTeX warning (ext4): destination with the same identifier (name{stusubsubsection.1.1.1.1.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -37,7 +37,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{stusection.1.1
                                                   \__shipout_drop_firstpage_...
 l. ...
                                            <./images/wide.png (PNG copy)>]
-THE: part=[1] chapter=[1.2] section=[1.2.0] subsection=[1.2.0.0] subsubsection=[1.2.0.0.0] figure=[1.1] subfigure=[1.1.] table=[1.0] program=[1.0] equation=[1.0]
+THE: part=[1] chapter=[1.2] section=[1.2.0] subsection=[1.2.0.0] subsubsection=[1.2.0.0.0] figure=[1.1] subfigure=[1.1] table=[1.0] program=[1.0] equation=[1.0]
 <images/tall.png, id=56, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
@@ -52,7 +52,7 @@ l. ...
 ]
 [6
 ]
-THE: part=[2] chapter=[2.1] section=[2.1.0] subsection=[2.1.0.0] subsubsection=[2.1.0.0.0] figure=[2.0] subfigure=[2.0.] table=[2.0] program=[2.0] equation=[2.0]
+THE: part=[2] chapter=[2.1] section=[2.1.0] subsection=[2.1.0.0] subsubsection=[2.1.0.0.0] figure=[2.0] subfigure=[2.0] table=[2.0] program=[2.0] equation=[2.0]
 [7
 ]
 pdfTeX warning (ext4): destination with the same identifier (name{stupart.2}) has been already used, duplicate ignored

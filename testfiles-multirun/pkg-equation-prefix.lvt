@@ -1,0 +1,29 @@
+% pkg-equation-prefix (0.8.1): a \label typed inside stuequation gets the
+% prefix eq: (eq:u), a label that has it stays as typed (eq:v); in a group,
+% the line labels too.  stuequation* takes no name= (error) and is never
+% listed.
+\input{regression-test}
+\documentclass{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\SHOWLIST{loe}
+\stulistofequations
+\stuchapter{Equations}
+\begin{stuequation}
+  u = 1 \label{u}
+\end{stuequation}
+\begin{stuequation}
+  v = 2 \label{eq:v}
+\end{stuequation}
+\begin{stuequation}[label=grp, sub]
+  a &= b \label{a} \\
+  c &= d \label{eq:c}
+\end{stuequation}
+\TEST{Starred with name}{%
+  \begin{stuequation*}[name=Not listed]
+    w = 3
+  \end{stuequation*}%
+}
+\SHOWREF{eq:u}\SHOWREF{eq:v}\SHOWREF{eq:grp}\SHOWREF{eq:a}\SHOWREF{eq:c}
+\end{document}

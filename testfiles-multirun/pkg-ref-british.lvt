@@ -31,14 +31,11 @@
   \SHOWTEXT{\stuseeref{fig:wide}}%
   \SHOWTEXT{\sturef[prefix={(}]{eq:e})}%
 }
-\TEST{Text of every reference (\hyperref is spied on)}{%
-  \def\hyperref[#1]#2{\begingroup
-    \def\ref*##1{\getrefnumber{##1}}%
-    \protected@edef\x{#2}\TYPE{\detokenize\expandafter{\x}}\endgroup}%
-  \def\do#1{\TYPE{#1 ->}\sturef{#1}\stuseeref{#1}}%
+\TEST{Text of every reference}{%
+  \def\do#1{\TYPE{#1 ->}\SHOWTEXT{\sturef{#1}}}%
   \do{abst}\do{toc}\do{lof}\do{intro}\do{part:p}%
   \do{chap:c}\do{sec:s}\do{subsec:ss}\do{subsubsec:sss}\do{fig:wide}%
   \do{tab:t}\do{eq:e}\do{code:py:prog}\do{ann:part:ap}\do{ann:chap:ac}%
-  \sturef[prefix={(prefix) }]{fig:wide}%
+  \SHOWTEXT{\sturef[prefix={(prefix) }]{fig:wide}}%
 }
 \end{document}

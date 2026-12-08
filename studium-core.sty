@@ -197,7 +197,7 @@
 % of <family> gives an error that names the command (<where>), the valid keys
 % and the closest one ("Did you mean 'width'?").
 \msg_new:nnn { studium } { key-unknown } {
-  Unknown~option~'#1'~for~#2.~#3Valid~options:~#4.
+  Unknown~option~'#1'~for~#2.~#3#4.
 }
 \msg_new:nnn { studium } { argument-empty } {
   The~#2~of~#1~is~empty:~#3
@@ -224,7 +224,11 @@
       \tl_if_empty:NF \l__studium_key_best_tl
         { Did~you~mean~'\l__studium_key_best_tl'?~ }
     }
-    { \clist_use:nn {#2} { ,~ } }
+    {
+      \tl_if_blank:nTF {#2}
+        { It~takes~no~options }
+        { Valid~options:~\clist_use:nn {#2} { ,~ } }
+    }
 }
 % \__studium_distance:nnN {<a>} {<b>} <int>: the edit distance of two short
 % strings (insertions, deletions, substitutions, swaps of two neighbours), up
@@ -351,7 +355,7 @@
 %                                                  % multirow, siunitx, subcaption, %
 %                                                  % svg,                           %
 %                                                  % tabularx, tcolorbox, upgreek,  %
-%                                                  % xurl, xcolor                   %
+%                                                  % xurl, xcolor, zref-clever      %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \stusetup{<keys>} sets the same keys after loading.  A package key there          %
 % goes through the setup command of the package (\hypersetup, \geometry, ...);      %
@@ -592,7 +596,8 @@
 \clist_set:Nn \l__studium_package_load_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
   float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
-  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
+  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
+  zref-clever
 }
 \prop_const_from_keyval:Nn \c__studium_package_setup_prop {
   biblatex = \ExecuteBibliographyOptions ,
@@ -609,6 +614,7 @@
   subcaption = \captionsetup [ sub ] ,
   svg = \svgsetup ,
   tcolorbox = \tcbset ,
+  zref-clever = \zcsetup ,
 }
 \msg_new:nnn { studium } { package-load-only } {
   The~options~of~the~package~'#1'~can~only~be~given~when~studium~is~
@@ -634,7 +640,8 @@
 \clist_map_inline:nn {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
+  zref-clever
 } {
   \tl_new:c { l__studium_package_ #1 _tl }
   \keys_define:nn { studium } {
@@ -650,6 +657,8 @@
 %   code={position=<p> or {program=, pseudocode=}, size={...}, path=}
 %   bib={path=}
 %   units={system=}                       (units=<system> is short for it)
+%   ref={name=, capitalise=, where=, docs={<name>=<file>}}
+%                                         (names, pages, other documents)
 % A module key may be given before its module is loaded.
 \cs_new_protected:Npn \__studium_module_key:nn #1#2 {
   \keys_set:nn { studium / module / #1 } {#2}
@@ -660,6 +669,7 @@
   floats.code:n = \__studium_module_key:nn { floats } {#1} ,
   code.code:n = \__studium_module_key:nn { code } {#1} ,
   bib.code:n = \__studium_module_key:nn { bib } {#1} ,
+  ref.code:n = \__studium_module_key:nn { ref } {#1} ,
   units.code:n = {
     \tl_if_in:nnTF {#1} { = }
       { \__studium_module_key:nn { units } {#1} }
@@ -703,6 +713,26 @@
 \keys_define:nn { studium / module / units } {
   system.tl_set:N = \l__studium_units_tl ,
 }
+% ref={name=full|abbrev, capitalise=true|false|start, where=auto|none}: the
+% names written by \sturef ("Figure 3", "Fig. 3"; "Figure", "figure", or
+% capitalised at the start of the reference only) and the page of the object
+% after it ("on the next page"); also keys of \sturef itself.
+\tl_new:N \l__studium_ref_name_tl
+\tl_set:Nn \l__studium_ref_name_tl { full }
+\tl_new:N \l__studium_ref_capitalise_tl
+\tl_set:Nn \l__studium_ref_capitalise_tl { true }
+\tl_new:N \l__studium_ref_where_tl
+\tl_set:Nn \l__studium_ref_where_tl { none }
+\prop_new:N \l__studium_ref_docs_prop
+\keys_define:nn { studium / module / ref } {
+  name.choices:nn = { full , abbrev }
+    { \tl_set_eq:NN \l__studium_ref_name_tl \l_keys_choice_tl } ,
+  capitalise.choices:nn = { true , false , start }
+    { \tl_set_eq:NN \l__studium_ref_capitalise_tl \l_keys_choice_tl } ,
+  where.choices:nn = { auto , none }
+    { \tl_set_eq:NN \l__studium_ref_where_tl \l_keys_choice_tl } ,
+  docs.code:n = { \prop_put_from_keyval:Nn \l__studium_ref_docs_prop {#1} } ,
+}
 \studium_keys_unknown:nnn { studium / module / figure }
   { figure={...} } { position , size , subsize , path }
 \studium_keys_unknown:nnn { studium / module / table }
@@ -717,6 +747,8 @@
   { bib={...} } { path }
 \studium_keys_unknown:nnn { studium / module / units }
   { units={...} } { system }
+\studium_keys_unknown:nnn { studium / module / ref }
+  { ref={...} } { name , capitalise , where , docs }
 % \stusetup[<setting>]{<keys>}: the options of studium after loading; with
 % <setting>, the keys are those of that setting (\stusetup[position]{figure=h}
 % is \stusetup{position={figure=h}}).
@@ -735,7 +767,8 @@
 % the key <package>={...} of studium.  A package loaded before studium gets         %
 % the defaults and the key through its setup command (\hypersetup, ...), or, if    %
 % it has none, a second \RequirePackage (LaTeX's "Option clash" if they differ).    %
-% minted (loaded by tcolorbox) is set with \setminted after loading.                %
+% minted (loaded by tcolorbox) is set with \setminted after loading, zref-clever  %
+% with \zcsetup (studium-refs).                                                     %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
 \tl_new:N \l__studium_package_user_tl
@@ -762,7 +795,9 @@
     \cs_undefine:c { @raw@opt@ #1 .sty }
     \__studium_package_pass:nn {#1} {#2}
     \__studium_package_pass:nV {#1} \l__studium_package_user_tl
-    \str_if_eq:nnF {#1} { minted } {
+    % minted and zref-clever take no load-time options: their key is given
+    % to \setminted or \zcsetup after loading (zref-xr has no key).
+    \clist_if_in:nnF { minted , zref-clever , zref-xr } {#1} {
       \__studium_package_pass:nv {#1} { l__studium_package_ #1 _tl }
     }
   }
@@ -838,16 +873,19 @@
   bib = { biblatex , csquotes } ,
   units = { siunitx } ,
   chem = { mhchem } ,
+  refs = { zref-clever , zref-xr } ,
 }
 \clist_const:Nn \c__studium_package_prepare_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
+  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
+  zref-clever, zref-xr
 }
 \clist_const:Nn \c__studium_package_order_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
   float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
-  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
+  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
+  zref-clever, zref-xr
 }
 % The defaults of studium for each package.
 \cs_new:Npn \__studium_package_defaults:n #1 {
@@ -1086,6 +1124,9 @@
 }
 \ExplSyntaxOff
 \studium@definewords{english}{  %
+  refnextpage   = on the next page,
+  refprevpage   = on the previous page,
+  refpage       = on page,
   equation      = Equation,
   acyear        = Academic year,
   books         = Books,
@@ -1119,6 +1160,9 @@
   authorfp      = Authors,
 }
 \studium@definewords{german}{  %
+  refnextpage   = auf der nächsten Seite,
+  refprevpage   = auf der vorherigen Seite,
+  refpage       = auf Seite,
   equation      = Gleichung,
   acyear        = Akademisches Jahr,
   part          = Teil,
@@ -1153,6 +1197,9 @@
   authorfp      = Autorinnen,
 }
 \studium@definewords{french}{  %
+  refnextpage   = à la page suivante,
+  refprevpage   = à la page précédente,
+  refpage       = à la page,
   equation      = Équation,
   acyear        = Année académique,
   part          = Partie,
@@ -1189,6 +1236,9 @@
   listtable     = Liste des tables,
 }
 \studium@definewords{dutch}{  %
+  refnextpage   = op de volgende pagina,
+  refprevpage   = op de vorige pagina,
+  refpage       = op pagina,
   equation      = Vergelijking,
   acyear        = Academiejaar,
   part          = Deel,
@@ -1223,6 +1273,9 @@
   authorfp      = Auteurs,
 }
 \studium@definewords{spanish}{  %
+  refnextpage   = en la página siguiente,
+  refprevpage   = en la página anterior,
+  refpage       = en la página,
   equation      = Ecuación,
   acyear        = Año académico,
   part          = Parte,
@@ -1257,6 +1310,9 @@
   authorfp      = Autoras,
 }
 \studium@definewords{italian}{  %
+  refnextpage   = alla pagina seguente,
+  refprevpage   = alla pagina precedente,
+  refpage       = a pagina,
   equation      = Equazione,
   acyear        = Anno accademico,
   part          = Parte,
@@ -1291,6 +1347,9 @@
   authorfp      = Autrici,
 }
 \studium@definewords{portuguese}{  %
+  refnextpage   = na página seguinte,
+  refprevpage   = na página anterior,
+  refpage       = na página,
   equation      = Equação,
   acyear        = Ano acadêmico,
   part          = Parte,
@@ -1325,6 +1384,9 @@
   authorfp      = Autoras,
 }
 \studium@definewords{russian}{  %
+  refnextpage   = на следующей странице,
+  refprevpage   = на предыдущей странице,
+  refpage       = на странице,
   equation      = Уравнение,
   acyear        = Учебный год,
   part          = Часть,
@@ -1416,6 +1478,28 @@
 \newcounter{stutable}                               %                               %
 \newcounter{stusubtable}[stutable]                   %                              %
 \newcounter{stuannex}                               % Annex blocks                  %
+\ExplSyntaxOn
+% LaTeX's counters and files (0.8.1): stufigure and stutable are the counters
+% figure and table of the class (the same registers, as stuequation is
+% equation), \thefigure and \thetable studium's numbers, and their lines go to
+% \jobname.lof and \jobname.lot in the standard format, so a figure with
+% \caption and \listoffigures work with the studium floats.
+\clist_map_inline:nn { figure , table } {
+  \cs_if_exist:cT { c@ #1 } {
+    \cs_gset_eq:cc { c@stu #1 } { c@ #1 }
+    \cs_gset:cpn { the #1 } { \use:c { thestu #1 } }
+  }
+}
+\AddToHook { begindocument } {
+  % hyperref: anchors figure.<number> of a figure with \caption (unique:
+  % studium's number).
+  \clist_map_inline:nn { figure , table } {
+    \cs_if_exist:cT { c@ #1 } {
+      \cs_gset:cpn { theH #1 } { \use:c { thestu #1 } }
+    }
+  }
+}
+\ExplSyntaxOff
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% SECTIONING LEVELS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1760,8 +1844,8 @@
 \clist_map_inline:nn { figure , table , program , equation } {
   \cs_set:cpn { thestu #1 } { \__studium_the_object:n {#1} }
 }
-\cs_set:Npn \thestusubfigure { \thestufigure . \@alph \c@stusubfigure }
-\cs_set:Npn \thestusubtable { \thestutable . \@alph \c@stusubtable }
+\cs_set:Npn \thestusubfigure { \thestufigure \@alph \c@stusubfigure }
+\cs_set:Npn \thestusubtable { \thestutable \@alph \c@stusubtable }
 % The numbered objects restart at each new number of the level their number
 % shows (the highest level used): \__studium_object_reset: moves them from
 % the previous level to the current highest one (when the highest level
@@ -1782,6 +1866,18 @@
       \tl_if_empty:NF \l__studium_object_reset_tl {
         \use:e { \exp_not:N \counterwithin* { stu ##1 } { \l__studium_object_reset_tl } }
       }
+    }
+    % With studium-math, the counter equation is stuequation (same register):
+    % its name is in the reset list too, for zref-clever (ranges).
+    \cs_if_exist:NT \l__studium_equation_name_tl {
+      \tl_if_empty:NF \g__studium_object_reset_tl {
+        \use:e { \exp_not:N \counterwithout* { equation } { \g__studium_object_reset_tl } }
+      }
+      \tl_if_empty:NF \l__studium_object_reset_tl {
+        \use:e { \exp_not:N \counterwithin* { equation } { \l__studium_object_reset_tl } }
+      }
+      % hyperref redefines \theHequation in \counterwithin: studium's number.
+      \cs_gset:Npn \theHequation { \thestuequation }
     }
     \tl_gset_eq:NN \g__studium_object_reset_tl \l__studium_object_reset_tl
   }
@@ -1871,6 +1967,7 @@
 % \studium_anchor:n {<counter>} anchor <counter>.\the<counter>                      %
 % \studium_anchor_name:n {<name>} anchor <name>                                     %
 % \studium_label:nn {<counter>} {<label>} label whose text is \the<counter>         %
+%     (and whose counter is <counter>, for zref-clever: see studium-refs)           %
 % \studium_label_name:nn {<word>} {<label>} label whose text is \<word>name         %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \cs_new_protected:Npn \studium_anchor:n #1 {
@@ -1883,9 +1980,93 @@
 }
 \cs_new_protected:Npn \studium_label:nn #1#2 {
   \protected@edef \@currentlabel { \use:c { the #1 } }
-  \label {#2}
+  \tl_set:Nn \@currentcounter {#1}
+  \__studium_cref_label:n {#1}
+  \cs_if_exist:NTF \__studium_ref_label:nn
+    { \__studium_ref_label:nn {#1} {#2} }
+    { \label {#2} }
+  \tl_clear:N \l__studium_cref_label_tl
 }
 \cs_generate_variant:Nn \studium_label:nn { nV , ne }
+% cleveref (when loaded): the labels made by studium get the cleveref type of
+% the matching LaTeX object (figure, table, chapter, ...), so that \cref and
+% \Cref give its name; sectioning levels inside an annex are appendices.  The
+% value is set before \label, which writes it (cleveref's own \label); the
+% aliases also give the type when another \label takes it from the counter.
+% program has no cleveref name: one is given unless the document gave its own.
+\prop_const_from_keyval:Nn \c__studium_cref_types_prop {
+  stufigure = figure , stusubfigure = subfigure ,
+  stutable = table , stusubtable = subtable ,
+  stuequation = equation , stuprogram = program ,
+  stupart = part , stuchapter = chapter , stusection = section ,
+  stusubsection = subsection , stusubsubsection = subsubsection ,
+}
+\prop_const_from_keyval:Nn \c__studium_cref_annex_types_prop {
+  stuchapter = appendix , stusection = subappendix ,
+  stusubsection = subsubappendix , stusubsubsection = subsubappendix ,
+}
+\tl_new:N \l__studium_cref_type_tl
+\cs_new_protected:Npn \__studium_cref_label:n #1 {
+  \cs_if_exist:NT \cref@constructprefix {
+    \bool_if:NTF \l_studium_annex_bool
+      { \prop_get:NnNF \c__studium_cref_annex_types_prop {#1} \l__studium_cref_type_tl
+          { \prop_get:NnNF \c__studium_cref_types_prop {#1} \l__studium_cref_type_tl
+              { \tl_set:Nn \l__studium_cref_type_tl {#1} } } }
+      { \prop_get:NnNF \c__studium_cref_types_prop {#1} \l__studium_cref_type_tl
+          { \tl_set:Nn \l__studium_cref_type_tl {#1} } }
+    \tl_clear:N \l__studium_cref_prefix_tl
+    \__studium_cref_prefix:n {#1}
+    \protected@edef \l__studium_cref_label_tl {
+      [ \l__studium_cref_type_tl ] [ \int_use:c { c@ #1 } ]
+      [ \l__studium_cref_prefix_tl ] \@currentlabel
+    }
+    \tl_set_eq:NN \cref@currentlabel \l__studium_cref_label_tl
+  }
+}
+% Since LaTeX 2024-11, the kernel's first aid for cleveref rebuilds the value in
+% the hook label, from \@currentcounter alone (standard reset counters only, no
+% appendix types): studium's value is put back after it, the same way (the
+% hook runs in a group).
+\tl_new:N \l__studium_cref_label_tl
+\AddToHook { label } [ studium ] {
+  \tl_if_empty:NF \l__studium_cref_label_tl {
+    \tl_gset_eq:NN \cref@gcurrentlabel@temp \l__studium_cref_label_tl
+    \cs_if_exist:NT \firstaid@cref@smugglelabel
+      { \group_insert_after:N \firstaid@cref@smugglelabel }
+  }
+}
+\DeclareHookRule { label } { firstaid/cleveref } { before } { studium }
+% The numbers of the counters that reset <counter>, outermost first ("2,3" for
+% the figures of section 2.3): cleveref only knows the standard counters, and
+% needs them to group numbers into ranges (1.1 and 2.1 are not consecutive).
+\tl_new:N \l__studium_cref_prefix_tl
+\clist_const:Nn \c__studium_cref_parents_clist {
+  stufigure , figure , stutable , table ,
+  stusubsubsection , subsubsection , stusubsection , subsection ,
+  stusection , section , stuchapter , chapter , stupart , part ,
+}
+\cs_new_protected:Npn \__studium_cref_prefix:n #1 {
+  \clist_map_inline:Nn \c__studium_cref_parents_clist {
+    \cref@isinresetlist {#1} {##1}
+    \legacy_if:nT { @cref@inresetlist } {
+      \tl_put_left:Ne \l__studium_cref_prefix_tl {
+        \int_use:c { c@ ##1 }
+        \tl_if_empty:NF \l__studium_cref_prefix_tl { , }
+      }
+      \clist_map_break:n { \__studium_cref_prefix:n {##1} }
+    }
+  }
+}
+\cs_new_protected:Npn \__studium_cref_setup: {
+  \prop_map_inline:Nn \c__studium_cref_types_prop { \crefalias {##1} {##2} }
+  \cs_if_exist:NF \cref@program@name@preamble {
+    \crefname { program } { program } { programs }
+    \Crefname { program } { Program } { Programs }
+  }
+}
+\IfPackageLoadedTF { cleveref }
+  { \AddToHook { begindocument / before } { \__studium_cref_setup: } }
+  { \AddToHook { package / cleveref / after } { \__studium_cref_setup: } }
 \cs_new_protected:Npn \studium_label_name:nn #1#2 {
   \protected@edef \@currentlabel { \use:c { #1 name } }
   \label {#2}
@@ -2207,14 +2388,27 @@
 \cs_new:Npn \__studium_caption_label:n #1 {
   \textbf { \csname #1 name \endcsname \space \use:c { the #1 } \c_colon_str } \hspace { 0.75em }
 }
+% The list files (0.8.1: LaTeX's .lof and .lot, then .lop and .loe).  Figures
+% and tables are written as LaTeX writes them (\contentsline{figure}
+% {\numberline{<number>}<text>}), read by \listoffigures and by the lists of
+% studium-report; programs and equations keep their own entries.
 \prop_const_from_keyval:Nn \c__studium_listof_prop {
-  stufigure = stulof,
-  stutable = stulot,
-  stuequation = stuloe,
-  stuprogram = stulop,
+  stufigure = lof,
+  stutable = lot,
+  stuequation = loe,
+  stuprogram = lop,
 }
 \cs_new_protected:Npn \__studium_list_add:nn #1#2 {
-  \addcontentsline {\prop_item:Nn \c__studium_listof_prop {#1}} {#1} { \makebox [ 3.5em ] [l] { \use:c { the #1 } } \stucleanfirstline {#2} }
+  \str_case:nnF {#1} {
+    { stufigure } { \__studium_list_add_standard:nnn { lof } { figure } {#2} }
+    { stutable } { \__studium_list_add_standard:nnn { lot } { table } {#2} }
+  } {
+    \addcontentsline {\prop_item:Nn \c__studium_listof_prop {#1}} {#1} { \makebox [ 3.5em ] [l] { \use:c { the #1 } } \stucleanfirstline {#2} }
+  }
+}
+\cs_new_protected:Npn \__studium_list_add_standard:nnn #1#2#3 {
+  \addcontentsline {#1} {#2}
+    { \protect \numberline { \use:c { thestu #2 } } \stucleanfirstline {#3} }
 }
 \cs_generate_variant:Nn \__studium_list_add:nn { ne , nV }
 \ExplSyntaxOff

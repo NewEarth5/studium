@@ -51,11 +51,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \begin{stuequation}[label=<label>, name=<name>] ... \end{stuequation} numbered;   %
 %     label eq:<label>; listed under <name> when name= is given.                    %
-% \begin{stuequation*}[name=<name>] ... \end{stuequation*} not numbered; listed     %
-%     (without a number) when name= is given.                                       %
+% \begin{stuequation*} ... \end{stuequation*} not numbered, never listed (name=   %
+%     is an error).  A \label typed inside stuequation gets the prefix eq:.         %
 % The content is set in an "aligned" environment (& aligns).                        %
+% [keys] are read only when "[" touches \begin{stuequation} (no space, no line     %
+%     break): "\begin{stuequation}\n[A,B]=AB-BA" is maths, not keys.               %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% __studium_equation {<numbered: true|false>} {<keys>}: keys label= (numbered
+% \__studium_equation_begin:nn {<numbered: true|false>} {<keys>}: keys label= (numbered
 % equations only) and name= (the line in the list of equations).
 \tl_new:N \l__studium_equation_name_tl
 \bool_new:N \l__studium_equation_name_bool
@@ -67,12 +69,60 @@
 }
 \studium_keys_unknown:nnn { studium / equation }
   { the~stuequation~environment }
-  { label , name }
-\keys_define:nn { studium / equation* } {
-  name.meta:nn = { studium / equation } { name = {#1} },
+  { label , name , sub }
+% stuequation* is never in the list of equations (0.8.1): name= is an error.
+\msg_new:nnn { studium } { equation-star-name } {
+  stuequation*~is~not~numbered~and~never~listed:~name=#1~is~ignored~
+  (use~stuequation~to~list~it).
 }
-\NewDocumentEnvironment { __studium_equation } { m m } {
+\keys_define:nn { studium / equation* } {
+  name.code:n = \studium_error:nnn { studium } { equation-star-name } {#1} ,
+}
+\studium_keys_unknown:nnn { studium / equation* }
+  { the~stuequation*~environment } { }
+% Equations on the standard counter (0.8.1): the counter stuequation is the
+% counter equation of LaTeX (the same register), \theequation is studium's
+% number, so equation, align, gather and \eqref share the numbering.
+% stuequation is an amsmath equation (its anchor and \label are LaTeX's).
+\cs_gset_eq:NN \c@stuequation \c@equation
+\cs_gset:Npn \theequation { \thestuequation }
+\AddToHook { begindocument } {
+  % hyperref: anchors equation.<number> (unique: studium's number, not
+  % \thechapter of the class).
+  \cs_gset:Npn \theHequation { \thestuequation }
+}
+% sub: an equation group (0.8.1): one number per line (2a, 2b, ...) in amsmath's
+% subequations + align; label= labels the group (2), a \label on a line labels
+% the line; \notag leaves a line without number.
+\bool_new:N \l__studium_equation_sub_bool
+\keys_define:nn { studium / equation } {
+  sub.bool_set:N = \l__studium_equation_sub_bool ,
+  sub.default:n = true ,
+}
+\cs_new_protected:Npn \__studium_equation_label: {
+  \tl_if_empty:NF \l__studium_object_label_tl {
+    \tl_set:Nn \@currentcounter { equation }
+    \use:e { \exp_not:N \label { eq : \exp_not:V \l__studium_object_label_tl } }
+  }
+}
+% A \label typed inside the equation (amsmath's \label@in@display) gets the
+% prefix eq: like label= (0.8.1); a label that already has it keeps it.
+\cs_new_protected:Npn \__studium_equation_label_prefix: {
+  \cs_set_eq:NN \__studium_equation_label_display:n \label@in@display
+  \cs_set_protected:Npn \label@in@display ##1 {
+    \__studium_equation_label_display:e { \__studium_equation_prefixed:n {##1} }
+  }
+}
+\cs_new:Npn \__studium_equation_prefixed:n #1 {
+  \str_if_eq:eeF { \str_range:nnn {#1} { 1 } { 3 } } { eq: } { eq: } #1
+}
+\cs_new_protected:Npn \__studium_equation_label_display:n #1 { }
+\cs_generate_variant:Nn \__studium_equation_label_display:n { e }
+% Begin and end code of stuequation and stuequation* (not a nested
+% environment: align collects its body up to \end{<current environment>}).
+\cs_new_protected:Npn \__studium_equation_begin:nn #1#2 {
   \bool_set_false:N \l__studium_equation_name_bool
+  \bool_set_false:N \l__studium_equation_sub_bool
   \bool_if:nTF {#1} {
     \__studium_object_keys:n {#2}
     \keys_set:nV { studium / equation } \l__studium_object_rest_clist
@@ -80,32 +130,49 @@
     \keys_set:nn { studium / equation* } {#2}
   }
   \UseHook { stu/equation/before }
-  \begin { equation* }
-    \bool_if:nT {#1} { \__studium_object_start:nnn { stuequation } { eq } { } }
-    \begin { aligned }
-} {
-    \end { aligned }
-    \bool_if:nT {#1} { \tag { \thestuequation } }
-    \bool_if:NT \l__studium_equation_name_bool {
-      \bool_if:nTF {#1} {
-        \__studium_list_add:nV { stuequation } \l__studium_equation_name_tl
-      } {
-        \addcontentsline { stuloe } { stuequation } {
-          \makebox [ 3.5em ] [l] { } \stucleanfirstline { \l__studium_equation_name_tl }
+  \__studium_equation_label_prefix:
+  \bool_lazy_and:nnTF {#1} { \l__studium_equation_sub_bool } {
+    \subequations
+      \__studium_equation_label:
+      % The line of the group in the list: the number of the group.
+      \bool_if:NT \l__studium_equation_name_bool {
+        \addcontentsline { loe } { stuequation } {
+          \makebox [ 3.5em ] [l] { \theparentequation }
+          \stucleanfirstline { \l__studium_equation_name_tl }
         }
       }
+      \align
+  } {
+    \bool_if:nTF {#1} {
+      \begin { equation }
+      \__studium_equation_label:
+    } {
+      \begin { equation* }
     }
-  \end { equation* }
+      \begin { aligned } [ c ]
+  }
+}
+\cs_new_protected:Npn \__studium_equation_end:n #1 {
+  \bool_lazy_and:nnTF {#1} { \l__studium_equation_sub_bool } {
+      \endalign
+    \endsubequations
+  } {
+      \end { aligned }
+      \bool_if:NT \l__studium_equation_name_bool {
+        \__studium_list_add:nV { stuequation } \l__studium_equation_name_tl
+      }
+    \bool_if:nTF {#1} { \end { equation } } { \end { equation* } }
+  }
   \UseHook { stu/equation/after }
 }
-\NewDocumentEnvironment { stuequation } { O{} } {
-  \begin { __studium_equation } { \c_true_bool } {#1}
+\NewDocumentEnvironment { stuequation } { !O{} } {
+  \__studium_equation_begin:nn { \c_true_bool } {#1}
 } {
-  \end { __studium_equation }
+  \__studium_equation_end:n { \c_true_bool }
 }
-\NewDocumentEnvironment { stuequation* } { O{} } {
-  \begin { __studium_equation } { \c_false_bool } {#1}
+\NewDocumentEnvironment { stuequation* } { !O{} } {
+  \__studium_equation_begin:nn { \c_false_bool } {#1}
 } {
-  \end { __studium_equation }
+  \__studium_equation_end:n { \c_false_bool }
 }
 \ExplSyntaxOff

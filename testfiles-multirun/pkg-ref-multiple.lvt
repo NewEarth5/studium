@@ -1,0 +1,62 @@
+% pkg-ref-multiple: \sturef on zref-clever (0.8.1): types from the counters,
+% several labels sorted and grouped by type, ranges, annexes, programs,
+% words, a standard \label, unknown labels.
+\input{regression-test}
+\documentclass[paths={code=code/}]{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\stutableofcontents
+\stuchapter[label=c]{Chapter}
+\stusection[label=s]{Section}
+\stufigure[label=a]{wide.png}{First.}
+\stufigure[label=b]{wide.png}{Second.}
+\stufigure[label=c]{wide.png}{Third.}
+\stufigure[label=d]{wide.png}{Fourth.}
+\begin{stutable}[label=t]{c}{Table.}
+  x \\
+\end{stutable}
+\begin{stuequation}[label=e]
+  a = b
+\end{stuequation}
+\begin{stuequation}[label=f]
+  c = d
+\end{stuequation}
+\stuprogram[label=prog]{hello.py}{python}{Program.}
+\begin{enumerate}
+  \item\label{item}Item.
+\end{enumerate}
+\begin{stuannex}
+\stuchapter[label=ac]{Annex chapter}
+\stusection[label=as]{Annex section}
+\end{stuannex}
+\TEST{One label of each type}{%
+  \SHOWTEXT{\sturef{fig:a}}%
+  \SHOWTEXT{\sturef{tab:t}}%
+  \SHOWTEXT{\sturef{eq:e}}%
+  \SHOWTEXT{\sturef{code:py:prog}}%
+  \SHOWTEXT{\sturef{chap:c}}%
+  \SHOWTEXT{\sturef{sec:s}}%
+  \SHOWTEXT{\sturef{ann:chap:ac}}%
+  \SHOWTEXT{\sturef{ann:sec:as}}%
+  \SHOWTEXT{\sturef{item}}%
+  \SHOWTEXT{\sturef{toc}}%
+}
+\TEST{Several labels}{%
+  \SHOWTEXT{\sturef{fig:a,fig:b}}%
+  \SHOWTEXT{\sturef{fig:a,fig:c,fig:d}}%
+  \SHOWTEXT{\sturef{fig:d,fig:b,fig:c,fig:a}}%
+  \SHOWTEXT{\sturef{fig:a,tab:t}}%
+  \SHOWTEXT{\sturef{fig:b,eq:e,fig:a,tab:t}}%
+  \SHOWTEXT{\sturef{chap:c, sec:s}}%
+  \SHOWTEXT{\sturef{eq:f,eq:e}}%
+}
+\TEST{Prefix and see}{%
+  \SHOWTEXT{\sturef[prefix={(}]{fig:a,fig:b})}%
+  \SHOWTEXT{\stuseeref{fig:a,fig:c}}%
+}
+\TEST{Unknown labels}{%
+  \SHOWTEXT{\sturef{fig:x}}%
+  \SHOWTEXT{\sturef{fig:a,fig:x}}%
+}
+\end{document}

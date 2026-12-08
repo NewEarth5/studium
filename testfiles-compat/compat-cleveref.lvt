@@ -1,20 +1,48 @@
-% compat-cleveref: cleveref loaded after the class.  The package's labels
-% are created with \label after setting \@currentlabel by hand, so
-% cleveref does not know their type.
+% compat-cleveref: cleveref loaded after the class.  The labels made by
+% studium get cleveref's type of the matching LaTeX object (figure, table,
+% chapter, section, ...; appendix for the levels of an annex), so \cref and
+% \Cref give its name, also for several labels; program gets a name
+% (program/programs).  Numbers of different chapters are not grouped into
+% one range.  \sturef still works.
 \input{regression-test}
 \documentclass{studium-report}
 \usepackage{cleveref}
 \input{mytest-helpers}
+\newcommand\CREFLABEL[1]{%
+  \typeout{CREF #1: [\getrefbykeydefault{#1@cref}{}{??}]}}
 \begin{document}
 \START
 \stuchapter[label=c]{Chapter}
+\stusection[label=s]{Section}
 \stufigure{wide.png}{Figure.}
+\stufigure[label=w2]{wide.png}{Second figure.}
 \begin{stutable}[label=t]{c}{Table.}
   x \\
 \end{stutable}
-\TEST{\cref on package labels}{%
+\stuchapter[label=d]{Second chapter}
+\stufigure[label=w3]{wide.png}{Third figure.}
+\stufigure[label=w4]{wide.png}{Fourth figure.}
+\begin{stuannex}
+\stuchapter[label=a]{Annex}
+\stusection[label=as]{Annex section}
+\end{stuannex}
+\TEST{Types written for cleveref}{%
+  \CREFLABEL{chap:c}\CREFLABEL{sec:s}\CREFLABEL{fig:wide}%
+  \CREFLABEL{fig:w2}\CREFLABEL{tab:t}\CREFLABEL{fig:w3}%
+  \CREFLABEL{ann:chap:a}\CREFLABEL{ann:sec:as}%
+}
+\TEST{\cref and \Cref on package labels}{%
   \SHOWTEXT{\cref{fig:wide}}%
-  \SHOWTEXT{\cref{chap:c}}%
+  \SHOWTEXT{\Cref{chap:c}}%
+  \SHOWTEXT{\cref{tab:t}}%
+  \SHOWTEXT{\cref{sec:s}}%
+}
+\TEST{Several labels}{%
+  \SHOWTEXT{\cref{fig:wide,fig:w2}}%
+  \SHOWTEXT{\cref{fig:wide,fig:w2,fig:w3,fig:w4}}%
+}
+\TEST{Annex}{%
+  \SHOWTEXT{\cref{ann:chap:a}}%
 }
 \TEST{\sturef still works}{%
   \SHOWTEXT{\sturef{fig:wide}}%
