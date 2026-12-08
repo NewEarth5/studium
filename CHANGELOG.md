@@ -215,6 +215,18 @@ merged in, and its section is removed from `ROADMAP.md`.
 
 Standard floats and references (roadmap 0.8.1).
 
+### Tests: logs independent of the LaTeX version
+
+- `l3build-normalise.lua` (point 8): after l3build's own normalisation,
+  removes what changes between TeX Live 2023 and the current TeX Live /
+  MiKTeX: "Label(s) may have changed" warnings, lines with only `)`,
+  `\kern 0.0` in box dumps; converts the older `\SHOWFILE` form
+  (`(file) line^^M`) to the newer one (`(file)`, `line[nl]`); joins the
+  `(LaTeX)` continuation lines and the wrapped help text of key errors.
+  All `.tlg` files were converted the same way (no other change).
+- `compat-cleveref`: expected log is the current LaTeX's (cleveref sees
+  the `stufigure`/`stuchapter` label types but has no format for them).
+
 ### Studium floats on LaTeX's counters and files (roadmap 0.8.1)
 
 Alex's question: can studium use LaTeX's counters and files (`.lof` instead

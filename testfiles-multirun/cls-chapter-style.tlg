@@ -14,11 +14,9 @@ Completed box being shipped out [1]
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 .\vbox(0.0+0.0)x0.0, glue set 39.14fil
-..\kern 0.0
 ..\kern -38.1381
 ..\kern -1.00374
 ..\hbox(0.0+0.0)x0.0, glue set 2.14fil
-...\kern 0.0
 ...\kern -1.1381
 ...\kern -1.00374
 ...\pdfdest name{page.1} xyz
@@ -105,8 +103,6 @@ Completed box being shipped out [1]
 .....\T1/cmr/m/n/10 1
 .....\glue 0.0 plus 1.0fil
 ....\pdfcolorstack 0 pop
-.\kern 0.0
-.\kern 0.0
 Completed box being shipped out [2]
 \vbox(731.64497+0.0)x454.106
 .\hbox(0.0+0.0)x0.0
@@ -120,11 +116,9 @@ Completed box being shipped out [2]
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 .\vbox(0.0+0.0)x0.0, glue set 39.14fil
-..\kern 0.0
 ..\kern -38.1381
 ..\kern -1.00374
 ..\hbox(0.0+0.0)x0.0, glue set 2.14fil
-...\kern 0.0
 ...\kern -1.1381
 ...\kern -1.00374
 ...\pdfdest name{page.2} xyz
@@ -217,7 +211,6 @@ Completed box being shipped out [2]
 .....\T1/cmr/m/n/10 2
 .....\glue 0.0 plus 1.0fil
 ....\pdfcolorstack 0 pop
-.\kern 0.0
 Completed box being shipped out [3]
 \vbox(731.64497+0.0)x454.106
 .\hbox(0.0+0.0)x0.0
@@ -231,11 +224,9 @@ Completed box being shipped out [3]
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 .\vbox(0.0+0.0)x0.0, glue set 39.14fil
-..\kern 0.0
 ..\kern -38.1381
 ..\kern -1.00374
 ..\hbox(0.0+0.0)x0.0, glue set 2.14fil
-...\kern 0.0
 ...\kern -1.1381
 ...\kern -1.00374
 ...\pdfdest name{page.3} xyz
@@ -316,7 +307,6 @@ Completed box being shipped out [3]
 .....\T1/cmr/m/n/10 3
 .....\glue 0.0 plus 1.0fil
 ....\pdfcolorstack 0 pop
-.\kern 0.0
 Completed box being shipped out [4]
 \vbox(731.64497+0.0)x454.106
 .\hbox(0.0+0.0)x0.0
@@ -330,11 +320,9 @@ Completed box being shipped out [4]
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 .\vbox(0.0+0.0)x0.0, glue set 39.14fil
-..\kern 0.0
 ..\kern -38.1381
 ..\kern -1.00374
 ..\hbox(0.0+0.0)x0.0, glue set 2.14fil
-...\kern 0.0
 ...\kern -1.1381
 ...\kern -1.00374
 ...\pdfdest name{page.4} xyz
@@ -409,5 +397,4 @@ Completed box being shipped out [4]
 .....\T1/cmr/m/n/10 4
 .....\glue 0.0 plus 1.0fil
 ....\pdfcolorstack 0 pop
-.\kern 0.0
 (cls-chapter-style.aux)

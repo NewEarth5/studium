@@ -59,6 +59,20 @@
      to the line before: expl3 wraps messages at a length that depends on
      the LaTeX version (TeX Live 2023 wraps, newer versions do not).
 
+  8. Details that depend on the version of LaTeX or l3build, removed after
+     l3build's own normalisation (TeX Live 2023 and the current TeX Live /
+     MiKTeX differ on them):
+     * "LaTeX Warning: Label(s) may have changed": whether it is written
+       depends on how the .aux files of the runs compare;
+     * lines with only ")" (a file closed after its opening line was
+       removed);
+     * "\kern 0.0" in box dumps;
+     * \SHOWFILE output: older regression-test.tex writes "(file) line^^M",
+       newer "(file)" then "line[nl]": the older form is converted;
+     * "(LaTeX)" continuation lines of LaTeX's errors and the wrapped help
+       text of key errors ("The key '...' ... is not" / "one of these.")
+       are joined to the line before.
+
   4. Differences are written as .diff files with git (if available) instead
      of Windows' "fc", whose output is harder to read.  Set the environment
      variables diffexe/diffext to choose another program.
@@ -311,6 +325,43 @@ end
 -- 1.11b ...") are replaced by "v..." (l3build only knows "v1.2" forms).
 versionpatterns = {"%f[%w]%d+%.%d+[%w%.]*"}
 
+-- 8. After l3build's normalisation: lines that depend on the LaTeX or
+-- l3build version.  Also applied to the .tlg files when they were saved
+-- before this step existed (it changes nothing when applied twice).
+function mytests_finish_lines(lines)
+  local out = {}
+  for _, line in ipairs(lines) do
+    local keep = true
+    if line == "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right."
+      or line == ")"
+      or line:match("^%.+\\kern %-?0%.0$") then
+      keep = false
+    end
+    if keep and line:match("%^%^M$") then
+      local file, rest = line:match("^(%([^%s%(%)]+%)) (.*)$")
+      if file then
+        out[#out + 1] = file
+        line = rest
+      end
+      line = line:gsub("%^%^M$", "[nl]")
+    end
+    if keep and #out > 0 then
+      local rest = line:match("^%(LaTeX%)%s+(.*)$")
+      local prev = out[#out]
+      if not rest and prev:match("^The key '") and not prev:match("%.$")
+         and line ~= "" then
+        rest = line
+      end
+      if rest then
+        out[#out] = prev .. " " .. rest
+        keep = false
+      end
+    end
+    if keep then out[#out + 1] = line end
+  end
+  return out
+end
+
 -- Wrap l3build's rewrite_log so that the raw log is prepared first (only
 -- once, even if this file is read again for another configuration).
 l3build_rewrite_log = l3build_rewrite_log or rewrite_log
@@ -341,6 +392,7 @@ function rewrite_log(source, result, engine, errlevels)
       end
       out[#out + 1] = line
     end
+    out = mytests_finish_lines(out)
     file = assert(io.open(result, "wb"))
     file:write(table.concat(out, eol) .. eol)
     file:close()

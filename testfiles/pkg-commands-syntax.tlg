@@ -119,7 +119,6 @@ Package studium Warning: The sectioning levels used by the document have changed
 (pkg-commands-syntax.aux)
 studium: 6 error(s), 1 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-commands-syntax
 (biblatex)                and rerun LaTeX afterwards.

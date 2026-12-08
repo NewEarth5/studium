@@ -15,14 +15,11 @@ TEST 2: Listings typeset with listings
 ============================================================
 (../lstlang1.sty
 File: lstlang1.sty ....-..-.. 1.9 listings language file
-)
 (code/hello.py
 (../lstlang1.sty
 File: lstlang1.sty ....-..-.. 1.9 listings language file
-)
 (../lstmisc.sty
 File: lstmisc.sty ....-..-.. 1.9 (Carsten Heinz)
-)
 (code/short.c)
 box height > 0: yes
 (code/hello.py)

@@ -17,11 +17,9 @@ Completed box being shipped out [1]
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 .\vbox(0.0+0.0)x0.0, glue set 39.14fil
-..\kern 0.0
 ..\kern -38.1381
 ..\kern -1.00374
 ..\hbox(0.0+0.0)x0.0, glue set 2.14fil
-...\kern 0.0
 ...\kern -1.1381
 ...\kern -1.00374
 ...\pdfdest name{page.1} xyz
@@ -145,7 +143,6 @@ Completed box being shipped out [1]
 ...........\T1/cmr/bx/n/10 .
 ...........\T1/cmr/bx/n/10 1
 ...........\T1/cmr/bx/n/10 :
-...........\kern 0.0
 ...........\glue 7.49817
 ...........\T1/cmr/m/n/10 A
 ...........\glue 3.33252 plus 1.66458 minus 1.11194
@@ -313,7 +310,6 @@ Completed box being shipped out [1]
 ..............\pdfcolorstack 0 pop
 ..............\rule(4.3045+*)x0.0
 ..............\glue 0.0 plus 0.5fill
-..............\kern 0.0
 ..............\T1/cmr/m/n/10 a
 ..............\glue 0.0 plus 0.5fill
 ..............\glue 6.0
@@ -330,7 +326,6 @@ Completed box being shipped out [1]
 ..............\pdfcolorstack 0 pop
 ..............\rule(6.8872+*)x0.0
 ..............\glue 0.0 plus 0.5fill
-..............\kern 0.0
 ..............\T1/cmr/m/n/10 b
 ..............\glue 0.0 plus 0.5fill
 ..............\glue 6.0
@@ -367,7 +362,6 @@ Completed box being shipped out [1]
 ...........\T1/cmr/bx/n/10 .
 ...........\T1/cmr/bx/n/10 1
 ...........\T1/cmr/bx/n/10 :
-...........\kern 0.0
 ...........\glue 7.49817
 ...........\T1/cmr/m/n/10 A
 ...........\glue 3.33252 plus 1.66458 minus 1.11194
@@ -427,7 +421,6 @@ Completed box being shipped out [1]
 .........\glue 0.0 plus 1.0fil
 .........\hbox(8.39996+3.60004)x0.0
 ..........\vbox(8.39996+3.60004)x0.0
-...........\kern 0.0
 ...........\hbox(8.39996+3.60004)x0.0
 ............\rule(8.39996+3.60004)x0.0
 .........\mathon
@@ -449,7 +442,6 @@ Completed box being shipped out [1]
 .........\glue 0.0 plus 1.0fil
 .........\hbox(8.39996+3.60004)x0.0
 ..........\vbox(8.39996+3.60004)x0.0
-...........\kern 0.0
 ...........\hbox(8.39996+3.60004)x0.0
 ............\rule(8.39996+3.60004)x0.0
 .........\mathon
@@ -465,7 +457,6 @@ Completed box being shipped out [1]
 .......\T1/cmr/m/n/10 1
 .......\T1/cmr/m/n/10 .
 .......\T1/cmr/m/n/10 1
-.......\kern 0.0
 .......\T1/cmr/m/n/10 )
 ......\write1{\zref@newlabel{eq:e}{\default{1.1}\page{\Z@C@page }\abspage{\Z@C@abspage }\zc@counter{equation}\thecounter{1.1}\zc@type{equation}\zc@cntval{1}\zc@pgval{\Z@C@zc@pgval }\zc@enclval{{1}{0}}\zc@pgfmt{\Z@C@zc@pgfmt }\anchor{equation.1.1}}}
 ......\write1{\newlabel{eq:e}{{1.1}{\thepage }{}{equation.1.1}{}}}
@@ -482,7 +473,5 @@ Completed box being shipped out [1]
 .....\T1/cmr/m/n/10 1
 .....\glue 0.0 plus 1.0fil
 ....\pdfcolorstack 0 pop
-.\kern 0.0
-.\kern 0.0
  <./images/wide.png (PNG copy)>
 (cls-rendering-floats.aux)
