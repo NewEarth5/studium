@@ -14,6 +14,16 @@ yet, with the version that should address them).
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 (no compatibility layer before 1.0).
 
+### Tests: same logs on TeX Live and MiKTeX
+
+- `l3build-normalise.lua` joins the continuation lines of studium's messages
+  (`(studium)   ...`): TeX Live 2023 wraps them, newer LaTeX (MiKTeX) does
+  not. The source line of errors raised before `\START` is normalised too.
+- The warning `structure-changed` (given after the last page) is recorded
+  as `page end`: the page counter there depends on the LaTeX version.
+- `pkg-issues`: `##1` in `\SHOWISSUES` (the test raised a TeX error);
+  `mod-code-placement`: the program's file output is left out of the log.
+
 ### `modules={!<module>}` (roadmap 0.8.0)
 
 - A module marked `!` is left out: `modules={!chem, !bib}` loads every
@@ -141,7 +151,7 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   studium-chem; enumitem -> studium.sty only.
 - Hooks are declared by their module (`stu/figure/...` in studium-figure,
   ...).
-- Same date and version (2026/12/07 V0.8.0) in every file;
+- Same date and version (2026/12/08 V0.8.0) in every file;
   `\RequirePackage{studium-...}[<date>]` warns on mixed versions;
   `l3build tag <version>` updates them all (`update_tag` in `build.lua`).
 
