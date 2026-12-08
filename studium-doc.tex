@@ -41,8 +41,8 @@
 \usepackage{tcolorbox}
 \tcbuselibrary{listings, skins, breakable}
 
-\newcommand*\studiumversion{0.8.1}
-\newcommand*\studiumdate{2026/12/08}
+\newcommand*\studiumversion{0.8.2}
+\newcommand*\studiumdate{2026/12/09}
 
 % ------------------------------------------------------------------ markup
 \newcommand*\cs[1]{\texttt{\textbackslash #1}}
@@ -164,10 +164,12 @@ cannot be shown that way (a document has only one class); the folder
 \begin{itemize}
   \item \LaTeX\ 2024-06-01 or newer (TeX Live 2024 or a recent MiKTeX).
     pdf\LaTeX, Lua\LaTeX\ and Xe\LaTeX\ are supported.
-  \item \texttt{-shell-escape}, only for the module \pkg{studium-code}
-    (\pkg{minted} runs Pygments) and for \file{.svg} images (the \pkg{svg}
-    package runs Inkscape). Pygments comes as \texttt{pygmentize} or, from
-    TeX Live 2024, as \texttt{latexminted}.
+  \item \texttt{-shell-escape}, only for \file{.svg} images (the \pkg{svg}
+    package runs Inkscape) and for the programs of the module
+    \pkg{studium-code} typeset with \pkg{minted} (Pygments). minted~3
+    (\texttt{latexminted}, TeX Live 2024 or newer) runs under the default
+    restricted shell escape; without it, the programs are typeset with
+    \pkg{listings} (\texttt{code=\{engine=...\}}, section~\ref{sec:code}).
   \item biber, only for the bibliography (module \pkg{studium-bib}).
 \end{itemize}
 
@@ -206,14 +208,14 @@ A complete report with the class:
 
 \begin{document}
 \stumaketitle
-\stutableofcontents
+\tableofcontents
 \stuintroduction
 This report studies ... (\sturef{fig:setup}).
 
-\stuchapter[label=method]{Method}
+\chapter[label=method]{Method}
 \stufigure{setup.png}{The experimental set-up.}
 
-\stuchapter{Results}
+\chapter{Results}
 \begin{stutable}[label=results]{lc}{Measured drag coefficients.}
   Re & $C_D$ \\
   100 & 1.4 \\
@@ -223,7 +225,7 @@ This report studies ... (\sturef{fig:setup}).
 \end{document}
 \end{code}
 The image \file{setup.png} is looked for in the folder \file{images/}, the
-bibliography in \file{sources/sources.bib} (option \opt{paths},
+bibliography in every \file{.bib} file of \file{sources/} (option \opt{paths},
 section~\ref{sec:options}).
 
 With another class, load the package:
@@ -262,13 +264,13 @@ With \pkg{studium-report}, a module the class needs (\pkg{figure},
     & fontenc, babel, hyperref, bookmark, xurl, xcolor \\
   \pkg{studium-floats} & group: \pkg{figure} and \pkg{table} & \\
   \pkg{studium-figure} & \cs{stuinclude}, \cs{stufigure}, \env{stusubfig},
-    \cs{stusubfigure} & adjustbox, graphicx, svg, caption, float, subcaption \\
+    \cs{stusubfigure} & adjustbox, graphicx, svg (only for .svg images), caption, float, subcaption \\
   \pkg{studium-table} & \env{stutable}, \env{stusubtab}, \env{stusubtable}
     & multirow, tabularx, caption, float, subcaption \\
   \pkg{studium-code} & \cs{stuincludeprogram}, \cs{stuprogram},
     \env{stupseudocode} & tcolorbox, minted, clrscode3e, caption, float,
     subcaption \\
-  \pkg{studium-math} & \env{stuequation} & amsmath, bbm, upgreek \\
+  \pkg{studium-math} & \env{stuequation} & amsmath \\
   \pkg{studium-refs} & \cs{sturef}, \cs{stuseeref} & zref-clever, zref-xr \\
   \pkg{studium-bib} & bibliography by category & biblatex, csquotes \\
   \pkg{studium-units} & values and units & siunitx \\
@@ -277,8 +279,9 @@ With \pkg{studium-report}, a module the class needs (\pkg{figure},
 \end{tabular}
 \end{center}
 
-\file{studium.sty} itself also loads \pkg{geometry} and \pkg{enumitem}
-(page layout and lists). The modules \pkg{studium-columns}, \pkg{-data},
+\file{studium.sty} itself also loads \pkg{enumitem} (lists), and
+\pkg{geometry} only when the key \opt{geometry} is given: the page layout
+and the look of the links are the class's\since{0.8.2}. The modules \pkg{studium-columns}, \pkg{-data},
 \pkg{-theorem}, \pkg{-glossary}, \pkg{-callout}, \pkg{-check}, \pkg{-title}
 and \pkg{-contrib} exist but are empty in this version: they are accepted
 by \opt{modules} and reserved for later versions.
@@ -311,14 +314,24 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
 \begin{keys}
   \item[modules=\marg{list}] the modules to load (section~\ref{sec:modules});
     default \texttt{all}. Only when loading.
+  \item[bibliography=true|false] \texttt{false}: the document has no
+    bibliography, so the module \pkg{studium-bib} (with \pkg{biblatex} and
+    \pkg{csquotes}) is not loaded, even with \texttt{modules=all}; in the
+    class, \cs{stubibliography} is then an error\since{0.8.2}. Only when
+    loading. Default \texttt{true}.
   \item[lang=\meta{languages}] the \pkg{babel} languages of the document,
     the last one being the main language; default \texttt{british}. Only
     when loading. The words of studium exist in eight languages
-    (section~\ref{sec:words}).
-  \item[paths=\{images=\meta{dir/}, code=\meta{dir/}, sources=\meta{file.bib}\}]
+    (section~\ref{sec:words}). Without \opt{lang}, a language given as a
+    class option (\verb|\documentclass[french]{article}|) is used instead
+    of \texttt{british}\since{0.8.2}. When the document loads \pkg{babel}
+    or \pkg{polyglossia} itself before studium, studium does not load
+    \pkg{babel} and \opt{lang} is ignored (with a warning).
+  \item[paths=\{images=\meta{dir/}, code=\meta{dir/}, sources=\meta{dir/}\}]
     where images, program files and the bibliography are; defaults
-    \file{images/}, \file{code/} and \file{sources/sources.bib}. The folders
-    end with a \texttt{/}.
+    \file{images/}, \file{code/} and \file{sources/}. The folders
+    end with a \texttt{/}. \opt{sources} is a comma list of folders (every
+    \file{.bib} file in it is loaded\since{0.8.2}) and \file{.bib} files.
   \item[position=\meta{placement}] the default placement of every float
     type, or \texttt{position=\{figure=..., table=..., program=...,
     pseudocode=...\}} one by one; default \texttt{htbp}. A placement is made
@@ -364,16 +377,29 @@ is loaded, and an unknown key in it is an error.
 }
 \end{code}
 \begin{keys}
-  \item[figure=\{position=, size=, subsize=, path=\}] placement of figures,
+  \item[figure=\{position=, size=, subsize=, path=, svg=\}] placement of figures,
     default size of figures and of subfigures (section~\ref{sec:sizes}),
     images folder (as \texttt{paths=\{images=...\}}).
+    \texttt{svg=auto|true|false}: the \pkg{svg} package, needed for
+    \texttt{.svg} images, is only loaded when wanted\since{0.8.2}:
+    \texttt{true} always, \texttt{false} never (an \texttt{.svg} image is
+    then an error), \texttt{auto} (default) when the previous compile
+    included an \texttt{.svg} image (it leaves a line in the \texttt{.aux}
+    file). With \texttt{auto}, the first compile that meets an
+    \texttt{.svg} image shows a placeholder and asks for a rerun, which
+    latexmk and Overleaf do by themselves. Only when loading
+    (\texttt{svg=\{...\}} alone stays the options of the \pkg{svg} package).
   \item[table=\{position=\}] placement of tables.
   \item[floats=\{position=\}] placement of figures and tables.
-  \item[code=\{position=, size=, path=\}] placement of programs and
+  \item[code=\{position=, size=, path=, engine=\}] placement of programs and
     pseudocode (one value, or \texttt{\{program=, pseudocode=\}}), default
-    size of programs, code folder.
-  \item[bib=\{path=\}] the bibliography file (as
-    \texttt{paths=\{sources=...\}}).
+    size of programs, code folder, and the engine of the listings
+    (\texttt{minted}, \texttt{listings} or \texttt{auto}, only when
+    loading, section~\ref{sec:code})\since{0.8.2}.
+  \item[bib=\{path=, style=\}] the bibliography folders and files, a comma list (as
+    \texttt{paths=\{sources=...\}}); empty: none is added, write
+    \cs{addbibresource} yourself\since{0.8.2}. \texttt{style=} is the
+    biblatex style (default \texttt{numeric}), only when loading\since{0.8.2}.
   \item[units=\{system=\}] the unit system (as \texttt{units=\meta{system}}).
   \item[ref=\{name=, capitalise=, where=, docs=\}] the names, pages and other documents of \cs{sturef}
     (section~\ref{sec:refs})\since{0.8.1}.
@@ -383,11 +409,11 @@ The other modules have no settings yet.
 \subsection{Options of the loaded packages}\label{sec:package-keys}
 
 Every package loaded by studium has a key of the same name: \opt{adjustbox},
-\opt{amsmath}, \opt{babel}, \opt{bbm}, \opt{biblatex}, \opt{bookmark},
+\opt{amsmath}, \opt{babel}, \opt{biblatex}, \opt{bookmark},
 \opt{caption}, \opt{csquotes}, \opt{enumitem}, \opt{float}, \opt{fontenc},
 \opt{geometry}, \opt{graphicx}, \opt{hyperref}, \opt{mhchem},
 \opt{minted}, \opt{multirow}, \opt{siunitx}, \opt{subcaption}, \opt{svg},
-\opt{tabularx}, \opt{tcolorbox}, \opt{upgreek}, \opt{xurl}, \opt{xcolor},
+\opt{tabularx}, \opt{tcolorbox}, \opt{xurl}, \opt{xcolor},
 \opt{zref-clever}.
 \begin{code}
 \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}
@@ -395,12 +421,13 @@ Every package loaded by studium has a key of the same name: \opt{adjustbox},
 \end{code}
 The options of a package, from the weakest to the strongest, are:
 \begin{enumerate}
-  \item the defaults of studium: \pkg{hyperref} black links; \pkg{geometry}
-    \texttt{a4paper, margin=2.5cm}; \pkg{biblatex} \texttt{backend=biber,
+  \item the defaults of studium: \pkg{biblatex} \texttt{backend=biber,
     style=numeric}; \pkg{caption} \texttt{format=plain, labelfont=bf,
     justification=justified}; \pkg{minted} \texttt{style=bw}; \pkg{xcolor}
-    \texttt{table, dvipsnames}; \pkg{tcolorbox} \texttt{breakable, skins,
-    minted}; \pkg{mhchem} \texttt{version=4}; \pkg{zref-clever}
+    \texttt{table, dvipsnames}; \pkg{tcolorbox} \texttt{breakable} and
+    \texttt{minted} or \texttt{listings} (the engine); \pkg{mhchem} \texttt{version=4}; \pkg{svg}
+    \texttt{inkscapeversion=1} (no \texttt{inkscape -V} at every compile);
+    \pkg{zref-clever}
     \texttt{nameinlink} (\pkg{minted} and \pkg{zref-clever} take no
     load-time options: their key goes to \cs{setminted} or \cs{zcsetup});
   \item the options given before with \verb|\PassOptionsToPackage|;
@@ -426,7 +453,7 @@ option (\LaTeX\ expands class options): give it with \cs{stusetup}.
 All commands follow the same rules, so that knowing one is knowing them all.
 \begin{itemize}
   \item \textbf{Labels and settings are keys} in the first optional
-    argument: \verb|\stusection[label=method]{Method}|. No command has a
+    argument: \verb|\section[label=method]{Method}|. No command has a
     mandatory label.
   \item An optional argument may sit between two mandatory ones, as in
     \LaTeX: \verb|\stufigure{plot.png}[Short]{Long caption.}|.
@@ -639,9 +666,25 @@ lines up the bottom rows). The options of \env{stusubtable} are
 % ================================================================= programs
 \section{Programs and pseudocode}\label{sec:code}
 
-These commands belong to the module \pkg{studium-code}, which uses
-\pkg{minted}: compile with \texttt{-shell-escape}. (This manual does not
-load the module, so the examples below are not typeset.)
+These commands belong to the module \pkg{studium-code}. (This manual does
+not load the module, so the examples below are not typeset.) The listings
+are plain \pkg{tcolorbox} boxes (no TikZ \texttt{skins}\since{0.8.2}),
+typeset by one of two engines, chosen when loading with
+\texttt{code=\{engine=...\}}\since{0.8.2}:
+\begin{keys}
+  \item[engine=minted] \pkg{minted} (Pygments): the best highlighting,
+    needs shell escape (full, or the restricted default with minted~3).
+  \item[engine=listings] \pkg{listings}: pure \TeX, no shell escape, fewer
+    languages and plainer highlighting.
+  \item[engine=auto] (default) \pkg{minted} when it can run (full shell
+    escape, or restricted shell escape with minted~3), otherwise
+    \pkg{listings}, with a warning that says how to get \pkg{minted};
+    \texttt{engine=listings} silences it.
+\end{keys}
+The line numbers, colours, sizes and captions are the same with both.
+With \pkg{listings}, a wrapped line has no number, so the background of the
+numbers (\opt{numbgcol}) has a gap there; this is also the case with
+\pkg{minted}.
 
 \subsection{A program: \cs{stuprogram} and \cs{stuincludeprogram}}
 \begin{syntax}
@@ -656,7 +699,8 @@ listed in the list of programs. Its label is
 (\texttt{code:py:hello} for \file{hello.py}), or
 \texttt{code:}\meta{extension}\texttt{:}\meta{label} with \opt{label}.
 \meta{language} is a Pygments language (\texttt{c}, \texttt{python},
-\texttt{java}, \dots). \cs{stuincludeprogram} gives the listing alone,
+\texttt{java}, \dots), or a \pkg{listings} language with
+\texttt{engine=listings} (the common ones have the same name). \cs{stuincludeprogram} gives the listing alone,
 without float or caption.
 \begin{keys}
   \item[label, short] see section~\ref{sec:rules}.
@@ -668,7 +712,11 @@ without float or caption.
   \item[width=\meta{size}] the width of the listing, centred; default the
     width of the line (\verb|size={program=...}|).
   \item[base=\meta{base}] how the sizes are read.
-  \item[minted=\marg{options}] options of \pkg{minted} for this listing.
+  \item[minted=\marg{options}] options of \pkg{minted} for this listing
+    (engine \texttt{minted}).
+  \item[listings=\marg{options}] options of \pkg{listings} for this
+    listing (engine \texttt{listings})\since{0.8.2}. The options of the
+    other engine are ignored, so a document can give both.
 \end{keys}
 
 \begin{code}
@@ -922,9 +970,11 @@ In cgs units: \val[system=cgs]{F}.
 \section{Bibliography}\label{sec:bib}
 
 The module \pkg{studium-bib} loads \pkg{biblatex} (\texttt{backend=biber,
-style=numeric}; key \opt{biblatex}) and adds the file of
-\verb|paths={sources=...}|. The first \cs{printbibliography} warns when that
-file does not exist.
+style=numeric}; key \opt{biblatex}) and adds the sources of
+\verb|paths={sources=...}|: every \file{.bib} file of a folder (default
+\file{sources/}; \verb|\addbibresource[glob]|, expanded by \texttt{biber})
+and each \file{.bib} file named\since{0.8.2}. The first
+\cs{printbibliography} warns when a named file does not exist.
 
 It sorts the entries into categories, in this order: articles, books,
 collections, manuals, theses, references, reports, websites and patents
@@ -1046,7 +1096,8 @@ The class accepts the options of studium (section~\ref{sec:options},
 module settings included) and the keys below. \opt{modules} chooses the
 modules of studium as for the package (default \texttt{all}); the class
 always adds those it needs itself (\pkg{studium-figure} for the title page
-images, \pkg{studium-bib} for \cs{stubibliography}):
+images, \pkg{studium-bib} for \cs{stubibliography}, unless
+\opt{bibliography}\texttt{=false}):
 \begin{code}
 \documentclass[modules={floats, math, refs, units}]{studium-report}
 \end{code}
@@ -1101,7 +1152,10 @@ be a class option.
     package; a length is the distance between two lines); default single.
   \item[mode=print|screen] \texttt{print}: two-sided, black links;
     \texttt{screen}: one-sided, coloured links. \opt{sides},
-    \opt{geometry} and \opt{hyperref} win.
+    \opt{geometry} and \opt{hyperref} win. Without \opt{mode}: one-sided,
+    black links. The package alone leaves \pkg{hyperref}'s own look and
+    loads \pkg{geometry} only with the key \opt{geometry}\since{0.8.2}:
+    the class gives the paper, the margins (2.5\,cm) and the link colours.
 \end{keys}
 
 \paragraph{\texttt{pagenumbering=\{...\}}}\since{0.7.5}
@@ -1130,11 +1184,25 @@ Whether each level starts a new page: \texttt{sectioning=break} or
   \item[annex=break|nobreak] every level of the annexes, or
     \texttt{annex=\{part=..., chapter=..., section=..., subsection=...,
     subsubsection=...\}} some of them; a level not given breaks as in the
-    main matter. The highest level of an annex always starts a new page.
+    main matter. The highest level of an annex starts a new page unless
+    \texttt{annex=\{newpage=false\}}.
   \item[bib=break|nobreak] the bibliography; default \texttt{break}.
 \end{keys}
 With \texttt{break}, the highest level used opens on a right-hand page in a
 two-sided document.
+
+\paragraph{\texttt{annex=\{newpage=true|false\}}}\since{0.8.2}
+Whether every annex (the highest level in an annex) starts a new page;
+default \texttt{true}. \texttt{false} needs
+\texttt{pagenumbering=\{annex=continue\}} or \texttt{\{annex=alph\}}: with
+the page numbers A-1, B-1, \dots{} every annex needs a page of its own, so
+the key is ignored, with a warning.
+
+\paragraph{\texttt{chapter-style=classic|bar|number|minimal}}\since{0.8.2}
+The look of the chapter headings: \texttt{classic} (default), the number
+and the title on one line; \texttt{bar}, the same with a rule under them;
+\texttt{number}, a large number on its own line above the title;
+\texttt{minimal}, smaller, with less space.
 
 \subsection{Title page}\label{sec:titlepage}
 \begin{syntax}
@@ -1175,23 +1243,45 @@ typesets it.
 
 \subsection{Sectioning}\label{sec:sectioning}
 \begin{syntax}
-\textbackslash stupart\oarg{keys}\marg{title} \ \textbackslash stuchapter\oarg{keys}\marg{title}
-\textbackslash stusection\oarg{keys}\marg{title} \ \textbackslash stusubsection\oarg{keys}\marg{title}
-\textbackslash stusubsubsection\oarg{keys}\marg{title}
-\textbackslash stupart*\marg{title} ... \textbackslash stusubsubsection*\marg{title}
+\textbackslash part\oarg{keys}\marg{title} \ \textbackslash chapter\oarg{keys}\marg{title}
+\textbackslash section\oarg{keys}\marg{title} \ \textbackslash subsection\oarg{keys}\marg{title}
+\textbackslash subsubsection\oarg{keys}\marg{title}
+\textbackslash chapter\oarg{short title}\marg{title}
+\textbackslash part*\marg{title} ... \textbackslash subsubsection*\marg{title}
 \end{syntax}
-A heading with a line in the table of contents. The numbering adapts to the
+The standard sectioning commands are those of studium\since{0.8.2} (they
+replace \cs{stupart}, \cs{stuchapter}, \dots, which are removed). An
+optional argument containing \texttt{=} is read as keys; otherwise it is
+the short title of the table of contents, as in \LaTeX.
+A heading with a line in the table of contents (\LaTeX's
+\file{.toc} file, so the PDF bookmarks follow it). The numbering adapts to the
 levels the document uses: a report without parts numbers its chapters 1, 2,
 \dots; a report with sections only numbers them 1, 2, \dots{} (when the
-levels used change, a warning asks for one more run). The starred forms are
-not numbered and not in the table of contents.
+levels used change, a warning asks for one more run). The levels used are
+found in the \file{.aux} file, or on the first run in the source (the
+\cs{part}, \cs{chapter}, \dots{} it contains); the class option
+\texttt{structure=part|chapter|section} gives the highest level instead
+(default \texttt{auto}). The starred forms are not numbered and not in the
+table of contents. A \cs{label} after a numbered heading works as with the
+standard classes. The headings below chapter use \LaTeX's
+\cs{@startsection}, and a heading that would leave fewer than about three
+lines below it on the page goes to the next page.
+The headings set the marks of the page styles\since{0.8.2}: the first level
+of the document (chapter, or section without chapters) sets \cs{leftmark}
+to its number and title, the level below \cs{rightmark}, as in the standard
+classes, so headers made with fancyhdr can show them. The marks go through
+\cs{chaptermark}, \cs{sectionmark} and \cs{subsectionmark}, which a document
+can redefine (after \verb|\usepackage{fancyhdr}|, which would otherwise give
+its own upper-case marks: the class keeps its look when fancyhdr is loaded),
+for example \verb|\renewcommand\chaptermark[1]{\markboth{#1}{}}|.
 \begin{keys}
   \item[label=\meta{label}] the label, with the prefix of the level
     (\texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},
     \texttt{subsubsec:}; \texttt{ann:}\meta{prefix} in an annex).
   \item[number=\meta{n}] the number of this heading (the next ones follow).
-  \item[short=\meta{text}] the text of the table of contents.
-  \item[name=\meta{word}] (\cs{stupart} only) replaces the word ``Part''.
+  \item[toc=\meta{text}] the text of the table of contents and of the
+    page headers (\texttt{short=} is the same key).
+  \item[name=\meta{word}] (\cs{part} only) replaces the word ``Part''.
 \end{keys}
 
 \subsection{Front matter}\label{sec:front}
@@ -1201,26 +1291,41 @@ not numbered and not in the table of contents.
   \item[\textbackslash stuintroduction] an unnumbered introduction on a new
     page, at the highest level used; starts the main page numbering; label
     \texttt{intro}.
-  \item[\textbackslash stutableofcontents] the table of contents; label
+  \item[\textbackslash tableofcontents] the table of contents; label
     \texttt{toc}.
-  \item[\textbackslash stulistoffigures, \textbackslash stulistoftables,
-    \textbackslash stulistofprograms, \textbackslash stulistofequations]
+  \item[\textbackslash listoffigures, \textbackslash listoftables,
+    \textbackslash listofprograms, \textbackslash listofequations]
     the lists; labels \texttt{lof}, \texttt{lot}, \texttt{lop},
     \texttt{loe}.
 \end{keys}
 Each starts a new page and adds a line to the table of contents; the starred
 forms (\cs{stuabstract*}, \dots) do not. The fixed labels are given at the
-first use only. \verb|\sturef{lof}| writes ``List of Figures''.
+first use only. \verb|\sturef{lof}| writes ``List of Figures''. These are
+the standard names\since{0.8.2} (\cs{stutableofcontents}, \dots{} are
+removed).
 
 The figures and tables of studium use \LaTeX's counters and files\since{0.8.1}:
 \cs{stufigure} steps the counter \texttt{figure} and writes its line to
 \file{\textbackslash jobname.lof} as \cs{caption} does (\texttt{table} and
 \file{.lot} for tables). A \env{figure} with \cs{caption} is numbered in the
-same sequence and appears in \cs{stulistoffigures}, in the look of
-studium; \cs{listoffigures} also works, in the look of the class.
+same sequence and appears in \cs{listoffigures}, in the look of
+studium.
 Programs and equations have their own files, \file{.lop} and \file{.loe}.
 The commands and environments of studium keep their names: they change the
 standard floats too much to replace \env{figure} and \env{table}.
+
+\paragraph{Front, main and back matter}\since{0.8.2}
+\begin{syntax}
+\textbackslash frontmatter \ \textbackslash mainmatter \ \textbackslash backmatter
+\end{syntax}
+The names of the \pkg{book} class. In the front matter (after
+\cs{frontmatter}) and the back matter (after \cs{backmatter}) the headings
+are not numbered but are in the table of contents, and \verb|\sturef| on
+their label writes their title. The front matter keeps its page numbers
+(\texttt{pagenumbering=\{front=...\}}) until \cs{mainmatter}; the back
+matter ends the annexes and continues the page numbers of the main matter.
+Without these commands nothing changes: the abstract and the lists are front
+matter, and the first heading starts the main matter.
 
 \subsection{Annexes}\label{sec:annexes}
 \begin{syntax}
@@ -1228,11 +1333,16 @@ standard floats too much to replace \env{figure} and \env{table}.
 \end{syntax}
 The sectioning commands inside the environment create annexes, numbered A,
 B, \dots, labelled \texttt{ann:}\meta{prefix}\texttt{:}\meta{label}
-(\verb|\stupart[label=details]| gives \texttt{ann:part:details}), with their
+(\verb|\part[label=details]| gives \texttt{ann:part:details}), with their
 own page numbering (option \texttt{pagenumbering=\{annex=...\}}) and page
 breaks (option \texttt{sectioning=\{annex=...\}}). The counters of the main
 matter are restored at the end. The depth of the annexes in the table of
 contents is \texttt{toc=\{annexdepth=...\}}.
+
+\cs{appendix}\since{0.8.2} does the same for the rest of the document (until
+\cs{backmatter}): \verb|\appendix \chapter{Data}| is an annex, as in the
+standard classes. The letters continue those of the \env{stuannex}
+environments before it.
 
 \subsection{Bibliography}\label{sec:class-bib}
 \begin{syntax}

@@ -1,0 +1,23 @@
+% cls-chapter-style: the shipped page of a chapter heading in each style of
+% chapter-style= (0.8.2).
+\input{regression-test}
+\documentclass{studium-report}
+\input{mytest-helpers}
+\ExplSyntaxOn
+\NewDocumentCommand \STYLE { m } { \keys_set:nn { studium-report } { chapter-style = #1 } }
+\ExplSyntaxOff
+\begin{document}
+\START
+\showoutput
+\STYLE{bar}
+\chapter{Bar style}
+Text.
+\STYLE{number}
+\chapter{Number style}
+Text.
+\STYLE{minimal}
+\chapter{Minimal style}
+Text.
+\chapter*{Starred minimal}
+Text.
+\end{document}

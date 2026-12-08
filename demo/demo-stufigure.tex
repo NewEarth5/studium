@@ -5,7 +5,7 @@
 \demoheader{\string\stufigure}{A numbered figure from an image file, with a
 caption, an automatic label and an entry in the list of figures.}
 
-\stusection*{Syntax}
+\section*{Syntax}
 \begin{demosyntax}
 \stufigure[<options>]{<file>}[<short caption>]{<caption>}[<position>]
 \stufigure*[<options>]{<file>}{<caption>}[<position>]
@@ -33,24 +33,24 @@ caption, an automatic label and an entry in the list of figures.}
   \item The starred form is not added to the list of figures.
 \end{itemize}
 
-\stusection*{List of figures of this demo}
-\stulistoffigures*
+\section*{List of figures of this demo}
+\listoffigures*
 
-\stuchapter{Examples}
+\chapter{Examples}
 
-\stusection{Default size}
+\section{Default size}
 \begin{demo}
 \stufigure{wide.png}{A figure with the default height (20\% of the text
 height). See \sturef{fig:wide}.}
 \end{demo}
 
-\stusection{Width, short caption and position}
+\section{Width, short caption and position}
 \begin{demo}
 \stufigure[width=0.4]{square.jpg}[Short caption for the list.]{A long caption,
 with several sentences. Only the short caption goes to the list.}[H]
 \end{demo}
 
-\stusection{Bases and lengths}
+\section{Bases and lengths}
 \begin{demo}
 \stufigure[base=cm, width=4]{sig.jpg}{4\,cm wide: \texttt{base=cm,
 width=4}.}[H]
@@ -61,18 +61,18 @@ image keeps its proportions and fits in the box:
 \stuinclude[width=0.3, height=0.03]{wide.png}.
 \end{demo}
 
-\stusection{SVG image}
+\section{SVG image}
 \begin{demo}
 \stufigure[height=0.12]{plot.svg}{An SVG file, converted with Inkscape by the
 \texttt{svg} package.}[H]
 \end{demo}
 
-\stusection{Starred form}
+\section{Starred form}
 \begin{demo}
 \stufigure*[height=0.08]{tall.png}{Not in the list of figures.}[H]
 \end{demo}
 
-\stusection{Referencing}
+\section{Referencing}
 \begin{demo}
 Plain: \sturef{fig:wide}; with ``see'': \stuseeref{fig:square};
 number only: \ref{fig:plot}; page: \pageref{fig:plot}.

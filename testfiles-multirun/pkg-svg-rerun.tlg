@@ -1,0 +1,17 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: svg loaded from the second compile on
+============================================================
+svg loaded
+============================================================
+============================================================
+TEST 2: The image
+============================================================
+(svg-inkscape/plot_svg-tex.pdf_tex
+<./svg-inkscape/plot_svg-tex.pdf, id=7, page=1, 224.33812pt x 111.41624pt>
+File: ./svg-inkscape/plot_svg-tex.pdf Graphic file (type pdf)
+<use ./svg-inkscape/plot_svg-tex.pdf, page 1>
+width 56.9055pt
+============================================================
+(pkg-svg-rerun.aux)

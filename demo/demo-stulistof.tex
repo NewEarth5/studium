@@ -1,24 +1,24 @@
-% demo-stulistof.tex -- \stulistoffigures, \stulistoftables,
-% \stulistofprograms, \stulistofequations
+% demo-stulistof.tex -- \listoffigures, \listoftables,
+% \listofprograms, \listofequations
 \documentclass[paths={code=code/}]{studium-report}
 \usepackage{mydemo}
 \begin{document}
 \demoheader{\string\stulistof...}{Lists of figures, tables, programs and
 equations.}
 \begin{demosyntax}
-\stulistoffigures     % label: lof    starred forms (*) are not
-\stulistoftables      % label: lot    listed in the TOC
-\stulistofprograms    % label: lop
-\stulistofequations   % label: loe
+\listoffigures     % label: lof    starred forms (*) are not
+\listoftables      % label: lot    listed in the TOC
+\listofprograms    % label: lop
+\listofequations   % label: loe
 \end{demosyntax}
 \begin{demo}
-\stutableofcontents
-\stulistoffigures
-\stulistoftables
-\stulistofprograms
-\stulistofequations
+\tableofcontents
+\listoffigures
+\listoftables
+\listofprograms
+\listofequations
 \end{demo}
-\stuchapter{Content}
+\chapter{Content}
 \stufigure[height=0.06]{wide.png}[A figure]{A figure. The list shows the
 short caption, first sentence only.}
 \begin{stutable}[label=t]{cc}{A table.}

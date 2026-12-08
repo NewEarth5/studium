@@ -6,17 +6,17 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stupart{P}
-\stuchapter{C (depth 1, listed)}
-\stusection{S (depth 2, not listed)}
-\stusubsection{SS (depth 3, not listed)}
+\SHOWLIST{toc}
+\tableofcontents
+\part{P}
+\chapter{C (depth 1, listed)}
+\section{S (depth 2, not listed)}
+\subsection{SS (depth 3, not listed)}
 \begin{stuannex}
-\stupart{AP}
-\stuchapter{AC (depth 1, listed)}
-\stusection{AS (depth 2, listed: annexdepth=2)}
-\stusubsection{ASS (depth 3, not listed)}
-\stusubsubsection{ASSS (depth 4, not listed)}
+\part{AP}
+\chapter{AC (depth 1, listed)}
+\section{AS (depth 2, listed: annexdepth=2)}
+\subsection{ASS (depth 3, not listed)}
+\subsubsection{ASSS (depth 4, not listed)}
 \end{stuannex}
 \end{document}

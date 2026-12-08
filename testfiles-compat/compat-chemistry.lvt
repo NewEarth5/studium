@@ -3,10 +3,11 @@
 \input{regression-test}
 \documentclass{studium-report}
 \usepackage{siunitx}
+\usepackage{bbm, upgreek}% no longer loaded by studium (0.8.2)
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Chemistry}
+\chapter{Chemistry}
 \ce{H2O + CO2 -> H2CO3}, \qty{25}{\celsius}, \texttt{\string\ch} defined: \ifdefined\ch yes\else no\fi,
 $\mathbbm{R}$, $\upmu$.
 \begin{stuequation}[label=ch, name=Chemistry]

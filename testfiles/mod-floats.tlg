@@ -11,7 +11,6 @@ PACKAGE graphicx
 PACKAGE hyperref
 PACKAGE multirow
 PACKAGE subcaption
-PACKAGE svg
 PACKAGE tabularx
 PACKAGE xurl
 PACKAGE xcolor
@@ -19,7 +18,7 @@ PACKAGE xcolor
 ============================================================
 TEST 2: A command of the module
 ============================================================
-<images/wide.png, id=6, 301.125pt x 100.375pt>
+<images/wide.png, id=3, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 WIDTH 56.9055pt

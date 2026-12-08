@@ -4,18 +4,18 @@
 \begin{document}
 \demoheader{\string\stuintroduction}{Introduction heading at the level of
 the highest heading, unnumbered, starting the arabic page numbering.}
-\stusection*{Syntax}
+\section*{Syntax}
 \begin{demosyntax}
 \stuintroduction     % label: intro (first introduction only); in the TOC
 \stuintroduction*    % not in the TOC
 \end{demosyntax}
 \demonote{The introduction is never numbered and does not advance the
 counter: the next \texttt{\textbackslash stuchapter} is number 1.}
-\stutableofcontents
+\tableofcontents
 \begin{demo}
 \stuintroduction
 Introduction text, \sturef{intro}.
-\stuchapter{The next chapter}
+\chapter{The next chapter}
 Text.
 \end{demo}
 \end{document}

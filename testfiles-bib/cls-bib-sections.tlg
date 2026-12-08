@@ -1,21 +1,22 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-bib-sections.stutoc (start) ---------
-(cls-bib-sections.stutoc)
-\contentsline {stusection}{Contents}{i}{stucontents}%[nl]
-\contentsline {stusection}{\stusectionbox [l]{1}\hspace {1em}Section}{1}{stusection.1}%[nl]
-\contentsline {stusection}{Bibliography}{2}{Bibliography}%[nl]
-\contentsline {stusubsection}{Articles}{2}{Articles}%[nl]
-\contentsline {stusubsection}{Books}{2}{Books}%[nl]
-\contentsline {stusubsection}{Collections}{2}{Collections}%[nl]
-\contentsline {stusubsection}{Manuals}{2}{Manuals}%[nl]
-\contentsline {stusubsection}{Theses}{2}{Theses}%[nl]
-\contentsline {stusubsection}{References}{2}{References}%[nl]
-\contentsline {stusubsection}{Reports}{2}{Reports}%[nl]
-\contentsline {stusubsection}{Websites}{2}{Websites}%[nl]
-\contentsline {stusubsection}{Patents}{2}{Patents}%[nl]
--------- cls-bib-sections.stutoc (end) -----------
-(cls-bib-sections.stutoc
+-------- cls-bib-sections.toc (start) ---------
+(cls-bib-sections.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {section}{Contents}{i}{stucontents}%[nl]
+\contentsline {section}{\numberline {1}Section}{1}{stusection.1}%[nl]
+\contentsline {section}{Bibliography}{2}{Bibliography}%[nl]
+\contentsline {subsection}{Articles}{2}{Articles}%[nl]
+\contentsline {subsection}{Books}{2}{Books}%[nl]
+\contentsline {subsection}{Collections}{2}{Collections}%[nl]
+\contentsline {subsection}{Manuals}{2}{Manuals}%[nl]
+\contentsline {subsection}{Theses}{2}{Theses}%[nl]
+\contentsline {subsection}{References}{2}{References}%[nl]
+\contentsline {subsection}{Reports}{2}{Reports}%[nl]
+\contentsline {subsection}{Websites}{2}{Websites}%[nl]
+\contentsline {subsection}{Patents}{2}{Patents}%[nl]
+-------- cls-bib-sections.toc (end) -----------
+(cls-bib-sections.toc
 [1
 ]
 COUNTERS: part=0, chapter=0, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)

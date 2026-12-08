@@ -6,15 +6,15 @@
 \begin{document}
 \START
 \showoutput
-\stupart{Part title}
-\stuchapter{Chapter title}
+\part{Part title}
+\chapter{Chapter title}
 Text.
-\stusection{Section title}
+\section{Section title}
 Text.
-\stusubsection{Subsection title}
+\subsection{Subsection title}
 Text.
-\stusubsubsection{Subsubsection title}
+\subsubsection{Subsubsection title}
 Text.
-\stusection*{Starred section}
+\section*{Starred section}
 Text.
 \end{document}

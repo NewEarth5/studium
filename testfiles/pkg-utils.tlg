@@ -5,7 +5,7 @@ TEST 1: \stulenmax and \stulenmin
 ============================================================
 max(1pt,2pt)=2.0pt; max(3cm,2pt)=85.35826pt; max(-1pt,-2pt)=-1.0pt; max(5pt,5pt)=5.0pt
 min(1pt,2pt)=1.0pt; min(3cm,2pt)=2.0pt; min(-1pt,-2pt)=-2.0pt; min(5pt,5pt)=5.0pt
-max(0.75\linewidth,100pt)=341.43307pt
+max(0.75\linewidth,100pt)=258.75pt
 ============================================================
 ============================================================
 TEST 2: \stucleantext : trims spaces

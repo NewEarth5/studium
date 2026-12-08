@@ -6,7 +6,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Tables}
+\chapter{Tables}
 \begin{stutable}[label=bt, firstrow=2]{lcc}{Booktabs table.}
   \toprule
   Name & \multicolumn{2}{c}{Values} \\

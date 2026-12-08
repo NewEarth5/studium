@@ -1,17 +1,37 @@
-% compat-fancyhdr: fancyhdr page style with marks.  The class headings do
-% not set marks (only the bibliography headings do), so \leftmark is empty
-% in the main matter.
+% compat-fancyhdr: fancyhdr page style with marks.  The chapter sets
+% \markboth{<number> <title>}{}, the section \markright (0.8.2); \leftmark and
+% \rightmark read the marks of the page shipped last.  The section is on the
+% page after the chapter: on the chapter's page, \rightmark is the first right
+% mark, the chapter's empty one (recent LaTeX).  Starred headings set
+% the title alone; short= replaces the title.  The marks go through
+% \chaptermark and \sectionmark (0.8.2): studium's look stays after loading
+% fancyhdr, and a redefinition by the document wins (test 2).
 \input{regression-test}
 \documentclass{studium-report}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\leftmark}
+\fancyhead[R]{\rightmark}
 \fancyfoot[C]{\thepage}
 \input{mytest-helpers}
+\makeatletter
 \begin{document}
 \START
-\stuchapter{Chapter}
+\chapter{Chapter}
 Text.
-\TEST{Marks}{\TYPE{leftmark=[\leftmark] rightmark=[\rightmark]}}
+\clearpage
+\section[short=Short]{Section with a long title}
+Text.
+\clearpage
+\TEST{Marks}{\protected@edef\x{leftmark=[\leftmark] rightmark=[\rightmark]}\TYPE{\detokenize\expandafter{\x}}}
+\renewcommand\chaptermark[1]{\markboth{CH: #1}{}}
+\renewcommand\sectionmark[1]{\markright{SEC: \thesection\ #1}}
+\chapter{Other}
+Text.
+\clearpage
+\section{Second}
+Text.
+\clearpage
+\TEST{Marks redefined}{\protected@edef\x{leftmark=[\leftmark] rightmark=[\rightmark]}\TYPE{\detokenize\expandafter{\x}}}
 \end{document}

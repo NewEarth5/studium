@@ -26,31 +26,31 @@
 This document uses every command of the class once, so that a change in
 any of them is visible at a glance.
 
-\stutableofcontents
-\stulistoffigures
-\stulistoftables
-\stulistofprograms
-\stulistofequations
+\tableofcontents
+\listoffigures
+\listoftables
+\listofprograms
+\listofequations
 
 \stuintroduction
 The introduction is not numbered; see \sturef{part:theory}.
 
-\stupart[label=theory]{Theory}
-\stuchapter[label=defs]{Definitions}
-\stusection[label=numbers]{Dimensionless numbers}
+\part[label=theory]{Theory}
+\chapter[label=defs]{Definitions}
+\section[label=numbers]{Dimensionless numbers}
 \begin{stuequation}[label=re, name=Reynolds number]
   Re = \frac{\rho U L}{\mu} = \frac{\num{1.2} \cdot \num{14.4} \cdot \num{2.41}}{\num{1.9e-5}}
 \end{stuequation}
-\stusubsection[label=cfl]{Courant number}
+\subsection[label=cfl]{Courant number}
 \begin{stuequation}[label=cfl, name=Courant number]
   CFL &= \frac{U \Delta t}{\Delta x} \\
   \Delta t &= \frac{CFL \cdot \Delta x}{U}
 \end{stuequation}
-\stusubsubsection{Remark}
+\subsubsection{Remark}
 See \stuseeref{eq:re} and \sturef{subsec:cfl}.
 
-\stupart[label=sims]{Simulations}
-\stuchapter[label=setup]{Set-up}
+\part[label=sims]{Simulations}
+\chapter[label=setup]{Set-up}
 \stufigure{wide.png}[Domain]{The simulation domain. A second sentence that
 does not go to the list of figures.}
 \begin{stusubfig}[label=mesh]{The mesh and a zoom on it.}
@@ -63,7 +63,7 @@ does not go to the list of figures.}
   CFL & \num{4} \\
   Duration & \num{8} FTT \\ \hline
 \end{stutable}
-\stuchapter[label=code]{Code}
+\chapter[label=code]{Code}
 \stuprogram[label=hello]{hello.py}{python}{A post-processing script.}
 \begin{stupseudocode}[label=search]{Searching for the optimal angle.}
   \Procname{\proc{Optimise}($\theta_{min}, \theta_{max}$)}
@@ -76,12 +76,12 @@ Results: \sturef{fig:wide}, \sturef{fig:mesh:b}, \sturef{tab:params},
 \sturef{code:py:hello}, \sturef{code:pseudo:search}, cited from
 \cite{art1,book1,web1}.
 
-\stupart{Conclusion}
+\part{Conclusion}
 The conclusion. See also \sturef{ann:part:details}.
 
 \begin{stuannex}
-  \stupart[label=details]{Details}
-  \stuchapter{Long derivation}
+  \part[label=details]{Details}
+  \chapter{Long derivation}
   Text of the annex.
 \end{stuannex}
 

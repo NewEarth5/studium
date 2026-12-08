@@ -54,19 +54,23 @@ TEST 3: Class commands and environments (manual section 17)
 \stuimage: ok
 \stulogo: ok
 \stumaketitle: ok
-\stupart: ok
-\stuchapter: ok
-\stusection: ok
-\stusubsection: ok
-\stusubsubsection: ok
+\part: ok
+\chapter: ok
+\section: ok
+\subsection: ok
+\subsubsection: ok
 \stuabstract: ok
 \stuintroduction: ok
-\stutableofcontents: ok
-\stulistoffigures: ok
-\stulistoftables: ok
-\stulistofprograms: ok
-\stulistofequations: ok
+\tableofcontents: ok
+\listoffigures: ok
+\listoftables: ok
+\listofprograms: ok
+\listofequations: ok
 \stubibliography: ok
+\frontmatter: ok
+\mainmatter: ok
+\backmatter: ok
+\appendix: ok
 stuannex: ok
 ============================================================
 ============================================================
@@ -120,6 +124,7 @@ TEST 4: Words (manual section 15)
 TEST 5: Package options (manual section 4)
 ============================================================
 studium/modules: ok
+studium/bibliography: ok
 studium/lang: ok
 studium/paths: ok
 studium/position: ok
@@ -135,7 +140,6 @@ studium/ref: ok
 studium/adjustbox: ok
 studium/amsmath: ok
 studium/babel: ok
-studium/bbm: ok
 studium/biblatex: ok
 studium/bookmark: ok
 studium/caption: ok
@@ -154,7 +158,6 @@ studium/subcaption: ok
 studium/svg: ok
 studium/tabularx: ok
 studium/tcolorbox: ok
-studium/upgreek: ok
 studium/xurl: ok
 studium/xcolor: ok
 studium/zref-clever: ok
@@ -177,14 +180,17 @@ studium/module/figure/position: ok
 studium/module/figure/size: ok
 studium/module/figure/subsize: ok
 studium/module/figure/path: ok
+studium/module/figure/svg: ok
 studium/module/table/position: ok
 studium/module/floats/position: ok
 studium/module/code/position: ok
 studium/module/code/size: ok
 studium/module/code/path: ok
+studium/module/code/engine: ok
 studium/module/code/position/program: ok
 studium/module/code/position/pseudocode: ok
 studium/module/bib/path: ok
+studium/module/bib/style: ok
 studium/module/units/system: ok
 studium/module/ref/name: ok
 studium/module/ref/capitalise: ok
@@ -214,6 +220,7 @@ studium/program/numwidth: ok
 studium/program/width: ok
 studium/program/base: ok
 studium/program/minted: ok
+studium/program/listings: ok
 studium/equation/name: ok
 studium/equation/sub: ok
 studium/equation*/name: ok
@@ -246,6 +253,7 @@ studium/unitsystem/offset: ok
 TEST 7: Class options and keys (manual section 17)
 ============================================================
 studium-report/modules: ok
+studium-report/bibliography: ok
 studium-report/figure: ok
 studium-report/table: ok
 studium-report/floats: ok
@@ -256,12 +264,16 @@ studium-report/text: ok
 studium-report/layout: ok
 studium-report/pagenumbering: ok
 studium-report/sectioning: ok
+studium-report/structure: ok
+studium-report/annex: ok
+studium-report/chapter-style: ok
 studium-report/amsmath: ok
 studium-report/amsfonts: ok
 studium-report/amssymb: ok
 studium-report/newtxtext: ok
 studium-report/newtxmath: ok
 studium-report/lmodern: ok
+studium-report/annex/newpage: ok
 studium-report/text/fontsize: ok
 studium-report/text/fontfamily: ok
 studium-report/text/lang: ok
@@ -298,9 +310,11 @@ studium-report/maketitle/margins: ok
 studium-report/section/number: ok
 studium-report/section/label: ok
 studium-report/section/short: ok
+studium-report/section/toc: ok
 studium-report/part/number: ok
 studium-report/part/label: ok
 studium-report/part/short: ok
+studium-report/part/toc: ok
 studium-report/part/name: ok
 ============================================================
 (cls-doc-interface.aux)

@@ -10,7 +10,7 @@
 \begin{document}
 \START
 \makeatletter\TYPE{family: \f@family; encoding: \f@encoding}\makeatother
-\stuchapter{Chapter}
+\chapter{Chapter}
 \stufigure{wide.png}{Caption in the main font: é.}
 \TEST{Typeset text}{\SHOWTEXT{Text é}}
 \end{document}

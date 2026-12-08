@@ -5,7 +5,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Code}
+\chapter{Code}
 \begin{lstlisting}[language=C]
 int main(void) { return 0; }
 \end{lstlisting}

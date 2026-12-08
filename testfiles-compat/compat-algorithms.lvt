@@ -9,7 +9,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Algorithms}
+\chapter{Algorithms}
 \begin{algorithm}[h]
 \caption{Euclid}
 \begin{algorithmic}

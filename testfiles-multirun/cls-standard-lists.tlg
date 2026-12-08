@@ -34,7 +34,12 @@ TEST 1: Counters
 figure=3, stufigure=3, table=2, 1.3, 1.2
 ============================================================
 [1
- <./images/wide.png (PNG copy)>] [2 <./images/tall.png (PNG copy)>] [3] (cls-standard-lists.lof)
-[4
+ <./images/wide.png (PNG copy)>] [2 <./images/tall.png (PNG copy)>] [3]
+pdfTeX warning (ext4): destination with the same identifier (name{stulistfigure}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l. ...
+         {document} (cls-standard-lists.lof)
+[3
 ]
 (cls-standard-lists.aux)

@@ -3,8 +3,8 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Reference lengths
 ============================================================
-textwidth=455.24411pt, 1em=9.99756pt
-(textwidth-1em)/2=222.62328pt
+textwidth=345.0pt, 1em=9.99756pt
+(textwidth-1em)/2=167.50122pt
 ============================================================
 ============================================================
 TEST 2: Two halves fill the row
@@ -12,50 +12,50 @@ TEST 2: Two halves fill the row
 <images/wide.png, id=6, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 222.62328pt (first of its row)
+WIDTH 167.50122pt (first of its row)
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 222.62328pt
+WIDTH 167.50122pt
 ============================================================
 ============================================================
 TEST 3: Three thirds, with hfill (kept)
 ============================================================
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 145.0685pt (first of its row)
+WIDTH 108.32413pt (first of its row)
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 145.0685pt
+WIDTH 108.32413pt
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 145.0685pt
+WIDTH 108.32413pt
 ============================================================
 ============================================================
 TEST 4: Rows: a row of 0.6 + 0.6 is too wide
 ============================================================
 studium issue (warning, page 1): studium/sub-row-too-wide: 2
-Package studium Warning: The subfigures of row 2 of figure 'fig:rows' are 89.04932pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
+Package studium Warning: The subfigures of row 2 of figure 'fig:rows' are 67.00049pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 222.62328pt (first of its row)
+WIDTH 167.50122pt (first of its row)
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 222.62328pt
+WIDTH 167.50122pt
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 267.14793pt (first of its row)
+WIDTH 201.00146pt (first of its row)
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 267.14793pt
+WIDTH 201.00146pt
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 455.24411pt (first of its row)
+WIDTH 345.0pt (first of its row)
 ============================================================
 ============================================================
 TEST 5: Lengths and base=cm: a fraction ignores them (too wide)
 ============================================================
 studium issue (warning, page 1): studium/sub-row-too-wide: 1
-Package studium Warning: The subfigures of row 1 of figure 'fig:abs' are 9.99754pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
+Package studium Warning: The subfigures of row 1 of figure 'fig:abs' are 65.1196pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 WIDTH 113.81102pt (first of its row)
@@ -64,7 +64,7 @@ File: images/wide.png Graphic file (type png)
 WIDTH 113.81102pt
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 217.6245pt
+WIDTH 162.50244pt
 [1
  <./images/wide.png (PNG copy)>]
 ============================================================
@@ -73,17 +73,17 @@ TEST 6: Gap set to 0pt
 ============================================================
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 113.81104pt (first of its row)
+WIDTH 86.25pt (first of its row)
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 341.43307pt
+WIDTH 258.75pt
 ============================================================
 ============================================================
 TEST 7: Outside a stusubfig group: a fraction of the text width
 ============================================================
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-WIDTH 227.62206pt (first of its row)
+WIDTH 172.5pt (first of its row)
 [2]
 ============================================================
 [3]

@@ -1,0 +1,21 @@
+% cls-bibliography-off: bibliography=false (0.8.2): neither biblatex nor
+% csquotes is loaded (also with modules=all), \stubibliography is an error;
+% for the package and the class.
+\input{regression-test}
+\documentclass[bibliography=false]{studium-report}
+\input{mytest-helpers}
+\makeatletter
+\begin{document}
+\START
+\TEST{Packages}{%
+  \TYPE{biblatex: \@ifpackageloaded{biblatex}{loaded}{not loaded}}%
+  \TYPE{csquotes: \@ifpackageloaded{csquotes}{loaded}{not loaded}}%
+  \TYPE{studium-bib: \@ifpackageloaded{studium-bib}{loaded}{not loaded}}%
+}
+\TEST{\stubibliography}{%
+  \stubibliography
+}
+\TEST{Not after loading}{%
+  \stusetup{bibliography=true}%
+}
+\END

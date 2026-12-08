@@ -9,8 +9,8 @@
 \TYPE{engine: \ifdefined\directlua LuaTeX\else\ifdefined\XeTeXversion XeTeX\else pdfTeX\fi\fi}
 \makeatletter\TYPE{font encoding: \f@encoding; family: \f@family}\makeatother
 \stumaketitle
-\stutableofcontents
-\stuchapter[label=c]{Chapter}
+\tableofcontents
+\chapter[label=c]{Chapter}
 Text with accents: é à ü ß œ.
 \stufigure{wide.png}{Figure.}
 \stufigure{plot.svg}{SVG figure.}

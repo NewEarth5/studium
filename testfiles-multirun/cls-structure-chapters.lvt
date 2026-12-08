@@ -5,23 +5,23 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stuchapter[label=a]{Alpha}
-\stusection[label=a1]{Alpha one}
-\stusubsection[label=a11]{Alpha one one}
-\stusubsubsection[label=a111]{Alpha one one one}
+\SHOWLIST{toc}
+\tableofcontents
+\chapter[label=a]{Alpha}
+\section[label=a1]{Alpha one}
+\subsection[label=a11]{Alpha one one}
+\subsubsection[label=a111]{Alpha one one one}
 \stufigure{wide.png}{First.}
 \stufigure{tall.png}{Second.}
 \begin{stutable}[label=t1]{cc}{A table.}
   a & b \\
 \end{stutable}
 \SHOWTHE
-\stuchapter[label=b]{Beta}
+\chapter[label=b]{Beta}
 \SHOWCOUNTERS
 \stufigure{square.jpg}{Third.}
-\stusection*{Beta star}
-\stusection[label=b1]{Beta one}
+\section*{Beta star}
+\section[label=b1]{Beta one}
 \SHOWFLAGS
 \SHOWREF{chap:a}\SHOWREF{sec:a1}\SHOWREF{subsec:a11}\SHOWREF{subsubsec:a111}
 \SHOWREF{chap:b}\SHOWREF{sec:b1}

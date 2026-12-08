@@ -6,14 +6,14 @@
 \begin{document}
 \START
 \stuabstract
-\stutableofcontents
-\stulistoffigures
+\tableofcontents
+\listoffigures
 \stuintroduction
-\stupart[label=p]{Part}
-\stuchapter[label=c]{Chapter}
-\stusection[label=s]{Section}
-\stusubsection[label=ss]{Subsection}
-\stusubsubsection[label=sss]{Subsubsection}
+\part[label=p]{Part}
+\chapter[label=c]{Chapter}
+\section[label=s]{Section}
+\subsection[label=ss]{Subsection}
+\subsubsection[label=sss]{Subsubsection}
 \stufigure{wide.png}{Figure.}
 \begin{stutable}[label=t]{c}{Table.}
   x \\
@@ -23,8 +23,8 @@
 \end{stuequation}
 \stuprogram[label=prog]{hello.py}{python}{Program.}
 \begin{stuannex}
-\stupart[label=ap]{Annex part}
-\stuchapter[label=ac]{Annex chapter}
+\part[label=ap]{Annex part}
+\chapter[label=ac]{Annex chapter}
 \end{stuannex}
 \TEST{Typeset references}{%
   \SHOWTEXT{\sturef{fig:wide}}%

@@ -3,7 +3,7 @@
 % previous run would have left it: it records the parts level (and contains
 % the lines written by version 0.6.5, which must be harmless).  The document
 % only uses chapters: during this run the numbering keeps the levels of the
-% .aux file (chapters are *not* added when the first \stuchapter comes, the
+% .aux file (chapters are *not* added when the first \chapter comes, the
 % parts are not removed), and the package asks for another run at the end.
 \begin{filecontents*}[overwrite]{\jobname.aux}
 \relax
@@ -17,7 +17,7 @@
 \begin{document}
 \START
 \TEST{Levels read from the .aux file}{\SHOWFLAGS}
-\stuchapter{Only chapters}
-\stuchapter{Second chapter}
+\chapter{Only chapters}
+\chapter{Second chapter}
 \TEST{After two chapters: unchanged until the next run}{\SHOWFLAGS\SHOWTHE}
 \end{document}

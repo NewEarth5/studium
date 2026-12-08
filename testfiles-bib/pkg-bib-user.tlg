@@ -1,0 +1,29 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: no resource
+============================================================
+LaTeX Warning: Citation 'book1' on page 1 undefined on input line ....
+> \box...=
+\hbox(7.49817+2.49939)x35.89401
+.\T1/cmr/m/n/10 [
+.\hbox(6.9011+0.0)x30.33981
+..\T1/cmr/bx/n/10 b
+..\kern0.31937
+..\T1/cmr/bx/n/10 o
+..\kern0.31937
+..\T1/cmr/bx/n/10 o
+..\T1/cmr/bx/n/10 k
+..\T1/cmr/bx/n/10 1
+.\T1/cmr/m/n/10 ]
+! OK.
+<argument> ...x 0\hbox {\cite {book1}} \showbox 0 
+                                                  \printbibliography 
+l. ...
+LaTeX Warning: Empty bibliography on input line ....
+============================================================
+(pkg-bib-user.aux)
+LaTeX Warning: There were undefined references.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                pkg-bib-user
+(biblatex)                and rerun LaTeX afterwards.

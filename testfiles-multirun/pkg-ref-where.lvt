@@ -10,7 +10,7 @@
 \makeatother
 \begin{document}
 \START
-\stuchapter[label=c]{Chapter}
+\chapter[label=c]{Chapter}
 \stufigure[label=a]{wide.png}{First.}[h]
 \TEST{Same page and next page}{%
   \SHOWKEEP{\sturef[where]{fig:a}}%

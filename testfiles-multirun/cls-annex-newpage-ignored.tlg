@@ -1,0 +1,13 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+Package studium-report Warning: annex={newpage=false} is ignored with pagenumbering={annex=per-annex}: the page numbers (A-1, B-1, ...) need every annex on a new page. Use pagenumbering={annex=continue} or {annex=alph} with newpage=false.
+(../clrscode3e.sty
+Package: clrscode3e 
+[1
+] [1
+]
+REF ann:sec:a1: number=[A] page=[A-1] anchor=[stusection.A]
+REF ann:sec:a2: number=[B] page=[B-1] anchor=[stusection.B]
+[1
+]
+(cls-annex-newpage-ignored.aux)

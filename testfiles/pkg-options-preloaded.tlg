@@ -2,7 +2,7 @@ This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 colorlinks (document): false
 urlcolor (document): green
-linkcolor (default): black
+linkcolor (hyperref's default): red
 citecolor (key): blue
 (pkg-options-preloaded.aux)
 LaTeX Warning: There were undefined references.

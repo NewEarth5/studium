@@ -12,19 +12,19 @@
   \typeout{CREF #1: [\getrefbykeydefault{#1@cref}{}{??}]}}
 \begin{document}
 \START
-\stuchapter[label=c]{Chapter}
-\stusection[label=s]{Section}
+\chapter[label=c]{Chapter}
+\section[label=s]{Section}
 \stufigure{wide.png}{Figure.}
 \stufigure[label=w2]{wide.png}{Second figure.}
 \begin{stutable}[label=t]{c}{Table.}
   x \\
 \end{stutable}
-\stuchapter[label=d]{Second chapter}
+\chapter[label=d]{Second chapter}
 \stufigure[label=w3]{wide.png}{Third figure.}
 \stufigure[label=w4]{wide.png}{Fourth figure.}
 \begin{stuannex}
-\stuchapter[label=a]{Annex}
-\stusection[label=as]{Annex section}
+\chapter[label=a]{Annex}
+\section[label=as]{Annex section}
 \end{stuannex}
 \TEST{Types written for cleveref}{%
   \CREFLABEL{chap:c}\CREFLABEL{sec:s}\CREFLABEL{fig:wide}%

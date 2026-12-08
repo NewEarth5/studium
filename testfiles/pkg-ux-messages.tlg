@@ -170,7 +170,7 @@ LINE []
 TEST 8: Unknown option of stuprogram: reported once
 ============================================================
 studium issue (error, page 1): studium/key-unknown: numcl
-! Package studium Error: Unknown option 'numcl' for \stuprogram or \stuincludeprogram. Did you mean 'numcol'? Valid options: label, short, width, base, bgcol, framecol, numcol, numbgcol, numwidth, minted.
+! Package studium Error: Unknown option 'numcl' for \stuprogram or \stuincludeprogram. Did you mean 'numcol'? Valid options: label, short, width, base, bgcol, framecol, numcol, numbgcol, numwidth, minted, listings.
 Type <return> to continue.
  ...                                              
 l. ...

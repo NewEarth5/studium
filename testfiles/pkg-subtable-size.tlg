@@ -3,23 +3,23 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Reference lengths
 ============================================================
-textwidth=455.24411pt, 1em=9.99756pt
-(textwidth-1em)/2=222.62328pt
+textwidth=345.0pt, 1em=9.99756pt
+(textwidth-1em)/2=167.50122pt
 ============================================================
 ============================================================
 TEST 2: Two halves fill the row
 ============================================================
-WIDTH 222.62328pt (first of its row)
-WIDTH 222.62328pt
+WIDTH 167.50122pt (first of its row)
+WIDTH 167.50122pt
 ============================================================
 ============================================================
 TEST 3: Rows: a row of 0.6 + 0.6 is too wide
 ============================================================
 studium issue (warning, page 1): studium/sub-row-too-wide: 2
-Package studium Warning: The subtables of row 2 of table 'tab:rows' are 89.04932pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
-WIDTH 455.24411pt (first of its row)
-WIDTH 267.14793pt (first of its row)
-WIDTH 267.14793pt
+Package studium Warning: The subtables of row 2 of table 'tab:rows' are 67.00049pt wider than the line (their widths add up to more than 100 % of the space left by the gaps). They are not scaled down.
+WIDTH 345.0pt (first of its row)
+WIDTH 201.00146pt (first of its row)
+WIDTH 201.00146pt
 ============================================================
 ============================================================
 TEST 4: A length and base=cm

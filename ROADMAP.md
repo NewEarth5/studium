@@ -101,59 +101,38 @@ page, structure and look**, with its own rules and features.
 
 ---
 
-## 0.8.1 Standard floats and references
-
-### Package
-
-- [x] Floats and equations keep their studium names (`\stufigure`, `stutable`, `\stuprogram`, `stuequation`): they change the standard behaviour too much to share its names (sectioning: 0.8.2)
-- [x] The studium floats on LaTeX's counters and files: `stufigure` and `stutable` share the `figure` and `table` counters (as `stuequation` shares `equation`) and write to `.lof`/`.lot` in the standard format; `\stulistoffigures` keeps the studium look, `\listoffigures` the class look, and a plain `figure` with `\caption` appears in both; programs and equations use `.lop`/`.loe`
-- [x] Equations on the standard `equation` counter (`\eqref` and `align` work)
-- [x] Reference names from the counter (`\@currentcounter`); typed labels keep their prefix (`label=x` gives `fig:x`), also a `\label` typed inside `stuequation` (`eq:`)
-- [x] `studium-refs` built on zref-clever (replaces cleveref); `\sturef` a thin wrapper around `\zcref`; `labelhook` so every `\label` is also a zref label
-- [x] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content; numbered `1.4b` (no dot)
-- [x] Multiple references and ranges for every reference type: `\sturef{a,b,c}` gives "Figures 2, 4 and 5", consecutive ones "Figures 2 to 4", mixed types grouped ("Figure 2 and Table 1")
-- [x] Reference names set once: `ref={name=full|abbrev, capitalise=true|false|start}` ("Figure 3", "Fig. 3"), non-breaking space, per-command override
-- [x] `\Sturef{...}` at the start of a sentence: capitalised and never abbreviated
-- [x] Position-aware references: `\sturef[where]{...}` and document-wide `ref={where=auto}` ("Figure 3 on the next page", "Figure 3 on page 12", nothing extra on the same page)
-- [x] `\sturef` and `\stuseeref`: the prefix and "see" inside the link ("see Figure 3" is one link)
-- [x] `stuequation*` is never listed: `name=` is an error, and it has no anchor of its own
-- [x] Cross-document references: `\sturef[doc=<name>]{...}` reads the labels of another document from its `.aux` (slides to thesis, main report to annex volume), e.g. "(thesis, Table 4.2)"
-- [x] Equation groups: sub-equations (2a, 2b) as a key on equation environments
-- [x] `stuequation` and `stuequation*` read `[keys]` only when the bracket touches `\begin{stuequation}` (same line, no space); a bracket after a space or line break is maths (`[A, B] = AB - BA`); l3build test for both cases. Standard `equation`, `align`, `gather` keep `\label` inside
-
----
-
 ## 0.8.2 Standard sectioning and dependencies
 
 ### Report class
 
-- [ ] Sectioning on the standard commands
-  - [ ] `\part`, `\chapter`, `\section`, ... keep their syntax (`*`, `[short]`, `{title}`); an optional argument containing `=` is read as keys: `\chapter[label=intro, toc={Short}]{Title}`
-  - [ ] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working
-  - [ ] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings
-  - [ ] Numbering from the highest level used: `structure=auto|part|chapter|section` (default auto); the source scan only for auto
-  - [ ] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
-  - [ ] Keep headings off the bottom of a page with a minimum of lines after them
-- [ ] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line, `label=`)
-- [ ] `\frontmatter`, `\mainmatter`, `\backmatter` (book names); automatic switch when the user does not write them
-- [ ] Annexes on `\appendix` and `stuannex`: letters, page numbering as chosen in 0.7.5; numbering continues across annexes inserted in the middle
-  - [ ] `stuannex` is the studium annex in every class, built on `\appendix` + the class's chapter or section level (`\appendix` + `\chapter` keeps working)
-  - [ ] Every annex starts on a new page by default (`annex={newpage=true}`)
-- [ ] Chapter heading styles in every class: `chapter-style=classic|bar|number|minimal` (report and thesis default `classic`, showcase `bar`); more styles as named styles, without touching titlesec
-- [ ] `\markboth` in headings so `\leftmark`/`\rightmark` work
+- [x] Sectioning on the standard commands
+  - [x] `\part`, `\chapter`, `\section`, ... keep their syntax (`*`, `[short]`, `{title}`); an optional argument containing `=` is read as keys: `\chapter[label=intro, toc={Short}]{Title}`
+  - [x] Built on the original commands (`\NewCommandCopy`), so `.toc`, PDF bookmarks, `\chaptermark`, hyperref and tagging keep working (done: `.toc`, bookmarks, hyperref, `\label`, `\chaptermark`/`\sectionmark`; tagging itself is the 0.9.5 Tagged PDF item)
+  - [x] Look with titlesec/titletoc (or `\@startsection`), no hand-made `\vspace` headings (section levels on `\@startsection`; chapter and part follow report.cls, which has no `\@startsection` for them, with the styles of `chapter-style=`)
+  - [x] Numbering from the highest level used: `structure=auto|part|chapter|section` (default auto); the source scan only for auto
+  - [x] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
+  - [x] Keep headings off the bottom of a page with a minimum of lines after them
+- [x] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line; the labels stay fixed: `toc`, `lof`, ...)
+- [x] `\frontmatter`, `\mainmatter`, `\backmatter` (book names); automatic switch when the user does not write them
+- [x] Annexes on `\appendix` and `stuannex`: letters, page numbering as chosen in 0.7.5; numbering continues across annexes inserted in the middle
+  - [x] `stuannex` is the studium annex in every class, built on `\appendix` + the class's chapter or section level (`\appendix` + `\chapter` keeps working) (report class done; the other classes reuse it when they are created)
+  - [x] Every annex starts on a new page by default (`annex={newpage=true}`; `false` needs `pagenumbering={annex=continue|alph}`)
+- [x] Chapter heading styles in every class: `chapter-style=classic|bar|number|minimal` (report and thesis default `classic`, showcase `bar`); more styles as named styles, without touching titlesec (report done; thesis/showcase defaults when those classes exist)
+- [x] `\markboth` in headings so `\leftmark`/`\rightmark` work
 
 ### Package and class
 
-- [ ] Dependencies only when needed
-  - [ ] `code=minted|listings|auto` (auto: minted when it can run, i.e. minted 3 under the default restricted shell-escape or full shell-escape; otherwise listings, with one warning saying how to get minted or silence it)
-  - [ ] svg, chemmacros, mhchem, bbm, upgreek only with their module or option
-  - [ ] svg with `inkscapeversion` set, so `inkscape -V` is not run at every compile when Inkscape is missing
-  - [ ] Listing boxes without tcolorbox `skins`/TikZ (plain `colback`/border design), and the listing stack (tcolorbox, minted, fvextra) only with the code module
-  - [ ] biblatex only when a bibliography is used (`bibliography=false` or the bib module not loaded)
-  - [ ] babel not loaded when babel or polyglossia already is; language from the class options
-  - [ ] biblatex style as an option; `\addbibresource` left to the user or a key
-  - [ ] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
-  - [ ] `\pagenumbering` no longer redefined
+- [x] Dependencies only when needed
+  - [x] `code=minted|listings|auto` (as `code={engine=...}`; auto: minted when it can run, i.e. minted 3 under the default restricted shell-escape or full shell-escape; otherwise listings, with one warning saying how to get minted or silence it)
+  - [x] svg, chemmacros, mhchem, bbm, upgreek only with their module or option (svg: `figure={svg=auto|true|false}`, auto from the previous compile; bbm and upgreek left to the document)
+  - [x] svg with `inkscapeversion` set, so `inkscape -V` is not run at every compile when Inkscape is missing
+  - [x] Listing boxes without tcolorbox `skins`/TikZ (plain `colback`/border design), and the listing stack (tcolorbox, minted, fvextra) only with the code module
+  - [x] biblatex only when a bibliography is used (`bibliography=false` or the bib module not loaded)
+  - [x] babel not loaded when babel or polyglossia already is; language from the class options
+  - [x] biblatex style as an option; `\addbibresource` left to the user or a key
+  - [x] The bibliography path is a folder: every `.bib` file in it is loaded (`paths={sources=sources/}` by default; `.bib` files can still be named)
+  - [x] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
+  - [x] `\pagenumbering` no longer redefined
 
 ---
 

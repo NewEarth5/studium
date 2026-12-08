@@ -6,7 +6,7 @@
 kind of object (Figure, Table, Chapter, ...) in front of the number, in
 the document language, as a single hyperlink.}
 
-\stusection*{Syntax}
+\section*{Syntax}
 \begin{demosyntax}
 \sturef[prefix={<prefix text>}]{<label>}
 \stuseeref[prefix={<prefix text>}]{<label>}     % "see Figure 1.2"
@@ -34,8 +34,8 @@ The kind is taken from the beginning of the label:
   (\texttt{code:pseudo:<label>}) \\
 \end{stutable*}
 
-\stuchapter[label=demo]{A chapter}
-\stusection[label=demo]{A section}
+\chapter[label=demo]{A chapter}
+\section[label=demo]{A section}
 \stufigure[height=0.08]{wide.png}{A figure.}[H]
 \begin{stutable}[label=small]{cc}{A table.}[H]
   a & b \\
@@ -44,7 +44,7 @@ The kind is taken from the beginning of the label:
   a^2 + b^2 = c^2
 \end{stuequation}
 
-\stusection{References}
+\section{References}
 \begin{demo}
 \sturef{chap:demo}, \sturef{sec:demo}, \sturef{fig:wide}, \sturef{tab:small},
 \sturef{eq:pythagoras}; \stuseeref{fig:wide};

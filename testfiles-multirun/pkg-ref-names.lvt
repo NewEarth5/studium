@@ -6,7 +6,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter[label=c]{Chapter}
+\chapter[label=c]{Chapter}
 \stufigure[label=a]{wide.png}{First.}
 \stufigure[label=b]{wide.png}{Second.}
 \begin{stutable}[label=t]{c}{Table.}

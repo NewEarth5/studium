@@ -1,24 +1,24 @@
-% demo-stusection.tex -- \stusection, \stusubsection, \stusubsubsection
+% demo-stusection.tex -- \section, \subsection, \subsubsection
 \documentclass{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{\string\stusection, \string\stusubsection,
-\string\stusubsubsection}{Lower sectioning levels. Numbering adapts to
+\demoheader{\string\section, \string\subsection,
+\string\subsubsection}{Lower sectioning levels. Numbering adapts to
 the highest level used (here: sections, so floats are numbered 1.1, 1.2,
 ... within sections).}
 \begin{demosyntax}
-\stusection[number=<n>, label=<label>, short=<TOC text>]{<title>}  % sec:<label>
-\stusubsection[number=<n>, label=<label>]{<title>}       % subsec:<label>
-\stusubsubsection[number=<n>, label=<label>]{<title>}    % subsubsec:<label>
-\stusection*{<title>}  \stusubsection*{<title>}  \stusubsubsection*{<title>}
+\section[number=<n>, label=<label>, short=<TOC text>]{<title>}  % sec:<label>
+\subsection[number=<n>, label=<label>]{<title>}       % subsec:<label>
+\subsubsection[number=<n>, label=<label>]{<title>}    % subsubsec:<label>
+\section*{<title>}  \subsection*{<title>}  \subsubsection*{<title>}
 \end{demosyntax}
-\stutableofcontents*
+\tableofcontents*
 \begin{demo}
-\stusection[label=sec]{A section}
-\stusubsection[label=sub]{A subsection}
-\stusubsubsection[label=subsub]{A subsubsection}
-\stusubsection*{Unnumbered subsection}
-\stusection[number=5]{Another section}
+\section[label=sec]{A section}
+\subsection[label=sub]{A subsection}
+\subsubsection[label=subsub]{A subsubsection}
+\subsection*{Unnumbered subsection}
+\section[number=5]{Another section}
 \stufigure[height=0.06]{wide.png}{Figure 5.1.}[H]
 \sturef{sec:sec}, \sturef{subsec:sub}, \sturef{subsubsec:subsub}.
 \end{demo}

@@ -1,6 +1,6 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
-(pkg-ref-multiple.stutoc
+(pkg-ref-multiple.toc
 [1
 ]
 <images/wide.png, id=22, 301.125pt x 100.375pt>
@@ -13,7 +13,7 @@ File: images/wide.png Graphic file (type png)
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 [1
- <./images/wide.png (PNG copy)>] [1]
+ <./images/wide.png (PNG copy)>] [2]
 ============================================================
 TEST 1: One label of each type
 ============================================================

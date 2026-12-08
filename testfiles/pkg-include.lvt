@@ -1,11 +1,11 @@
 % pkg-include: \stuinclude[options]{file} -- sizes are fractions of the
 % text height/width, files are looked up in the "images" path, .svg files
-% go through the svg package.  Since 0.7.5 an empty option list gives the
+% go through the svg package (figure={svg=true}: loaded without a previous compile).  Since 0.7.5 an empty option list gives the
 % default size (natural= gives the natural size) and an image given both
 % sizes keeps its proportions (see pkg-size for the other options).
 \input{regression-test}
 \documentclass{article}
-\usepackage{studium}
+\usepackage[figure={svg=true}]{studium}
 \input{mytest-helpers}
 % \SIZE{file}: default options; \SIZEOPT{options}{file}.
 \newcommand\SIZE[1]{%

@@ -1,6 +1,7 @@
 % pkg-options-packages: the keys <package>={...} (0.7.5, "Package options").
-% Precedence, weakest first: the defaults of studium, the options passed
-% with \PassOptionsToPackage, the key.  \stusetup sets the same keys
+% Precedence, weakest first: the defaults of studium (none for hyperref
+% since 0.8.2: its look is the class's), the options passed with
+% \PassOptionsToPackage, the key.  \stusetup sets the same keys
 % after loading (through \hypersetup, \geometry, ...); load-only options
 % give an error.  The values of the preamble are recorded in \RESULTS and
 % shown after \START.
@@ -17,10 +18,10 @@
 \input{mytest-helpers}
 \makeatletter
 \edef\RESULTS{%
-  \noexpand\TYPE{colorlinks (default): \ifHy@colorlinks true\else false\fi}%
+  \noexpand\TYPE{colorlinks (hyperref's default): \ifHy@colorlinks true\else false\fi}%
   \noexpand\TYPE{linkcolor (key): \@linkcolor}%
   \noexpand\TYPE{urlcolor (\string\PassOptionsToPackage): \@urlcolor}%
-  \noexpand\TYPE{citecolor (default): \@citecolor}%
+  \noexpand\TYPE{citecolor (hyperref's default): \@citecolor}%
   \noexpand\TYPE{left margin (key): \Gm@lmargin}%
   \noexpand\TYPE{biblatex style (key): \blx@bbxfile}%
   \noexpand\TYPE{enumitem inline (key): \ifcsname itemize*\endcsname

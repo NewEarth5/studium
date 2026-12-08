@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \NeedsTeXFormat{LaTeX2e}[2024-06-01]
-\ProvidesPackage{studium}[2026/12/08 V0.8.1 Custom Package by Alexandre Lindsey]
+\ProvidesPackage{studium}[2026/12/09 V0.8.2 Custom Package by Alexandre Lindsey]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% MAIN PACKAGE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -26,7 +26,8 @@
 % modules={<list>} (default: all): floats (figure + table), figure, table, code,  %
 % math, refs, bib, units, chem, columns, data, theorem, glossary, callout, check,  %
 % title, contrib.  The options are those of the core (see studium-core.sty) and   %
-% of the packages; studium.sty also loads geometry and enumitem (page layout).      %
+% of the packages; studium.sty also loads enumitem, and geometry only with the     %
+% key geometry={...} (the page layout is the class's).                             %
 % Every module can also be loaded alone: \usepackage{studium-table}.               %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % The options go to studium-core (or are ignored, with a warning, when it is
@@ -42,13 +43,13 @@
   \fi\fi
 }
 \def\studium@main{}
-\RequirePackage{studium-core}[2026/12/08]
+\RequirePackage{studium-core}[2026/12/09]
 \ExplSyntaxOn
 \__studium_void_options:
 \__studium_main_load:
 \clist_map_inline:Nn \c__studium_modules_clist {
   \clist_if_in:NnT \l__studium_modules_clist {#1} {
-    \str_if_eq:nnF {#1} { floats } { \RequirePackage{studium-#1}[2026/12/08] }
+    \str_if_eq:nnF {#1} { floats } { \RequirePackage{studium-#1}[2026/12/09] }
   }
 }
 \ExplSyntaxOff

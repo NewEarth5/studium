@@ -6,18 +6,18 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
+\SHOWLIST{toc}
 \SHOWLIST{lof}
 \SHOWLIST{lot}
 \SHOWLIST{lop}
 \SHOWLIST{loe}
-\stutableofcontents
-\stulistoffigures
-\stulistoftables*
-\stulistofprograms
-\stulistofequations*
+\tableofcontents
+\listoffigures
+\listoftables*
+\listofprograms
+\listofequations*
 \SHOWCOUNTERS
-\stuchapter{Content}
+\chapter{Content}
 \stufigure{wide.png}[Short figure caption.]{Long figure caption. It has two sentences.}
 \stufigure*{tall.png}{Starred figure: not in the list.}
 \begin{stusubfig}[label=grp, short=Short group caption]{Group caption.}

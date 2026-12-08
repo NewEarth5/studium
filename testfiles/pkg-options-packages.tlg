@@ -3,10 +3,10 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Preamble
 ============================================================
-colorlinks (default): true
+colorlinks (hyperref's default): false
 linkcolor (key): blue
 urlcolor (\PassOptionsToPackage): green
-citecolor (default): black
+citecolor (hyperref's default): green
 left margin (key): 28.45274pt
 biblatex style (key): alphabetic
 enumitem inline (key): itemize* defined

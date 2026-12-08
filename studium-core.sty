@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \NeedsTeXFormat{LaTeX2e}[2024-06-01]
-\ProvidesPackage{studium-core}[2026/12/08 V0.8.1 studium: core (keys, messages, words, structure, sizes)]
+\ProvidesPackage{studium-core}[2026/12/09 V0.8.2 studium: core (keys, messages, words, structure, sizes)]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% NAMING CONVENTIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -321,7 +321,7 @@
 % paths={                                          % defaults:                      %
 %   images=<dir/>,                                 % - code/                        %
 %   code=<dir/>,                                   % - images/                      %
-%   sources=<file.bib>                             % - sources/sources.bib          %
+%   sources=<folders, files>                       % - sources/ (every .bib in it)  %
 % }                                                %                                %
 % position=<placement>                             % placement for every float type %
 % position={                                       % per float type; defaults:      %
@@ -347,14 +347,14 @@
 %                                                  % (default: none, as typed)      %
 % <package>={<options>}                            % options of a loaded package:   %
 %                                                  % adjustbox, amsmath, babel,     %
-%                                                  % bbm, biblatex, bookmark,       %
+%                                                  % biblatex, bookmark,            %
 %                                                  % caption, csquotes, enumitem,   %
 %                                                  % float, fontenc, geometry,      %
 %                                                  % graphicx,                      %
 %                                                  % hyperref, mhchem, minted,      %
 %                                                  % multirow, siunitx, subcaption, %
 %                                                  % svg,                           %
-%                                                  % tabularx, tcolorbox, upgreek,  %
+%                                                  % tabularx, tcolorbox,           %
 %                                                  % xurl, xcolor, zref-clever      %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \stusetup{<keys>} sets the same keys after loading.  A package key there          %
@@ -480,6 +480,9 @@
 \ExplSyntaxOff
 \ExplSyntaxOn
 \tl_new:N  \l__studium_lang_tl
+\bool_new:N \l__studium_lang_given_bool
+\tl_set:Nn \l__studium_lang_tl { british }
+\bool_new:N \l__studium_lang_global_bool
 \bool_new:N \g__studium_loaded_bool
 \tl_new:N  \l__studium_path_images_tl
 \tl_new:N  \l__studium_path_code_tl
@@ -493,15 +496,128 @@
 \int_new:N \l__studium_toc_bibdepth_int
 % The unit system of the document (units=): empty or none, no conversion.
 \tl_new:N \l__studium_units_tl
+% bibliography=false: no bibliography, so the module bib (and biblatex,
+% csquotes) is not loaded, even with modules=all (0.8.2).  Only when loading.
+\bool_new:N \l__studium_bibliography_bool
+\bool_set_true:N \l__studium_bibliography_bool
+\keys_define:nn { studium } {
+  bibliography.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \studium_error:nnnn { studium } { option-load-only } { bibliography } {#1}
+    } {
+      \keys_set:nn { studium / bibliography } { value = {#1} }
+    }
+  } ,
+  bibliography.default:n = true ,
+}
+\keys_define:nn { studium / bibliography } {
+  value.bool_set:N = \l__studium_bibliography_bool ,
+}
+% figure={svg=auto|true|false}: the svg package (for .svg images) only when needed
+% (0.8.2).  auto: loaded when the previous compile included an .svg image (the
+% line \providecommand\studium@svgimages{} in the .aux file); the first compile
+% shows a placeholder and asks for a rerun.  Only when loading.
+\tl_new:N \l__studium_svg_tl
+\tl_set:Nn \l__studium_svg_tl { auto }
+\bool_new:N \g__studium_svg_bool
+\ior_new:N \g__studium_svg_ior
+\keys_define:nn { studium / svg } {
+  value.choices:nn = { auto , true , false }
+    { \tl_set_eq:NN \l__studium_svg_tl \l_keys_choice_tl } ,
+}
+% code={engine=minted|listings|auto}: the listings of the module code are made
+% with minted (Pygments, needs shell escape) or listings (pure TeX) (0.8.2).
+% auto (default): minted when it can run, i.e. with full shell escape, or
+% with the restricted one (the default of TeX distributions) when minted 3 is
+% installed (its latexminted is allowed there); otherwise listings, with the
+% warning code-engine-listings.  Only when loading.  The engine chosen is
+% \g__studium_code_engine_tl (minted or listings).
+\tl_new:N \l__studium_code_engine_tl
+\tl_set:Nn \l__studium_code_engine_tl { auto }
+\tl_new:N \g__studium_code_engine_tl
+\keys_define:nn { studium / code-engine } {
+  value.choices:nn = { auto , minted , listings }
+    { \tl_set_eq:NN \l__studium_code_engine_tl \l_keys_choice_tl } ,
+}
+\msg_new:nnn { studium } { code-engine-listings } {
+  minted~cannot~run~here~(#1):~the~programs~are~typeset~with~listings.~
+  To~get~minted,~compile~with~-shell-escape~(or~install~minted~3,~which~
+  the~restricted~shell~escape~allows);~to~keep~listings~without~this~
+  warning,~load~studium~with~code={engine=listings}.
+}
+\ior_new:N \g__studium_code_ior
+% The major version of the minted installed (0 when there is none, 2 when
+% its version cannot be read).
+\cs_new_protected:Npn \__studium_code_minted_major:N #1 {
+  \int_zero:N #1
+  \ior_open:NnT \g__studium_code_ior { minted.sty } {
+    \int_set:Nn #1 { 2 }
+    \ior_str_map_inline:Nn \g__studium_code_ior {
+      \regex_extract_once:nnNT { \[ \d{4}/\d\d/\d\d \s+ v(\d+) } {##1}
+        \l_tmpa_seq {
+          \int_set:Nn #1 { \seq_item:Nn \l_tmpa_seq { 2 } }
+          \ior_map_break:
+        }
+    }
+    \ior_close:N \g__studium_code_ior
+  }
+}
+% \__studium_code_engine_auto:nn {<shell escape: 0 none, 1 full, 2 restricted>}
+%   {<major version of minted>}: the engine auto chooses (expandable).
+\cs_new:Npn \__studium_code_engine_auto:nn #1#2 {
+  \int_case:nnF {#1} {
+    { 1 } { \int_compare:nNnTF {#2} > { 0 } { minted } { listings } }
+    { 2 } { \int_compare:nNnTF {#2} > { 2 } { minted } { listings } }
+  } { listings }
+}
+\cs_new_protected:Npn \__studium_code_engine_resolve: {
+  \str_if_eq:VnTF \l__studium_code_engine_tl { auto } {
+    \__studium_code_minted_major:N \l_tmpa_int
+    \tl_gset:Ne \g__studium_code_engine_tl {
+      \__studium_code_engine_auto:nn { \c_sys_shell_escape_int } { \l_tmpa_int }
+    }
+    \str_if_eq:VnT \g__studium_code_engine_tl { listings } {
+      \tl_set:Ne \l_tmpa_tl {
+        \int_case:nnF { \c_sys_shell_escape_int } {
+          { 0 } { no~shell~escape }
+          { 2 } { restricted~shell~escape,~minted~\int_use:N \l_tmpa_int }
+        } { minted~not~found }
+      }
+      \studium_warning:nnV { studium } { code-engine-listings } \l_tmpa_tl
+    }
+  } {
+    \tl_gset_eq:NN \g__studium_code_engine_tl \l__studium_code_engine_tl
+  }
+}
+% \__studium_svg_if_wanted:T {<code>}: svg=true, or svg=auto and the .aux file
+% of the previous compile says that an .svg image was included.
+\cs_new_protected:Npn \__studium_svg_if_wanted:T #1 {
+  \str_case:VnF \l__studium_svg_tl {
+    { true } {#1}
+    { false } { }
+  } {
+    \bool_set_false:N \l_tmpa_bool
+    \ior_open:NnT \g__studium_svg_ior { \c_sys_jobname_str .aux } {
+      \ior_str_map_inline:Nn \g__studium_svg_ior {
+        \str_if_in:nnT {##1} { studium@svgimages } {
+          \bool_set_true:N \l_tmpa_bool
+          \ior_map_break:
+        }
+      }
+      \ior_close:N \g__studium_svg_ior
+    }
+    \bool_if:NT \l_tmpa_bool {#1}
+  }
+}
 \keys_define:nn { studium } {
   lang.code:n = {
     \bool_if:NTF \g__studium_loaded_bool {
       \studium_error:nnnn { studium } { option-load-only } { lang } {#1}
     } {
       \tl_set:Ne \l__studium_lang_tl {#1}
+      \bool_set_true:N \l__studium_lang_given_bool
     }
   },
-  lang.initial:n = british ,
   paths.code:n = {
     \keys_set:no { studium / paths } {#1}
   },
@@ -521,7 +637,7 @@
   code.tl_set:N = \l__studium_path_code_tl,
   code.initial:n = code/,
   sources.tl_set:N = \l__studium_path_sources_tl,
-  sources.initial:n = sources/sources.bib,
+  sources.initial:n = sources/,
 }
 % A placement is made of the letters h, t, b, p, H (float package, loaded by
 % studium-floatbase) and !, like the optional argument of \begin{figure}; any other value
@@ -594,9 +710,9 @@
 % command of the package (\hypersetup, ...), or give an error if it has none.
 \clist_new:N \l__studium_package_load_clist
 \clist_set:Nn \l__studium_package_load_clist {
-  fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
+  fontenc, adjustbox, amsmath, babel, biblatex, caption, enumitem,
   float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
-  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
+  subcaption, svg, tabularx, tcolorbox, csquotes, xurl, xcolor,
   zref-clever
 }
 \prop_const_from_keyval:Nn \c__studium_package_setup_prop {
@@ -638,9 +754,9 @@
   }
 }
 \clist_map_inline:nn {
-  fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
+  fontenc, adjustbox, amsmath, babel, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
+  siunitx, subcaption, svg, tabularx, tcolorbox, xurl, xcolor,
   zref-clever
 } {
   \tl_new:c { l__studium_package_ #1 _tl }
@@ -651,10 +767,10 @@
 % Module settings: <module>={<keys>}, as a load option or with \stusetup,
 % gathers the settings of one module (the same variables as the keys paths,
 % position and size above, which set several modules at once):
-%   figure={position=, size={...}, subsize={...}, path=}
+%   figure={position=, size={...}, subsize={...}, path=, svg=}
 %   table={position=}
 %   floats={position=}                    (figure and table)
-%   code={position=<p> or {program=, pseudocode=}, size={...}, path=}
+%   code={position=<p> or {program=, pseudocode=}, size={...}, path=, engine=}
 %   bib={path=}
 %   units={system=}                       (units=<system> is short for it)
 %   ref={name=, capitalise=, where=, docs={<name>=<file>}}
@@ -681,6 +797,14 @@
   size.code:n = \__studium_size_option:n { figure = {#1} } ,
   subsize.code:n = \__studium_size_option:n { subfigure = {#1} } ,
   path.tl_set:N = \l__studium_path_images_tl ,
+  svg.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \studium_error:nnnn { studium } { option-load-only } { figure={svg} } {#1}
+    } {
+      \keys_set:nn { studium / svg } { value = {#1} }
+    }
+  } ,
+  svg.default:n = true ,
 }
 \keys_define:nn { studium / module / table } {
   position.code:n = \__studium_position_store:nn { table } {#1} ,
@@ -702,13 +826,32 @@
   } ,
   size.code:n = \__studium_size_option:n { program = {#1} } ,
   path.tl_set:N = \l__studium_path_code_tl ,
+  engine.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \studium_error:nnnn { studium } { option-load-only } { code={engine} } {#1}
+    } {
+      \keys_set:nn { studium / code-engine } { value = {#1} }
+    }
+  } ,
 }
 \keys_define:nn { studium / module / code / position } {
   program.code:n = \__studium_position_store:nn { program } {#1} ,
   pseudocode.code:n = \__studium_position_store:nn { pseudocode } {#1} ,
 }
+% bib={style=<biblatex style>, path=<files>} (0.8.2): style is given to
+% biblatex when it is loaded (the same as biblatex={style=...}, only when
+% loading); path is a comma list of .bib files given to \addbibresource, or
+% empty to leave \addbibresource to the user.
 \keys_define:nn { studium / module / bib } {
   path.tl_set:N = \l__studium_path_sources_tl ,
+  style.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \studium_error:nnnn { studium } { option-load-only } { bib/style } {#1}
+    } {
+      \__studium_package_key:nn { biblatex } { style = {#1} }
+    }
+  } ,
+  style.value_required:n = true ,
 }
 \keys_define:nn { studium / module / units } {
   system.tl_set:N = \l__studium_units_tl ,
@@ -734,13 +877,13 @@
   docs.code:n = { \prop_put_from_keyval:Nn \l__studium_ref_docs_prop {#1} } ,
 }
 \studium_keys_unknown:nnn { studium / module / figure }
-  { figure={...} } { position , size , subsize , path }
+  { figure={...} } { position , size , subsize , path , svg }
 \studium_keys_unknown:nnn { studium / module / table }
   { table={...} } { position }
 \studium_keys_unknown:nnn { studium / module / floats }
   { floats={...} } { position }
 \studium_keys_unknown:nnn { studium / module / code }
-  { code={...} } { position , size , path }
+  { code={...} } { position , size , path , engine }
 \studium_keys_unknown:nnn { studium / module / code / position }
   { code={position={...}} } { program , pseudocode }
 \studium_keys_unknown:nnn { studium / module / bib }
@@ -864,28 +1007,28 @@
 % options) and loaded.
 \prop_const_from_keyval:Nn \c__studium_module_packages_prop {
   core = { fontenc , babel , hyperref , bookmark , xurl , xcolor } ,
-  main = { enumitem , geometry } ,
+  main = { enumitem } ,
   floatbase = { caption , float , subcaption } ,
-  figure = { adjustbox , graphicx , svg } ,
+  figure = { adjustbox , graphicx } ,
   table = { multirow , tabularx } ,
   code = { tcolorbox } ,
-  math = { amsmath , bbm , upgreek } ,
+  math = { amsmath } ,
   bib = { biblatex , csquotes } ,
   units = { siunitx } ,
   chem = { mhchem } ,
   refs = { zref-clever , zref-xr } ,
 }
 \clist_const:Nn \c__studium_package_prepare_clist {
-  fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
+  fontenc, adjustbox, amsmath, babel, biblatex, bookmark, caption,
   csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
-  siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor,
+  siunitx, subcaption, svg, tabularx, tcolorbox, xurl, xcolor,
   zref-clever, zref-xr
 }
 \clist_const:Nn \c__studium_package_order_clist {
-  fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
-  float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
-  subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor,
-  zref-clever, zref-xr
+  fontenc, adjustbox, amsmath, babel, biblatex, caption, enumitem,
+  float, geometry, graphicx, mhchem, multirow, siunitx,
+  subcaption, svg, tabularx, tcolorbox, csquotes, xurl, xcolor,
+  hyperref, bookmark, zref-clever, zref-xr
 }
 % The defaults of studium for each package.
 \cs_new:Npn \__studium_package_defaults:n #1 {
@@ -895,16 +1038,12 @@
         \exp_not:V \l__studium_fontenc_defaults_tl
       }
     }
-    { babel } { \l__studium_lang_tl }
+    { babel } { \bool_if:NF \l__studium_lang_global_bool { \l__studium_lang_tl } }
+    { svg } { inkscapeversion = 1 , }
     { biblatex } { backend = biber , style = numeric , }
     { caption } { format = plain , labelfont = bf , justification = justified , }
-    { geometry } { a4paper , margin = 2.5cm , }
-    { hyperref } {
-      linktoc = none , colorlinks = true , linkcolor = black ,
-      urlcolor = black , citecolor = black ,
-    }
     { mhchem } { version = 4 , }
-    { tcolorbox } { breakable , skins , minted , }
+    { tcolorbox } { breakable , \tl_use:N \g__studium_code_engine_tl , }
     { xcolor } { table , dvipsnames , }
   }
 }
@@ -912,7 +1051,30 @@
 \clist_new:N \l__studium_load_needed_clist
 \clist_new:N \l__studium_load_now_clist
 \seq_new:N \g__studium_load_done_seq
+% Without lang=, the languages among the class options (\documentclass[french]
+% {article}) are babel's: babel reads them itself, so studium passes none (a
+% class option is a language when babel has a <option>.ldf file).
+\cs_new_protected:Npn \__studium_lang_from_class: {
+  \bool_if:NF \l__studium_lang_given_bool {
+    \clist_map_inline:Nn \@classoptionslist {
+      \tl_if_in:nnF {##1} { = } {
+        \file_if_exist:nT { ##1 .ldf } {
+          \bool_if:NF \l__studium_lang_global_bool {
+            \tl_clear:N \l__studium_lang_tl
+            \bool_set_true:N \l__studium_lang_global_bool
+          }
+          \tl_put_right:Nn \l__studium_lang_tl { ##1 , }
+        }
+      }
+    }
+  }
+}
+\msg_new:nnn { studium } { babel-preloaded } {
+  #1~is~already~loaded:~studium~does~not~load~babel,~and~lang=#2~is~
+  ignored~(choose~the~language~with~#1).
+}
 \cs_new_protected:Npn \__studium_load:n #1 {
+  \__studium_lang_from_class:
   \tl_if_in:NnTF \l__studium_lang_tl { russian }
     { \tl_set:Nn \l__studium_fontenc_defaults_tl { T2A , T1 } }
     { \tl_set:Nn \l__studium_fontenc_defaults_tl { T1 } }
@@ -922,7 +1084,34 @@
       { \prop_item:Nn \c__studium_module_packages_prop {##1} }
   }
   \clist_if_in:NnT \l__studium_load_needed_clist { tcolorbox } {
-    \clist_put_right:Nn \l__studium_load_needed_clist { minted }
+    \seq_if_in:NnF \g__studium_load_done_seq { tcolorbox }
+      { \__studium_code_engine_resolve: }
+    \str_if_eq:VnT \g__studium_code_engine_tl { minted }
+      { \clist_put_right:Nn \l__studium_load_needed_clist { minted } }
+  }
+  % geometry only when the key geometry={...} is given (the class gives it).
+  \tl_if_empty:NF \l__studium_package_geometry_tl {
+    \clist_put_right:Nn \l__studium_load_needed_clist { geometry }
+  }
+  % svg with the module figure, when wanted (key svg=).
+  \clist_if_in:nnT {#1} { figure } {
+    \__studium_svg_if_wanted:T {
+      \clist_put_right:Nn \l__studium_load_needed_clist { svg }
+    }
+  }
+  % babel or polyglossia already loaded by the document: no babel from studium.
+  \seq_if_in:NnF \g__studium_load_done_seq { babel } {
+    \clist_map_inline:nn { babel , polyglossia } {
+      \IfPackageLoadedTF {##1} {
+        \clist_remove_all:Nn \l__studium_load_needed_clist { babel }
+        \seq_gput_right:Nn \g__studium_load_done_seq { babel }
+        \bool_if:NT \l__studium_lang_given_bool {
+          \studium_warning:nnnV { studium } { babel-preloaded } {##1}
+            \l__studium_lang_tl
+        }
+        \clist_map_break:
+      } { }
+    }
   }
   \clist_clear:N \l__studium_load_now_clist
   \seq_clear:N \l__studium_package_preloaded_seq
@@ -954,7 +1143,7 @@
   \seq_map_inline:Nn \l__studium_package_preloaded_seq {
     \__studium_package_preloaded:nn ##1
   }
-  \clist_if_in:NnT \l__studium_load_needed_clist { tcolorbox } {
+  \clist_if_in:NnT \l__studium_load_needed_clist { minted } {
     \seq_if_in:NnF \g__studium_load_done_seq { minted } {
       \__studium_package_setup:nn { minted } { style = bw , }
       \__studium_package_setup:nv { minted } { l__studium_package_minted_tl }
@@ -1054,6 +1243,8 @@
     \clist_put_right:Nn \l__studium_modules_clist { figure , table }
   }
   \clist_remove_duplicates:N \l__studium_modules_clist
+  \bool_if:NF \l__studium_bibliography_bool
+    { \clist_remove_all:Nn \l__studium_modules_clist { bib } }
   % The packages of every chosen module at once, in the usual order.
   \tl_set:Ne \l__studium_package_tmp_tl {
     main
@@ -1515,8 +1706,9 @@
 %   the whole run (a level that is no longer used is reset).                        %
 % - Without it (first run, deleted .aux file), the source of the document is read   %
 %   at \begin{document} (\jobname.tex and the files it \input's, \include's or      %
-%   \subfile's) and every \stupart, \stuchapter, ... found outside comments counts as %
-%   used: the numbering is right from the first run, and a document without         %
+%   \subfile's) and every \part, \chapter, ... found outside comments counts as      %
+%   used (only when a class gives studium the sectioning, \g_studium_sectioning_bool, %
+%   and only with structure=auto): the numbering is right from the first run, and a document without         %
 %   bibliography is final after two runs instead of three. A level used without     %
 %   being found counts as used from its first registration on.                      %
 % - At the end, if the levels registered differ from the levels in use at           %
@@ -1550,6 +1742,9 @@
   \bool_new:c { g__studium_ #1 _seen_bool }
 }
 \bool_new:N \g__studium_structure_known_bool
+% true when a class gives studium the sectioning (studium-report): only then is
+% the source scanned (a document with the package alone keeps its own \section).
+\bool_new:N \g_studium_sectioning_bool
 \int_new:N \g__studium_highest_int
 \int_gset:Nn \g__studium_highest_int { 5 }
 \seq_new:N \g__studium_aux_main_seq
@@ -1621,9 +1816,10 @@
   \legacy_if:nT { @filesw } {
     \iow_now:Nn \@mainaux { \studium@structure { } }
   }
-  \bool_if:NF \g__studium_structure_known_bool {
-    \exp_args:NV \__studium_scan_file:n \c_sys_jobname_str
-  }
+  \bool_lazy_and:nnT
+    { \g_studium_sectioning_bool }
+    { ! \g__studium_structure_known_bool }
+    { \exp_args:NV \__studium_scan_file:n \c_sys_jobname_str }
   \clist_map_inline:Nn \c_studium_levels_clist {
     \bool_gset_eq:cc {
       g__studium_ ##1 _start_bool
@@ -1639,10 +1835,11 @@
 %%%%%% Scan of the source %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Each file is read once, line by line as a string (braces and catcodes do not      %
-% matter). Only the lines containing "\stu", "\input", "\include" or "\subfile"     %
-% are examined: the part after an unescaped % is removed, the line is split at      %
-% every "\stu", and a piece starting with a level name not followed by a letter     %
-% marks that level as used (\stuchapterbox is not \stuchapter). The files given     %
+% matter). Only the lines containing "\part", "\chapter", "\section",             %
+% "\subsection", "\subsubsection", "\input", "\include" or "\subfile" are         %
+% examined: the part after an unescaped % is removed, the line is split at every    %
+% "\", and a piece starting with a level name not followed by a letter marks that  %
+% level as used (\chaptermark is not \chapter). The files given     %
 % to \input, \include and \subfile are read after the current one (a stream         %
 % reads one file at a time). No regular expression is used: they are about a        %
 % hundred times slower on long documents.                                           %
@@ -1655,7 +1852,15 @@
 \str_new:N \l__studium_scan_line_str
 \str_new:N \l__studium_scan_piece_str
 \bool_new:N \l__studium_scan_bool
-\str_const:Ne \c__studium_scan_stu_str { \c_backslash_str stu }
+\str_const:Ne \c__studium_scan_stu_str { \c_backslash_str }
+% The sectioning commands are the standard ones (0.8.2): \part, \chapter, ...
+\clist_const:Ne \c__studium_scan_levels_clist {
+  \c_backslash_str \tl_to_str:n { part } ,
+  \c_backslash_str \tl_to_str:n { chapter } ,
+  \c_backslash_str \tl_to_str:n { section } ,
+  \c_backslash_str \tl_to_str:n { subsection } ,
+  \c_backslash_str \tl_to_str:n { subsubsection }
+}
 \str_const:Ne \c__studium_scan_percent_str { \c_percent_str }
 \str_const:Nn \c__studium_scan_letters_str {
   abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
@@ -1692,8 +1897,12 @@
       \bool_set_true:N \l__studium_scan_bool \clist_map_break:
     }
   }
-  \exp_args:NNV \tl_if_in:NnT \l__studium_scan_line_str \c__studium_scan_stu_str {
-    \bool_set_true:N \l__studium_scan_bool
+  \bool_if:NF \l__studium_scan_bool {
+    \clist_map_inline:Nn \c__studium_scan_levels_clist {
+      \tl_if_in:NnT \l__studium_scan_line_str {##1} {
+        \bool_set_true:N \l__studium_scan_bool \clist_map_break:
+      }
+    }
   }
   \bool_if:NT \l__studium_scan_bool {
     \exp_args:NNV \tl_if_in:NnT \l__studium_scan_line_str \c__studium_scan_percent_str {
@@ -1934,7 +2143,7 @@
   } > {
     \__studium_toc_limit:
   } {
-    \addcontentsline { stutoc } { stu #1 } {#2}
+    \addcontentsline { toc } {#1} {#2}
   }
 }
 \cs_generate_variant:Nn \studium_add_to_toc:nn { e }
@@ -1942,23 +2151,26 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%% Page numbering %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \pagenumbering records the name of the style, so that the class can ask           %
-% which style is in use (the characters of \thepage are ambiguous: "i" is a         %
-% roman numeral and a letter). stualph: a, ..., z, aa, ab, ... (no limit).          %
+% \studium_if_pagenumbering:n {<style>}: is \thepage the one \pagenumbering         %
+% {<style>} sets (\csname @<style>\endcsname\c@page; LaTeX's initial                %
+% \arabic{page} counts as arabic)? \pagenumbering itself is not redefined           %
+% (0.8.2). stualph: a, ..., z, aa, ab, ... (no limit).                              %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\str_new:N \g__studium_pagenumbering_str
-\str_gset:Nn \g__studium_pagenumbering_str { arabic }
-\NewCommandCopy \__studium_pagenumbering:n \pagenumbering
-\RenewDocumentCommand \pagenumbering { m } {
-  \str_gset:Nn \g__studium_pagenumbering_str {#1}
-  \__studium_pagenumbering:n {#1}
-}
 \prg_new_conditional:Npnn \studium_if_pagenumbering:n #1 { p , T , F , TF } {
-  \str_if_eq:VnTF \g__studium_pagenumbering_str {#1} {
-    \prg_return_true:
-  } {
-    \prg_return_false:
-  }
+  \bool_lazy_or:nnTF
+    {
+      \str_if_eq_p:ee { \cs_replacement_spec:N \thepage }
+        { \tl_to_str:n { \csname @#1\endcsname \c@page } }
+    }
+    {
+      \bool_lazy_and_p:nn { \str_if_eq_p:nn {#1} { arabic } }
+        {
+          \str_if_eq_p:ee { \cs_replacement_spec:N \thepage }
+            { \tl_to_str:n { \arabic { page } } }
+        }
+    }
+    { \prg_return_true: }
+    { \prg_return_false: }
 }
 \cs_new:Npn \@stualph #1 { \int_to_alph:n {#1} }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

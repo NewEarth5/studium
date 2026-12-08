@@ -69,6 +69,10 @@
      * "\kern 0.0" in box dumps;
      * \SHOWFILE output: older regression-test.tex writes "(file) line^^M",
        newer "(file)" then "line[nl]": the older form is converted;
+     * marks in box dumps (\__mark_value:nn, legacy \mark, the penalty
+       after a mark, \prg_do_nothing: for an empty mark);
+     * lineno's "\write1{\def\@LN@column{1}}" and glue of a few sp;
+     * package versions after a normalised date ("1.9" -> "v...");
      * "(LaTeX)" continuation lines of LaTeX's errors and the wrapped help
        text of key errors ("The key '...' ... is not" / "one of these.")
        are joined to the line before.
@@ -233,6 +237,7 @@ function mytests_prepare_log(content, engine)
   local out = {}
   local started = false       -- after START-TEST-LOG
   local in_runsystem = false  -- inside a (possibly wrapped) runsystem line
+  local runsystem_text, runsystem_lines = "", 0
   local pending_close = 0     -- ")" still to drop for removed "(file" opens
   local info = nil            -- name of the info message being dropped
   local preamble_errors = {}  -- "! ..." lines logged before START-TEST-LOG
@@ -271,8 +276,16 @@ function mytests_prepare_log(content, engine)
     end
     if started then
       if in_runsystem or line:match("^runsystem%(") then
-        -- runsystem(<command>)...executed. / ...disabled. / ...failed.
-        in_runsystem = not line:match("%)%.%.%.%a+%.?$")
+        -- runsystem(<command>)...executed. / ...disabled. / ...failed.,
+        -- possibly wrapped (MiKTeX's LuaTeX, also inside "executed": a
+        -- line ending with ")...exe" does not end the command).  At most
+        -- 20 lines.
+        runsystem_text = in_runsystem and (runsystem_text .. line) or line
+        runsystem_lines = in_runsystem and (runsystem_lines + 1) or 1
+        in_runsystem = runsystem_lines < 20
+          and not (runsystem_text:match("%)%.%.%.executed%.$")
+                   or runsystem_text:match("%)%.%.%.disabled%.$")
+                   or runsystem_text:match("%)%.%.%.failed%.$"))
         keep = false
       elseif line:match("^\\[^%s=]+=\\%a+%d*$") then
         -- register allocation, e.g. "\pydata@fh@0=\write4"
@@ -336,6 +349,30 @@ function mytests_finish_lines(lines)
       or line == ")"
       or line:match("^%.+\\kern %-?0%.0$") then
       keep = false
+    end
+    -- Marks in box dumps: LaTeX 2025 and later write the value of a mark
+    -- class as \__mark_value:nn {<n>}{<text>}, no legacy \mark and a
+    -- penalty between two marks; older versions \prg_do_nothing: for an
+    -- empty value.
+    if keep then
+      line = line:gsub("^(%.+\\marks%d+){\\__mark_value:nn {%d+}{(.*)}}$", "%1{%2}")
+      line = line:gsub("^(%.+\\marks%d+){\\prg_do_nothing: ?}$", "%1{}")
+      if line:match("^%.+\\mark{") then keep = false end
+      if line:match("^%.+\\penalty 10000$") and #out > 0
+         and out[#out]:match("^%.+\\marks%d+{") then
+        keep = false
+      end
+    end
+    -- lineno (recent versions) writes its column at the top of every page;
+    -- recent LaTeX leaves a glue of a few sp at the end of some paragraphs.
+    if keep and (line:match("^%.+\\write%-?%d*{\\def\\@LN@column{%d+}}$")
+                 or line:match("^%.+\\glue %-?0%.0000%d$")) then
+      keep = false
+    end
+    -- Versions after a normalised date: older l3build (TeX Live 2023) keeps
+    -- them ("File: x.sty ....-..-.. 1.9"), newer writes "v...".
+    if keep then
+      line = line:gsub("^(File: %S+ %.%.%.%.%-%.%.%-%.%. )v?%d+%.%d+[%w%.]*", "%1v...")
     end
     if keep and line:match("%^%^M$") then
       local file, rest = line:match("^(%([^%s%(%)]+%)) (.*)$")

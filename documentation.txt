@@ -22,7 +22,7 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     - Labels and other settings are given as keys in the first optional           %
-%       argument: \stusection[label=method]{Method}. No command has a mandatory     %
+%       argument: \section[label=method]{Method}. No command has a mandatory        %
 %       label, and an empty mandatory argument never means "nothing".               %
 %     - An optional argument may sit between two mandatory ones, as in LaTeX        %
 %       (\stufigure{<file>}[<short>]{<caption>}).                                   %
@@ -42,6 +42,14 @@
 %   ------------                                                                    %
 %     \usepackage{studium} loads every module; modules={<list>} loads only some:    %
 %       \usepackage[modules={figure, math}]{studium}                                %
+%     bibliography=false (since 0.8.2, package and class, only when loading):       %
+%     no bibliography, so the module bib (biblatex, csquotes) is not loaded,        %
+%     even with modules=all; \stubibliography is then an error.                     %
+%     figure={svg=auto|true|false} (since 0.8.2, only when loading): the svg        %
+%     package (.svg images) only when wanted: true always, false never              %
+%     (an .svg image is an error), auto (default) when the previous compile         %
+%     included an .svg image (a line in the .aux file); the first compile that      %
+%     meets one shows a placeholder and asks for a rerun (latexmk does it).         %
 %     A module marked ! is left out (since 0.8.0): modules={!chem, !bib} loads      %
 %     every module but chem and bib. The items are read in order; a list that       %
 %     starts with ! starts from all; modules={floats, math, !table} loads figure    %
@@ -55,18 +63,20 @@
 %       caption, float (placement H), subcaption.                                   %
 %     - studium-floats: figure + table.                                             %
 %     - studium-figure: \stuinclude, \stufigure, stusubfig, \stusubfigure;          %
-%       adjustbox, graphicx, svg.                                                   %
+%       adjustbox, graphicx, svg (only for .svg images, figure={svg=}).             %
 %     - studium-table: stutable, stusubtab, stusubtable; multirow, tabularx.        %
 %     - studium-code: \stuincludeprogram, \stuprogram, stupseudocode;               %
-%       tcolorbox (minted).                                                         %
-%     - studium-math: stuequation; amsmath, bbm, upgreek.                           %
+%       tcolorbox (minted or listings).                                             %
+%     - studium-math: stuequation; amsmath.                                         %
 %     - studium-refs: \sturef, \stuseeref; zref-clever, zref-xr.                    %
 %     - studium-bib: bibliography categories; biblatex, csquotes.                   %
 %     - studium-units: values and units; siunitx.                                   %
 %     - studium-chem: mhchem.                                                       %
 %     - studium-columns, -data, -theorem, -glossary, -callout, -check, -title,      %
 %       -contrib: empty for now (filled in 0.8.5 to 0.8.8).                         %
-%     studium.sty also loads geometry and enumitem (page layout). The options       %
+%     studium.sty also loads enumitem, and geometry only with the key               %
+%     geometry={...} (since 0.8.2: page layout and link colours are the class's;    %
+%     the package alone keeps hyperref's own look). The options                     %
 %     go to the first module loaded (studium.sty or a leaf); a module loaded        %
 %     later warns and ignores its options (use \stusetup). A command of a           %
 %     module that is not loaded is an error naming the module.                      %
@@ -75,18 +85,19 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Every package loaded by studium has a package (and class) option with its     %
-%     name: adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,  %
+%     name: adjustbox, amsmath, babel, biblatex, bookmark, caption, csquotes,       %
 %     enumitem, float, fontenc, geometry, graphicx, hyperref, mhchem, minted,       %
-%     multirow, siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl,       %
+%     multirow, siunitx, subcaption, svg, tabularx, tcolorbox, xurl,                %
 %     xcolor, zref-clever.                                                          %
 %       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}     %
 %       \documentclass[geometry={margin=2cm}]{studium-report}                       %
 %     The options of a package, from the weakest to the strongest:                  %
-%       - the defaults of studium (hyperref: black coloured links; geometry:        %
-%         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
+%       - the defaults of studium (biblatex: backend=biber, style=numeric;          %
 %         caption: format=plain, labelfont=bf, justification=justified;             %
 %         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
-%         skins, minted; mhchem: version=4; zref-clever: nameinlink;                %
+%         minted or listings (the engine); mhchem: version=4; svg:                  %
+%         inkscapeversion=1 (no                                                     %
+%         'inkscape -V' at every compile); zref-clever: nameinlink;                 %
 %         minted and zref-clever take no load-time options: their key goes          %
 %         to \setminted or \zcsetup);                                               %
 %       - the options passed with \PassOptionsToPackage{...}{<package>} before;     %
@@ -110,9 +121,13 @@
 %     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
 %     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
 %     minted (\setminted), tcolorbox (\tcbset), enumitem (\setlist), graphicx       %
-%     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes          %
+%     (\setkeys{Gin}), svg (\svgsetup), mhchem (\mhchemoptions), csquotes           %
 %     (\ExecuteQuoteOptions), bookmark (\bookmarksetup), siunitx (\sisetup).        %
 %     lang and the other packages can only be set when loading (error).             %
+%     lang (since 0.8.2): without it, a language given as a class option            %
+%     (\documentclass[french]{article}) is used instead of british; when            %
+%     babel or polyglossia is loaded before studium, studium does not load          %
+%     babel and lang is ignored (warning).                                          %
 %     With <setting> (since 0.8.0), the keys are those of that setting:             %
 %     \stusetup[position]{figure=h, table=b} = \stusetup{position={figure=h,        %
 %     table=b}}.                                                                    %
@@ -125,7 +140,9 @@
 %     - floats={position=} (figures and tables)                                     %
 %     - code={position=<p> or {program=, pseudocode=}, size={...}, path=<code       %
 %       folder>}                                                                    %
-%     - bib={path=<file.bib>}                                                       %
+%     - bib={path=<folders and files>, style=<biblatex style>}: a folder loads      %
+%       every .bib file in it (default sources/), path empty = none                 %
+%       (\addbibresource left to you); style only when loading (0.8.2)              %
 %     - units={system=} (units=<system> is short for it)                            %
 %     - ref={name=full|abbrev, capitalise=true|false|start, where=auto|none}        %
 %       (since 0.8.1): the names written by \sturef: "Figure 3" or "Fig. 3";        %
@@ -209,8 +226,8 @@
 %       keeps its previous value, a float uses LaTeX's default placement).          %
 %     - \stusubfigure and stusubtable outside a float (stusubfig, stusubtab, figure,    %
 %       table, ...) are an error and are left out.                                  %
-%     - The first \printbibliography (or \stubibliography) warns when the file of  %
-%       paths={sources=...} does not exist.                                         %
+%     - The first \printbibliography (or \stubibliography) warns when a .bib        %
+%       file named in paths={sources=...} does not exist (folders: not checked).    %
 %     - studium-report: sectioning accepts break or nobreak, text={fontsize=...} 10pt,    %
 %       11pt or 12pt, text={fontfamily=...} a known family (otherwise an error and  %
 %       cmr).                                                                       %
@@ -255,7 +272,8 @@
 %   ------------                                                                    %
 %     modules={<list>} (since 0.8.0): the modules of studium, as for the package    %
 %     (default all); the class always adds figure (title page images) and bib       %
-%     (\stubibliography). The class options (module settings included) reach        %
+%     (\stubibliography, unless bibliography=false). The class options (module      %
+%     settings included) reach                                                      %
 %     studium once, through the class.                                              %
 %                                                                                   %
 %     layout={...}:                                                                 %
@@ -268,6 +286,15 @@
 %         as the setspace package; a length is the distance between lines);         %
 %       - mode=print: two-sided, black links; mode=screen: one-sided,               %
 %         coloured links. sides=, geometry={...} and hyperref={...} win.            %
+%         Without mode=: one-sided, black links. The class gives the paper,         %
+%         the margins (2.5cm) and the link colours (since 0.8.2).                   %
+%     chapter-style=classic|bar|number|minimal (since 0.8.2): the chapter           %
+%     headings: classic (default) number and title on one line; bar, the same       %
+%     with a rule under them; number, a large number above the title;               %
+%     minimal, smaller, with less space.                                            %
+%     annex={newpage=true|false} (since 0.8.2): every annex starts a new page       %
+%     (default true; false needs pagenumbering={annex=continue|alph}).              %
+%                                                                                   %
 %     pagenumbering={...}:                                                          %
 %       - front=roman (default): the title page is i (not printed), then            %
 %         the abstract and the lists ii, iii, ...;                                  %
@@ -289,14 +316,18 @@
 %     The starred form does not add a line in the table of contents.                %
 %     The first introduction has the label 'intro' (\sturef{intro}).                %
 %                                                                                   %
-% \stupart[<keys>]{<title>}                                                         %
-% \stuchapter[<keys>]{<title>}                                                      %
-% \stusection[<keys>]{<title>}                                                      %
-% \stusubsection[<keys>]{<title>}                                                   %
-% \stusubsubsection[<keys>]{<title>}                                                %
+% \part[<keys>]{<title>}                                                            %
+% \chapter[<keys>]{<title>}                                                         %
+% \section[<keys>]{<title>}                                                         %
+% \subsection[<keys>]{<title>}                                                      %
+% \subsubsection[<keys>]{<title>}                                                   %
 %   Description:                                                                    %
 %   ------------                                                                    %
-%     Creates a sectioning title and adds a line in the table of contents.          %
+%     Creates a sectioning title and adds a line in the table of contents           %
+%     (LaTeX's .toc file, so the PDF bookmarks follow). Since 0.8.2 the standard    %
+%     commands are studium's (\stupart, \stuchapter, ... are removed). The highest  %
+%     level used is read from the .aux file, or from the source on the first run;   %
+%     class option structure=part|chapter|section gives it instead (default auto).  %
 %     Parts and chapters start on a new page (class option 'sectioning').           %
 %   Parameters:                                                                     %
 %   -----------                                                                     %
@@ -305,18 +336,33 @@
 %                        level: part:, chap:, sec:, subsec:, subsubsec:             %
 %                        (ann:<prefix> inside stuannex).                            %
 %       - number=<n>: sets the number of this title (the next ones follow).         %
-%       - short=<text>: text used in the table of contents.                         %
-%       - name=<word> (\stupart only): replaces the word "Part".                    %
+%       - toc=<text> (or short=<text>): text used in the table of contents and      %
+%         the page headers. An optional argument without = is that text, as in      %
+%         LaTeX: \section[Short]{Long title}.                                       %
+%       - name=<word> (\part only): replaces the word "Part".                       %
 %     - <title>: text containing the title.                                         %
 %                                                                                   %
-% \stupart*{<title>}                                                                %
-% \stuchapter*{<title>}                                                             %
-% \stusection*{<title>}                                                             %
-% \stusubsection*{<title>}                                                          %
-% \stusubsubsection*{<title>}                                                       %
+% \part*{<title>}                                                                   %
+% \chapter*{<title>}                                                                %
+% \section*{<title>}                                                                %
+% \subsection*{<title>}                                                             %
+% \subsubsection*{<title>}                                                          %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates an unnumbered title that is not in the table of contents.             %
+%                                                                                   %
+% \frontmatter                                                                      %
+% \mainmatter                                                                       %
+% \backmatter                                                                       %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     (since 0.8.2, the names of the book class) In the front matter and the        %
+%     back matter, the headings are not numbered but are in the table of            %
+%     contents (\sturef on their label writes their title). The front matter        %
+%     keeps its page numbers until \mainmatter; \backmatter ends the annexes        %
+%     and continues the page numbers of the main matter. Without them: the          %
+%     abstract and the lists are front matter, the first heading starts the         %
+%     main matter.                                                                  %
 %                                                                                   %
 % \begin{stuannex}                                                                  %
 % \end{stuannex}                                                                    %
@@ -331,25 +377,28 @@
 %       - annex={part=..., chapter=..., section=..., subsection=...,                %
 %         subsubsection=...}: those levels only;                                    %
 %       - a level not given breaks as in the main matter.                           %
-%     The highest level of an annex always starts a new page.                      %
+%     The highest level of an annex starts a new page, unless class option          %
+%     annex={newpage=false} (needs pagenumbering={annex=continue} or {annex=alph}). %
+%     \appendix (0.8.2): the rest of the document (until \backmatter) is annexes,   %
+%     as in the standard classes; the letters continue those of stuannex.           %
 %                                                                                   %
-% \stutableofcontents                                                               %
-% \stulistoffigures                                                                 %
-% \stulistoftables                                                                  %
-% \stulistofprograms                                                                %
-% \stulistofequations                                                               %
+% \tableofcontents                                                                  %
+% \listoffigures                                                                    %
+% \listoftables                                                                     %
+% \listofprograms                                                                   %
+% \listofequations                                                                  %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Creates the table of contents or a list on a new blank page, with a line      %
-%     in the table of contents. The starred forms (\stutableofcontents*, ...)       %
+%     in the table of contents. The starred forms (\tableofcontents*, ...)          %
 %     do not add that line.                                                         %
 %     Their labels are fixed: 'toc', 'lof', 'lot', 'lop' and 'loe' (the first       %
 %     one of each kind). \sturef{lof} writes "List of Figures".                     %
 %     Since 0.8.1 figures and tables use LaTeX's counters (figure, table) and       %
 %     files (.lof, .lot, in the format of \caption): a figure with \caption is      %
-%     numbered with them and listed by \stulistoffigures (studium look);            %
-%     \listoffigures also works (look of the class). Programs and equations         %
-%     use .lop and .loe.                                                            %
+%     numbered with them and listed by \listoffigures (studium look). Programs      %
+%     and equations use .lop and .loe. Since 0.8.2 these are the standard names     %
+%     (\stutableofcontents, \stulistoffigures, ... are removed).                    %
 %                                                                                   %
 % \stubibliography                                                                  %
 % \stubibliography*                                                                 %
@@ -553,7 +602,14 @@
 %                             'numwidth=' (a size, or 'auto'), 'width=' (a size:    %
 %                             the width of the listing, centred; by default the     %
 %                             width of the line), 'base=' (see "Sizes"), or         %
-%                             'minted={<minted options>}'.                          %
+%                             'minted={<minted options>}' (engine minted),          %
+%                             'listings={<listings options>}' (engine listings,     %
+%                             since 0.8.2).                                         %
+%     The engine is chosen when loading with code={engine=minted|listings|auto}     %
+%     (since 0.8.2): auto (default) uses minted when it can run (full shell         %
+%     escape, or the restricted one with minted 3), otherwise listings with a       %
+%     warning (engine=listings silences it). The boxes are plain tcolorbox          %
+%     boxes (no skins/TikZ).                                                        %
 %     - <file>: name of the file with the extension (.c, .py, .java, ...).          %
 %               File must be located in the folder set by the class option          %
 %               'code'.                                                             %

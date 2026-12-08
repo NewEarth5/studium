@@ -7,30 +7,30 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stupart[label=m1]{Main one}
-\stuchapter[label=mc]{Main chapter}
-\stupart[label=m2]{Main two}
-\stuchapter{Main two chapter}
+\SHOWLIST{toc}
+\tableofcontents
+\part[label=m1]{Main one}
+\chapter[label=mc]{Main chapter}
+\part[label=m2]{Main two}
+\chapter{Main two chapter}
 \SHOWCOUNTERS
 \begin{stuannex}
 \SHOWFLAGS
-\stupart[label=a1]{First annex}
+\part[label=a1]{First annex}
 \SHOWCOUNTERS
 \SHOWTHE
-\stuchapter[label=ac]{Annex chapter}
-\stusection[label=as]{Annex section}
+\chapter[label=ac]{Annex chapter}
+\section[label=as]{Annex section}
 \stufigure{wide.png}{Figure in an annex.}
-\stupart[label=a2]{Second annex}
+\part[label=a2]{Second annex}
 \SHOWTHE
 \end{stuannex}
 \SHOWFLAGS
 \SHOWCOUNTERS
-\stupart[label=m3]{Back in the main matter}
+\part[label=m3]{Back in the main matter}
 \SHOWTHE
 \begin{stuannex}
-\stupart[label=a3]{Third annex}
+\part[label=a3]{Third annex}
 \SHOWTHE
 \end{stuannex}
 \SHOWREF{part:m1}\SHOWREF{chap:mc}\SHOWREF{part:m2}\SHOWREF{part:m3}

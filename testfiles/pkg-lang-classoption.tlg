@@ -1,0 +1,16 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Language and words
+============================================================
+language=french
+NAMES-1: contents=[Table des mati\`eres] lof=[Liste des figures] lot=[Liste des tables] bib=[Bibliographie] abstract=[R\'esum\'e] chapter=[Chapitre] part=[Partie] figure=[Figure] table=[Table]
+NAMES-2: equation=[^^c3^^89quation] acyear=[Ann^^c3^^a9e acad^^c3^^a9mique] books=[Livres] articles=[Articles] collections=[Collections] manuals=[Manuels] theses=[Th^^c3^^a8ses] references=[R^^c3^^a9f^^c3^^a9rences] reports=[Rapports] websites=[Sites Web] patents=[Brevets]
+NAMES-3: program=[Programme] lop=[Liste des programmes] loe=[Liste d'^^c3^^a9quations] introduction=[Introduction] section=[Section] subsection=[Sous-section] subsubsection=[Sous-sous-section] annex=[Annexe] see=[voir]
+NAMES-4: professor=[Professeur|Professeure|Professeurs|Professeures] assistant=[Assistant|Assistante|Assistants|Assistantes] author=[Auteur|Autrice|Auteurs|Autrices]
+============================================================
+(pkg-lang-classoption.aux)
+LaTeX Warning: There were undefined references.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                pkg-lang-classoption
+(biblatex)                and rerun LaTeX afterwards.

@@ -4,12 +4,12 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\SHOWLIST{stutoc}
-\stutableofcontents
-\stusection[label=m]{Main}
+\SHOWLIST{toc}
+\tableofcontents
+\section[label=m]{Main}
 \begin{stuannex}
-\stusection[label=a1]{Annex one}
-\stusubsection[label=asub]{Annex sub}
+\section[label=a1]{Annex one}
+\subsection[label=asub]{Annex sub}
 \SHOWTHE
 \end{stuannex}
 \SHOWREF{sec:m}\SHOWREF{ann:sec:a1}\SHOWREF{ann:subsec:asub}

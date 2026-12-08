@@ -1,22 +1,23 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-bib-parts.stutoc (start) ---------
-(cls-bib-parts.stutoc)
-\contentsline {stupart}{Contents}{i}{stucontents}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Part 1}\hspace {1em}Part}{1}{stupart.1}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{1.1}\hspace {1em}Chapter}{2}{stuchapter.1.1}%[nl]
-\contentsline {stupart}{Bibliography}{3}{Bibliography}%[nl]
-\contentsline {stuchapter}{Articles}{4}{Articles}%[nl]
-\contentsline {stuchapter}{Books}{5}{Books}%[nl]
-\contentsline {stuchapter}{Collections}{6}{Collections}%[nl]
-\contentsline {stuchapter}{Manuals}{7}{Manuals}%[nl]
-\contentsline {stuchapter}{Theses}{8}{Theses}%[nl]
-\contentsline {stuchapter}{References}{9}{References}%[nl]
-\contentsline {stuchapter}{Reports}{10}{Reports}%[nl]
-\contentsline {stuchapter}{Websites}{11}{Websites}%[nl]
-\contentsline {stuchapter}{Patents}{12}{Patents}%[nl]
--------- cls-bib-parts.stutoc (end) -----------
-(cls-bib-parts.stutoc
+-------- cls-bib-parts.toc (start) ---------
+(cls-bib-parts.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {part}{Contents}{i}{stucontents}%[nl]
+\contentsline {part}{\numberline {Part 1}Part}{1}{stupart.1}%[nl]
+\contentsline {chapter}{\numberline {1.1}Chapter}{2}{stuchapter.1.1}%[nl]
+\contentsline {part}{Bibliography}{3}{Bibliography}%[nl]
+\contentsline {chapter}{Articles}{4}{Articles}%[nl]
+\contentsline {chapter}{Books}{5}{Books}%[nl]
+\contentsline {chapter}{Collections}{6}{Collections}%[nl]
+\contentsline {chapter}{Manuals}{7}{Manuals}%[nl]
+\contentsline {chapter}{Theses}{8}{Theses}%[nl]
+\contentsline {chapter}{References}{9}{References}%[nl]
+\contentsline {chapter}{Reports}{10}{Reports}%[nl]
+\contentsline {chapter}{Websites}{11}{Websites}%[nl]
+\contentsline {chapter}{Patents}{12}{Patents}%[nl]
+-------- cls-bib-parts.toc (end) -----------
+(cls-bib-parts.toc
 [1
 ] [1
 ]

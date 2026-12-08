@@ -1,23 +1,24 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-structure-parts.stutoc (start) ---------
-(cls-structure-parts.stutoc)
-\contentsline {stupart}{Contents}{i}{stucontents}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Part 1}\hspace {1em}First part}{1}{stupart.1}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{1.1}\hspace {1em}First chapter}{2}{stuchapter.1.1}%[nl]
-\contentsline {stusection}{\stusectionbox [l]{1.1.1}\hspace {1em}First section}{2}{stusection.1.1.1}%[nl]
-\contentsline {stusubsection}{\stusubsectionbox [l]{1.1.1.1}\hspace {1em}First subsection}{2}{stusubsection.1.1.1.1}%[nl]
-\contentsline {stusubsubsection}{\stusubsubsectionbox [l]{1.1.1.1.1}\hspace {1em}First subsubsection}{2}{stusubsubsection.1.1.1.1.1}%[nl]
-\contentsline {stusubsubsection}{\stusubsubsectionbox [l]{1.1.1.1.2}\hspace {1em}Second subsubsection}{2}{stusubsubsection.1.1.1.1.2}%[nl]
-\contentsline {stusubsection}{\stusubsectionbox [l]{1.1.1.2}\hspace {1em}Second subsection}{2}{stusubsection.1.1.1.2}%[nl]
-\contentsline {stusection}{\stusectionbox [l]{1.1.2}\hspace {1em}Second section}{2}{stusection.1.1.2}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{1.2}\hspace {1em}Second chapter}{3}{stuchapter.1.2}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{1.7}\hspace {1em}Forced number}{4}{stuchapter.1.7}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Book 2}\hspace {1em}Second part}{6}{stupart.2}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{2.1}\hspace {1em}Chapter of the second part}{7}{stuchapter.2.1}%[nl]
-\contentsline {stupart}{\stupartbox [l]{Part 5}\hspace {1em}Forced part number}{9}{stupart.5}%[nl]
--------- cls-structure-parts.stutoc (end) -----------
-(cls-structure-parts.stutoc
+-------- cls-structure-parts.toc (start) ---------
+(cls-structure-parts.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {part}{Contents}{i}{stucontents}%[nl]
+\contentsline {part}{\numberline {Part 1}First part}{1}{stupart.1}%[nl]
+\contentsline {chapter}{\numberline {1.1}First chapter}{2}{stuchapter.1.1}%[nl]
+\contentsline {section}{\numberline {1.1.1}First section}{2}{stusection.1.1.1}%[nl]
+\contentsline {subsection}{\numberline {1.1.1.1}First subsection}{2}{stusubsection.1.1.1.1}%[nl]
+\contentsline {subsubsection}{\numberline {1.1.1.1.1}First subsubsection}{2}{stusubsubsection.1.1.1.1.1}%[nl]
+\contentsline {subsubsection}{\numberline {1.1.1.1.2}Second subsubsection}{2}{stusubsubsection.1.1.1.1.2}%[nl]
+\contentsline {subsection}{\numberline {1.1.1.2}Second subsection}{2}{stusubsection.1.1.1.2}%[nl]
+\contentsline {section}{\numberline {1.1.2}Second section}{2}{stusection.1.1.2}%[nl]
+\contentsline {chapter}{\numberline {1.2}Second chapter}{3}{stuchapter.1.2}%[nl]
+\contentsline {chapter}{\numberline {1.7}Forced number}{4}{stuchapter.1.7}%[nl]
+\contentsline {part}{\numberline {Book 2}Second part}{6}{stupart.2}%[nl]
+\contentsline {chapter}{\numberline {2.1}Chapter of the second part}{7}{stuchapter.2.1}%[nl]
+\contentsline {part}{\numberline {Part 5}Forced part number}{9}{stupart.5}%[nl]
+-------- cls-structure-parts.toc (end) -----------
+(cls-structure-parts.toc
 [1
 ] [1
 ]
@@ -28,26 +29,14 @@ File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.2] subsubsection=[1.1.1.2.0] figure=[1.1] subfigure=[1.1] table=[1.0] program=[1.0] equation=[1.0]
 [2
-pdfTeX warning (ext4): destination with the same identifier (name{stusubsubsection.1.1.1.1.1}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l. ...
-pdfTeX warning (ext4): destination with the same identifier (name{stusection.1.1.2}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l. ...
-                                           <./images/wide.png (PNG copy)>]
+ <./images/wide.png (PNG copy)>]
 THE: part=[1] chapter=[1.2] section=[1.2.0] subsection=[1.2.0.0] subsubsection=[1.2.0.0.0] figure=[1.1] subfigure=[1.1] table=[1.0] program=[1.0] equation=[1.0]
-<images/tall.png, id=56, 100.375pt x 401.5pt>
+<images/tall.png, id=66, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
 [3
  <./images/tall.png (PNG copy)>] [4
 ]
-pdfTeX warning (ext4): destination with the same identifier (name{stuchapter.1.7}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l. ...
 [5
 ]
 [6
@@ -55,10 +44,6 @@ l. ...
 THE: part=[2] chapter=[2.1] section=[2.1.0] subsection=[2.1.0.0] subsubsection=[2.1.0.0.0] figure=[2.0] subfigure=[2.0] table=[2.0] program=[2.0] equation=[2.0]
 [7
 ]
-pdfTeX warning (ext4): destination with the same identifier (name{stupart.2}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l. ...
 [8
 ]
 FLAGS: part=T, chapter=T, section=T, subsection=T, subsubsection=T, annex=F, bib=F, highest=stupart

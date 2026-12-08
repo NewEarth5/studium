@@ -1,0 +1,33 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Packages
+============================================================
+biblatex: not loaded
+csquotes: not loaded
+studium-bib: not loaded
+============================================================
+============================================================
+TEST 2: \stubibliography 
+============================================================
+studium issue (error, page 1): studium/bibliography-off
+! Package studium Error: \stubibliography needs a bibliography: remove bibliography=false (and keep the module bib).
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 3: Not after loading
+============================================================
+studium issue (error, page 1): studium/option-load-only: bibliography
+! Package studium Error: The option 'bibliography' can only be given when studium is loaded: 'true' is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================

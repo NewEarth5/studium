@@ -1,0 +1,19 @@
+% cls-annex-newpage-ignored: annex={newpage=false} with the default
+% per-annex page numbers: warning, every annex still starts a new page.
+\input{regression-test}
+\documentclass[annex={newpage=false}]{studium-report}
+\input{mytest-helpers}
+% Only the warning, given at the start of \begin{document}, is logged.
+\AddToHook{begindocument/before}[test]{\OMIT}
+\START
+\begin{document}
+\TIMO
+\section{Main}
+Text.
+\appendix
+\section[label=a1]{Annex one}
+Text.
+\section[label=a2]{Annex two}
+Text.
+\SHOWREF{ann:sec:a1}\SHOWREF{ann:sec:a2}
+\end{document}

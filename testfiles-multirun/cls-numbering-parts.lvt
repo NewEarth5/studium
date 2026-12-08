@@ -6,24 +6,24 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stupart{One}
-\stuchapter{One A}
+\part{One}
+\chapter{One A}
 \stufigure{wide.png}{Figure one.}
 \begin{stutable}[label=t1]{c}{Table one.}
   a \\
 \end{stutable}
-\stuchapter{One B}
+\chapter{One B}
 \stufigure{tall.png}{Figure two of part one.}
 \begin{stuequation}[label=e1, name=Equation]
   a = b
 \end{stuequation}
 \SHOWTHE
-\stupart{Two}
-\stuchapter{Two A}
-\stusection{Section}
+\part{Two}
+\chapter{Two A}
+\section{Section}
 \stufigure{square.jpg}{First figure of part two.}
-\stuchapter[number=7]{Forced}
-\stusection{Section of the forced chapter}
+\chapter[number=7]{Forced}
+\section{Section of the forced chapter}
 \SHOWTHE
 \SHOWCOUNTERS
 \SHOWREF{fig:wide}\SHOWREF{tab:t1}\SHOWREF{fig:tall}\SHOWREF{eq:e1}

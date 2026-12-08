@@ -1,0 +1,13 @@
+% pkg-lang-classoption: without lang=, a language given as class option is
+% babel's language (0.8.2): studium passes no language to babel.
+\input{regression-test}
+\documentclass[a4paper, french]{report}
+\usepackage{studium}
+\input{mytest-helpers}
+\begin{document}
+\START
+\TEST{Language and words}{%
+  \TYPE{language=\languagename}%
+  \SHOWNAMES
+}
+\end{document}

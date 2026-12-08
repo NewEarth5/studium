@@ -9,6 +9,227 @@ Sections: **Added** (new features), **Changed** (different behaviour on
 purpose), **Fixed** (bugs), **Removed**, **Known issues** (found, not fixed
 yet, with the version that should address them).
 
+## [0.8.2] - 2026-12-09
+
+Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` started
+from `v0.8.1` before 0.8.1 was complete; 0.8.1 was finished on its branch and
+merged in, and its section is removed from `ROADMAP.md`.
+
+Same date and version (2026/12/09 V0.8.2) in every package, the class and
+the manual.
+
+### Tests: logs on recent LaTeX (MiKTeX)
+
+- `l3build-normalise.lua` (point 8): marks in box dumps (LaTeX 2025 writes
+  `\__mark_value:nn`, no legacy `\mark`, a penalty between marks; older
+  versions `\prg_do_nothing:` for an empty mark), lineno's
+  `\def\@LN@column` writes, glue of a few sp, package versions kept by
+  older l3build (`1.9` -> `v...`). A `runsystem(...)` line wrapped inside
+  "executed" (MiKTeX's LuaTeX) no longer leaves `xecuted.` in the log.
+- `compat-fancyhdr`: the section is on the page after the chapter. On the
+  chapter's page, recent LaTeX gives `\rightmark` the chapter's empty right
+  mark (the first one on the page), as for report.cls.
+- `pkg-hooks`: the equation test starts a new page (the page break depended
+  on the LaTeX version).
+- `pkg-code-engine`: checks that tcolorbox's skins library is not loaded,
+  not TikZ (recent tcolorbox versions load TikZ themselves).
+
+### Standard sectioning commands (roadmap 0.8.2, first part)
+
+- `\part`, `\chapter`, `\section`, `\subsection`, `\subsubsection` are
+  studium's: `\stupart`, `\stuchapter`, ... are removed. Same keys as
+  before (`label=`, `number=`, `short=`, `name=` for parts) plus `toc=` (the
+  same as `short=`); an optional argument without `=` is the short title, as
+  in LaTeX (`\section[Short]{Long}`).
+- The TOC is LaTeX's `.toc` file: lines `\contentsline{<level>}{\numberline
+  {<number>}<title>}`, typeset by `\l@part`, `\l@chapter`, ... in the look
+  of studium (the number box `\stu<level>box`). hyperref makes the PDF
+  bookmarks from them. The `.stutoc` file is gone.
+- `\tableofcontents`, `\listoffigures`, `\listoftables`, `\listofprograms`,
+  `\listofequations` replace `\stutableofcontents`, `\stulistoffigures`, ...
+  (same starred forms and fixed labels).
+- The headings below chapter use LaTeX's `\@startsection` (starred: studium
+  keeps its counters, TOC lines and marks): LaTeX's spacing and page-break
+  penalties. A heading with less than five lines of room left goes to the
+  next page.
+- `\thechapter`, `\thesection`, ... are studium's numbers, and LaTeX's
+  counters follow studium's (`\value{chapter}`); a `\label` after a
+  numbered heading gets its number.
+- New class option `structure=auto|part|chapter|section`: the highest level
+  (numbering from it) without reading the source.
+- The source scan (first run without `.aux`) looks for `\part`, `\chapter`,
+  ... and only runs with the class (`\g_studium_sectioning_bool`): a
+  document with the package alone keeps its own `\section` numbering.
+- Fix: the warning `code-engine-listings` now names the reason (the
+  argument was not expanded).
+- Tests: every `\stu<level>` and `\stulistof...` renamed; `\SHOWLIST{toc}`
+  shows the `.toc` file; `cls-rendering-headings` and `cls-rendering-floats`
+  have new box dumps (the headings are built differently).
+
+### Front/back matter, `\appendix`, chapter styles (roadmap 0.8.2, sectioning done)
+
+- `\frontmatter`, `\mainmatter`, `\backmatter` (names of the book class):
+  headings of the front and back matter are not numbered but are in the
+  TOC (starred anchor `stu<level>*.<n>`); a label on them refers to their
+  title. The front matter keeps its page numbering until `\mainmatter`;
+  `\backmatter` ends the annexes and continues the main page numbers.
+  Documents without them are unchanged (automatic switch as before).
+- `\appendix`: the rest of the document is annexes, as the environment
+  `stuannex` without an end; the letters continue those of the `stuannex`
+  environments before it.
+- New class option `annex={newpage=true|false}` (default `true`): whether
+  every annex starts a new page. With the per-annex page numbers (A-1,
+  B-1, the default) `false` is ignored with the warning
+  `annex-newpage-ignored` (a page cannot carry two letters).
+- New class option `chapter-style=classic|bar|number|minimal` (default
+  `classic`, the look so far).
+- The marks of the headings go through `\chaptermark`, `\sectionmark`,
+  `\subsectionmark` (number in `\l_studium_mark_number_tl`): a document can
+  redefine them. fancyhdr's own definitions (made when it loads) are
+  replaced by the class's just after it, so the look does not change.
+- Tests: `cls-matter`, `cls-annex-newpage`, `cls-annex-newpage-ignored`,
+  `cls-chapter-style` (multirun); `cls-doc-interface` lists the new
+  commands and keys.
+
+### Page layout and link look moved to the class (roadmap 0.8.2)
+
+- `studium.sty` no longer loads geometry by itself: only when the key
+  `geometry={...}` is given (the class always gives it). The package has no
+  geometry default any more (was `a4paper, margin=2.5cm`): the class gives
+  the paper (`layout={paper=...}`) and `margin=2.5cm` (before
+  `layout={margins=...}` and `geometry={...}`, which win).
+- The package has no hyperref default any more (was `linktoc=none`, black
+  coloured links): a document with the package alone gets hyperref's own
+  look. The class gives `linktoc=none` and the colours of `layout={mode=...}`;
+  without `mode=`, black coloured links (as before).
+- hyperref and bookmark are loaded after the other packages of studium (only
+  zref-clever and zref-xr come after them).
+- Tests with the package alone now run on article's default page (letter,
+  345pt text width): sizes in their logs changed accordingly
+  (`pkg-include`, `pkg-size`, `pkg-program-size`, `pkg-subfigure-*`,
+  `pkg-subtable-size`, `pkg-utils`, `pkg-load`, `pkg-article`, the bib
+  tests' link borders, `pkg-options-packages`, `pkg-options-preloaded`).
+
+### Code engine and plain listing boxes (roadmap 0.8.2)
+
+- New code setting `code={engine=minted|listings|auto}` (only when
+  loading). `minted`: Pygments, as before. `listings`: the listings package
+  through tcolorbox's `listings` library, no shell escape; the float
+  `listing` (list `.lol`) is then defined by studium. `auto` (default):
+  minted when it can run (full shell escape and minted installed, or the
+  restricted shell escape with minted 3, whose `latexminted` is allowed
+  there); otherwise listings, with the warning `code-engine-listings` that
+  says how to get minted (`engine=listings` silences it). The version of
+  minted is read from the first lines of `minted.sty`.
+- minted (and fvextra) is only loaded with the minted engine; tcolorbox gets
+  `breakable` and the engine library (no more `skins`).
+- The listing box is a plain tcolorbox (standard engine, no `enhanced`, no
+  TikZ overlay): same colours, frame, rounded corners and sizes. The
+  background of the line numbers (`numbgcol`) is drawn by each number
+  (`\studium@programnumber`), only when it differs from `bgcol`.
+- New program key `listings={...}` (options of listings for that listing);
+  `minted={...}` only applies to the minted engine. `firstline`/`lastline`
+  of either are read for the height estimate.
+- New test `pkg-code-engine`.
+
+### svg, bbm and upgreek only when needed (roadmap 0.8.2)
+
+- The svg package is no longer always loaded with the figures: new figure
+  setting `figure={svg=auto|true|false}` (only when loading). `auto`
+  (default) loads svg when the previous compile included an `.svg` image:
+  `\stuinclude` of an `.svg` file writes `\providecommand\studium@svgimages{}`
+  to the `.aux` file at the end of the document. The first compile shows a
+  placeholder and gives the warning `svg-rerun` ("Rerun to get the svg
+  images", which latexmk follows). `true` always loads it, `false` never
+  (an `.svg` image is then the error `svg-off`). `svg={...}` stays the
+  options of the svg package.
+- bbm and upgreek are no longer loaded by `studium-math` (studium uses
+  neither): load them yourself. Their keys `bbm=` and `upgreek=` are gone.
+  mhchem stays with `studium-chem`; chemmacros is not loaded yet.
+- New tests `pkg-svg` and `testfiles-multirun/pkg-svg-rerun`; `pkg-include`
+  uses `figure={svg=true}`.
+
+### Bibliography folder (roadmap 0.8.2)
+
+- `paths={sources=...}` and `bib={path=...}` take folders: every `.bib` file
+  of a folder is loaded (`\addbibresource[glob]{<folder>/*.bib}`, expanded by
+  biber). The default is now the folder `sources/` (was the file
+  `sources/sources.bib`, which it still contains). Anything ending in `.bib`
+  is a file, as before; only named files are checked by `bib-not-found`.
+- New test `pkg-bib-folder` (second file `support/sources/extra.bib`);
+  demos `demo-package-options` and `demo-class-options` use `sources/`.
+
+### Polish of the 0.8.2 work
+
+- `studium.cwl`, `studium-report.cwl`: `bibliography=true|false` and
+  `bib={path=, style=}` for the editors' completion.
+- Warning `bib-not-found` now says that the entries of the missing file are
+  missing (several `.bib` files can be given), not that the bibliography is
+  empty.
+- New test `cls-bib-style` (the class passes `bib={style=...}` on).
+
+### Fix: anchors of starred headings
+
+- A starred heading (`\stuchapter*`, `\stusection*`, ...) has its own PDF
+  anchor `stu<level>*.<n>`; it used to repeat the anchor of the numbered
+  heading before it (`stuchapter.1`, pdfTeX warning "destination with the
+  same identifier"), so links and bookmarks to it went to the wrong place.
+- New test `cls-heading-star-anchor`.
+
+### Marks in headings (roadmap 0.8.2, "`\markboth` in headings")
+
+- studium-report headings set the page-style marks: the first level of the
+  document (chapter, or section when no chapter is used) sets
+  `\markboth{<number> <title>}{}`, the level below `\markright`, as
+  report.cls and article.cls do; parts and lower levels set none. The
+  `short=` text replaces the title when given. `\leftmark` and `\rightmark`
+  now work in fancyhdr headers.
+- Test `compat-fancyhdr` now checks both marks (they were empty before).
+
+### biblatex style and files (roadmap 0.8.2, "biblatex style as an option")
+
+- New module key `bib={style=<biblatex style>}` (package and class, only
+  when loading; error `option-load-only` after): the same as
+  `biblatex={style=...}`, the default stays `numeric`.
+- `bib={path=...}` and `paths={sources=...}` take a comma list of `.bib`
+  files; each one is added with `\addbibresource` and checked by the first
+  `\printbibliography` (warning `bib-not-found` per missing file). Empty:
+  no file is added, `\addbibresource` is left to the user.
+- New tests `pkg-bib-style`, `pkg-bib-user` (config-bib);
+  `cls-doc-interface` lists the key.
+
+### `bibliography=false` (roadmap 0.8.2, "biblatex only when a bibliography is used")
+
+- New package and class option `bibliography=true|false` (only when
+  loading, default `true`). `false` removes the module bib from the modules
+  to load, even with `modules=all`, so biblatex and csquotes are not loaded
+  (about 0.6 s less per compilation).
+- studium-report: the biblatex headings are defined only when biblatex is
+  loaded; `\stubibliography` gives the error `bibliography-off` without it.
+- New test `cls-bibliography-off`; `cls-doc-interface` lists the key.
+
+### `\pagenumbering` no longer redefined (roadmap 0.8.2)
+
+- studium-core no longer replaces `\pagenumbering` to record the style.
+  `\studium_if_pagenumbering:n {<style>}` now compares `\thepage` with what
+  `\pagenumbering{<style>}` sets (`\csname @<style>\endcsname\c@page`;
+  LaTeX's initial `\arabic{page}` counts as arabic), so a `\pagenumbering`
+  redefined by another package or class keeps working. All logs unchanged.
+
+### Language and svg dependencies (roadmap 0.8.2, "Dependencies only when needed")
+
+- babel is not loaded when the document loaded babel or polyglossia before
+  studium (no option clash, polyglossia works); `lang=` is then ignored with
+  the warning `babel-preloaded`.
+- Without `lang=`, the languages given as class options
+  (`\documentclass[french]{article}`) are babel's: studium passes no
+  language (before, `british` was added and became the main language). A
+  class option is taken for a language when babel has `<option>.ldf`.
+- svg is loaded with `inkscapeversion=1`, so `inkscape -V` is not run at every
+  compile (it failed slowly when Inkscape is missing). The key `svg={...}`
+  can still set another version.
+- New tests `pkg-lang-classoption`, `pkg-babel-preloaded`.
+
 ## [0.8.1] - 2026-12-08
 
 Standard floats and references (roadmap 0.8.1).

@@ -5,7 +5,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Wrapped}
+\chapter{Wrapped}
 \begin{wrapfigure}{r}{0.3\textwidth}
   \centering\stuinclude[width=0.25]{square.jpg}
 \end{wrapfigure}

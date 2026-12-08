@@ -1,17 +1,18 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-frontmatter-chapters.stutoc (start) ---------
-(cls-frontmatter-chapters.stutoc)
-\contentsline {stuchapter}{Abstract}{i}{stuabstract}%[nl]
-\contentsline {stuchapter}{Contents}{ii}{stucontents}%[nl]
-\contentsline {stuchapter}{Introduction}{1}{stuintroduction}%[nl]
-\contentsline {stuchapter}{\stuchapterbox [l]{1}\hspace {1em}Main chapter}{2}{stuchapter.1}%[nl]
-\contentsline {stusection}{\stusectionbox [l]{1.1}\hspace {1em}A section}{2}{stusection.1.1}%[nl]
--------- cls-frontmatter-chapters.stutoc (end) -----------
+-------- cls-frontmatter-chapters.toc (start) ---------
+(cls-frontmatter-chapters.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {chapter}{Abstract}{i}{stuabstract}%[nl]
+\contentsline {chapter}{Contents}{ii}{stucontents}%[nl]
+\contentsline {chapter}{Introduction}{1}{stuintroduction}%[nl]
+\contentsline {chapter}{\numberline {1}Main chapter}{2}{stuchapter.1}%[nl]
+\contentsline {section}{\numberline {1.1}A section}{2}{stusection.1.1}%[nl]
+-------- cls-frontmatter-chapters.toc (end) -----------
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (i)
 [1
-] (cls-frontmatter-chapters.stutoc
+] (cls-frontmatter-chapters.toc
 [2
 ]
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=3 (iii)

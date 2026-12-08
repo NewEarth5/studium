@@ -120,6 +120,7 @@ numwidth=
 width=
 base=
 minted={%<options%>}
+listings={%<options%>}
 #endkeyvals
 #keyvals:\begin{stuequation}
 label=
@@ -202,13 +203,14 @@ name=
 #keyvals:\usepackage/studium#c,\stusetup
 units=#SI,imperial,none
 siunitx={%<options%>}
-figure={%<position=,size=,subsize=,path=%>}
+figure={%<position=,size=,subsize=,path=,svg=%>}
 table={%<position=%>}
 floats={%<position=%>}
-code={%<position=,size=,path=%>}
-bib={%<path=%>}
+code={%<position=,size=,path=,engine=%>}
+bib={%<path=,style=%>}
 float={%<options%>}
 #endkeyvals
 #keyvals:\usepackage/studium#c
 modules={%<list%>}
+bibliography#true,false
 #endkeyvals

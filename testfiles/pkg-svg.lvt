@@ -1,0 +1,36 @@
+% pkg-svg: the svg package only when wanted (0.8.2).  figure={svg=auto}
+% (default):
+% without an .aux file from a previous compile that included an .svg image,
+% svg is not loaded; an .svg image then gives a warning asking for a rerun and
+% a placeholder, and the .aux file gets the line that loads svg next time
+% (see testfiles-multirun/pkg-svg-rerun).  svg=false: an .svg image is an
+% error.  The key is load-only.
+\input{regression-test}
+\documentclass{article}
+\usepackage{studium}
+\input{mytest-helpers}
+\makeatletter
+\ExplSyntaxOn
+\cs_new_protected:Npn \SVGOFF { \tl_set:Nn \l__studium_svg_tl { false } }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{svg=auto, first compile: svg not loaded}{%
+  \@ifpackageloaded{svg}{\TYPE{svg loaded}}{\TYPE{svg not loaded}}%
+}
+\TEST{An .svg image: warning and placeholder}{%
+  \setbox0\hbox{\stuinclude{plot.svg}}%
+  \TYPE{width \the\wd0}%
+}
+\TEST{svg=false: an error}{%
+  \SVGOFF
+  \setbox0\hbox{\stuinclude{plot.svg}}%
+}
+\TEST{Other images are not affected}{%
+  \setbox0\hbox{\stuinclude[width=2cm]{wide.png}}%
+  \TYPE{width \the\wd0}%
+}
+\TEST{svg is load-only}{%
+  \stusetup{figure={svg=true}}%
+}
+\END

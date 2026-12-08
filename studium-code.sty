@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \NeedsTeXFormat{LaTeX2e}[2024-06-01]
-\ProvidesPackage{studium-code}[2026/12/08 V0.8.1 studium: programs and pseudocode]
+\ProvidesPackage{studium-code}[2026/12/09 V0.8.2 studium: programs and pseudocode]
 % The options go to studium-core (or are ignored, with a warning, when it is
 % already loaded).
 \@ifpackageloaded{studium-core}{%
@@ -31,11 +31,11 @@
     \expandafter\expandafter\expandafter{\csname @raw@opt@studium-code.sty\endcsname}{studium-core}%
   \fi\fi
 }
-\RequirePackage{studium-core}[2026/12/08]
+\RequirePackage{studium-core}[2026/12/09]
 \ExplSyntaxOn
 \__studium_void_options:
 \ExplSyntaxOff
-\RequirePackage{studium-floatbase}[2026/12/08]
+\RequirePackage{studium-floatbase}[2026/12/09]
 \ExplSyntaxOn
 \__studium_load:n { code }
 \ExplSyntaxOff
@@ -107,36 +107,102 @@
 % except the ones whose height must be measured and that do not fit (twice).        %
 % (0.6.5 typeset each listing three times.)                                         %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% The tcolorbox listing: [<minted options>]{<file>}{<language>}{<background>}  %
+% The tcolorbox listing: [<engine options>]{<file>}{<language>}{<background>} %
 % {<frame>}{<width of the numbers>}{<background of the numbers>}{<options>}    %
-\newtcbinputlisting{\studium@listing}[8][]{  %
-  before skip=7pt,%
-  breakable,%
-  enhanced,%
-  listing only,%
-  boxrule=0.5pt,%
-  listing file={\studium@codepath #2},  %
-  minted language=#3,%
-  colback=#4,%
-  colframe=#5,%
-  left=#6 - 1mm,%
-  overlay={%
-    \begin{tcbclipinterior}%
-      \fill[#7] (frame.south west) rectangle ([xshift=#6]frame.north west);%
-    \end{tcbclipinterior}%
-  },%
-  #8,%
-  minted options={%
-    fontsize=\small,%
-    linenos=true,%
-    numbersep=1mm,%
-    breaklines=true,%
-    breakautoindent=true,%
-    mathescape=true,%
-    autogobble=true,%
-    #1%
-  },%
+% A plain box (0.8.2): tcolorbox's standard engine, without the skins library %
+% (TikZ); the background of the numbers is drawn line by line by the numbers  %
+% themselves (\studium@programnumber).  The engine is minted or listings      %
+% (code={engine=...}).                                                         %
+\ExplSyntaxOn
+\str_if_eq:VnTF \g__studium_code_engine_tl { minted } {
+  \newtcbinputlisting{\studium@listing}[8][]{
+    before~skip=7pt,
+    breakable,
+    listing~only,
+    boxrule=0.5pt,
+    listing~file={\studium@codepath #2},
+    minted~language=#3,
+    colback=#4,
+    colframe=#5,
+    left=#6~-~1mm,
+    #8,
+    minted~options={
+      fontsize=\small,
+      linenos=true,
+      numbersep=1mm,
+      breaklines=true,
+      breakautoindent=true,
+      mathescape=true,
+      autogobble=true,
+      #1
+    },
+  }
+} {
+  \newtcbinputlisting{\studium@listing}[8][]{
+    before~skip=7pt,
+    breakable,
+    listing~only,
+    boxrule=0.5pt,
+    listing~file={\studium@codepath #2},
+    colback=#4,
+    colframe=#5,
+    left=#6~-~1mm,
+    #8,
+    listing~options={
+      language=#3,
+      basicstyle=\small\ttfamily,
+      keywordstyle=\bfseries,
+      numbers=left,
+      numbersep=1mm,
+      numberstyle=\studium@programnumber,
+      breaklines=true,
+      breakautoindent=true,
+      mathescape=true,
+      columns=fullflexible,
+      keepspaces=true,
+      showstringspaces=false,
+      upquote=true,
+      aboveskip=0pt,
+      belowskip=0pt,
+      #1
+    },
+  }
 }
+% The float of the programs: listing, defined by minted; with listings, the
+% same float (float package, list .lol) is defined here.
+\str_if_eq:VnT \g__studium_code_engine_tl { listings } {
+  \cs_if_exist:NF \listing {
+    \newfloat { listing } { tbp } { lol }
+    \cs_new:Npn \listingscaption { Listing }
+    \floatname { listing } { \listingscaption }
+  }
+}
+% \studium@programnumber{<number>}: the line number in its colour, and the
+% background of the numbers behind it when it differs from the background
+% of the listing (a strip from the left edge of the box to the code).
+\tl_new:N \l__studium_program_numstrip_tl
+\dim_new:N \l__studium_program_numstrip_dim
+\box_new:N \l__studium_program_number_box
+\cs_new_protected:Npn \studium@programnumber #1 {
+  \hbox_set:Nn \l__studium_program_number_box {
+    \ttfamily
+    \textcolor { \l__studium_program_numcol_tl } { \small {#1} }
+  }
+  % The strip ends at the code (the number is followed by numbersep=1mm) and
+  % is as tall as a line (the strut of the font size of the code).
+  \tl_if_empty:NF \l__studium_program_numstrip_tl {
+    \rlap {
+      \skip_horizontal:n { \box_wd:N \l__studium_program_number_box + 1mm }
+      \llap {
+        \color { \l__studium_program_numstrip_tl }
+        \rule [ - \box_dp:N \strutbox ] { \l__studium_program_numstrip_dim }
+          { \box_ht:N \strutbox + \box_dp:N \strutbox }
+      }
+    }
+  }
+  \box_use_drop:N \l__studium_program_number_box
+}
+\ExplSyntaxOff
 \ExplSyntaxOn
 \cs_new:Npn \studium@codepath { \l__studium_path_code_tl }
 \tl_new:N \l__studium_program_bgcol_tl
@@ -145,6 +211,7 @@
 \tl_new:N \l__studium_program_numbgcol_tl
 \tl_new:N \l__studium_program_numwidth_tl
 \tl_new:N \l__studium_program_minted_tl
+\tl_new:N \l__studium_program_listings_tl
 \int_new:N \l__studium_program_firstline_int
 \int_new:N \l__studium_program_lastline_int
 \int_new:N \l__studium_program_lines_int
@@ -168,6 +235,8 @@
   numwidth.initial:n = auto,
   minted.tl_set:N = \l__studium_program_minted_tl,
   minted.initial:n = { },
+  listings.tl_set:N = \l__studium_program_listings_tl,
+  listings.initial:n = { },
   width.tl_set:N = \l__studium_size_width_tl,
   base.code:n = {
     \__studium_size_base_set:Nn \l__studium_size_local_base_tl {#1}
@@ -175,7 +244,7 @@
 }
 \studium_keys_unknown:nnn { studium / program }
   { \iow_char:N \\stuprogram~or~\iow_char:N \\stuincludeprogram }
-  { label , short , width , base , bgcol , framecol , numcol , numbgcol , numwidth , minted }
+  { label , short , width , base , bgcol , framecol , numcol , numbgcol , numwidth , minted , listings }
 \tl_new:N \l__studium_program_tcb_tl
 % true while \stuprogram puts the listing in a box (a float is centred by
 % itself; tcolorbox's "center" would make the box as wide as the line).
@@ -195,13 +264,19 @@
   linerange.code:n = \bool_set_false:N \l__studium_program_exact_bool ,
   fontsize.code:n = \bool_set_false:N \l__studium_program_exact_bool ,
   baselinestretch.code:n = \bool_set_false:N \l__studium_program_exact_bool ,
+  basicstyle.code:n = \bool_set_false:N \l__studium_program_exact_bool ,
   unknown.code:n = { } ,
 }
+% The options of the engine: minted={...} or listings={...}.
+\tl_new:N \l__studium_program_engine_tl
 \cs_new_protected:Npn \__studium_program_options: {
   \int_set:Nn \l__studium_program_firstline_int { 1 }
   \int_set:Nn \l__studium_program_lastline_int { -1 }
   \bool_set_true:N \l__studium_program_exact_bool
-  \keys_set:nV { studium / program / minted } \l__studium_program_minted_tl
+  \str_if_eq:VnTF \g__studium_code_engine_tl { minted }
+    { \tl_set_eq:NN \l__studium_program_engine_tl \l__studium_program_minted_tl }
+    { \tl_set_eq:NN \l__studium_program_engine_tl \l__studium_program_listings_tl }
+  \keys_set:nV { studium / program / minted } \l__studium_program_engine_tl
 }
 \cs_new_protected:Npn \__studium_program_scan:n #1 {
   \int_zero:N \l__studium_program_lines_int
@@ -299,13 +374,18 @@
         }
       }
     }
-    \cs_set:Npn \theFancyVerbLine {
-      \ttfamily
-      \textcolor { \l__studium_program_numcol_tl } { \small { \arabic { FancyVerbLine } } }
-    }
+    \cs_set:Npn \theFancyVerbLine
+      { \studium@programnumber { \arabic { FancyVerbLine } } }
+    \str_if_eq:eeTF { \l__studium_program_numbgcol_tl } { \l__studium_program_bgcol_tl }
+      { \tl_clear:N \l__studium_program_numstrip_tl }
+      {
+        \tl_set_eq:NN \l__studium_program_numstrip_tl \l__studium_program_numbgcol_tl
+        \dim_set:Nn \l__studium_program_numstrip_dim
+          { \l__studium_program_numwidth_tl + 1mm }
+      }
     \use:e {
       \exp_not:N \studium@listing [
-        \exp_not:V \l__studium_program_minted_tl
+        \exp_not:V \l__studium_program_engine_tl
       ] {
         \exp_not:n {#2}
       } {

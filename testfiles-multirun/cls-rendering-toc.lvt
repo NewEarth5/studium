@@ -5,11 +5,11 @@
 \begin{document}
 \START
 \showoutput
-\stutableofcontents
+\tableofcontents
 \tracingoutput=0
-\stupart{P}
-\stuchapter{C}
-\stusection{S}
-\stusubsection{SS}
-\stusubsubsection{SSS}
+\part{P}
+\chapter{C}
+\section{S}
+\subsection{SS}
+\subsubsection{SSS}
 \end{document}

@@ -18,7 +18,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \NeedsTeXFormat{LaTeX2e}[2024-06-01]
-\ProvidesPackage{studium-bib}[2026/12/08 V0.8.1 studium: bibliography categories]
+\ProvidesPackage{studium-bib}[2026/12/09 V0.8.2 studium: bibliography categories]
 % The options go to studium-core (or are ignored, with a warning, when it is
 % already loaded).
 \@ifpackageloaded{studium-core}{%
@@ -31,7 +31,7 @@
     \expandafter\expandafter\expandafter{\csname @raw@opt@studium-bib.sty\endcsname}{studium-core}%
   \fi\fi
 }
-\RequirePackage{studium-core}[2026/12/08]
+\RequirePackage{studium-core}[2026/12/09]
 \ExplSyntaxOn
 \__studium_void_options:
 \ExplSyntaxOff
@@ -54,19 +54,43 @@
 % needed one more LaTeX run).  A presort value given in the .bib file is kept.      %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
-\exp_args:NV \addbibresource \l__studium_path_sources_tl
+% The sources of paths={sources=...} (or bib={path=...}), a comma list of
+% folders and files; empty: none, \addbibresource is left to the user (0.8.2).
+% A folder (anything not ending in .bib; default sources/) gives every .bib
+% file in it (\addbibresource[glob]{<folder>/*.bib}, expanded by biber).
+\clist_new:N \l__studium_bib_files_clist
+\clist_set:NV \l__studium_bib_files_clist \l__studium_path_sources_tl
+\prg_new_conditional:Npnn \__studium_bib_if_file:n #1 { T , F , TF } {
+  \str_if_eq:eeTF { \str_range:nnn {#1} { -4 } { -1 } } { .bib }
+    { \prg_return_true: } { \prg_return_false: }
+}
+\cs_new_protected:Npn \__studium_bib_add:n #1 {
+  \__studium_bib_if_file:nTF {#1} {
+    \addbibresource {#1}
+  } {
+    \str_if_eq:eeTF { \str_range:nnn {#1} { -1 } { -1 } } { / }
+      { \addbibresource [ glob ] { #1 *.bib } }
+      { \addbibresource [ glob ] { #1 / *.bib } }
+  }
+}
+\clist_map_inline:Nn \l__studium_bib_files_clist { \__studium_bib_add:n {#1} }
 % The first \printbibliography (also \stubibliography of the class) warns when
-% the file of paths={sources=...} cannot be found.
+% a .bib file of paths={sources=...} cannot be found (a folder is not checked).
 \msg_new:nnn { studium } { bib-not-found } {
-  The~bibliography~file~'#1'~was~not~found~(set~it~with~
-  paths={sources=<file>}):~the~bibliography~is~empty.
+  The~bibliography~file~'#1'~was~not~found~(set~the~files~with~
+  paths={sources=<files>}):~its~entries~are~missing.
 }
 \bool_new:N \g__studium_bib_checked_bool
 \AddToHook { cmd/printbibliography/before } {
   \bool_if:NF \g__studium_bib_checked_bool {
     \bool_gset_true:N \g__studium_bib_checked_bool
-    \file_if_exist:VF \l__studium_path_sources_tl {
-      \studium_warning:nnV { studium } { bib-not-found } \l__studium_path_sources_tl
+    \clist_set:NV \l__studium_bib_files_clist \l__studium_path_sources_tl
+    \clist_map_inline:Nn \l__studium_bib_files_clist {
+      \__studium_bib_if_file:nT {#1} {
+        \file_if_exist:nF {#1} {
+          \studium_warning:nnn { studium } { bib-not-found } {#1}
+        }
+      }
     }
   }
 }

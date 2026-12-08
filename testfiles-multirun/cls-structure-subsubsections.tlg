@@ -1,18 +1,19 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
--------- cls-structure-subsubsections.stutoc (start) ---------
-(cls-structure-subsubsections.stutoc)
-\contentsline {stusubsubsection}{Contents}{i}{stucontents}%[nl]
-\contentsline {stusubsubsection}{\stusubsubsectionbox [l]{1}\hspace {1em}First}{1}{stusubsubsection.1}%[nl]
-\contentsline {stusubsubsection}{\stusubsubsectionbox [l]{2}\hspace {1em}Second}{1}{stusubsubsection.2}%[nl]
--------- cls-structure-subsubsections.stutoc (end) -----------
-(cls-structure-subsubsections.stutoc
+-------- cls-structure-subsubsections.toc (start) ---------
+(cls-structure-subsubsections.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {subsubsection}{Contents}{i}{stucontents}%[nl]
+\contentsline {subsubsection}{\numberline {1}First}{1}{stusubsubsection.1}%[nl]
+\contentsline {subsubsection}{\numberline {2}Second}{1}{stusubsubsection.2}%[nl]
+-------- cls-structure-subsubsections.toc (end) -----------
+(cls-structure-subsubsections.toc
 [1
 ]
-<images/wide.png, id=19, 301.125pt x 100.375pt>
+<images/wide.png, id=20, 301.125pt x 100.375pt>
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-<images/tall.png, id=20, 100.375pt x 401.5pt>
+<images/tall.png, id=21, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
 THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[2] figure=[2.1] subfigure=[2.1] table=[2.0] program=[2.0] equation=[2.0]

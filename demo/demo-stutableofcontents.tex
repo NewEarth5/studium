@@ -1,27 +1,27 @@
-% demo-stutableofcontents.tex -- \stutableofcontents
+% demo-stutableofcontents.tex -- \tableofcontents
 \documentclass[toc={depth=3}]{studium-report}
 \usepackage{mydemo}
 \begin{document}
-\demoheader{\string\stutableofcontents}{Table of contents with leaders,
+\demoheader{\string\tableofcontents}{Table of contents with leaders,
 indentation by level and hyperlinks.}
 \begin{demosyntax}
-\stutableofcontents     % label: toc; lists itself in the TOC
-\stutableofcontents*    % does not list itself
+\tableofcontents     % label: toc; lists itself in the TOC
+\tableofcontents*    % does not list itself
 \end{demosyntax}
 \demonote{The depth is set with the class option \texttt{toc=\{depth=<n>\}},
 counted from the highest level used in the document (0). Annexes and the
 bibliography have their own depths (\texttt{annexdepth}, \texttt{bibdepth}).}
 \begin{demo}
-\stutableofcontents
+\tableofcontents
 \end{demo}
-\stupart{A part}
-\stuchapter{A chapter}
-\stusection{A section}
-\stusubsection{A subsection}
-\stusubsubsection{Not listed (depth 4)}
-\stuchapter{Another chapter}
+\part{A part}
+\chapter{A chapter}
+\section{A section}
+\subsection{A subsection}
+\subsubsection{Not listed (depth 4)}
+\chapter{Another chapter}
 \begin{stuannex}
-\stupart{An annex}
-\stuchapter{Not listed (annexdepth=0)}
+\part{An annex}
+\chapter{Not listed (annexdepth=0)}
 \end{stuannex}
 \end{document}

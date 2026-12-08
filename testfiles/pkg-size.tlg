@@ -3,7 +3,7 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Reference lengths
 ============================================================
-textwidth=455.24411pt, textheight=702.78308pt
+textwidth=345.0pt, textheight=550.0pt
 ============================================================
 ============================================================
 TEST 2: base=text: a number is a fraction of the text
@@ -85,7 +85,7 @@ Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-[base=furlong, width=0.5]{wide.png}: 227.62206ptx 75.87685pt
+[base=furlong, width=0.5]{wide.png}: 172.5ptx 57.50227pt
 ============================================================
 ============================================================
 TEST 9: No size: the default (height=0.2, base=text); natural
@@ -93,10 +93,10 @@ TEST 9: No size: the default (height=0.2, base=text); natural
 <images/square.jpg, id=7, 200.75pt x 200.75pt>
 File: images/square.jpg Graphic file (type jpg)
 <use images/square.jpg>
-[]{square.jpg}: 140.56384ptx 140.55446pt
+[]{square.jpg}: 109.9993ptx 109.99832pt
 File: images/square.jpg Graphic file (type jpg)
 <use images/square.jpg>
-[base=cm]{square.jpg}: 140.56384ptx 140.55446pt
+[base=cm]{square.jpg}: 109.9993ptx 109.99832pt
 File: images/square.jpg Graphic file (type jpg)
 <use images/square.jpg>
 [natural]{square.jpg}: 200.7495ptx 200.7495pt
@@ -106,11 +106,11 @@ TEST 10: Both sizes: the image keeps its proportions
 ============================================================
 File: images/wide.png Graphic file (type png)
 <use images/wide.png>
-[width=0.5, height=0.1]{wide.png}: 210.85957ptx 70.28651pt
+[width=0.5, height=0.1]{wide.png}: 165.01274ptx 55.00424pt
 <images/tall.png, id=8, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
-[width=0.5, height=0.1]{tall.png}: 17.57048ptx 70.28192pt
+[width=0.5, height=0.1]{tall.png}: 13.75067ptx 55.00272pt
 File: images/square.jpg Graphic file (type jpg)
 <use images/square.jpg>
 [base=cm, width=3, height=3]{square.jpg}: 85.35896ptx 85.35896pt

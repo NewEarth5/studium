@@ -5,7 +5,7 @@
 \input{mytest-helpers}
 \begin{document}
 \START
-\stuchapter{Floats}
+\chapter{Floats}
 \showoutput
 \stufigure[height=0.05]{wide.png}{A figure caption that is long enough to wrap onto a second line of text in the caption box.}
 \begin{stutable}[label=t]{|c|c|}{A table.}

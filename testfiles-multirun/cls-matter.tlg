@@ -1,0 +1,42 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+-------- cls-matter.toc (start) ---------
+(cls-matter.toc)
+\babel@toc {british}{}\relax[nl]
+\contentsline {chapter}{Contents}{i}{stucontents}%[nl]
+\contentsline {chapter}{Preface}{ii}{stuchapter*.1}%[nl]
+\contentsline {chapter}{\numberline {1}One}{1}{stuchapter.1}%[nl]
+\contentsline {section}{\numberline {1.1}Sec}{1}{stusection.1.1}%[nl]
+\contentsline {chapter}{\numberline {A}First annex}{A-1}{stuchapter.A}%[nl]
+\contentsline {chapter}{\numberline {2}Two}{2}{stuchapter.2}%[nl]
+\contentsline {chapter}{\numberline {B}Second annex}{B-1}{stuchapter.B}%[nl]
+\contentsline {chapter}{Afterword}{3}{stuchapter*.2}%[nl]
+-------- cls-matter.toc (end) -----------
+(cls-matter.toc
+[1
+]
+COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=2 (ii)
+[2
+]
+COUNTERS: part=0, chapter=1, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
+[1
+]
+[1
+]
+[2
+]
+COUNTERS: part=0, chapter=2, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=1, page=1 (B-1)
+[1
+]
+COUNTERS: part=0, chapter=2, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=1, page=3 (3)
+REF chap:pref: number=[Preface] page=[ii] anchor=[stuchapter*.1]
+REF chap:one: number=[1] page=[1] anchor=[stuchapter.1]
+REF sec:s: number=[1.1] page=[1] anchor=[stusection.1.1]
+REF ann:chap:a: number=[A] page=[A-1] anchor=[stuchapter.A]
+REF chap:two: number=[2] page=[2] anchor=[stuchapter.2]
+REF ann:chap:b: number=[B] page=[B-1] anchor=[stuchapter.B]
+REF ann:sec:bs: number=[B.1] page=[B-1] anchor=[stusection.B.1]
+REF chap:after: number=[Afterword] page=[3] anchor=[stuchapter*.2]
+[3
+]
+(cls-matter.aux)

@@ -12,7 +12,7 @@ VAR l__studium_size_subfigure_tl=[base=text,width=0.5]
 VAR l__studium_size_program_tl=[]
 VAR l__studium_path_images_tl=[fig/]
 VAR l__studium_path_code_tl=[src/]
-VAR l__studium_path_sources_tl=[sources/sources.bib]
+VAR l__studium_path_sources_tl=[sources/]
 VAR l__studium_units_tl=[SI]
 ============================================================
 ============================================================
@@ -34,7 +34,7 @@ VAR l__studium_units_tl=[imperial]
 TEST 3: Errors
 ============================================================
 studium issue (error, page 1): studium/key-unknown: postion
-! Package studium Error: Unknown option 'postion' for figure={...}. Did you mean 'position'? Valid options: position, size, subsize, path.
+! Package studium Error: Unknown option 'postion' for figure={...}. Did you mean 'position'? Valid options: position, size, subsize, path, svg.
 Type <return> to continue.
  ...                                              
 l. ...

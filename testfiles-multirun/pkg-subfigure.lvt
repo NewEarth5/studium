@@ -13,8 +13,8 @@
 \begin{document}
 \START
 \SHOWLIST{lof}
-\stulistoffigures
-\stuchapter{Subfigures}
+\listoffigures
+\chapter{Subfigures}
 \begin{stusubfig}[label=two]{Two subfigures.}
   \stusubfigure{wide.png}[First]{0.48}
   \stusubfigure[height=0.1]{tall.png}[Two]{0.48}
