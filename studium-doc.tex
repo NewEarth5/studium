@@ -256,11 +256,12 @@ loaded alone, without \file{studium.sty}:
     & fontenc, babel, hyperref, bookmark, xurl, xcolor \\
   \pkg{studium-floats} & group: \pkg{figure} and \pkg{table} & \\
   \pkg{studium-figure} & \cs{stuinclude}, \cs{stufigure}, \env{stusubfig},
-    \cs{stusubfigure} & adjustbox, graphicx, svg, caption, subcaption \\
+    \cs{stusubfigure} & adjustbox, graphicx, svg, caption, float, subcaption \\
   \pkg{studium-table} & \env{stutable}, \env{stusubtab}, \env{stusubtable}
-    & multirow, tabularx, caption, subcaption \\
+    & multirow, tabularx, caption, float, subcaption \\
   \pkg{studium-code} & \cs{stuincludeprogram}, \cs{stuprogram},
-    \env{stupseudocode} & tcolorbox, minted, clrscode3e \\
+    \env{stupseudocode} & tcolorbox, minted, clrscode3e, caption, float,
+    subcaption \\
   \pkg{studium-math} & \env{stuequation} & amsmath, bbm, upgreek \\
   \pkg{studium-refs} & \cs{sturef}, \cs{stuseeref} & \\
   \pkg{studium-bib} & bibliography by category & biblatex, csquotes \\
@@ -286,9 +287,9 @@ Rules:
   \item \pkg{clrscode3e} (used by \env{stupseudocode}) is not loaded when a
     package defining the same commands (\pkg{algpseudocode},
     \pkg{algorithmic}, \pkg{algorithm2e}, \pkg{clrscode}) is.
-  \item The placement \texttt{H} needs the \pkg{float} package, which is
-    loaded by \pkg{minted} (module \pkg{studium-code}); without that module,
-    load \pkg{float} yourself to use \texttt{H}.
+  \item The placement \texttt{H} (``here, definitely'') works with every
+    float module: the \pkg{float} package is loaded with \pkg{caption} and
+    \pkg{subcaption} by the figure, table and code modules.
 \end{itemize}
 
 \subsection{Package options}\label{sec:options}
@@ -339,7 +340,7 @@ loading; giving them later is an error). An unknown key is an error.
 
 Every package loaded by studium has a key of the same name: \opt{adjustbox},
 \opt{amsmath}, \opt{babel}, \opt{bbm}, \opt{biblatex}, \opt{bookmark},
-\opt{caption}, \opt{csquotes}, \opt{enumitem}, \opt{fontenc},
+\opt{caption}, \opt{csquotes}, \opt{enumitem}, \opt{float}, \opt{fontenc},
 \opt{geometry}, \opt{graphicx}, \opt{hyperref}, \opt{mhchem},
 \opt{minted}, \opt{multirow}, \opt{siunitx}, \opt{subcaption}, \opt{svg},
 \opt{tabularx}, \opt{tcolorbox}, \opt{upgreek}, \opt{xurl}, \opt{xcolor}.

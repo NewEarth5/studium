@@ -121,7 +121,7 @@ page, structure and look**, with its own rules and features.
   - [ ] Module settings through `\stusetup{<module>={...}}` rather than load options (no option clashes)
   - [ ] Class `modules=` key: each class declares the modules it needs, and class options stop reaching every module (loading only floats, math, refs, bib, units: about -15% per run)
   - [x] Dependencies kept until now (bbm, enumitem, mhchem, multirow, upgreek) moved to the module that needs them
-  - [ ] Fix: placement `H` without the code module (only minted loaded the float package, so `[H]` gave "Unknown float option `H'"): `studium-floatbase` loads float; l3build test with `[H]` for each float module loaded alone (figure, table, code)
+  - [x] Fix: placement `H` without the code module (only minted loaded the float package, so `[H]` gave "Unknown float option `H'"): `studium-floatbase` loads float; l3build test with `[H]` for each float module loaded alone (figure, table, code)
 
 - [x] Faster commands (patch ready in the optimisation proposal, about -24% on the document body)
   - [x] No regular expression compiled per call: `\sturef` type prefix, `\stucleanline`/`\stucleanfirstline`, significant figures; the regexes still needed are compiled once

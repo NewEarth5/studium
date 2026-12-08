@@ -45,6 +45,12 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
   empty, not an undefined, option list.
 - `\stucleanline{A \textbf{bold} caption.}` stopped with "TeX capacity
   exceeded" (the text is now expanded with `\protected@edef`).
+- Placement `H` without the code module (roadmap 0.8.0): only minted
+  loaded the float package, so `\stufigure{...}{...}[H]` with
+  `modules={figure}` (or studium-figure / studium-table alone) gave
+  "Unknown float option `H'". studium-floatbase now loads float (new
+  package key `float={...}`); tests `mod-figure-placement`,
+  `mod-table-placement`, `mod-code-placement`.
 - `\stuprogram` reported an unknown option two or three times (its options
   are read to measure the listing, then to typeset it): now once.
 
@@ -116,12 +122,6 @@ Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 - Every test, `.tlg` and demo renamed with the code; the test names
   (`pkg-...`, `cls-...`) and the helpers `mytest-helpers.tex`,
   `mydemo.sty` keep their names.
-
-### Known issues
-- The placement `H` needs the float package, which only minted (module
-  code) loads: with `modules={figure}` (or without studium-code), `[H]` is
-  LaTeX's error "Unknown float option `H'". The user manual says to load
-  float in that case; studium-floatbase should load it (0.8.x).
 
 ## [0.7.5] - 2026-12-08
 

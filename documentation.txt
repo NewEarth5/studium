@@ -48,7 +48,7 @@
 %       TOC, objects (labels, captions, lists), sizes, utilities, annexes;          %
 %       loads fontenc, babel, hyperref, bookmark, xurl, xcolor.                     %
 %     - studium-floatbase (internal): placement, float hooks, sub-objects;          %
-%       caption, subcaption.                                                        %
+%       caption, float (placement H), subcaption.                                   %
 %     - studium-floats: figure + table.                                             %
 %     - studium-figure: \stuinclude, \stufigure, stusubfig, \stusubfigure;          %
 %       adjustbox, graphicx, svg.                                                   %
@@ -72,8 +72,9 @@
 %   ------------                                                                    %
 %     Every package loaded by studium has a package (and class) option with its     %
 %     name: adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,  %
-%     enumitem, fontenc, geometry, graphicx, hyperref, mhchem, minted, multirow,    %
-%     siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor.         %
+%     enumitem, float, fontenc, geometry, graphicx, hyperref, mhchem, minted,       %
+%     multirow, siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl,       %
+%     xcolor.                                                                       %
 %       \usepackage[hyperref={colorlinks=false}, biblatex={style=apa}]{studium}     %
 %       \documentclass[geometry={margin=2cm}]{studium-report}                       %
 %     The options of a package, from the weakest to the strongest:                  %

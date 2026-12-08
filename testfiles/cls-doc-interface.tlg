@@ -135,6 +135,7 @@ studium/bookmark: ok
 studium/caption: ok
 studium/csquotes: ok
 studium/enumitem: ok
+studium/float: ok
 studium/fontenc: ok
 studium/geometry: ok
 studium/graphicx: ok

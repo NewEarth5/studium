@@ -218,7 +218,8 @@
 %                                                  % adjustbox, amsmath, babel,     %
 %                                                  % bbm, biblatex, bookmark,       %
 %                                                  % caption, csquotes, enumitem,   %
-%                                                  % fontenc, geometry, graphicx,   %
+%                                                  % float, fontenc, geometry,      %
+%                                                  % graphicx,                      %
 %                                                  % hyperref, mhchem, minted,      %
 %                                                  % multirow, siunitx, subcaption, %
 %                                                  % svg,                           %
@@ -393,7 +394,7 @@
   sources.initial:n = sources/sources.bib,
 }
 % A placement is made of the letters h, t, b, p, H (float package, loaded by
-% minted) and !, like the optional argument of \begin{figure}; any other value
+% studium-floatbase) and !, like the optional argument of \begin{figure}; any other value
 % is an error and the previous value is kept.
 % (Checked character by character, not with a regular expression: about
 % 0.3 ms saved on every float.)
@@ -464,7 +465,7 @@
 \clist_new:N \l__studium_package_load_clist
 \clist_set:Nn \l__studium_package_load_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
-  geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
+  float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
   subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
 }
 \prop_const_from_keyval:Nn \c__studium_package_setup_prop {
@@ -506,7 +507,7 @@
 }
 \clist_map_inline:nn {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
-  csquotes, enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
+  csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
   siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
 } {
   \tl_new:c { l__studium_package_ #1 _tl }
@@ -623,7 +624,7 @@
 \prop_const_from_keyval:Nn \c__studium_module_packages_prop {
   core = { fontenc , babel , hyperref , bookmark , xurl , xcolor } ,
   main = { enumitem , geometry } ,
-  floatbase = { caption , subcaption } ,
+  floatbase = { caption , float , subcaption } ,
   figure = { adjustbox , graphicx , svg } ,
   table = { multirow , tabularx } ,
   code = { tcolorbox } ,
@@ -634,12 +635,12 @@
 }
 \clist_const:Nn \c__studium_package_prepare_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption,
-  csquotes, enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
+  csquotes, enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
   siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
 }
 \clist_const:Nn \c__studium_package_order_clist {
   fontenc, adjustbox, amsmath, babel, bbm, biblatex, caption, enumitem,
-  geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
+  float, geometry, graphicx, hyperref, bookmark, mhchem, multirow, siunitx,
   subcaption, svg, tabularx, tcolorbox, csquotes, upgreek, xurl, xcolor
 }
 % The defaults of studium for each package.

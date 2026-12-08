@@ -1,0 +1,20 @@
+% mod-figure-placement: studium-figure.sty loaded alone (0.8.0) accepts the
+% placement H: studium-floatbase loads the float package (before 0.8.0 only
+% minted loaded it, and [H] gave "Unknown float option `H'").
+\input{regression-test}
+\documentclass{article}
+\usepackage{studium-figure}
+\makeatletter
+\begin{document}
+\START
+\TEST{The float package is loaded}{%
+  \TYPE{FLOAT \@ifpackageloaded{float}{loaded}{not loaded}}%
+}
+\TEST{Placement H}{%
+  \stufigure[width=2cm]{wide.png}{A figure.}[H]\TYPE{FIGURE \the\value{stufigure}}%
+}
+\TEST{Placement H as the default}{%
+  \stusetup{position={figure=H}}%
+  \TYPE{POSITION \csname l__studium_position_figure_tl\endcsname}%
+}
+\END

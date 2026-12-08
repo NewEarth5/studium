@@ -225,7 +225,7 @@
 \tl_new:N \l__studium_report_packages_tl
 \clist_map_inline:nn {
   fontenc, adjustbox, babel, bbm, biblatex, bookmark, caption, csquotes,
-  enumitem, geometry, graphicx, hyperref, mhchem, minted, multirow,
+  enumitem, float, geometry, graphicx, hyperref, mhchem, minted, multirow,
   siunitx, subcaption, svg, tabularx, tcolorbox, upgreek, xurl, xcolor
 } {
   \keys_define:nn { studium-report } {
