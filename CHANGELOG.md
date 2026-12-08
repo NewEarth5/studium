@@ -14,6 +14,16 @@ yet, with the version that should address them).
 Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
 from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
 
+### Marks in headings (roadmap 0.8.2, "`\markboth` in headings")
+
+- studium-report headings set the page-style marks: the first level of the
+  document (chapter, or section when no chapter is used) sets
+  `\markboth{<number> <title>}{}`, the level below `\markright`, as
+  report.cls and article.cls do; parts and lower levels set none. The
+  `short=` text replaces the title when given. `\leftmark` and `\rightmark`
+  now work in fancyhdr headers.
+- Test `compat-fancyhdr` now checks both marks (they were empty before).
+
 ### biblatex style and files (roadmap 0.8.2, "biblatex style as an option")
 
 - New module key `bib={style=<biblatex style>}` (package and class, only

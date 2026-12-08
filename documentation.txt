@@ -309,7 +309,7 @@
 %                        level: part:, chap:, sec:, subsec:, subsubsec:             %
 %                        (ann:<prefix> inside stuannex).                            %
 %       - number=<n>: sets the number of this title (the next ones follow).         %
-%       - short=<text>: text used in the table of contents.                         %
+%       - short=<text>: text used in the table of contents and the page headers.    %
 %       - name=<word> (\stupart only): replaces the word "Part".                    %
 %     - <title>: text containing the title.                                         %
 %                                                                                   %

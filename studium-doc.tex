@@ -1177,12 +1177,17 @@ levels the document uses: a report without parts numbers its chapters 1, 2,
 \dots; a report with sections only numbers them 1, 2, \dots{} (when the
 levels used change, a warning asks for one more run). The starred forms are
 not numbered and not in the table of contents.
+The headings set the marks of the page styles\since{0.8.2}: the first level
+of the document (chapter, or section without chapters) sets \cs{leftmark}
+to its number and title, the level below \cs{rightmark}, as in the standard
+classes, so headers made with fancyhdr can show them.
 \begin{keys}
   \item[label=\meta{label}] the label, with the prefix of the level
     (\texttt{part:}, \texttt{chap:}, \texttt{sec:}, \texttt{subsec:},
     \texttt{subsubsec:}; \texttt{ann:}\meta{prefix} in an annex).
   \item[number=\meta{n}] the number of this heading (the next ones follow).
-  \item[short=\meta{text}] the text of the table of contents.
+  \item[short=\meta{text}] the text of the table of contents and of the
+    page headers.
   \item[name=\meta{word}] (\cs{stupart} only) replaces the word ``Part''.
 \end{keys}
 

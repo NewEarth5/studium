@@ -71,6 +71,9 @@ Completed box being shipped out [1]
 .....\glue(\rightskip) 0.0
 ....\glue -9.32176
 ....\glue 0.0
+....\marks1{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1\hskip 1em\relax Floats}}
+....\marks2{\prg_do_nothing: }
+....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1\hskip 1em\relax Floats}}{}}
 ....\pdfdest name{stuchapter.1} xyz
 ....\penalty 10000
 ....\write1{\@writefile{stutoc}{\protect \contentsline {stuchapter}{\stuchapterbox [l]{1}\protect \hspace  {1em}Floats}{\thepage }{stuchapter.1}\protected@file@percent }}

@@ -197,6 +197,9 @@ Completed box being shipped out [2]
 .....\glue(\rightskip) 0.0
 ....\glue -9.32176
 ....\glue 0.0
+....\marks1{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1\hskip 1em\relax Chapter title}}
+....\marks2{\prg_do_nothing: }
+....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1\hskip 1em\relax Chapter title}}{}}
 ....\pdfdest name{stuchapter.1.1} xyz
 ....\penalty 10000
 ....\write1{\@writefile{stutoc}{\protect \contentsline {stuchapter}{\stuchapterbox [l]{1.1}\protect \hspace  {1em}Chapter title}{\thepage }{stuchapter.1.1}\protected@file@percent }}
@@ -257,6 +260,9 @@ Completed box being shipped out [2]
 .....\glue(\rightskip) 0.0
 ....\glue -15.83623
 ....\glue 0.0
+....\marks2{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1.1\hskip 1em\relax Section title}}
+....\marks3{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1.1\hskip 1em\relax Section title}}
+....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1\hskip 1em\relax Chapter title}}{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1.1\hskip 1em\relax Section title}}}
 ....\pdfdest name{stusection.1.1.1} xyz
 ....\penalty 10000
 ....\write1{\@writefile{stutoc}{\protect \contentsline {stusection}{\stusectionbox [l]{1.1.1}\protect \hspace  {1em}Section title}{\thepage }{stusection.1.1.1}\protected@file@percent }}
@@ -446,6 +452,9 @@ Completed box being shipped out [2]
 .....\glue(\rightskip) 0.0
 ....\glue -15.83623
 ....\glue 0.0
+....\marks2{\protect \foreignlanguage {british}{\protect \bbl@restore@actives Starred section}}
+....\marks3{\protect \foreignlanguage {british}{\protect \bbl@restore@actives Starred section}}
+....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1\hskip 1em\relax Chapter title}}{\protect \foreignlanguage {british}{\protect \bbl@restore@actives Starred section}}}
 ....\pdfdest name{stusection.1.1.1} xyz
 ....\penalty 10000
 ....\glue(\parskip) 0.0 plus 1.0

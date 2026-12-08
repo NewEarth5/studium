@@ -132,7 +132,7 @@ Open items of 0.8.1, carried into 0.8.2 (they wait for decisions).
   - [ ] `stuannex` is the studium annex in every class, built on `\appendix` + the class's chapter or section level (`\appendix` + `\chapter` keeps working)
   - [ ] Every annex starts on a new page by default (`annex={newpage=true}`)
 - [ ] Chapter heading styles in every class: `chapter-style=classic|bar|number|minimal` (report and thesis default `classic`, showcase `bar`); more styles as named styles, without touching titlesec
-- [ ] `\markboth` in headings so `\leftmark`/`\rightmark` work
+- [x] `\markboth` in headings so `\leftmark`/`\rightmark` work
 
 ### Package and class
 

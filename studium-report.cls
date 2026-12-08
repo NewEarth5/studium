@@ -604,7 +604,37 @@
   } {
     \__studium_report_heading:nnn {#1} {#2} {#3}
   }
+  \tl_if_empty:NTF \l__studium_report_mark_tl {
+    \__studium_report_mark:nnn {#1} {#2} {#3}
+  } {
+    \__studium_report_mark:nnV {#1} {#2} \l__studium_report_mark_tl
+    \tl_clear:N \l__studium_report_mark_tl
+  }
   \UseHook { stu/#1/after }
+}
+% MARKS (0.8.2).  Headings set the marks of the page styles, so \leftmark and
+% \rightmark work (fancyhdr, ...): the first level of the document (chapter,
+% or section when no chapter is used) sets \markboth{<number> <title>}{}, the
+% level below it \markright{<number> <title>}, as report.cls and article.cls.
+% Parts and lower levels set no mark.  The title is the short= text when
+% given (\l__studium_report_mark_tl, set by the sectioning commands).
+\tl_new:N \l__studium_report_mark_tl
+\cs_new_protected:Npn \__studium_report_mark:nnn #1#2#3 {
+  \studium_if_level_used:nTF { chapter } {
+    \str_case:nn {#1} {
+      { chapter } { \markboth { \__studium_report_mark_text:nn {#2} {#3} } { } }
+      { section } { \markright { \__studium_report_mark_text:nn {#2} {#3} } }
+    }
+  } {
+    \str_case:nn {#1} {
+      { section } { \markboth { \__studium_report_mark_text:nn {#2} {#3} } { } }
+      { subsection } { \markright { \__studium_report_mark_text:nn {#2} {#3} } }
+    }
+  }
+}
+\cs_generate_variant:Nn \__studium_report_mark:nnn { nnV }
+\cs_new:Npn \__studium_report_mark_text:nn #1#2 {
+  \tl_if_empty:nF {#1} { #1 \quad } #2
 }
 \cs_generate_variant:Nn \__studium_report_heading_any:nnn { e }
 \cs_generate_variant:Nn \__studium_report_heading_any:nnn { nV }
@@ -1141,6 +1171,9 @@
   }
   \bool_if:NT \l__studium_report_section_name_bool {
     \tl_set_eq:NN \l__studium_report_section_name_tl \l__studium_report_section_givenname_tl
+  }
+  \bool_if:NT \l__studium_report_section_short_bool {
+    \tl_set_eq:NN \l__studium_report_mark_tl \l__studium_report_section_short_tl
   }
   \IfBooleanTF {#2} {
     \__studium_report_heading_any:nnn {#1} { } {#3}
