@@ -684,7 +684,7 @@ Pseudocode written with the commands of \pkg{clrscode3e} (\cs{li},
 % ================================================================ equations
 \section{Equations}\label{sec:equations}
 \begin{syntax}
-\textbackslash begin\{stuequation\}[label=\meta{label}, name=\meta{name}] ... \textbackslash end\{stuequation\}
+\textbackslash begin\{stuequation\}[label=\meta{label}, name=\meta{name}, sub] ... \textbackslash end\{stuequation\}
 \textbackslash begin\{stuequation*\}[name=\meta{name}] ... \textbackslash end\{stuequation*\}
 \end{syntax}
 An equation, possibly on several lines aligned with \texttt{\&} and
@@ -703,6 +703,10 @@ them): a bracket after a space or a line break belongs to the formula, so
     (\env{stuequation} only).
   \item[name=\meta{name}] adds a line to the list of equations (without a
     number for \env{stuequation*}). Without it, the equation is not listed.
+  \item[sub] (\env{stuequation} only)\since{0.8.1} an equation group: one
+    number per line (1.2a, 1.2b, \dots); \texttt{label=} labels the group
+    (1.2), a \verb|\label| on a line labels that line and \verb|\notag|
+    leaves a line without number.
 \end{keys}
 
 \begin{example}

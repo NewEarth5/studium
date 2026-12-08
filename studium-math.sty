@@ -57,7 +57,7 @@
 % [keys] are read only when "[" touches \begin{stuequation} (no space, no line     %
 %     break): "\begin{stuequation}\n[A,B]=AB-BA" is maths, not keys.               %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% __studium_equation {<numbered: true|false>} {<keys>}: keys label= (numbered
+% \__studium_equation_begin:nn {<numbered: true|false>} {<keys>}: keys label= (numbered
 % equations only) and name= (the line in the list of equations).
 \tl_new:N \l__studium_equation_name_tl
 \bool_new:N \l__studium_equation_name_bool
@@ -69,7 +69,7 @@
 }
 \studium_keys_unknown:nnn { studium / equation }
   { the~stuequation~environment }
-  { label , name }
+  { label , name , sub }
 \keys_define:nn { studium / equation* } {
   name.meta:nn = { studium / equation } { name = {#1} },
 }
@@ -85,8 +85,25 @@
   \cs_gset:Npn \theHequation { \thestuequation }
 }
 \int_new:N \g__studium_equation_star_int
-\NewDocumentEnvironment { __studium_equation } { m m } {
+% sub: an equation group (0.8.1): one number per line (2a, 2b, ...) in amsmath's
+% subequations + align; label= labels the group (2), a \label on a line labels
+% the line; \notag leaves a line without number.
+\bool_new:N \l__studium_equation_sub_bool
+\keys_define:nn { studium / equation } {
+  sub.bool_set:N = \l__studium_equation_sub_bool ,
+  sub.default:n = true ,
+}
+\cs_new_protected:Npn \__studium_equation_label: {
+  \tl_if_empty:NF \l__studium_object_label_tl {
+    \tl_set:Nn \@currentcounter { equation }
+    \use:e { \exp_not:N \label { eq : \exp_not:V \l__studium_object_label_tl } }
+  }
+}
+% Begin and end code of stuequation and stuequation* (not a nested
+% environment: align collects its body up to \end{<current environment>}).
+\cs_new_protected:Npn \__studium_equation_begin:nn #1#2 {
   \bool_set_false:N \l__studium_equation_name_bool
+  \bool_set_false:N \l__studium_equation_sub_bool
   \bool_if:nTF {#1} {
     \__studium_object_keys:n {#2}
     \keys_set:nV { studium / equation } \l__studium_object_rest_clist
@@ -94,41 +111,57 @@
     \keys_set:nn { studium / equation* } {#2}
   }
   \UseHook { stu/equation/before }
-  \bool_if:nTF {#1} {
-    \begin { equation }
-    \tl_if_empty:NF \l__studium_object_label_tl {
-      \tl_set:Nn \@currentcounter { equation }
-      \use:e { \exp_not:N \label { eq : \exp_not:V \l__studium_object_label_tl } }
-    }
-  } {
-    \begin { equation* }
-    % Its own anchor, for its line in the list of equations.
-    \int_gincr:N \g__studium_equation_star_int
-    \studium_anchor_name:n { stuequation* . \int_use:N \g__studium_equation_star_int }
-  }
-    \begin { aligned } [ c ]
-} {
-    \end { aligned }
-    \bool_if:NT \l__studium_equation_name_bool {
-      \bool_if:nTF {#1} {
-        \__studium_list_add:nV { stuequation } \l__studium_equation_name_tl
-      } {
+  \bool_lazy_and:nnTF {#1} { \l__studium_equation_sub_bool } {
+    \subequations
+      \__studium_equation_label:
+      % The line of the group in the list: the number of the group.
+      \bool_if:NT \l__studium_equation_name_bool {
         \addcontentsline { stuloe } { stuequation } {
-          \makebox [ 3.5em ] [l] { } \stucleanfirstline { \l__studium_equation_name_tl }
+          \makebox [ 3.5em ] [l] { \theparentequation }
+          \stucleanfirstline { \l__studium_equation_name_tl }
         }
       }
+      \align
+  } {
+    \bool_if:nTF {#1} {
+      \begin { equation }
+      \__studium_equation_label:
+    } {
+      \begin { equation* }
+      % Its own anchor, for its line in the list of equations.
+      \int_gincr:N \g__studium_equation_star_int
+      \studium_anchor_name:n { stuequation* . \int_use:N \g__studium_equation_star_int }
     }
-  \bool_if:nTF {#1} { \end { equation } } { \end { equation* } }
+      \begin { aligned } [ c ]
+  }
+}
+\cs_new_protected:Npn \__studium_equation_end:n #1 {
+  \bool_lazy_and:nnTF {#1} { \l__studium_equation_sub_bool } {
+      \endalign
+    \endsubequations
+  } {
+      \end { aligned }
+      \bool_if:NT \l__studium_equation_name_bool {
+        \bool_if:nTF {#1} {
+          \__studium_list_add:nV { stuequation } \l__studium_equation_name_tl
+        } {
+          \addcontentsline { stuloe } { stuequation } {
+            \makebox [ 3.5em ] [l] { } \stucleanfirstline { \l__studium_equation_name_tl }
+          }
+        }
+      }
+    \bool_if:nTF {#1} { \end { equation } } { \end { equation* } }
+  }
   \UseHook { stu/equation/after }
 }
 \NewDocumentEnvironment { stuequation } { !O{} } {
-  \begin { __studium_equation } { \c_true_bool } {#1}
+  \__studium_equation_begin:nn { \c_true_bool } {#1}
 } {
-  \end { __studium_equation }
+  \__studium_equation_end:n { \c_true_bool }
 }
 \NewDocumentEnvironment { stuequation* } { !O{} } {
-  \begin { __studium_equation } { \c_false_bool } {#1}
+  \__studium_equation_begin:nn { \c_false_bool } {#1}
 } {
-  \end { __studium_equation }
+  \__studium_equation_end:n { \c_false_bool }
 }
 \ExplSyntaxOff

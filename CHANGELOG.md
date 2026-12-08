@@ -13,6 +13,16 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Equation groups (roadmap 0.8.1)
+
+- New key `sub` on `stuequation`: amsmath's `subequations` + `align`, one
+  number per line (1.2a, 1.2b); `label=` labels the group (1.2), a `\label`
+  on a line labels the line, `\notag` skips a line; `name=` gives the group
+  one line in the list of equations.
+- `stuequation` and `stuequation*` are no longer built on an inner
+  environment (`align` collects its body up to `\end{stuequation}`).
+- New test `pkg-equation-group` (multirun).
+
 ### Equations on the standard counter (roadmap 0.8.1)
 
 - `stuequation` is amsmath's `equation` (around `aligned`), no longer

@@ -123,6 +123,7 @@ minted={%<options%>}
 #keyvals:\begin{stuequation}
 label=
 name=
+sub
 #endkeyvals
 #keyvals:\begin{stuequation*}
 name=

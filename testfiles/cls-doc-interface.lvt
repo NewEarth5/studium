@@ -95,7 +95,7 @@
   \DOCKEYS{studium/subtable}{base}%
   \DOCKEYS{studium/program}{bgcol, framecol, numcol, numbgcol, numwidth,
     width, base, minted}%
-  \DOCKEYS{studium/equation}{name}%
+  \DOCKEYS{studium/equation}{name, sub}%
   \DOCKEYS{studium/equation*}{name}%
   \DOCKEYS{studium/ref}{prefix, name, capitalise, where, doc}%
   \DOCKEYS{studium/qty}{system, display, precision, difference, uncertainty,

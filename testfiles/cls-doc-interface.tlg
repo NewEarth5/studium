@@ -217,6 +217,7 @@ studium/program/width: ok
 studium/program/base: ok
 studium/program/minted: ok
 studium/equation/name: ok
+studium/equation/sub: ok
 studium/equation*/name: ok
 studium/ref/prefix: ok
 studium/ref/name: ok

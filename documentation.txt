@@ -575,7 +575,7 @@
 %     - <caption>: the caption, shown underneath it.                                %
 %     - <position> (optional): the position, as for \stuprogram.                    %
 %                                                                                   %
-% \begin{stuequation}[label=<label>, name=<name>]                                   %
+% \begin{stuequation}[label=<label>, name=<name>, sub]                              %
 % \end{stuequation}                                                                 %
 % \begin{stuequation*}[name=<name>]                                                 %
 % \end{stuequation*}                                                                %
@@ -594,6 +594,10 @@
 %   Parameters:                                                                     %
 %   -----------                                                                     %
 %     - label=<label> (optional, stuequation only): label eq:<label>.               %
+%     - sub (optional, stuequation only, since 0.8.1): an equation group, one       %
+%                   number per line (1.2a, 1.2b, ...); label= labels the            %
+%                   group (1.2), a \label on a line labels that line,               %
+%                   \notag leaves a line without number.                            %
 %     - name=<name> (optional): adds a line in the list of equations (without       %
 %                               a number for stuequation*). Without it, the         %
 %                               equation is not listed.                             %
