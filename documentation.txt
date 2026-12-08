@@ -661,6 +661,8 @@
 %     sorted and grouped by type: "Figures 1.1 and 1.3", "Figures 1.1 to 1.4"       %
 %     (three or more consecutive numbers), "Figure 1.1 and Table 1.1". Names        %
 %     and numbers are links. \stuseeref adds "see" ("see Figure 1.2").              %
+%     Since 0.8.1 the prefix and "see" are inside the link (one label:              %
+%     "see Figure 1.2" is one link).                                                %
 %     \Sturef starts a sentence: its first name is capitalised and no name is       %
 %     abbreviated.                                                                  %
 %     The names follow the language (zref-clever's language files; studium          %

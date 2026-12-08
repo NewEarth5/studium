@@ -115,7 +115,7 @@ page, structure and look**, with its own rules and features.
 - [x] Reference names set once: `ref={name=full|abbrev, capitalise=true|false|start}` ("Figure 3", "Fig. 3"), non-breaking space, per-command override
 - [x] `\Sturef{...}` at the start of a sentence: capitalised and never abbreviated
 - [x] Position-aware references: `\sturef[where]{...}` and document-wide `ref={where=auto}` ("Figure 3 on the next page", "Figure 3 on page 12", nothing extra on the same page)
-- [ ] `\sturef` and `\stuseeref`: the prefix and "see" inside the link ("see Figure 3" is one link)
+- [x] `\sturef` and `\stuseeref`: the prefix and "see" inside the link ("see Figure 3" is one link)
 - [x] `stuequation*` is never listed: `name=` is an error, and it has no anchor of its own
 - [x] Cross-document references: `\sturef[doc=<name>]{...}` reads the labels of another document from its `.aux` (slides to thesis, main report to annex volume), e.g. "(thesis, Table 4.2)"
 - [x] Equation groups: sub-equations (2a, 2b) as a key on equation environments

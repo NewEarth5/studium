@@ -13,6 +13,15 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### "see" and the prefix inside the link (roadmap 0.8.1)
+
+- `\sturef[prefix=...]` and `\stuseeref`: the prefix and "see" are now part
+  of the link. With one label, "see Figure 1.2" is a single link (the
+  reference is typeset by `\zcref[nohyperref]` inside `\hyperref`); with
+  several, the prefix is linked to the first label, next to the link of its
+  name.
+- Logs of the reference tests show the link starting before the prefix.
+
 ### Equation labels keep their prefix; `stuequation*` never listed (roadmap 0.8.1)
 
 - A `\label` typed inside `stuequation` (also on a line of a group) gets the
