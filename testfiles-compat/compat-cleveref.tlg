@@ -6,25 +6,29 @@ File: images/wide.png Graphic file (type png)
 ============================================================
 TEST 1: \cref on package labels
 ============================================================
-LaTeX Warning: cref reference format for label type `' undefined on input line ....
+LaTeX Warning: cref reference format for label type `stufigure' undefined on input line ....
 > \box...=
-\hbox(6.9011+0.0)x14.19098
+\hbox(6.9011+0.0)x26.96564
 .\hbox(6.9011+0.0)x10.85846
 ..\T1/cmr/bx/n/10 ?
 ..\T1/cmr/bx/n/10 ?
 .\penalty 10000
 .\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
+.\T1/cmr/m/n/10 .
+.\T1/cmr/m/n/10 1
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...
-LaTeX Warning: cref reference format for label type `' undefined on input line ....
+LaTeX Warning: cref reference format for label type `stuchapter' undefined on input line ....
 > \box...=
-\hbox(6.9011+0.0)x14.19098
+\hbox(6.9011+0.0)x19.18976
 .\hbox(6.9011+0.0)x10.85846
 ..\T1/cmr/bx/n/10 ?
 ..\T1/cmr/bx/n/10 ?
 .\penalty 10000
 .\glue 3.33252 plus 1.66626 minus 1.11084
+.\T1/cmr/m/n/10 1
 ! OK.
 \SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
 l. ...

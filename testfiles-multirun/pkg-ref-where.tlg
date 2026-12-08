@@ -250,8 +250,7 @@ l. ...
 For immediate help type H <return>.
  ...                                              
 l. ...
-The key 'studium/ref/where' only accepts predefined values, and 'maybe' is not
-one of these.
+The key 'studium/ref/where' only accepts predefined values, and 'maybe' is not one of these.
 ============================================================
 [4]
 (pkg-ref-where.aux)

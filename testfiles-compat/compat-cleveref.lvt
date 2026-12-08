@@ -1,6 +1,8 @@
-% compat-cleveref: cleveref loaded after the class.  The package's labels
-% are created with \label after setting \@currentlabel by hand, so
-% cleveref does not know their type.
+% compat-cleveref: cleveref loaded after the class.  cleveref sees the
+% type of the package's labels (stufigure, stuchapter, ...) but has no
+% format for them: \cref prints "?? 1.1" with a warning; \sturef works.
+% (TeX Live 2023, older than the LaTeX the package needs, gives an empty
+% type and no number: this log is the current LaTeX's.)
 \input{regression-test}
 \documentclass{studium-report}
 \usepackage{cleveref}

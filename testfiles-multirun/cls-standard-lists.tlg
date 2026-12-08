@@ -1,15 +1,17 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 -------- cls-standard-lists.lof (start) ---------
-(cls-standard-lists.lof) \babel@toc {british}{}\relax^^M
-\contentsline {figure}{\numberline {1.1}\stucleanfirstline {Studium figure}}{1}{stufigure.1.1}%^^M
-\contentsline {figure}{\numberline {1.2}{\ignorespaces Plain figure}}{1}{figure.caption.2}%^^M
-\contentsline {figure}{\numberline {1.3}\stucleanfirstline {Second studium figure}}{2}{stufigure.1.3}%^^M
+(cls-standard-lists.lof)
+\babel@toc {british}{}\relax[nl]
+\contentsline {figure}{\numberline {1.1}\stucleanfirstline {Studium figure}}{1}{stufigure.1.1}%[nl]
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Plain figure}}{1}{figure.caption.2}%[nl]
+\contentsline {figure}{\numberline {1.3}\stucleanfirstline {Second studium figure}}{2}{stufigure.1.3}%[nl]
 -------- cls-standard-lists.lof (end) -----------
 -------- cls-standard-lists.lot (start) ---------
-(cls-standard-lists.lot) \babel@toc {british}{}\relax^^M
-\contentsline {table}{\numberline {1.1}\stucleanfirstline {Studium table}}{1}{stutable.1.1}%^^M
-\contentsline {table}{\numberline {1.2}{\ignorespaces Plain table}}{3}{table.caption.5}%^^M
+(cls-standard-lists.lot)
+\babel@toc {british}{}\relax[nl]
+\contentsline {table}{\numberline {1.1}\stucleanfirstline {Studium table}}{1}{stutable.1.1}%[nl]
+\contentsline {table}{\numberline {1.2}{\ignorespaces Plain table}}{3}{table.caption.5}%[nl]
 -------- cls-standard-lists.lot (end) -----------
 (cls-standard-lists.lof
 [1

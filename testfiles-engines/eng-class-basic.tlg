@@ -47,7 +47,6 @@ File: images/wide.png Graphic file (type png)
 <./svg-inkscape/plot_svg-tex.pdf, id=25, page=1, 224.33812pt x 111.41624pt>
 File: ./svg-inkscape/plot_svg-tex.pdf Graphic file (type pdf)
 <use ./svg-inkscape/plot_svg-tex.pdf, page 1>
-)
 LaTeX Font Warning: Font shape `TU/lmtt/bx/it' in size <9> not available
 (Font)              Font shape `TU/lmtt/b/sl' tried instead on input line ....
 REF chap:c: number=[1] page=[1] anchor=[stuchapter.1]
@@ -78,4 +77,3 @@ l. ...
 <./images/wide.png><./svg-inkscape/plot_svg-tex.pdf>] [2]
 (eng-class-basic.aux)
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.

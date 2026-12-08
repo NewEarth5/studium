@@ -1,7 +1,8 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 -------- pkg-equation-group.loe (start) ---------
-(pkg-equation-group.loe) \contentsline {stuequation}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Group}}{1}{equation.1.2}%^^M
+(pkg-equation-group.loe)
+\contentsline {stuequation}{\makebox [3.5em][l]{1.2}\stucleanfirstline {Group}}{1}{equation.1.2}%[nl]
 -------- pkg-equation-group.loe (end) -----------
 (pkg-equation-group.loe
 [1

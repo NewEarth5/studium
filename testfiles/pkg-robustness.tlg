@@ -113,7 +113,6 @@ LaTeX Warning: Empty bibliography on input line ....
 (pkg-robustness.aux)
 studium: 9 error(s), 1 warning(s) (lines 'studium issue' above).
 LaTeX Warning: There were undefined references.
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                pkg-robustness
 (biblatex)                and rerun LaTeX afterwards.
