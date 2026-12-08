@@ -288,6 +288,13 @@
 %         coloured links. sides=, geometry={...} and hyperref={...} win.            %
 %         Without mode=: one-sided, black links. The class gives the paper,         %
 %         the margins (2.5cm) and the link colours (since 0.8.2).                   %
+%     chapter-style=classic|bar|number|minimal (since 0.8.2): the chapter           %
+%     headings: classic (default) number and title on one line; bar, the same       %
+%     with a rule under them; number, a large number above the title;               %
+%     minimal, smaller, with less space.                                            %
+%     annex={newpage=true|false} (since 0.8.2): every annex starts a new page       %
+%     (default true; false needs pagenumbering={annex=continue|alph}).              %
+%                                                                                   %
 %     pagenumbering={...}:                                                          %
 %       - front=roman (default): the title page is i (not printed), then            %
 %         the abstract and the lists ii, iii, ...;                                  %
@@ -344,6 +351,19 @@
 %   ------------                                                                    %
 %     Creates an unnumbered title that is not in the table of contents.             %
 %                                                                                   %
+% \frontmatter                                                                      %
+% \mainmatter                                                                       %
+% \backmatter                                                                       %
+%   Description:                                                                    %
+%   ------------                                                                    %
+%     (since 0.8.2, the names of the book class) In the front matter and the        %
+%     back matter, the headings are not numbered but are in the table of            %
+%     contents (\sturef on their label writes their title). The front matter        %
+%     keeps its page numbers until \mainmatter; \backmatter ends the annexes        %
+%     and continues the page numbers of the main matter. Without them: the          %
+%     abstract and the lists are front matter, the first heading starts the         %
+%     main matter.                                                                  %
+%                                                                                   %
 % \begin{stuannex}                                                                  %
 % \end{stuannex}                                                                    %
 %   Description:                                                                    %
@@ -357,7 +377,10 @@
 %       - annex={part=..., chapter=..., section=..., subsection=...,                %
 %         subsubsection=...}: those levels only;                                    %
 %       - a level not given breaks as in the main matter.                           %
-%     The highest level of an annex always starts a new page.                       %
+%     The highest level of an annex starts a new page, unless class option          %
+%     annex={newpage=false} (needs pagenumbering={annex=continue} or {annex=alph}). %
+%     \appendix (0.8.2): the rest of the document (until \backmatter) is annexes,   %
+%     as in the standard classes; the letters continue those of stuannex.           %
 %                                                                                   %
 % \tableofcontents                                                                  %
 % \listoffigures                                                                    %

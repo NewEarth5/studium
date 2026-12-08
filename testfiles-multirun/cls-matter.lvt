@@ -1,0 +1,31 @@
+% cls-matter: \frontmatter, \mainmatter, \backmatter and \appendix (0.8.2):
+% unnumbered front/back headings in the TOC, page numbering, annex letters
+% continuing across stuannex and \appendix.
+\input{regression-test}
+\documentclass{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\SHOWLIST{toc}
+\frontmatter
+\tableofcontents
+\chapter[label=pref]{Preface}
+\SHOWCOUNTERS
+\mainmatter
+\chapter[label=one]{One}
+\section[label=s]{Sec}
+\SHOWCOUNTERS
+\begin{stuannex}
+\chapter[label=a]{First annex}
+\end{stuannex}
+\chapter[label=two]{Two}
+\appendix
+\chapter[label=b]{Second annex}
+\section[label=bs]{In annex}
+\SHOWCOUNTERS
+\backmatter
+\chapter[label=after]{Afterword}
+\SHOWCOUNTERS
+\SHOWREF{chap:pref}\SHOWREF{chap:one}\SHOWREF{sec:s}\SHOWREF{ann:chap:a}
+\SHOWREF{chap:two}\SHOWREF{ann:chap:b}\SHOWREF{ann:sec:bs}\SHOWREF{chap:after}
+\end{document}

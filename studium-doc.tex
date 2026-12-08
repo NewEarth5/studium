@@ -1178,11 +1178,25 @@ Whether each level starts a new page: \texttt{sectioning=break} or
   \item[annex=break|nobreak] every level of the annexes, or
     \texttt{annex=\{part=..., chapter=..., section=..., subsection=...,
     subsubsection=...\}} some of them; a level not given breaks as in the
-    main matter. The highest level of an annex always starts a new page.
+    main matter. The highest level of an annex starts a new page unless
+    \texttt{annex=\{newpage=false\}}.
   \item[bib=break|nobreak] the bibliography; default \texttt{break}.
 \end{keys}
 With \texttt{break}, the highest level used opens on a right-hand page in a
 two-sided document.
+
+\paragraph{\texttt{annex=\{newpage=true|false\}}}\since{0.8.2}
+Whether every annex (the highest level in an annex) starts a new page;
+default \texttt{true}. \texttt{false} needs
+\texttt{pagenumbering=\{annex=continue\}} or \texttt{\{annex=alph\}}: with
+the page numbers A-1, B-1, \dots{} every annex needs a page of its own, so
+the key is ignored, with a warning.
+
+\paragraph{\texttt{chapter-style=classic|bar|number|minimal}}\since{0.8.2}
+The look of the chapter headings: \texttt{classic} (default), the number
+and the title on one line; \texttt{bar}, the same with a rule under them;
+\texttt{number}, a large number on its own line above the title;
+\texttt{minimal}, smaller, with less space.
 
 \subsection{Title page}\label{sec:titlepage}
 \begin{syntax}
@@ -1290,6 +1304,19 @@ Programs and equations have their own files, \file{.lop} and \file{.loe}.
 The commands and environments of studium keep their names: they change the
 standard floats too much to replace \env{figure} and \env{table}.
 
+\paragraph{Front, main and back matter}\since{0.8.2}
+\begin{syntax}
+\textbackslash frontmatter \ \textbackslash mainmatter \ \textbackslash backmatter
+\end{syntax}
+The names of the \pkg{book} class. In the front matter (after
+\cs{frontmatter}) and the back matter (after \cs{backmatter}) the headings
+are not numbered but are in the table of contents, and \verb|\sturef| on
+their label writes their title. The front matter keeps its page numbers
+(\texttt{pagenumbering=\{front=...\}}) until \cs{mainmatter}; the back
+matter ends the annexes and continues the page numbers of the main matter.
+Without these commands nothing changes: the abstract and the lists are front
+matter, and the first heading starts the main matter.
+
 \subsection{Annexes}\label{sec:annexes}
 \begin{syntax}
 \textbackslash begin\{stuannex\} ... \textbackslash end\{stuannex\}
@@ -1301,6 +1328,11 @@ own page numbering (option \texttt{pagenumbering=\{annex=...\}}) and page
 breaks (option \texttt{sectioning=\{annex=...\}}). The counters of the main
 matter are restored at the end. The depth of the annexes in the table of
 contents is \texttt{toc=\{annexdepth=...\}}.
+
+\cs{appendix}\since{0.8.2} does the same for the rest of the document (until
+\cs{backmatter}): \verb|\appendix \chapter{Data}| is an annex, as in the
+standard classes. The letters continue those of the \env{stuannex}
+environments before it.
 
 \subsection{Bibliography}\label{sec:class-bib}
 \begin{syntax}

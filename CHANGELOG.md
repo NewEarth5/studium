@@ -47,6 +47,27 @@ merged in, and its section is removed from `ROADMAP.md`.
   shows the `.toc` file; `cls-rendering-headings` and `cls-rendering-floats`
   have new box dumps (the headings are built differently).
 
+### Front/back matter, `\appendix`, chapter styles (roadmap 0.8.2, sectioning done)
+
+- `\frontmatter`, `\mainmatter`, `\backmatter` (names of the book class):
+  headings of the front and back matter are not numbered but are in the
+  TOC (starred anchor `stu<level>*.<n>`); a label on them refers to their
+  title. The front matter keeps its page numbering until `\mainmatter`;
+  `\backmatter` ends the annexes and continues the main page numbers.
+  Documents without them are unchanged (automatic switch as before).
+- `\appendix`: the rest of the document is annexes, as the environment
+  `stuannex` without an end; the letters continue those of the `stuannex`
+  environments before it.
+- New class option `annex={newpage=true|false}` (default `true`): whether
+  every annex starts a new page. With the per-annex page numbers (A-1,
+  B-1, the default) `false` is ignored with the warning
+  `annex-newpage-ignored` (a page cannot carry two letters).
+- New class option `chapter-style=classic|bar|number|minimal` (default
+  `classic`, the look so far).
+- Tests: `cls-matter`, `cls-annex-newpage`, `cls-annex-newpage-ignored`,
+  `cls-chapter-style` (multirun); `cls-doc-interface` lists the new
+  commands and keys.
+
 ### Page layout and link look moved to the class (roadmap 0.8.2)
 
 - `studium.sty` no longer loads geometry by itself: only when the key

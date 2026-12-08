@@ -34,6 +34,10 @@
 # Front and back matter
 \stuabstract#Sn
 \stuabstract*#Sn
+\frontmatter#n
+\mainmatter#n
+\backmatter#n
+\appendix#n
 \stuintroduction#Sn
 \stuintroduction*#Sn
 \tableofcontents#Sn
@@ -102,6 +106,8 @@ name=
 modules={%<list%>}
 bibliography#true,false
 structure=#auto,part,chapter,section
+chapter-style=#classic,bar,number,minimal
+annex={%<newpage=%>}
 figure={%<position=,size=,subsize=,path=,svg=%>}
 table={%<position=%>}
 floats={%<position=%>}

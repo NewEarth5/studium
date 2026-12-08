@@ -67,6 +67,10 @@ TEST 3: Class commands and environments (manual section 17)
 \listofprograms: ok
 \listofequations: ok
 \stubibliography: ok
+\frontmatter: ok
+\mainmatter: ok
+\backmatter: ok
+\appendix: ok
 stuannex: ok
 ============================================================
 ============================================================
@@ -261,12 +265,15 @@ studium-report/layout: ok
 studium-report/pagenumbering: ok
 studium-report/sectioning: ok
 studium-report/structure: ok
+studium-report/annex: ok
+studium-report/chapter-style: ok
 studium-report/amsmath: ok
 studium-report/amsfonts: ok
 studium-report/amssymb: ok
 studium-report/newtxtext: ok
 studium-report/newtxmath: ok
 studium-report/lmodern: ok
+studium-report/annex/newpage: ok
 studium-report/text/fontsize: ok
 studium-report/text/fontfamily: ok
 studium-report/text/lang: ok

@@ -113,11 +113,11 @@ page, structure and look**, with its own rules and features.
   - [x] Remove `\mypart`, `\mychapter`, ... (no deprecation needed before 1.0)
   - [x] Keep headings off the bottom of a page with a minimum of lines after them
 - [x] Standard `\tableofcontents` and lists with the same look and keys (`*` = no TOC line; the labels stay fixed: `toc`, `lof`, ...)
-- [ ] `\frontmatter`, `\mainmatter`, `\backmatter` (book names); automatic switch when the user does not write them
-- [ ] Annexes on `\appendix` and `stuannex`: letters, page numbering as chosen in 0.7.5; numbering continues across annexes inserted in the middle
-  - [ ] `stuannex` is the studium annex in every class, built on `\appendix` + the class's chapter or section level (`\appendix` + `\chapter` keeps working)
-  - [ ] Every annex starts on a new page by default (`annex={newpage=true}`)
-- [ ] Chapter heading styles in every class: `chapter-style=classic|bar|number|minimal` (report and thesis default `classic`, showcase `bar`); more styles as named styles, without touching titlesec
+- [x] `\frontmatter`, `\mainmatter`, `\backmatter` (book names); automatic switch when the user does not write them
+- [x] Annexes on `\appendix` and `stuannex`: letters, page numbering as chosen in 0.7.5; numbering continues across annexes inserted in the middle
+  - [x] `stuannex` is the studium annex in every class, built on `\appendix` + the class's chapter or section level (`\appendix` + `\chapter` keeps working) (report class done; the other classes reuse it when they are created)
+  - [x] Every annex starts on a new page by default (`annex={newpage=true}`; `false` needs `pagenumbering={annex=continue|alph}`)
+- [x] Chapter heading styles in every class: `chapter-style=classic|bar|number|minimal` (report and thesis default `classic`, showcase `bar`); more styles as named styles, without touching titlesec (report done; thesis/showcase defaults when those classes exist)
 - [x] `\markboth` in headings so `\leftmark`/`\rightmark` work
 
 ### Package and class

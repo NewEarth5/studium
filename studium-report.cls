@@ -141,6 +141,15 @@
     } ,
   }
 }
+% chapter-style=classic|bar|number|minimal (0.8.2): the look of the chapter
+% headings.  annex={newpage=true|false} (0.8.2): every annex (the highest level
+% in an annex) starts a new page.
+\tl_new:N \l__studium_report_chapter_style_tl
+\bool_new:N \l__studium_report_annex_newpage_bool
+\keys_define:nn { studium-report / annex } {
+  newpage.bool_set:N = \l__studium_report_annex_newpage_bool ,
+  newpage.initial:n = true ,
+}
 % structure=auto|part|chapter|section (0.8.2): the highest level, which the
 % numbering starts from; auto: found in the .aux file or in the source.
 \tl_new:N \l__studium_report_structure_tl
@@ -152,6 +161,10 @@
   size.tl_set:N = \l__studium_report_size_tl ,
   units.tl_set:N = \l__studium_report_units_tl ,
   sectioning.code:n = { \__studium_report_sectioning_set:o {#1} },
+  chapter-style.choices:nn = { classic , bar , number , minimal }
+    { \tl_set_eq:NN \l__studium_report_chapter_style_tl \l_keys_choice_tl } ,
+  chapter-style.initial:n = classic ,
+  annex.code:n = { \keys_set:nn { studium-report / annex } {#1} } ,
   structure.choices:nn = { auto , part , chapter , section }
     { \tl_set_eq:NN \l__studium_report_structure_tl \l_keys_choice_tl } ,
   structure.initial:n = auto ,
@@ -340,6 +353,22 @@
   bib.initial:n = continue,
 }
 \ProcessKeyOptions [ studium-report ]
+% annex={newpage=false} with per-annex page numbers (A-1, B-1): a page would
+% hold several annexes but carry one letter, so every annex keeps its new page.
+\msg_new:nnn { studium-report } { annex-newpage-ignored } {
+  annex={newpage=false}~is~ignored~with~pagenumbering={annex=per-annex}:~
+  the~page~numbers~(A-1,~B-1,~...)~need~every~annex~on~a~new~page.~
+  Use~pagenumbering={annex=continue}~or~{annex=alph}~with~newpage=false.
+}
+\hook_gput_code:nnn { begindocument / before } { studium-report } {
+  \bool_lazy_and:nnT
+    { ! \l__studium_report_annex_newpage_bool }
+    { \str_if_eq_p:Vn \l__studium_report_pagenumbering_annex_tl { per-annex } }
+    {
+      \msg_warning:nn { studium-report } { annex-newpage-ignored }
+      \bool_set_true:N \l__studium_report_annex_newpage_bool
+    }
+}
 % mode=print: two-sided (unless sides= is given), black links; mode=screen:
 % one-sided, coloured links.
 % The look of the links is the class's (0.8.2: no longer set by the package):
@@ -543,10 +572,10 @@
     }
   }
   \str_if_eq:VnTF \l__studium_report_break_tl { nobreak } {
-    \bool_lazy_and:nnTF {
-      \l_studium_annex_bool
-    } {
-      \str_if_eq_p:ee {#1} { \studium_highest_level: }
+    \bool_lazy_all:nTF {
+      { \l_studium_annex_bool }
+      { \l__studium_report_annex_newpage_bool }
+      { \str_if_eq_p:ee {#1} { \studium_highest_level: } }
     } {
       \clearpage
     } {
@@ -620,6 +649,9 @@
     \group_end:
   }
 }
+% The chapter heading in the style chapter-style=: classic (number and title on
+% one line), bar (the same with a rule under it), number (a large number on its
+% own line, then the title), minimal (smaller, less space).
 \cs_new_protected:Npn \__studium_report_chapter_heading:nn #1#2 {
   \group_begin:
     \vspace { 4em }
@@ -628,11 +660,33 @@
     \UseHook { stu/chapter/before }
     \setlength { \parindent } { 0cm }
     \vspace { -3em }
-    \prop_item:Nn \c__studium_report_heading_font_prop { chapter }
-    \tl_if_empty:nTF {#1} {#2} { \@hangfrom { #1 \hspace { 1em } } #2 }
-    \par
-    \nobreak
-    \vspace { 1em }
+    \str_case:Vn \l__studium_report_chapter_style_tl {
+      { classic } {
+        \prop_item:Nn \c__studium_report_heading_font_prop { chapter }
+        \tl_if_empty:nTF {#1} {#2} { \@hangfrom { #1 \hspace { 1em } } #2 }
+        \par \nobreak \vspace { 1em }
+      }
+      { bar } {
+        \prop_item:Nn \c__studium_report_heading_font_prop { chapter }
+        \tl_if_empty:nTF {#1} {#2} { \@hangfrom { #1 \hspace { 1em } } #2 }
+        \par \nobreak \vspace { 0.3em }
+        \nobreak \hrule height 1.5pt \relax
+        \nobreak \vspace { 1.2em }
+      }
+      { number } {
+        \tl_if_empty:nF {#1} {
+          { \normalfont \bfseries \fontsize { 35.83 } { 40 } \selectfont #1 \par }
+          \nobreak \vspace { 0.5em }
+        }
+        \prop_item:Nn \c__studium_report_heading_font_prop { chapter }
+        #2 \par \nobreak \vspace { 1.5em }
+      }
+      { minimal } {
+        \bfseries \Large
+        \tl_if_empty:nTF {#1} {#2} { \@hangfrom { #1 \hspace { 1em } } #2 }
+        \par \nobreak \vspace { 0.5em }
+      }
+    }
   \group_end:
 }
 \cs_new_protected:Npn \__studium_report_part_heading:nn #1#2 {
@@ -1222,6 +1276,42 @@
   subsubsection = subsubsec,
 }
 \int_new:N \g__studium_report_star_int
+% \frontmatter, \mainmatter, \backmatter (0.8.2, the names of the book class):
+% the region of the document, written by the user.  In the front and back
+% matter, the headings are not numbered but are in the TOC (as in book); the
+% front matter keeps its page numbering (roman) until \mainmatter.  Without
+% them, the region changes by itself (the abstract and the lists are front
+% matter, the first heading starts the main matter).
+\tl_new:N \g__studium_report_matter_tl
+\bool_new:N \l__studium_report_section_nonum_bool
+\cs_new_protected:Npn \__studium_report_matter_region: {
+  \str_case:VnF \g__studium_report_matter_tl {
+    { front } { \__studium_report_region:n { front } }
+    { back } { }
+  } { \__studium_report_main_pagenumbering: }
+}
+\DeclareDocumentCommand \frontmatter { } {
+  \tl_gset:Nn \g__studium_report_matter_tl { front }
+  \__studium_report_region:n { front }
+}
+\DeclareDocumentCommand \mainmatter { } {
+  \tl_gset:Nn \g__studium_report_matter_tl { main }
+  \__studium_report_main_pagenumbering:
+}
+% \appendix (0.8.2): the rest of the document is annexes, as the environment
+% stuannex without its end (the letters continue those of the stuannex
+% environments before it).
+\RenewDocumentCommand \appendix { } {
+  \bool_if:NF \l_studium_annex_bool {
+    \bool_set_true:N \l_studium_annex_bool
+    \setcounter { \stuhighestsec } { \value { stuannex } }
+  }
+}
+\DeclareDocumentCommand \backmatter { } {
+  \tl_gset:Nn \g__studium_report_matter_tl { back }
+  \bool_set_false:N \l_studium_annex_bool
+  \__studium_report_region:n { main }
+}
 \cs_new_protected:Npn \__studium_report_section:nnnn #1#2#3#4 {
   \bool_set_false:N \l__studium_report_section_number_bool
   \bool_set_false:N \l__studium_report_section_label_bool
@@ -1233,7 +1323,14 @@
     \keys_set:nn { studium-report / section } {#4}
   }
   \studium_register_level:n {#1}
-  \__studium_report_main_pagenumbering:
+  \__studium_report_matter_region:
+  % Front and back matter: not numbered, but in the TOC.
+  \bool_lazy_and:nnTF
+    { ! \IfBooleanTF {#2} { \c_true_bool } { \c_false_bool } }
+    { \str_if_eq_p:ee { \g__studium_report_matter_tl } { front }
+      || \str_if_eq_p:ee { \g__studium_report_matter_tl } { back } }
+    { \bool_set_true:N \l__studium_report_section_nonum_bool }
+    { \bool_set_false:N \l__studium_report_section_nonum_bool }
   \bool_if:NTF \l_studium_annex_bool {
     \tl_set:Nn \l__studium_report_section_name_tl { \stuannexname }
   } {
@@ -1245,8 +1342,16 @@
   \bool_if:NT \l__studium_report_section_short_bool {
     \tl_set_eq:NN \l__studium_report_mark_tl \l__studium_report_section_short_tl
   }
-  \IfBooleanTF {#2} {
+  \bool_lazy_or:nnTF { \IfBooleanTF {#2} { \c_true_bool } { \c_false_bool } }
+    { \l__studium_report_section_nonum_bool }
+  {
     \__studium_report_heading_any:nnn {#1} { } {#3}
+    % An unnumbered heading has its own anchor stu<level>*.<n> (n counts them
+    % in the document): \thestu<level> would repeat the anchor of the
+    % numbered heading before it (0.8.2).
+    \int_gincr:N \g__studium_report_star_int
+    \exp_args:Ne \studium_anchor_name:n
+      { stu #1 * . \int_use:N \g__studium_report_star_int }
   } {
     % A forced number is stepped to as well, so that the counters reset by
     % this level (lower levels, numbered objects) restart.
@@ -1257,15 +1362,6 @@
     \__studium_report_section_numtext:n {#1}
     \__studium_report_heading_any:nVn {#1} \l__studium_report_section_numtext_tl {#3}
     \__studium_report_annex_start:n {#1}
-  }
-  % A starred heading has its own anchor stu<level>*.<n> (n counts the starred
-  % headings of the document): \thestu<level> would repeat the anchor of the
-  % numbered heading before it (0.8.2).
-  \IfBooleanTF {#2} {
-    \int_gincr:N \g__studium_report_star_int
-    \exp_args:Ne \studium_anchor_name:n
-      { stu #1 * . \int_use:N \g__studium_report_star_int }
-  } {
     \studium_anchor:n { stu #1 }
     % LaTeX's counter follows (packages read \value{chapter}), and a \label
     % written after the heading gets its number (0.8.2).
@@ -1280,16 +1376,26 @@
       \c_colon_str
       \exp_not:V \l__studium_report_section_label_tl
     }
-    \studium_label:nV { stu #1 } \l__studium_report_section_fulllabel_tl
-  }
-  \IfBooleanF {#2} {
-    \__studium_report_section_numtext:n {#1}
-    \bool_if:NF \l__studium_report_section_short_bool {
-      \tl_set:Nn \l__studium_report_section_short_tl {#3}
+    \bool_if:NTF \l__studium_report_section_nonum_bool {
+      % The text of the label is the title.
+      \protected@edef \@currentlabel {#3}
+      \exp_args:NV \label \l__studium_report_section_fulllabel_tl
+    } {
+      \studium_label:nV { stu #1 } \l__studium_report_section_fulllabel_tl
     }
-    \studium_add_to_toc:nn {#1} {
-      \protect \numberline { \l__studium_report_section_numtext_tl }
-      \l__studium_report_section_short_tl
+  }
+  \bool_if:NF \l__studium_report_section_short_bool {
+    \tl_set:Nn \l__studium_report_section_short_tl {#3}
+  }
+  \bool_if:NTF \l__studium_report_section_nonum_bool {
+    \studium_add_to_toc:nn {#1} { \l__studium_report_section_short_tl }
+  } {
+    \IfBooleanF {#2} {
+      \__studium_report_section_numtext:n {#1}
+      \studium_add_to_toc:nn {#1} {
+        \protect \numberline { \l__studium_report_section_numtext_tl }
+        \l__studium_report_section_short_tl
+      }
     }
   }
 }

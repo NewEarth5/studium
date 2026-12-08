@@ -51,7 +51,7 @@
     stumaketitle, part, chapter, section, subsection,
     subsubsection, stuabstract, stuintroduction, tableofcontents,
     listoffigures, listoftables, listofprograms, listofequations,
-    stubibliography}%
+    stubibliography, frontmatter, mainmatter, backmatter, appendix}%
   \DOCENVIRONMENTS{stuannex}%
 }
 \TEST{Words (manual section 15)}{%
@@ -107,8 +107,10 @@
 }
 \TEST{Class options and keys (manual section 17)}{%
   \DOCKEYS{studium-report}{modules, bibliography, figure, table, floats, code, bib, ref,
-    text, layout, pagenumbering, sectioning, structure, amsmath,
-    amsfonts, amssymb, newtxtext, newtxmath, lmodern}%
+    text, layout, pagenumbering, sectioning, structure, annex,
+    chapter-style, amsmath, amsfonts, amssymb, newtxtext, newtxmath,
+    lmodern}%
+  \DOCKEYS{studium-report/annex}{newpage}%
   \DOCKEYS{studium-report/text}{fontsize, fontfamily, lang}%
   \DOCKEYS{studium-report/layout}{paper, margins, sides, spacing, mode}%
   \DOCKEYS{studium-report/layout/margins}{top, bottom, left, right, inner,

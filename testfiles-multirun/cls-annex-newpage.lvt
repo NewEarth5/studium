@@ -1,0 +1,19 @@
+% cls-annex-newpage: annex={newpage=false} (0.8.2): annexes (the highest
+% level) no longer start a new page (with pagenumbering={annex=continue};
+% with the default per-annex page numbers it is ignored, with a warning:
+% see cls-annex-newpage-ignored).
+\input{regression-test}
+\documentclass[annex={newpage=false},pagenumbering={annex=continue}]{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\section{Main}
+Text.
+\appendix
+\section[label=a1]{Annex one}
+Text.
+\section[label=a2]{Annex two}
+Text.
+\SHOWCOUNTERS
+\SHOWREF{ann:sec:a1}\SHOWREF{ann:sec:a2}
+\end{document}
