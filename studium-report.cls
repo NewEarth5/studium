@@ -153,7 +153,7 @@
   modules.initial:n = all ,
 }
 % The module settings <module>={...} of studium are passed on to it.
-\clist_map_inline:nn { figure , table , floats , code , bib , ref } {
+\clist_map_inline:nn { figure , table , floats , code , bib , ref , bibliography } {
   \keys_define:nn { studium-report } {
     #1 .code:n = {
       \tl_put_right:Nn \l__studium_report_packages_tl { #1 = {##1} , }
@@ -1380,6 +1380,7 @@
   \markboth {#3} {#3}
 }
 \cs_generate_variant:Nn \__studium_report_bib_heading:nnn { V }
+\cs_if_exist:NT \defbibheading {
 \clist_map_inline:Nn \c_studium_levels_clist {
   \defbibheading { studium-report / #1 } [ \stubibname ] {
     \__studium_report_bib_heading:nnn {#1} { \c_false_bool } {##1}
@@ -1388,9 +1389,20 @@
     \__studium_report_bib_heading:nnn {#1} { \c_true_bool } {##1}
   }
 }
+}
+% bibliography=false: no biblatex, \stubibliography is an error.
+\msg_new:nnn { studium } { bibliography-off } {
+  \iow_char:N \\stubibliography~needs~a~bibliography:~remove~
+  bibliography=false~(and~keep~the~module~bib).
+}
 \tl_new:N \l__studium_report_bib_level_tl
 \tl_new:N \l__studium_report_bib_toc_tl
 \NewDocumentCommand \stubibliography { s } {
+  \cs_if_exist:NTF \printbibliography
+    { \__studium_report_bibliography:n {#1} }
+    { \studium_error:nnn { studium } { bibliography-off } { } }
+}
+\cs_new_protected:Npn \__studium_report_bibliography:n #1 {
   \bool_set_true:N \l_studium_bibliography_bool
   \clearpage
   \__studium_report_region:n { bib }

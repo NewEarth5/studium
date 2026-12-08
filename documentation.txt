@@ -42,6 +42,9 @@
 %   ------------                                                                    %
 %     \usepackage{studium} loads every module; modules={<list>} loads only some:    %
 %       \usepackage[modules={figure, math}]{studium}                                %
+%     bibliography=false (since 0.8.2, package and class, only when loading):       %
+%     no bibliography, so the module bib (biblatex, csquotes) is not loaded,        %
+%     even with modules=all; \stubibliography is then an error.                     %
 %     Each module can also be loaded alone, without studium.sty:                    %
 %       \usepackage{studium-table}                                                  %
 %     - studium-core: options, messages, words, sectioning levels, numbering,       %
@@ -254,7 +257,8 @@
 %   ------------                                                                    %
 %     modules={<list>} (since 0.8.0): the modules of studium, as for the package    %
 %     (default all); the class always adds figure (title page images) and bib       %
-%     (\stubibliography). The class options (module settings included) reach        %
+%     (\stubibliography, unless bibliography=false). The class options (module      %
+%     settings included) reach                                                      %
 %     studium once, through the class.                                              %
 %                                                                                   %
 %     layout={...}:                                                                 %

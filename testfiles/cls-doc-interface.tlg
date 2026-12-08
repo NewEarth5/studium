@@ -122,6 +122,7 @@ TEST 4: Words (manual section 15)
 TEST 5: Package options (manual section 4)
 ============================================================
 studium/modules: ok
+studium/bibliography: ok
 studium/lang: ok
 studium/paths: ok
 studium/position: ok
@@ -248,6 +249,7 @@ studium/unitsystem/offset: ok
 TEST 7: Class options and keys (manual section 17)
 ============================================================
 studium-report/modules: ok
+studium-report/bibliography: ok
 studium-report/figure: ok
 studium-report/table: ok
 studium-report/floats: ok

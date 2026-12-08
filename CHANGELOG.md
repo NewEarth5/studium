@@ -14,6 +14,16 @@ yet, with the version that should address them).
 Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
 from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
 
+### `bibliography=false` (roadmap 0.8.2, "biblatex only when a bibliography is used")
+
+- New package and class option `bibliography=true|false` (only when
+  loading, default `true`). `false` removes the module bib from the modules
+  to load, even with `modules=all`, so biblatex and csquotes are not loaded
+  (about 0.6 s less per compilation).
+- studium-report: the biblatex headings are defined only when biblatex is
+  loaded; `\stubibliography` gives the error `bibliography-off` without it.
+- New test `cls-bibliography-off`; `cls-doc-interface` lists the key.
+
 ### `\pagenumbering` no longer redefined (roadmap 0.8.2)
 
 - studium-core no longer replaces `\pagenumbering` to record the style.

@@ -69,7 +69,7 @@
     sturefnextpagename, sturefprevpagename, sturefpagename}%
 }
 \TEST{Package options (manual section 4)}{%
-  \DOCKEYS{studium}{modules, lang, paths, position, toc, size, units,
+  \DOCKEYS{studium}{modules, bibliography, lang, paths, position, toc, size, units,
     figure, table, floats, code, bib, ref,
     adjustbox, amsmath, babel, bbm, biblatex, bookmark, caption, csquotes,
     enumitem, float, fontenc, geometry, graphicx, hyperref, mhchem, minted,
@@ -106,7 +106,7 @@
   \DOCKEYS{studium/unitsystem}{offset}%
 }
 \TEST{Class options and keys (manual section 17)}{%
-  \DOCKEYS{studium-report}{modules, figure, table, floats, code, bib, ref,
+  \DOCKEYS{studium-report}{modules, bibliography, figure, table, floats, code, bib, ref,
     text, layout, pagenumbering, sectioning, amsmath,
     amsfonts, amssymb, newtxtext, newtxmath, lmodern}%
   \DOCKEYS{studium-report/text}{fontsize, fontfamily, lang}%

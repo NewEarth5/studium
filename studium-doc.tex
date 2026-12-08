@@ -305,6 +305,11 @@ with \pkg{studium-report}), or later with \cs{stusetup}.
 \begin{keys}
   \item[modules=\marg{list}] the modules to load (section~\ref{sec:modules});
     default \texttt{all}. Only when loading.
+  \item[bibliography=true|false] \texttt{false}: the document has no
+    bibliography, so the module \pkg{studium-bib} (with \pkg{biblatex} and
+    \pkg{csquotes}) is not loaded, even with \texttt{modules=all}; in the
+    class, \cs{stubibliography} is then an error\since{0.8.2}. Only when
+    loading. Default \texttt{true}.
   \item[lang=\meta{languages}] the \pkg{babel} languages of the document,
     the last one being the main language; default \texttt{british}. Only
     when loading. The words of studium exist in eight languages
@@ -1030,7 +1035,8 @@ The class accepts the options of studium (section~\ref{sec:options},
 module settings included) and the keys below. \opt{modules} chooses the
 modules of studium as for the package (default \texttt{all}); the class
 always adds those it needs itself (\pkg{studium-figure} for the title page
-images, \pkg{studium-bib} for \cs{stubibliography}):
+images, \pkg{studium-bib} for \cs{stubibliography}, unless
+\opt{bibliography}\texttt{=false}):
 \begin{code}
 \documentclass[modules={floats, math, refs, units}]{studium-report}
 \end{code}

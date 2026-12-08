@@ -492,6 +492,23 @@
 \int_new:N \l__studium_toc_bibdepth_int
 % The unit system of the document (units=): empty or none, no conversion.
 \tl_new:N \l__studium_units_tl
+% bibliography=false: no bibliography, so the module bib (and biblatex,
+% csquotes) is not loaded, even with modules=all (0.8.2).  Only when loading.
+\bool_new:N \l__studium_bibliography_bool
+\bool_set_true:N \l__studium_bibliography_bool
+\keys_define:nn { studium } {
+  bibliography.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \studium_error:nnnn { studium } { option-load-only } { bibliography } {#1}
+    } {
+      \keys_set:nn { studium / bibliography } { value = {#1} }
+    }
+  } ,
+  bibliography.default:n = true ,
+}
+\keys_define:nn { studium / bibliography } {
+  value.bool_set:N = \l__studium_bibliography_bool ,
+}
 \keys_define:nn { studium } {
   lang.code:n = {
     \bool_if:NTF \g__studium_loaded_bool {
@@ -1045,6 +1062,8 @@
     \clist_put_right:Nn \l__studium_modules_clist { figure , table }
   }
   \clist_remove_duplicates:N \l__studium_modules_clist
+  \bool_if:NF \l__studium_bibliography_bool
+    { \clist_remove_all:Nn \l__studium_modules_clist { bib } }
   % The packages of every chosen module at once, in the usual order.
   \tl_set:Ne \l__studium_package_tmp_tl {
     main
