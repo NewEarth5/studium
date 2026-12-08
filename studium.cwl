@@ -206,9 +206,10 @@ figure={%<position=,size=,subsize=,path=%>}
 table={%<position=%>}
 floats={%<position=%>}
 code={%<position=,size=,path=%>}
-bib={%<path=%>}
+bib={%<path=,style=%>}
 float={%<options%>}
 #endkeyvals
 #keyvals:\usepackage/studium#c
 modules={%<list%>}
+bibliography#true,false
 #endkeyvals

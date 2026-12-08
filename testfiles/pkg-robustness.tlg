@@ -104,7 +104,7 @@ File: images/wide.png Graphic file (type png)
 TEST 5: Missing bibliography file
 ============================================================
 studium issue (warning, page 1): studium/bib-not-found: missing.bib
-Package studium Warning: The bibliography file 'missing.bib' was not found (set it with paths={sources=<file>}): the bibliography is empty.
+Package studium Warning: The bibliography file 'missing.bib' was not found (set the files with paths={sources=<files>}): its entries are missing.
 LaTeX Warning: Empty bibliography on input line ....
 LaTeX Warning: Empty bibliography on input line ....
 ============================================================

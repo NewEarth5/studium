@@ -62,8 +62,8 @@
 % The first \printbibliography (also \stubibliography of the class) warns when
 % a file of paths={sources=...} cannot be found.
 \msg_new:nnn { studium } { bib-not-found } {
-  The~bibliography~file~'#1'~was~not~found~(set~it~with~
-  paths={sources=<file>}):~the~bibliography~is~empty.
+  The~bibliography~file~'#1'~was~not~found~(set~the~files~with~
+  paths={sources=<files>}):~its~entries~are~missing.
 }
 \bool_new:N \g__studium_bib_checked_bool
 \AddToHook { cmd/printbibliography/before } {

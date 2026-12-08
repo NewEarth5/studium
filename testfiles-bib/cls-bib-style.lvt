@@ -1,0 +1,12 @@
+% cls-bib-style: the class passes bib={style=...} on to studium (0.8.2): the
+% citation label is alphabetic.
+\input{regression-test}
+\documentclass[bib={style=alphabetic}]{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\TEST{class style}{
+  \setbox0\hbox{\cite{art1}}
+  \showbox0
+}
+\end{document}

@@ -14,6 +14,15 @@ yet, with the version that should address them).
 Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
 from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
 
+### Polish of the 0.8.2 work
+
+- `studium.cwl`, `studium-report.cwl`: `bibliography=true|false` and
+  `bib={path=, style=}` for the editors' completion.
+- Warning `bib-not-found` now says that the entries of the missing file are
+  missing (several `.bib` files can be given), not that the bibliography is
+  empty.
+- New test `cls-bib-style` (the class passes `bib={style=...}` on).
+
 ### Fix: anchors of starred headings
 
 - A starred heading (`\stuchapter*`, `\stusection*`, ...) has its own PDF
