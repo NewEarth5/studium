@@ -14,6 +14,15 @@ yet, with the version that should address them).
 Rename and split (roadmap 0.8.0). Breaking: every document must be updated
 (no compatibility layer before 1.0).
 
+### One `\val` (roadmap 0.8.0)
+
+- `\valname{<name>}` and `\valsymbol{<name>}` are removed: `\val[name]{<name>}`
+  gives the name and the new key `\val[symbol]{<name>}` the symbol (in
+  math). `\val` is now the only command that recalls a value (with `num`,
+  `unit`, `name`, `symbol`, `pm`).
+- Manual, `documentation.txt`, `demo-units`, `studium.cwl`, test `pkg-units`
+  and `cls-doc-interface` updated.
+
 ### `\stusetup[<setting>]` (roadmap 0.8.0)
 
 - `\stusetup` takes an optional setting: the keys are then those of that

@@ -155,8 +155,6 @@ prefix=
 \stuvalues{file}#i
 \val{name}
 \val[keys%keyvals]{name}
-\valname{name}
-\valsymbol{name}
 \stunewunitsystem{name}{conversions}
 \inch
 \foot
@@ -186,6 +184,7 @@ uncertainty=
 num
 unit
 name
+symbol
 pm
 #endkeyvals
 #keyvals:\stuvalue

@@ -36,7 +36,7 @@
 \TEST{Package commands (manual sections 6 to 16)}{%
   \DOCCOMMANDS{stusetup, stuinclude, stufigure, stusubfigure,
     stuprogram, stuincludeprogram, sturef, stuseeref,
-    stuqty, stuvalue, stuvalues, val, valname, valsymbol,
+    stuqty, stuvalue, stuvalues, val,
     stunewunitsystem, stulenmax, stulenmin, stucleantext, stucleanline,
     stucleanfirstline, stucurrentacyear, stuhighestsec}%
 }

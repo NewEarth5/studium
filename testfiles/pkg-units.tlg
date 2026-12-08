@@ -65,16 +65,6 @@ QTY [round-mode=figures,round-precision=2,] {4.41075146361632} {\poundforce }
 QTY [uncertainty-mode=separate,round-mode=uncertainty,round-precision=1,] {32.18503937007874 \pm  0.03280839895013123} {\foot \per \second \squared }
 QTY [round-mode=figures,round-precision=4,] {9.81} {\metre \per \second \squared }
 > \box...=
-\hbox(4.3045+1.94397)x18.91205
-.\T1/cmr/m/n/10 g
-.\T1/cmr/m/n/10 r
-.\T1/cmr/m/n/10 a
-.\kern-0.27771
-.\T1/cmr/m/n/10 v
-! OK.
-\SHOWTEXT #1->\setbox \z@ \hbox {#1}\showbox \z@ 
-l. ...
-> \box...=
 \hbox(4.30554+1.94444)x5.12846
 .\mathon
 .\OML/cmm/m/it/10 g
@@ -95,8 +85,8 @@ l. ...
 l. ...
 studium issue (error, page 1): studium/key-unknown: uncertainty
 ! Package studium Error: Unknown option 'uncertainty' for \val. Valid options:
-(studium)                num, unit, name, pm, system, display, precision,
-(studium)                difference, siunitx.
+(studium)                num, unit, name, symbol, pm, system, display,
+(studium)                precision, difference, siunitx.
 Type <return> to continue.
  ...                                              
 l. ...

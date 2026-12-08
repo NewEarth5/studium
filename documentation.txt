@@ -158,10 +158,9 @@
 %       not allowed). Declaring a name again warns and replaces it.                 %
 %     \stuvalues{<file>}: reads a file of \stuvalue lines (the values file).        %
 %     \val[<keys>]{<name>}: recall a value (number and unit); keys num (the         %
-%       number only), unit (the unit only), name (the name), pm (with the           %
-%       uncertainty) (since 0.8.0, replacing \valnum, \valunit and                  %
-%       \val[uncertainty]). \valname and \valsymbol (in math) give the name and     %
-%       the symbol.                                                                 %
+%       number only), unit (the unit only), name (the name), symbol (the symbol,    %
+%       in math), pm (with the uncertainty) (since 0.8.0: one command, replacing    %
+%       \valnum, \valunit, \valname, \valsymbol and \val[uncertainty]).             %
 %     Keys of \stuqty and \val:                                                     %
 %     - system=<SI|imperial|<system>|none>: overrides the option units=;            %
 %     - display=converted|original|both (both: converted, then the original in      %

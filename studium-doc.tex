@@ -764,7 +764,6 @@ option \opt{units} of the document, or of the key \opt{system}.
 \textbackslash stuvalue\oarg{keys}\marg{name}\marg{number or expression}\marg{unit}
 \textbackslash stuvalues\marg{file}
 \textbackslash val\oarg{keys}\marg{name}
-\textbackslash valname\marg{name} \ \textbackslash valsymbol\marg{name}
 \end{syntax}
 \cs{stuvalue} declares a value. Its keys are
 \texttt{uncertainty=}\meta{number}, \texttt{symbol=}\meta{math} and
@@ -777,9 +776,8 @@ numbers, not text). Declaring a name again warns and replaces it.
 
 \cs{val} recalls the number and the unit; with the key \opt{num} only the
 number (\verb|\val[num]{g}|), with \opt{unit} only the unit, with
-\opt{name} the name; \opt{pm} also shows the uncertainty
-(\verb|\val[pm]{g}|).\since{0.8.0} \cs{valname} gives the name and
-\cs{valsymbol} the symbol (in math).
+\opt{name} the name, with \opt{symbol} the symbol (in math); \opt{pm}
+also shows the uncertainty (\verb|\val[pm]{g}|).\since{0.8.0}
 
 \subsection{Keys of \cs{stuqty} and \cs{val}}
 \begin{keys}
@@ -832,8 +830,8 @@ In the new system, \meta{number in target} $=$ \meta{number} $\times$
   {g}{9.81}{\metre\per\second\squared}
 \stuvalue[symbol=m]{m}{2.50}{\kilogram}
 \stuvalue[symbol=F]{F}{m * g}{\newton}
-The \valname{g} $\valsymbol{g} = \val[pm]{g}$ gives
-$\valsymbol{F} = \val{F}$ (\val[system=imperial]{F}).
+The \val[name]{g} $\val[symbol]{g} = \val[pm]{g}$ gives
+$\val[symbol]{F} = \val{F}$ (\val[system=imperial]{F}).
 
 \DeclareSIUnit\dyne{dyn}
 \stunewunitsystem{cgs}{\metre = {\centi\metre, 100},
