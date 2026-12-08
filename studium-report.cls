@@ -1152,6 +1152,7 @@
   subsection = subsec,
   subsubsection = subsubsec,
 }
+\int_new:N \g__studium_report_star_int
 \cs_new_protected:Npn \__studium_report_section:nnnn #1#2#3#4 {
   \bool_set_false:N \l__studium_report_section_number_bool
   \bool_set_false:N \l__studium_report_section_label_bool
@@ -1188,7 +1189,16 @@
     \__studium_report_heading_any:nVn {#1} \l__studium_report_section_numtext_tl {#3}
     \__studium_report_annex_start:n {#1}
   }
-  \studium_anchor:n { stu #1 }
+  % A starred heading has its own anchor stu<level>*.<n> (n counts the starred
+  % headings of the document): \thestu<level> would repeat the anchor of the
+  % numbered heading before it (0.8.2).
+  \IfBooleanTF {#2} {
+    \int_gincr:N \g__studium_report_star_int
+    \exp_args:Ne \studium_anchor_name:n
+      { stu #1 * . \int_use:N \g__studium_report_star_int }
+  } {
+    \studium_anchor:n { stu #1 }
+  }
   \bool_if:NT \l__studium_report_section_label_bool {
     \tl_set:Ne \l__studium_report_section_fulllabel_tl {
       \bool_if:NT \l_studium_annex_bool { ann \c_colon_str }

@@ -28,26 +28,14 @@ File: images/wide.png Graphic file (type png)
 <use images/wide.png>
 THE: part=[1] chapter=[1.1] section=[1.1.1] subsection=[1.1.1.2] subsubsection=[1.1.1.2.0] figure=[1.1] subfigure=[1.1.] table=[1.0] program=[1.0] equation=[1.0]
 [2
-pdfTeX warning (ext4): destination with the same identifier (name{stusubsubsection.1.1.1.1.1}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l. ...
-pdfTeX warning (ext4): destination with the same identifier (name{stusection.1.1.2}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l. ...
-                                           <./images/wide.png (PNG copy)>]
+ <./images/wide.png (PNG copy)>]
 THE: part=[1] chapter=[1.2] section=[1.2.0] subsection=[1.2.0.0] subsubsection=[1.2.0.0.0] figure=[1.1] subfigure=[1.1.] table=[1.0] program=[1.0] equation=[1.0]
-<images/tall.png, id=56, 100.375pt x 401.5pt>
+<images/tall.png, id=58, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
 [3
  <./images/tall.png (PNG copy)>] [4
 ]
-pdfTeX warning (ext4): destination with the same identifier (name{stuchapter.1.7}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l. ...
 [5
 ]
 [6
@@ -55,10 +43,6 @@ l. ...
 THE: part=[2] chapter=[2.1] section=[2.1.0] subsection=[2.1.0.0] subsubsection=[2.1.0.0.0] figure=[2.0] subfigure=[2.0.] table=[2.0] program=[2.0] equation=[2.0]
 [7
 ]
-pdfTeX warning (ext4): destination with the same identifier (name{stupart.2}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l. ...
 [8
 ]
 FLAGS: part=T, chapter=T, section=T, subsection=T, subsubsection=T, annex=F, bib=F, highest=stupart

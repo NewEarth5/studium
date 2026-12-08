@@ -455,7 +455,7 @@ Completed box being shipped out [2]
 ....\marks2{\protect \foreignlanguage {british}{\protect \bbl@restore@actives Starred section}}
 ....\marks3{\protect \foreignlanguage {british}{\protect \bbl@restore@actives Starred section}}
 ....\mark{{\protect \foreignlanguage {british}{\protect \bbl@restore@actives 1.1\hskip 1em\relax Chapter title}}{\protect \foreignlanguage {british}{\protect \bbl@restore@actives Starred section}}}
-....\pdfdest name{stusection.1.1.1} xyz
+....\pdfdest name{stusection*.1} xyz
 ....\penalty 10000
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
@@ -483,8 +483,4 @@ Completed box being shipped out [2]
 .....\glue 0.0 plus 1.0fil
 ....\pdfcolorstack 0 pop
 .\kern 0.0
-pdfTeX warning (ext4): destination with the same identifier (name{stusection.1.1.1}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l. ...
 (cls-rendering-headings.aux)

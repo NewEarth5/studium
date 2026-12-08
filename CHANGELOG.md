@@ -14,6 +14,14 @@ yet, with the version that should address them).
 Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
 from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
 
+### Fix: anchors of starred headings
+
+- A starred heading (`\stuchapter*`, `\stusection*`, ...) has its own PDF
+  anchor `stu<level>*.<n>`; it used to repeat the anchor of the numbered
+  heading before it (`stuchapter.1`, pdfTeX warning "destination with the
+  same identifier"), so links and bookmarks to it went to the wrong place.
+- New test `cls-heading-star-anchor`.
+
 ### Marks in headings (roadmap 0.8.2, "`\markboth` in headings")
 
 - studium-report headings set the page-style marks: the first level of the
