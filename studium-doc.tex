@@ -546,6 +546,9 @@ See \sturef{fig:wide}.
 \texttt{label=}\meta{label}, the figure is \texttt{fig:}\meta{label} and its
 subfigures \texttt{fig:}\meta{label}\texttt{:a}, \texttt{:b}, \dots;
 without a label they have none. \opt{short} works as for \cs{stufigure}.
+A subfigure is numbered with its letter right after the number of the
+figure\since{0.8.1}: 1.4b. Its own \texttt{label=} (\texttt{fig:}\meta{label})
+follows its content when the subfigures are reordered.
 
 \cs{stusubfigure} has the options \opt{width}, \opt{height}, \opt{base} and
 \opt{natural} of \cs{stufigure}, relative to the subfigure (\texttt{width=1}

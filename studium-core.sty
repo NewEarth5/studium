@@ -1819,8 +1819,8 @@
 \clist_map_inline:nn { figure , table , program , equation } {
   \cs_set:cpn { thestu #1 } { \__studium_the_object:n {#1} }
 }
-\cs_set:Npn \thestusubfigure { \thestufigure . \@alph \c@stusubfigure }
-\cs_set:Npn \thestusubtable { \thestutable . \@alph \c@stusubtable }
+\cs_set:Npn \thestusubfigure { \thestufigure \@alph \c@stusubfigure }
+\cs_set:Npn \thestusubtable { \thestutable \@alph \c@stusubtable }
 % The numbered objects restart at each new number of the level their number
 % shows (the highest level used): \__studium_object_reset: moves them from
 % the previous level to the current highest one (when the highest level

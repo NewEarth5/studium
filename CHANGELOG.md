@@ -13,6 +13,15 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Sub-floats numbered 1.4b (roadmap 0.8.1, "Sub-floats labelled the LaTeX way")
+
+- Sub-figures and sub-tables are numbered with the letter right after the
+  number of the float: 1.4b (before: 1.4.b), in references and anchors.
+- Each sub-figure and sub-table already takes its own `label=` (`fig:<label>`,
+  `tab:<label>`), so a reference follows its content when the sub-floats are
+  reordered; the automatic `fig:<group>:<letter>` stays for those without one.
+- New test `pkg-subfig-number`; logs that show sub-float numbers updated.
+
 ### "see" and the prefix inside the link (roadmap 0.8.1)
 
 - `\sturef[prefix=...]` and `\stuseeref`: the prefix and "see" are now part

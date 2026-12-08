@@ -9,12 +9,12 @@ File: images/wide.png Graphic file (type png)
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
 LaTeX Warning: Float too large for page by 48.71591pt on input line ....
-THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[] figure=[2] subfigure=[2.b] table=[1] program=[0] equation=[1]
+THE: part=[] chapter=[] section=[] subsection=[] subsubsection=[] figure=[2] subfigure=[2b] table=[1] program=[0] equation=[1]
 FLAGS: part=F, chapter=F, section=F, subsection=F, subsubsection=F, annex=F, bib=F, highest=stusubsubsection
 REF fig:wide: number=[1] page=[1] anchor=[stufigure.1]
 REF tab:t: number=[1] page=[1] anchor=[stutable.1]
 REF eq:e: number=[1] page=[1] anchor=[equation.1]
-REF fig:grp:b: number=[2.b] page=[2] anchor=[stusubfigure.2.b]
+REF fig:grp:b: number=[2b] page=[2] anchor=[stusubfigure.2b]
 ============================================================
 TEST 1: References
 ============================================================

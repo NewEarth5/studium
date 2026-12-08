@@ -15,7 +15,7 @@ COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0,
 ]
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=3 (iii)
 COUNTERS: part=0, chapter=0, section=0, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
-THE: part=[] chapter=[] section=[0] subsection=[0] subsubsection=[0] figure=[0.0] subfigure=[0.0.] table=[0.0] program=[0.0] equation=[0.0]
+THE: part=[] chapter=[] section=[0] subsection=[0] subsubsection=[0] figure=[0.0] subfigure=[0.0] table=[0.0] program=[0.0] equation=[0.0]
 COUNTERS: part=0, chapter=0, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 COUNTERS: part=0, chapter=0, section=1, subsection=0, subsubsection=0, figure=0, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 [1

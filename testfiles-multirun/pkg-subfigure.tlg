@@ -30,14 +30,14 @@ File: images/sig.jpg Graphic file (type jpg)
 <use images/sig.jpg>
 COUNTERS: part=0, chapter=1, section=0, subsection=0, subsubsection=0, figure=4, subfigure=0, table=0, program=0, equation=0, annex=0, page=1 (1)
 REF fig:two: number=[1.1] page=[1] anchor=[stufigure.1.1]
-REF fig:two:a: number=[1.1.a] page=[1] anchor=[stusubfigure.1.1.a]
-REF fig:two:b: number=[1.1.b] page=[1] anchor=[stusubfigure.1.1.b]
+REF fig:two:a: number=[1.1a] page=[1] anchor=[stusubfigure.1.1a]
+REF fig:two:b: number=[1.1b] page=[1] anchor=[stusubfigure.1.1b]
 REF fig:three: number=[1.2] page=[2] anchor=[stufigure.1.2]
-REF fig:three:a: number=[1.2.a] page=[2] anchor=[stusubfigure.1.2.a]
-REF fig:three:b: number=[1.2.b] page=[2] anchor=[stusubfigure.1.2.b]
-REF fig:three:c: number=[1.2.c] page=[2] anchor=[stusubfigure.1.2.c]
+REF fig:three:a: number=[1.2a] page=[2] anchor=[stusubfigure.1.2a]
+REF fig:three:b: number=[1.2b] page=[2] anchor=[stusubfigure.1.2b]
+REF fig:three:c: number=[1.2c] page=[2] anchor=[stusubfigure.1.2c]
 REF fig:star: number=[1.3] page=[3] anchor=[stufigure.1.3]
-REF fig:star:a: number=[1.3.a] page=[3] anchor=[stusubfigure.1.3.a]
+REF fig:star:a: number=[1.3a] page=[3] anchor=[stusubfigure.1.3a]
 REF fig:sig: number=[1.4] page=[3] anchor=[stufigure.1.4]
 [1
  <./images/wide.png (PNG copy)> <./images/tall.png (PNG copy)>] [2 <./images/square.jpg>] [3 <./images/sig.jpg>]

@@ -110,7 +110,7 @@ page, structure and look**, with its own rules and features.
 - [x] Equations on the standard `equation` counter (`\eqref` and `align` work)
 - [x] Reference names from the counter (`\@currentcounter`); typed labels keep their prefix (`label=x` gives `fig:x`), also a `\label` typed inside `stuequation` (`eq:`)
 - [x] `studium-refs` built on zref-clever (replaces cleveref); `\sturef` a thin wrapper around `\zcref`; `labelhook` so every `\label` is also a zref label
-- [ ] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content; numbered `1.4b` (no dot)
+- [x] Sub-floats labelled the LaTeX way: each subfigure/sub-table carries its own `label=` key, so reordering sub-floats keeps every reference pointing at the same content; numbered `1.4b` (no dot)
 - [x] Multiple references and ranges for every reference type: `\sturef{a,b,c}` gives "Figures 2, 4 and 5", consecutive ones "Figures 2 to 4", mixed types grouped ("Figure 2 and Table 1")
 - [x] Reference names set once: `ref={name=full|abbrev, capitalise=true|false|start}` ("Figure 3", "Fig. 3"), non-breaking space, per-command override
 - [x] `\Sturef{...}` at the start of a sentence: capitalised and never abbreviated

@@ -18,7 +18,7 @@ File: images/wide.png Graphic file (type png)
 <images/tall.png, id=26, 100.375pt x 401.5pt>
 File: images/tall.png Graphic file (type png)
 <use images/tall.png>
-THE: part=[] chapter=[] section=[2] subsection=[2.1] subsubsection=[2.1.1] figure=[2.1] subfigure=[2.1.] table=[2.0] program=[2.0] equation=[2.0]
+THE: part=[] chapter=[] section=[2] subsection=[2.1] subsubsection=[2.1.1] figure=[2.1] subfigure=[2.1] table=[2.0] program=[2.0] equation=[2.0]
 FLAGS: part=F, chapter=F, section=T, subsection=T, subsubsection=T, annex=F, bib=F, highest=stusection
 REF sec:one: number=[1] page=[1] anchor=[stusection.1]
 REF subsec:oneA: number=[1.1] page=[1] anchor=[stusubsection.1.1]

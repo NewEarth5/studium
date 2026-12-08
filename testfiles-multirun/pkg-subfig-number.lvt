@@ -1,0 +1,26 @@
+% pkg-subfig-number (0.8.1): sub-figures and sub-tables are numbered 1.1b (no
+% dot before the letter); a sub-figure with its own label= keeps it when the
+% sub-figures are reordered (here the second one carries label=wide).
+\input{regression-test}
+\documentclass{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\stuchapter{Figures}
+\begin{stusubfig}[label=grp]{Group}
+  \stusubfigure{tall.png}[Tall]{0.45}
+  \stusubfigure[label=wide]{wide.png}[Wide]{0.45}
+\end{stusubfig}
+\begin{stusubtab}[label=tgrp]{Tables}
+  \begin{stusubtable}{c}[First]{0.45}
+    a
+  \end{stusubtable}
+  \begin{stusubtable}{c}[Second]{0.45}
+    b
+  \end{stusubtable}
+\end{stusubtab}
+\SHOWREF{fig:grp}\SHOWREF{fig:grp:a}\SHOWREF{fig:wide}\SHOWREF{tab:tgrp:b}
+\TEST{References}{%
+  \SHOWTEXT{\sturef{fig:wide}}%
+}
+\end{document}

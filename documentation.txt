@@ -486,6 +486,8 @@
 %                             size={subfigure=...}).                                %
 %                             'label=<label>' gives this subfigure the label        %
 %                             fig:<label> instead of fig:<group>:<letter>.          %
+%                             A subfigure is numbered 1.4b (since 0.8.1;            %
+%                             before: 1.4.b).                                       %
 %     - <file>: name of the image with the extension (.svg, .png, .jpeg, ...).      %
 %               File must be located in the folder set by the class option          %
 %               'images'.                                                           %
