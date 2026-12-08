@@ -143,7 +143,7 @@ Open items of 0.8.1, carried into 0.8.2 (they wait for decisions).
   - [ ] Listing boxes without tcolorbox `skins`/TikZ (plain `colback`/border design), and the listing stack (tcolorbox, minted, fvextra) only with the code module
   - [x] biblatex only when a bibliography is used (`bibliography=false` or the bib module not loaded)
   - [x] babel not loaded when babel or polyglossia already is; language from the class options
-  - [ ] biblatex style as an option; `\addbibresource` left to the user or a key
+  - [x] biblatex style as an option; `\addbibresource` left to the user or a key
   - [ ] geometry and the `\hypersetup` look moved to the class; hyperref loaded as late as possible
   - [x] `\pagenumbering` no longer redefined
 

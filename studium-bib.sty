@@ -54,9 +54,13 @@
 % needed one more LaTeX run).  A presort value given in the .bib file is kept.      %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
-\exp_args:NV \addbibresource \l__studium_path_sources_tl
+% The files of paths={sources=...} (or bib={path=...}), a comma list; empty:
+% none, \addbibresource is left to the user (0.8.2).
+\clist_new:N \l__studium_bib_files_clist
+\clist_set:NV \l__studium_bib_files_clist \l__studium_path_sources_tl
+\clist_map_inline:Nn \l__studium_bib_files_clist { \addbibresource {#1} }
 % The first \printbibliography (also \stubibliography of the class) warns when
-% the file of paths={sources=...} cannot be found.
+% a file of paths={sources=...} cannot be found.
 \msg_new:nnn { studium } { bib-not-found } {
   The~bibliography~file~'#1'~was~not~found~(set~it~with~
   paths={sources=<file>}):~the~bibliography~is~empty.
@@ -65,8 +69,11 @@
 \AddToHook { cmd/printbibliography/before } {
   \bool_if:NF \g__studium_bib_checked_bool {
     \bool_gset_true:N \g__studium_bib_checked_bool
-    \file_if_exist:VF \l__studium_path_sources_tl {
-      \studium_warning:nnV { studium } { bib-not-found } \l__studium_path_sources_tl
+    \clist_set:NV \l__studium_bib_files_clist \l__studium_path_sources_tl
+    \clist_map_inline:Nn \l__studium_bib_files_clist {
+      \file_if_exist:nF {#1} {
+        \studium_warning:nnn { studium } { bib-not-found } {#1}
+      }
     }
   }
 }

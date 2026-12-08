@@ -1,0 +1,46 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: style alphabetic
+============================================================
+> \box...=
+\hbox(7.49817+2.49939)x30.5481
+.\T1/cmr/m/n/10 [
+.\pdfstartlink(*+*)x* attr{/Border[0 0 0]/H/I/C[0 1 0]} action goto name{cite.0@art1}
+.\pdfcolorstack 0 push {0 g 0 G}
+.\T1/cmr/m/n/10 D
+.\T1/cmr/m/n/10 R
+.\T1/cmr/m/n/10 2
+.\T1/cmr/m/n/10 0
+.\pdfcolorstack 0 pop
+.\pdfendlink
+.\T1/cmr/m/n/10 ]
+! OK.
+<argument> ...ox 0\hbox {\cite {art1}} \showbox 0 
+l. ...
+============================================================
+============================================================
+TEST 2: style after loading
+============================================================
+studium issue (error, page 1): studium/option-load-only: bib/style
+! Package studium Error: The option 'bib/style' can only be given when studium
+(studium)                is loaded: 'numeric' is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 3: missing file
+============================================================
+studium issue (warning, page 1): studium/bib-not-found: missing.bib
+Package studium Warning: The bibliography file 'missing.bib' was not found
+(studium)                (set it with paths={sources=<file>}): the
+(studium)                bibliography is empty.
+============================================================
+[1
+]
+(pkg-bib-style.aux)
+studium: 1 error(s), 1 warning(s) (lines 'studium issue' above).

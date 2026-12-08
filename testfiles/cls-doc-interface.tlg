@@ -188,6 +188,7 @@ studium/module/code/path: ok
 studium/module/code/position/program: ok
 studium/module/code/position/pseudocode: ok
 studium/module/bib/path: ok
+studium/module/bib/style: ok
 studium/module/units/system: ok
 studium/module/ref/name: ok
 studium/module/ref/capitalise: ok

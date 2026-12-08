@@ -723,8 +723,20 @@
   program.code:n = \__studium_position_store:nn { program } {#1} ,
   pseudocode.code:n = \__studium_position_store:nn { pseudocode } {#1} ,
 }
+% bib={style=<biblatex style>, path=<files>} (0.8.2): style is given to
+% biblatex when it is loaded (the same as biblatex={style=...}, only when
+% loading); path is a comma list of .bib files given to \addbibresource, or
+% empty to leave \addbibresource to the user.
 \keys_define:nn { studium / module / bib } {
   path.tl_set:N = \l__studium_path_sources_tl ,
+  style.code:n = {
+    \bool_if:NTF \g__studium_loaded_bool {
+      \studium_error:nnnn { studium } { option-load-only } { bib/style } {#1}
+    } {
+      \__studium_package_key:nn { biblatex } { style = {#1} }
+    }
+  } ,
+  style.value_required:n = true ,
 }
 \keys_define:nn { studium / module / units } {
   system.tl_set:N = \l__studium_units_tl ,

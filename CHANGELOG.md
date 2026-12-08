@@ -14,6 +14,18 @@ yet, with the version that should address them).
 Standard sectioning and dependencies (roadmap 0.8.2). Branch `v0.8.2` starts
 from `v0.8.1` before 0.8.1 is complete: its open items stay in `ROADMAP.md`.
 
+### biblatex style and files (roadmap 0.8.2, "biblatex style as an option")
+
+- New module key `bib={style=<biblatex style>}` (package and class, only
+  when loading; error `option-load-only` after): the same as
+  `biblatex={style=...}`, the default stays `numeric`.
+- `bib={path=...}` and `paths={sources=...}` take a comma list of `.bib`
+  files; each one is added with `\addbibresource` and checked by the first
+  `\printbibliography` (warning `bib-not-found` per missing file). Empty:
+  no file is added, `\addbibresource` is left to the user.
+- New tests `pkg-bib-style`, `pkg-bib-user` (config-bib);
+  `cls-doc-interface` lists the key.
+
 ### `bibliography=false` (roadmap 0.8.2, "biblatex only when a bibliography is used")
 
 - New package and class option `bibliography=true|false` (only when

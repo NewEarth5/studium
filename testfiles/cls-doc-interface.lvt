@@ -84,7 +84,7 @@
   \DOCKEYS{studium/module/floats}{position}%
   \DOCKEYS{studium/module/code}{position, size, path}%
   \DOCKEYS{studium/module/code/position}{program, pseudocode}%
-  \DOCKEYS{studium/module/bib}{path}%
+  \DOCKEYS{studium/module/bib}{path, style}%
   \DOCKEYS{studium/module/units}{system}%
   \DOCKEYS{studium/module/ref}{name, capitalise, where, docs}%
 }

@@ -371,8 +371,10 @@ is loaded, and an unknown key in it is an error.
   \item[code=\{position=, size=, path=\}] placement of programs and
     pseudocode (one value, or \texttt{\{program=, pseudocode=\}}), default
     size of programs, code folder.
-  \item[bib=\{path=\}] the bibliography file (as
-    \texttt{paths=\{sources=...\}}).
+  \item[bib=\{path=, style=\}] the bibliography files, a comma list (as
+    \texttt{paths=\{sources=...\}}); empty: none is added, write
+    \cs{addbibresource} yourself\since{0.8.2}. \texttt{style=} is the
+    biblatex style (default \texttt{numeric}), only when loading\since{0.8.2}.
   \item[units=\{system=\}] the unit system (as \texttt{units=\meta{system}}).
   \item[ref=\{name=, capitalise=, where=, docs=\}] the names, pages and other documents of \cs{sturef}
     (section~\ref{sec:refs})\since{0.8.1}.

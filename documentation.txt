@@ -126,7 +126,8 @@
 %     - floats={position=} (figures and tables)                                     %
 %     - code={position=<p> or {program=, pseudocode=}, size={...}, path=<code       %
 %       folder>}                                                                    %
-%     - bib={path=<file.bib>}                                                       %
+%     - bib={path=<file.bib, ...>, style=<biblatex style>}: path empty = no file    %
+%       (\addbibresource left to you); style only when loading (0.8.2)              %
 %     - units={system=} (units=<system> is short for it)                            %
 %     - ref={name=full|abbrev, capitalise=true|false|start, where=auto|none}        %
 %       (since 0.8.1): the names written by \sturef: "Figure 3" or "Fig. 3";        %

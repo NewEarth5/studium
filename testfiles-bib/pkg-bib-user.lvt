@@ -1,0 +1,15 @@
+% pkg-bib-user: bib={path=} (0.8.2) adds no .bib file: \addbibresource is
+% left to the user (not done here, so the citation is undefined), and no file
+% is checked by \printbibliography.
+\input{regression-test}
+\documentclass{article}
+\usepackage[modules={bib}, bib={path=}]{studium}
+\input{mytest-helpers}
+\begin{document}
+\START
+\TEST{no resource}{
+  \setbox0\hbox{\cite{book1}}
+  \showbox0
+  \printbibliography
+}
+\end{document}

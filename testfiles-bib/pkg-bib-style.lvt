@@ -1,0 +1,21 @@
+% pkg-bib-style: bib={style=..., path=...} (0.8.2).  The biblatex style is
+% given at load time; path is a comma list of .bib files, each checked by the
+% first \printbibliography (bib-not-found for the missing one); bib={style}
+% after loading is the error option-load-only.
+\input{regression-test}
+\documentclass{article}
+\usepackage[modules={bib}, bib={style=alphabetic, path={sources/sources.bib, missing.bib}}]{studium}
+\input{mytest-helpers}
+\begin{document}
+\START
+\TEST{style alphabetic}{
+  \setbox0\hbox{\cite{art1}}
+  \showbox0
+}
+\TEST{style after loading}{
+  \stusetup{bib={style=numeric}}
+}
+\TEST{missing file}{
+  \printbibliography
+}
+\end{document}
