@@ -38,7 +38,8 @@ Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 studium issue (error, page 1): studium/key-unknown: prefx
 ! Package studium Error: Unknown option 'prefx' for \sturef or \stuseeref. Did
-(studium)                you mean 'prefix'? Valid options: prefix.
+(studium)                you mean 'prefix'? Valid options: prefix, name,
+(studium)                capitalise.
 Type <return> to continue.
  ...                                              
 l. ...

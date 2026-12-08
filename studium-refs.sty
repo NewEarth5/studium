@@ -61,7 +61,6 @@
     stupart = part , stuchapter = chapter , stusection = section ,
     stusubsection = section , stusubsubsection = section ,
   } ,
-  cap = true ,
   nameinlink = true ,
 }
 % The key zref-clever={...} of studium, after the defaults above.
@@ -168,16 +167,46 @@
 \tl_new:N \l__studium_ref_prefix_tl
 \keys_define:nn { studium / ref } {
   prefix.tl_set:N = \l__studium_ref_prefix_tl,
+  name.code:n = \keys_set:nn { studium / module / ref } { name = {#1} } ,
+  capitalise.code:n =
+    \keys_set:nn { studium / module / ref } { capitalise = {#1} } ,
 }
 \studium_keys_unknown:nnn { studium / ref }
   { \iow_char:N \\sturef~or~\iow_char:N \\stuseeref }
-  { prefix }
+  { prefix , name , capitalise }
+% \Sturef: at the start of a sentence, capitalised and never abbreviated.
+\bool_new:N \l__studium_ref_start_bool
 \NewDocumentCommand \sturef { O{} m } {
   \group_begin:
+    \bool_set_false:N \l__studium_ref_start_bool
     \tl_clear:N \l__studium_ref_prefix_tl
     \keys_set:nn { studium / ref } {#1}
     \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
   \group_end:
+}
+\NewDocumentCommand \Sturef { O{} m } {
+  \group_begin:
+    \bool_set_true:N \l__studium_ref_start_bool
+    \tl_clear:N \l__studium_ref_prefix_tl
+    \keys_set:nn { studium / ref } {#1}
+    \exp_args:NV \__studium_ref:nn \l__studium_ref_prefix_tl {#2}
+  \group_end:
+}
+% The options of \zcref from ref={...} and the keys of the command.
+\tl_new:N \l__studium_ref_options_tl
+\cs_new_protected:Npn \__studium_ref_options: {
+  \tl_set:Ne \l__studium_ref_options_tl {
+    \str_case:Vn \l__studium_ref_capitalise_tl {
+      { true } { cap = true , capfirst = false , }
+      { false } { cap = false , capfirst = false , }
+      { start } { cap = false , capfirst = true , }
+    }
+    \bool_if:NTF \l__studium_ref_start_bool {
+      noabbrev , capfirst = true
+    } {
+      \str_if_eq:VnTF \l__studium_ref_name_tl { abbrev } { abbrev } { noabbrev }
+    }
+  }
 }
 \cs_new_protected:Npn \__studium_ref:nn #1#2 {
   \clist_set:Nn \l__studium_ref_labels_clist {#2}
@@ -193,7 +222,11 @@
   }
   \tl_if_empty:NTF \l__studium_ref_word_tl {
     #1
-    \use:e { \exp_not:N \zcref { \exp_not:V \l__studium_ref_labels_clist } }
+    \__studium_ref_options:
+    \use:e {
+      \exp_not:N \zcref [ \exp_not:V \l__studium_ref_options_tl ]
+        { \exp_not:V \l__studium_ref_labels_clist }
+    }
   } {
     \use:e {
       \exp_not:N \hyperref [ \clist_item:Nn \l__studium_ref_labels_clist { 1 } ]
@@ -208,6 +241,8 @@
   }
 }
 \cs_generate_variant:Nn \str_if_eq:nnT { Vn }
+\cs_generate_variant:Nn \str_if_eq:nnTF { Vn }
+\cs_generate_variant:Nn \str_case:nn { V }
 % An undefined label (LaTeX warns about it at the end): if <type>:<label> or
 % <type>:<label without its own type> exists, say so ("Did you mean ...?").
 \msg_new:nnn { studium } { ref-suggest } {

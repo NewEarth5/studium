@@ -82,7 +82,7 @@
 %         a4paper, margin=2.5cm; biblatex: backend=biber, style=numeric;            %
 %         caption: format=plain, labelfont=bf, justification=justified;             %
 %         minted: style=bw; xcolor: table, dvipsnames; tcolorbox: breakable,        %
-%         skins, minted; mhchem: version=4; zref-clever: cap, nameinlink;           %
+%         skins, minted; mhchem: version=4; zref-clever: nameinlink;                %
 %         minted and zref-clever take no load-time options: their key goes          %
 %         to \setminted or \zcsetup);                                               %
 %       - the options passed with \PassOptionsToPackage{...}{<package>} before;     %
@@ -101,7 +101,7 @@
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     Sets the options of studium after loading: paths, position, toc, size,        %
-%     units, the module settings (figure, table, floats, code, bib, units),         %
+%     units, the module settings (figure, table, floats, code, bib, units, ref),    %
 %     and the package keys, which go through the setup command of the package:      %
 %     hyperref (\hypersetup), geometry (\geometry), caption (\captionsetup),        %
 %     subcaption (\captionsetup[sub]), biblatex (\ExecuteBibliographyOptions),      %
@@ -120,6 +120,10 @@
 %       folder>}                                                                    %
 %     - bib={path=<file.bib>}                                                       %
 %     - units={system=} (units=<system> is short for it)                            %
+%     - ref={name=full|abbrev, capitalise=true|false|start} (since 0.8.1): the      %
+%       names written by \sturef: "Figure 3" or "Fig. 3"; capitalised, in           %
+%       lowercase, or capitalised at the start of the reference only                %
+%       (default: name=full, capitalise=true).                                      %
 %                                                                                   %
 % Hooks                                                                             %
 %   Description:                                                                    %
@@ -624,8 +628,9 @@
 %                              Can be 'h', 'H', 't', 'b' or a combination of them.  %
 %                              By default, 'htbp' is used.                          %
 %                                                                                   %
-% \sturef[prefix=<text>]{<label>,<label>,...}                                       %
-% \stuseeref[prefix=<text>]{<label>,<label>,...}                                    %
+% \sturef[prefix=<text>, name=<n>, capitalise=<c>]{<label>,<label>,...}             %
+% \Sturef[prefix=<text>, name=<n>, capitalise=<c>]{<label>,<label>,...}             %
+% \stuseeref[prefix=<text>, name=<n>, capitalise=<c>]{<label>,<label>,...}          %
 %   Description:                                                                    %
 %   ------------                                                                    %
 %     References one or more labels with the name of each object before its         %
@@ -636,6 +641,8 @@
 %     sorted and grouped by type: "Figures 1.1 and 1.3", "Figures 1.1 to 1.4"       %
 %     (three or more consecutive numbers), "Figure 1.1 and Table 1.1". Names        %
 %     and numbers are links. \stuseeref adds "see" ("see Figure 1.2").              %
+%     \Sturef starts a sentence: its first name is capitalised and no name is       %
+%     abbreviated.                                                                  %
 %     The names follow the language (zref-clever's language files; studium          %
 %     adds program, annex and Russian). zref-clever={<options>} (load option        %
 %     or \stusetup) sets zref-clever itself (\zcsetup).                             %
@@ -644,6 +651,14 @@
 %     - prefix=<text> (optional): text added at the beginning of the                %
 %                                 reference. Use braces to keep a final             %
 %                                 space: prefix={the }.                             %
+%     - name=full|abbrev (optional): full names ("Figure 3") or                     %
+%                                    abbreviations ("Fig. 3") for this              %
+%                                    reference (default: the option                 %
+%                                    ref={name=...}, full).                         %
+%     - capitalise=true|false|start (optional): capitalised names, names in         %
+%                                    lowercase, or only the first one               %
+%                                    capitalised (default: the option               %
+%                                    ref={capitalise=...}, true).                   %
 %     - <label>: one or more labels, separated by commas.                           %
 %                The labels can be 'abst' for the abstract, 'intro' for the         %
 %                introduction, 'toc', 'lof', 'lot', 'lop', 'loe' for the table      %

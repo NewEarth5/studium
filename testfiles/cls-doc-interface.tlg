@@ -10,6 +10,7 @@ TEST 1: Package commands (manual sections 6 to 16)
 \stuprogram: ok
 \stuincludeprogram: ok
 \sturef: ok
+\Sturef: ok
 \stuseeref: ok
 \stuqty: ok
 \stuvalue: ok
@@ -129,6 +130,7 @@ studium/table: ok
 studium/floats: ok
 studium/code: ok
 studium/bib: ok
+studium/ref: ok
 studium/adjustbox: ok
 studium/amsmath: ok
 studium/babel: ok
@@ -154,6 +156,7 @@ studium/tcolorbox: ok
 studium/upgreek: ok
 studium/xurl: ok
 studium/xcolor: ok
+studium/zref-clever: ok
 studium/paths/images: ok
 studium/paths/code: ok
 studium/paths/sources: ok
@@ -182,6 +185,8 @@ studium/module/code/position/program: ok
 studium/module/code/position/pseudocode: ok
 studium/module/bib/path: ok
 studium/module/units/system: ok
+studium/module/ref/name: ok
+studium/module/ref/capitalise: ok
 ============================================================
 ============================================================
 TEST 6: Keys of the commands (manual sections 5 to 12)
@@ -209,6 +214,8 @@ studium/program/minted: ok
 studium/equation/name: ok
 studium/equation*/name: ok
 studium/ref/prefix: ok
+studium/ref/name: ok
+studium/ref/capitalise: ok
 studium/qty/system: ok
 studium/qty/display: ok
 studium/qty/precision: ok
@@ -238,6 +245,7 @@ studium-report/table: ok
 studium-report/floats: ok
 studium-report/code: ok
 studium-report/bib: ok
+studium-report/ref: ok
 studium-report/text: ok
 studium-report/layout: ok
 studium-report/pagenumbering: ok

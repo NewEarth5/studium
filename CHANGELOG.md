@@ -13,6 +13,24 @@ yet, with the version that should address them).
 
 Standard floats and references (roadmap 0.8.1).
 
+### Reference names and `\Sturef` (roadmap 0.8.1)
+
+- New option `ref={name=full|abbrev, capitalise=true|false|start}` (package,
+  class, `\stusetup`): "Figure 3" or "Fig. 3"; names capitalised, in
+  lowercase, or only the first one capitalised. Default `name=full,
+  capitalise=true` (as before). The same keys on `\sturef`, `\stuseeref` and
+  `\Sturef` for one reference. Unknown keys get "Did you mean ...?".
+- `\Sturef` for the start of a sentence: first name capitalised, no name
+  abbreviated.
+- A name and its number are kept together (zref-clever's non-breaking
+  `namesep`).
+- Abbreviations: "Prog." for programs in English and French, "Рис.",
+  "Табл." in Russian; the other ones come from zref-clever.
+- zref-clever's `cap` is no longer set globally: `\sturef` passes `cap` and
+  `capfirst` to `\zcref` from these keys.
+- New test `pkg-ref-names` (multirun); `cls-doc-interface` lists `\Sturef`
+  and the new keys (and the key `zref-clever` of the previous commit).
+
 ### References on zref-clever, several labels and ranges (roadmap 0.8.1)
 
 - `studium-refs` loads zref-clever; `\sturef` and `\stuseeref` call `\zcref`.

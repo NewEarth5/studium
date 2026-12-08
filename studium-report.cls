@@ -153,7 +153,7 @@
   modules.initial:n = all ,
 }
 % The module settings <module>={...} of studium are passed on to it.
-\clist_map_inline:nn { figure , table , floats , code , bib } {
+\clist_map_inline:nn { figure , table , floats , code , bib , ref } {
   \keys_define:nn { studium-report } {
     #1 .code:n = {
       \tl_put_right:Nn \l__studium_report_packages_tl { #1 = {##1} , }

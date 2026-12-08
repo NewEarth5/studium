@@ -1,0 +1,41 @@
+% pkg-ref-names: names of \sturef (0.8.1): ref={name=full|abbrev,
+% capitalise=true|false|start} for the document and per command, \Sturef
+% (capitalised, never abbreviated), an invalid choice.
+\input{regression-test}
+\documentclass[paths={code=code/}, ref={name=abbrev}]{studium-report}
+\input{mytest-helpers}
+\begin{document}
+\START
+\stuchapter[label=c]{Chapter}
+\stufigure[label=a]{wide.png}{First.}
+\stufigure[label=b]{wide.png}{Second.}
+\begin{stutable}[label=t]{c}{Table.}
+  x \\
+\end{stutable}
+\begin{stuequation}[label=e]
+  a = b
+\end{stuequation}
+\stuprogram[label=prog]{hello.py}{python}{Program.}
+\TEST{Abbreviated names (class option ref={name=abbrev})}{%
+  \SHOWTEXT{\sturef{fig:a}}%
+  \SHOWTEXT{\sturef{fig:a,fig:b,tab:t,eq:e,code:py:prog}}%
+  \SHOWTEXT{\sturef[name=full]{fig:a}}%
+  \SHOWTEXT{\stuseeref{fig:a}}%
+}
+\TEST{\Sturef: capitalised, never abbreviated}{%
+  \SHOWTEXT{\Sturef{fig:a}}%
+  \SHOWTEXT{\Sturef{fig:a,tab:t}}%
+  \SHOWTEXT{\Sturef[capitalise=false]{eq:e,fig:a}}%
+  \SHOWTEXT{\Sturef{toc}}%
+}
+\TEST{Capitalisation}{%
+  \stusetup{ref={name=full, capitalise=false}}%
+  \SHOWTEXT{\sturef{fig:a,tab:t}}%
+  \SHOWTEXT{\sturef[capitalise=start]{fig:a,tab:t}}%
+  \SHOWTEXT{\sturef[capitalise=true]{fig:a,tab:t}}%
+}
+\TEST{Invalid choice and unknown key}{%
+  \sturef[name=short]{fig:a}%
+  \stusetup{ref={nmae=full}}%
+}
+\end{document}

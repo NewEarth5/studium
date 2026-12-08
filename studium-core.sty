@@ -653,6 +653,7 @@
 %   code={position=<p> or {program=, pseudocode=}, size={...}, path=}
 %   bib={path=}
 %   units={system=}                       (units=<system> is short for it)
+%   ref={name=, capitalise=}              (names of \sturef)
 % A module key may be given before its module is loaded.
 \cs_new_protected:Npn \__studium_module_key:nn #1#2 {
   \keys_set:nn { studium / module / #1 } {#2}
@@ -663,6 +664,7 @@
   floats.code:n = \__studium_module_key:nn { floats } {#1} ,
   code.code:n = \__studium_module_key:nn { code } {#1} ,
   bib.code:n = \__studium_module_key:nn { bib } {#1} ,
+  ref.code:n = \__studium_module_key:nn { ref } {#1} ,
   units.code:n = {
     \tl_if_in:nnTF {#1} { = }
       { \__studium_module_key:nn { units } {#1} }
@@ -706,6 +708,19 @@
 \keys_define:nn { studium / module / units } {
   system.tl_set:N = \l__studium_units_tl ,
 }
+% ref={name=full|abbrev, capitalise=true|false|start}: the names written by
+% \sturef ("Figure 3", "Fig. 3"; "Figure", "figure", or capitalised at the
+% start of the reference only); also keys of \sturef itself.
+\tl_new:N \l__studium_ref_name_tl
+\tl_set:Nn \l__studium_ref_name_tl { full }
+\tl_new:N \l__studium_ref_capitalise_tl
+\tl_set:Nn \l__studium_ref_capitalise_tl { true }
+\keys_define:nn { studium / module / ref } {
+  name.choices:nn = { full , abbrev }
+    { \tl_set_eq:NN \l__studium_ref_name_tl \l_keys_choice_tl } ,
+  capitalise.choices:nn = { true , false , start }
+    { \tl_set_eq:NN \l__studium_ref_capitalise_tl \l_keys_choice_tl } ,
+}
 \studium_keys_unknown:nnn { studium / module / figure }
   { figure={...} } { position , size , subsize , path }
 \studium_keys_unknown:nnn { studium / module / table }
@@ -720,6 +735,8 @@
   { bib={...} } { path }
 \studium_keys_unknown:nnn { studium / module / units }
   { units={...} } { system }
+\studium_keys_unknown:nnn { studium / module / ref }
+  { ref={...} } { name , capitalise }
 % \stusetup{<keys>}: the options of studium after loading.
 \NewDocumentCommand \stusetup { m } {
   \keys_set:nn { studium } {#1}

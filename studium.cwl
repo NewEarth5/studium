@@ -60,6 +60,7 @@
 \stuprogram*[options]{path}{language}{caption}[placement]#Sn
 \sturef[options]{labellist}#Sr
 \stuseeref[options]{labellist}#Sr
+\Sturef[options]{labellist}#Sr
 
 # Environments
 \begin{stuequation}[options]#\math
@@ -143,8 +144,10 @@ short=
 label=
 base=
 #endkeyvals
-#keyvals:\sturef,\stuseeref
+#keyvals:\sturef,\Sturef,\stuseeref
 prefix=
+name=#full,abbrev
+capitalise=#true,false,start
 #endkeyvals
 
 # Values and units

@@ -365,6 +365,8 @@ is loaded, and an unknown key in it is an error.
   \item[bib=\{path=\}] the bibliography file (as
     \texttt{paths=\{sources=...\}}).
   \item[units=\{system=\}] the unit system (as \texttt{units=\meta{system}}).
+  \item[ref=\{name=, capitalise=\}] the names written by \cs{sturef}
+    (section~\ref{sec:refs})\since{0.8.1}.
 \end{keys}
 The other modules have no settings yet.
 
@@ -389,7 +391,7 @@ The options of a package, from the weakest to the strongest, are:
     justification=justified}; \pkg{minted} \texttt{style=bw}; \pkg{xcolor}
     \texttt{table, dvipsnames}; \pkg{tcolorbox} \texttt{breakable, skins,
     minted}; \pkg{mhchem} \texttt{version=4}; \pkg{zref-clever}
-    \texttt{cap, nameinlink} (\pkg{minted} and \pkg{zref-clever} take no
+    \texttt{nameinlink} (\pkg{minted} and \pkg{zref-clever} take no
     load-time options: their key goes to \cs{setminted} or \cs{zcsetup});
   \item the options given before with \verb|\PassOptionsToPackage|;
   \item the key \meta{package}\texttt{=\{...\}}.
@@ -710,8 +712,9 @@ them): a bracket after a space or a line break belongs to the formula, so
 % ================================================================ references
 \section{Cross-references}\label{sec:refs}
 \begin{syntax}
-\textbackslash sturef[prefix=\meta{text}]\{\meta{label},\meta{label},...\}
-\textbackslash stuseeref[prefix=\meta{text}]\{\meta{label},\meta{label},...\}
+\textbackslash sturef[\meta{keys}]\{\meta{label},\meta{label},...\}
+\textbackslash Sturef[\meta{keys}]\{\meta{label},\meta{label},...\}
+\textbackslash stuseeref[\meta{keys}]\{\meta{label},\meta{label},...\}
 \end{syntax}
 \cs{sturef} writes the name of each object before its number
 (``Figure~1.2''); \cs{stuseeref} adds ``see'' before it. It is built on
@@ -728,6 +731,19 @@ or more consecutive numbers become a range:
 \verb|\sturef{fig:a,tab:t}| ``Figure 1.1 and Table 1.1''.
 \texttt{prefix=}\meta{text} adds text before the reference (use braces to
 keep a final space: \verb|prefix={the }|).
+
+\cs{Sturef} starts a sentence: its first name is capitalised and no name
+is abbreviated (``Figure~1.1 and Table~1.1 show ...''). The names are set
+for the whole document with the option
+\opt{ref}\texttt{=\{name=..., capitalise=...\}} (when loading or with
+\cs{stusetup}) and for one reference with the same keys:
+\begin{keys}
+  \item[prefix=\meta{text}] text before the reference.
+  \item[name=full|abbrev] ``Figure~3'' or ``Fig.~3'' (default \texttt{full}).
+  \item[capitalise=true|false|start] capitalised names, names in
+    lowercase, or only the first name capitalised (default \texttt{true}).
+\end{keys}
+A name and its number are always kept together (non-breaking space).
 
 The names follow the language of the document (the language files of
 \pkg{zref-clever}; studium adds the types program and annex in every
